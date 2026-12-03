@@ -151,3 +151,40 @@ If one partner enjoys planning, they can draft two routes and let both choose to
 
 ### Finish with a plan both can use
 Confirm the birth information, review the natal Relationship Palace and its connections, then examine Wellbeing and the relevant annual layer. Ask who will explain the plan to relatives, which shift cannot move, and where to reserve half a day of rest. Put the agreed route and a backup for unexpected overtime on a shared calendar. An altered shift is a scheduling problem to solve together, not a fixed verdict about the relationship.
+---
+
+## 5. 乐器老师接年末演出，官禄宫与疾厄宫怎么安排排练？
+slug：`ziwei-guanlu-jiee-yueqi-paiji-yanchu`
+搜索意图：兼任教学与演出的乐器老师，怎样判断年末加场后的工作责任、体力负荷和排练安排。
+参考资料：2026-12-03 https://sng-mia.com/en/articles/palaces/guan-lu-gong ；https://destin-field.com/en/guide/health-palace 。采用角度：把官禄宫的职业任务与疾厄宫的承载问题用于具体排练日历；区别于站内剧场退票、客服工单、烘焙接单与一般职业选择文章。已查标题、开头、例子、双语索引、Feed、sitemap，未见同一演出排练搜索意图。
+正文草稿：
+乐器老师每周教二十节课，十二月又收到三场跨年演出的邀请。演出费看起来不错，但排练只能挤在晚课之后。用紫微斗数读这道题，官禄宫讨论专业责任和任务组织，疾厄宫提醒身体负荷与恢复。宫位只帮人整理问题，真正能不能接，仍要看曲目、排练时数和现有课程承诺。
+
+### 官禄看任务，不只看舞台机会
+先核本命官禄宫的主星、四化、对宫和命财官三方，再分清当前大限与流年。官禄见化权，可以问是否由老师负责选曲、带排练和现场协调；不能只读成“有权就能多接”。如果三场演出使用不同曲目，准备成本未必只相当于一场的三倍。把每场曲目、合练、彩排和学生期末课写成任务表，先找出真正重叠的时段。
+
+### 疾厄提示节奏，不能拿来诊断伤病
+疾厄宫与财帛相对，但在这件事上更直接的问题是能否持续练习。假设每场需两次晚间合练，演前还要单独练习，原有二十节课已经占去五天；这时把六次合练全塞进同一周，会挤掉准备和休息。若疾厄见化忌或煞曜会照，可据此检查反复疲劳的环节，却不能断言必然受伤。真实疼痛或不适应按专业医疗意见处理。
+
+### 财帛与交友补上费用和协作
+财帛宫看收入结构：演出费是否包含排练、交通和乐器运输，学生改课是否会影响原有收入。交友宫可提醒与其他乐手的协作方式。例如主办方临时换曲，谁通知伴奏、谁确认谱面，若没有书面变更，老师的准备时间会被无声占用。官禄有化科时，可以把稳定演出质量作为取舍依据，而非把每个邀约都当成必须抓住的机会。
+
+### 用排练表核对盘面提示
+排盘后按本命官禄、相关大限与流年、疾厄、财帛及交友逐层看。随后列出每场演出的最低准备小时、现有教学课时、交通与恢复空档。若两场曲目相近可共用练习，第三场却需要新编配，先谈更长准备期或只接前两场。决定来自实际承诺和可持续的演奏质量，不由单一星曜替代。
+
+英文标题：Zi Wei Dou Shu Career and Health Palaces: Can a Music Teacher Add Holiday Shows?
+英文描述：A music teacher has classes and three holiday performance offers. Compare professional duties, practice hours, recovery, and actual pay before accepting.
+英文正文：
+A music teacher already teaches twenty lessons a week and receives invitations to play three holiday shows. The fees sound attractive, but rehearsals would fall after evening classes. In Zi Wei Dou Shu, the Career Palace can frame questions about professional responsibility. The Health Palace can frame questions about workload and recovery. Neither tells the teacher how many hours a new program will take to learn.
+
+### Count the tasks behind each show
+Start with the natal Career Palace, its stars and transformations, then compare the relevant decade and annual layers. An authority related transformation might prompt a question about who selects music, leads rehearsals, and coordinates the stage. It does not grant more hours in a week. Three shows with different programs may require separate practice, ensemble rehearsals, sound checks, and travel. Put those duties next to the existing lesson calendar before judging the opportunity.
+
+### Use Health as a workload prompt
+The Health Palace is not a diagnosis. It can remind a reader to check whether repeated late practice leaves room to recover. Suppose each show needs two evening ensemble sessions. Six sessions in one week would compete with lessons and individual preparation. If a difficult transformation appears, identify the actual bottleneck instead of predicting an injury. Real pain or other symptoms require appropriate medical advice.
+
+### Check money and collaboration
+The Wealth Palace helps separate the headline performance fee from rehearsal, transport, instrument handling, and lost teaching time. The Friends or network area can prompt questions about other musicians: who confirms a changed score, and when does a new arrangement become a paid revision? A professional reputation indicator should lead to a quality check, not an instruction to accept every offer. Written terms and the ensemble's response determine what the teacher can promise.
+
+### Make the final call from a calendar
+Confirm birth details and read Career across the natal, decade, and annual layers, then compare Health, Wealth, and the network area. List minimum preparation hours, existing lessons, travel, and rest. If two shows share a program while the third needs a new arrangement, negotiate more preparation time or accept only the first two. The chart organizes the questions; a realistic schedule protects the performance.
