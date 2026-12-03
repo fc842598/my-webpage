@@ -644,3 +644,41 @@ Career can frame who orders flowers, makes arrangements, and answers booking que
 
 ### Decide from redemptions
 Confirm birth details and read natal Wealth with Career and related palaces before adding time layers. Reconcile outstanding card value, actual delivery cost, cooler space, and peak appointments each week. If the cooler would reduce losses and the reserved funds remain intact, estimate whether it pays for itself. If the account only looks full because customers have not redeemed, delay a fixed-cost expansion. Completed service and a reliable ledger should decide.
+
+---
+
+## 18. 摄影修图返工怎么算？官禄宫与财帛宫先核修改范围
+slug：`ziwei-guanlu-caibo-sheying-xiutu-fangong`
+搜索意图：自由摄影师交片后客户不断提出修改，如何区分约定内修图、额外需求与收款节点。
+参考资料：2026-12-03 https://sng-mia.com/en/articles/palaces/guan-lu-gong ；https://sanwenapp.com/en/ziwei/palaces/caibo/ 。采用角度：官禄宫问交付标准与返工流程，财帛宫核有偿修改。已核查站内标题、开头、例子、索引、Feed和sitemap；区别于摄影器材押金及客服工单，本文聚焦摄影成片修改次数与范围。
+正文草稿：
+一名自由摄影师为一家小店拍了二十张产品照，合同写明每张包含一次基础修图。客户收片后提出三轮修改：先调亮度，再换背景，最后要求新增原本没拍到的商品细节。摄影师担心拒绝会失去后续合作，却发现继续修改已经挤占下一单。紫微斗数中的官禄宫可帮助核任务边界，财帛宫可帮助核报酬；不能从星曜判断客户是否“难缠”。
+
+### 先把修改拆成两类
+亮度、色温和已有画面里的小瑕疵可能属于约定的一次基础修图；重新做背景、合成不存在的角度或补拍，则可能是新增工作。具体边界以双方合同和最初的书面需求为准。把每条意见编号，标注收到日期、涉及照片和预计工时，避免客户在聊天里反复提出同一要求却没有统一版本。若原片本身未达到约定标准，摄影师也应承担相应修正责任。
+
+### 官禄宫问交付与复核
+本命官禄宫提示工作习惯，大限与流年分别说明阶段任务。官禄见化科，可问作品质量是否有一致的验收标准；见化权，可问谁有最终确认权，避免市场部、店主和代理商三个人各发一版意见。若化忌与煞曜会照，先核照片命名、反馈汇总和截止时间等具体流程，不直接断成事业受阻。把盘面提示转成可执行的复核表才有用。
+
+### 财帛宫核返工的时间成本
+假设项目总价四千元，拍摄与基础修图原估二十小时，平均每小时二百元。额外三轮修改又花十小时，若不收取额外费用，平均实际时薪降到约一百三十三元，还可能推迟另一单。财帛宫见化禄不能保证客户主动加钱；见化忌也不表示这单必亏。应按合同列出已含工作、需要报价的新工作、已收款与尾款日期，并用书面变更确认。
+
+### 交片后再修订接单规则
+确认出生资料后，先读本命官禄与财帛、三方四正，再标明相关大限和流年来源。现实上先回应哪些修改属于原约定，哪些需要重报工时和交付日期；与客户确认一位汇总反馈的人。结案时记录实际总工时和修改原因。若频繁出现无边界返工，下份合同就写清修图轮数、补拍价格、反馈期限与验收方式，而不是把问题归到命盘上。
+
+英文标题：Zi Wei Dou Shu Career and Wealth Palaces: Pricing Photo Retouching Revisions
+英文描述：A photographer receives three rounds of changes after delivery. Separate agreed corrections from new work and recalculate time before quoting.
+英文正文：
+A freelance photographer shoots twenty product images for a small shop. The agreement includes one basic retouch per image. After delivery, the client asks first for brighter photos, then new backgrounds, and finally details that were not captured. The photographer worries that setting a boundary will cost future work. In Zi Wei Dou Shu, the Career Palace can frame delivery duties and the Wealth Palace can frame compensation. Neither labels the client as difficult.
+
+### Separate correction from new scope
+Brightness, color balance, or a small defect in an existing image may belong to the agreed correction round. Replacing a background, constructing a missing angle, or reshooting an item may be new work. The contract and original brief decide the boundary. Number each request and record the photo, date, and estimated time. If the original images failed the agreed standard, the photographer should correct that work. A single written list keeps different chat threads from becoming three incompatible versions.
+
+### Use Career to clarify approval
+Read natal Career as the work pattern, then label decade and annual layers. A reputation theme can prompt a check on a consistent acceptance standard. An authority theme can prompt a question about who signs off: the shop owner, marketing team, or an agency. If a difficult pattern appears, inspect file naming, combined feedback, and deadlines rather than predicting career failure. Turn the symbolic prompt into a review checklist.
+
+### Calculate the hours behind the fee
+Suppose the project pays 4,000 yuan and was expected to take twenty hours, or 200 yuan an hour. Ten extra hours of changes lower the effective rate to about 133 yuan before expenses and can delay another job. A favorable Wealth symbol does not make the client approve another fee; a difficult one does not prove a loss. List included work, quoted additions, payments received, and the balance date. Confirm a scope change in writing.
+
+### Improve the next agreement
+Confirm birth details and examine natal Career and Wealth with related palaces before time layers. Tell the client which requests are within the original agreement and which change the price or delivery date. Ask one person to combine feedback. After closing, compare estimated and actual hours. If revisions repeatedly grow without a limit, specify rounds, reshoot prices, response deadlines, and acceptance rules in the next contract. Use the record, not the chart, to improve the business process.
