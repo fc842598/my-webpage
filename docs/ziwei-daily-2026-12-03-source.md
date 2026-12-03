@@ -264,3 +264,41 @@ If professional exposure is attractive while payment remains uncertain, agree to
 
 ### Review the result before accepting a course
 Confirm birth details and read natal Career with Wealth and related palaces, then label the relevant decade and annual layers. After the trial, record preparation hours, student questions, material use, and written feedback. If the organizer only offers a verbal promise, request the schedule, fee, and rights to the teaching material before preparing the full course. Use the chart to organize questions and the actual terms to make the decision.
+
+---
+
+## 8. 家庭照护轮班怎么商量？疾厄宫与夫妻宫先看责任边界
+slug：`ziwei-jiee-fuqi-jiating-zhaohu-lunban`
+搜索意图：两人同时上班又需轮流陪长辈复诊，怎样用紫微斗数梳理照护责任，而非推断疾病或要求一方牺牲。
+参考资料：2026-12-03 https://destin-field.com/en/guide/health-palace ；https://www.ai-tianji.com/zh-hant/ziwei/fuqi-palace 。采用角度：以疾厄宫讨论照护负荷，以夫妻宫讨论协商方式，并用实际排班和医疗安排验证。已核对站内标题、开头、例子、双语索引、Feed、sitemap；区别于已有夫妻宫通论、双职工团聚及疾厄宫说明，本文只处理每周陪诊轮班。
+正文草稿：
+一对双职工每周要陪长辈复诊一次。一个人常在周二外出见客户，另一个人周三要接孩子放学；两人都愿意帮忙，却总在前一天才发现没人请到假。拿紫微斗数讨论这件事，重点是辨认每个人的承受范围和协商习惯，不能从疾厄宫推断长辈病情，也不能凭夫妻宫判定谁应承担更多。
+
+### 把照护任务写成具体时段
+先列出预约、接送、候诊、取药和向家人转述医嘱五项任务。假设一次复诊需要四小时，其中实际在诊室只有二十分钟，轮班时就不能只比较谁“去医院一次”。再把双方固定会议、通勤和孩子接送时间写进同一张表。没有这张表，任何宫位解释都会把客观冲突说成个人态度。
+
+### 疾厄宫提示负荷，不解释诊断
+疾厄宫可用于提醒自己观察体力与恢复空间。若某人的流年疾厄受化忌牵动，应先问连续请假、晚间补工作、睡眠压缩是否已经形成循环，而不是说此人一定会生病。若本命财帛与疾厄对照，且额外请假会直接减少收入，可以核对是否有付费陪诊或其他家人分担的预算。宫位只组织问题；具体病情、治疗与安全安排以医生和照护对象的意愿为准。
+
+### 夫妻宫看协商方式，别代替分工
+夫妻宫更适合讨论双方如何提出需求和确认承诺。假设一方习惯马上答应、事后才发现撞上会议，另一方习惯等全部时间确定才回应；这不是谁更重视家人的证据。若夫妻宫有化权，可检查决定是否由一人仓促拍板；若见化忌，可检查临时变更有没有被清楚告知。两种盘面提示都要落到明确动作：每周五确认下周预约，任何换班当天在共享日历更新。
+
+### 用两周排班验证可行性
+排盘先确认双方出生资料，分别读本命夫妻与疾厄，再标清相关大限和流年四化，不把不同时间层的化象混为同一件事。现实上可试运行两周：甲负责预约和资料，乙负责周二接送；甲若需出差，提前四十八小时启动备选人。记录请假时数、遗漏事项和长辈反馈，再决定是否调整。真正有效的分工应该能反复执行，也允许照护对象参与决定。
+
+英文标题：Zi Wei Dou Shu Health and Spouse Palaces: Planning a Family Care Rotation
+英文描述：Two working adults need a weekly appointment rotation for an older relative. Use palace questions to discuss workload and communication, then test a real schedule.
+英文正文：
+Two working adults need to accompany an older relative to a weekly medical appointment. One often visits clients on Tuesdays; the other picks up a child on Wednesdays. Both want to help, yet they keep discovering a scheduling clash the night before. In Zi Wei Dou Shu, the Health Palace can frame questions about each person's capacity. The Spouse Palace can frame questions about negotiation. Neither palace diagnoses the relative or assigns a moral duty to one partner.
+
+### Count the hours that care requires
+Write down booking, transport, waiting, the appointment itself, collecting medication, and passing on instructions. A visit may take four hours even when the consultation lasts twenty minutes. Put those hours beside fixed meetings, commutes, and child pickup on one calendar. Without an actual timeline, a practical collision can look like a disagreement about willingness. Ask the person receiving care which arrangements they prefer before settling the rota.
+
+### Treat Health as a capacity question
+The Health Palace is not a medical test. If an annual transformation draws attention to strain, ask whether repeated leave, late work, and lost sleep are piling up. Do not infer that either partner will become ill. If taking leave reduces income, compare the Wealth Palace as a prompt to budget for a paid companion or help from another relative. Medical decisions and safety measures should follow the care recipient's wishes and professional advice, not a chart symbol.
+
+### Use Spouse to examine the conversation
+The Spouse Palace concerns interaction, not a rule about who must do more. One partner might agree quickly and only later notice a meeting. The other might delay answering until every hour is confirmed. An authority theme can prompt a check on whether one person makes all decisions. A difficult transformation can prompt a check on whether changes are communicated in time. Agree on two observable habits: confirm next week's appointment every Friday and update a shared calendar on the day a shift changes.
+
+### Test the rota for two weeks
+Confirm each person's birth details. Read the natal Spouse and Health Palaces first, then label relevant decade and annual layers separately. In real life, assign booking and records to one person and Tuesday transport to the other, with a backup contacted forty-eight hours before a conflict. After two weeks, review leave hours, missed tasks, and the older relative's feedback. Change the plan if it cannot be repeated without exhausting one person.
