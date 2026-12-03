@@ -340,3 +340,41 @@ Compare the Wealth Palace with the contract and the firm's payment policy. Suppo
 
 ### Review the schedule and the ledger
 Confirm the birth details and examine natal Career and Wealth with related palaces before adding decade and annual layers. Then call clients by their real deadlines: correct urgent records, give full explanations where requested, and respect a decision not to renew. Review appointments, useful conversations, completed payments, and money received each week. If service calls crowd out careful work, ask for a team handoff or reduce new-client bookings. Use the chart to frame the questions and the records to decide how to work.
+
+---
+
+## 10. 装修尾款该何时付？田宅宫与财帛宫先核验收和现金流
+slug：`ziwei-tianzhai-caibo-zhuangxiu-yanshou-weikuan`
+搜索意图：年底装修将完工，如何区分实际验收、合同尾款和搬家预算，而非凭田宅宫吉凶决定付款。
+参考资料：2026-12-03 https://esoterrier.com/systems/zwds ；https://sanwenapp.com/en/ziwei/palaces/caibo/ 。采用角度：田宅宫核居住项目与交付，财帛宫核付款节点及备用金。已查站内文章、双语索引、Feed、sitemap的标题、开头、例子和搜索意图；区别于已有家庭月度预算与房产通论，本文聚焦装修尾款的验收证据。
+正文草稿：
+一户家庭年底装修接近完工，施工方催付最后两万元。业主发现厨房柜门还需调整，卫生间也尚未完成试水，却担心拖款影响搬家。紫微斗数可以帮助整理房屋项目与资金压力：田宅宫问实际居住条件，财帛宫问钱怎么付、付后还剩多少。任何星曜都不能代替合同条款、现场验收和安全检查。
+
+### 先把“完工”拆成可检查的项目
+列出柜门、插座、排水、防水、照明和清洁六项，逐项拍照，写明是否符合合同约定以及整改期限。外观漂亮不等于已经交付；尚未完成试水时，先由有资质的人员按合同和当地要求检查，不依据排盘判断漏水风险。若合同把尾款与验收挂钩，就对照约定的验收流程，书面记录争议，而不是口头承诺“以后来修”。
+
+### 田宅宫讨论居住计划
+本命田宅宫可提示一个人如何看待安居和家中安排；大限与流年说明阶段性关注点，不能把某一年的变化当作房屋质量检测。若田宅见化权，可问谁负责最终验收、谁能确认整改完成；若见化忌，可问反复延期的具体环节。宫位的用途是让家人明确责任，而非推断施工方是否可靠。实际可靠性要靠资质、合同、现场记录和维修履行来判断。
+
+### 财帛宫核尾款后的余额
+假设可动用现金五万元，尾款两万元，搬家、家具和临时住宿预计还要一万五。付款后只余一万五，若验收后仍需自费返工，缓冲可能不足。财帛见化禄并不表示可以忽略这张账；化忌也不是必然破财。把已支付金额、合同尾款、可能的整改责任、搬家支出分别列出，依据真实付款条件决定何时支付，不擅自违反合同。
+
+### 排盘后再做一次书面确认
+确认出生资料，先读本命田宅与财帛、相关三方四正，再标明大限和流年的四化来源。现实操作按合同逐项验收、拍照留档、双方确认整改清单与日期，并核对尾款触发条件。若存在安全或法律争议，找相应专业人员处理。盘面可以帮助家庭谈清优先级；付款决定应建立在交付事实、合同义务和可承受的现金流上。
+
+英文标题：Zi Wei Dou Shu Property and Wealth Palaces: When to Pay a Renovation Balance
+英文描述：A renovation contractor requests the final payment while inspection items remain open. Compare delivery evidence, contract terms, and cash reserves before paying.
+英文正文：
+A family is close to finishing a year-end renovation. The contractor asks for the final 20,000 yuan, but a kitchen cabinet still needs adjustment and a bathroom has not completed its water test. The family also wants to move soon. In Zi Wei Dou Shu, the Property Palace can frame questions about the home and its handover. The Wealth Palace can frame questions about the payment and cash left afterward. Neither palace verifies construction quality or changes the contract.
+
+### Turn completion into an inspection list
+List cabinets, outlets, drainage, waterproofing, lights, and cleaning. Photograph each item and record whether it meets the written specification and when a correction is due. A finished appearance is not the same as acceptance. Have qualified people perform required safety or water checks under the contract and local rules. If the final payment depends on acceptance, follow the agreed procedure and put open items in writing rather than relying on a verbal promise to repair them later.
+
+### Keep Property tied to the real home project
+The natal Property Palace can prompt a conversation about how the family organizes housing decisions. Decade and annual layers describe different periods of attention; they cannot test a bathroom or rate a contractor. An authority theme may prompt the question of who has permission to sign the inspection record. A difficult transformation may prompt a closer look at repeated delays. The answer comes from site evidence, qualifications, the written agreement, and actual repair work.
+
+### Check what remains after the payment
+Suppose the family has 50,000 yuan available. The balance is 20,000, while moving, furniture, and temporary accommodation may cost another 15,000. Paying now leaves only 15,000 before any unexpected work. A favorable Wealth symbol does not enlarge that reserve. A difficult one does not guarantee a loss. Separate amounts already paid, the contract balance, responsibility for corrections, and moving costs. Decide on timing under the real contract without assuming a chart excuses late payment.
+
+### Review the chart and the paperwork separately
+Confirm birth details, then read natal Property and Wealth with related palaces before adding clearly labeled decade and annual layers. In the real project, inspect against the contract, keep photographs, agree on the correction list and dates, and identify the clause that triggers final payment. Bring in an appropriate professional for a safety or legal dispute. The chart can help the family set priorities; the decision to pay rests on delivery, obligations, and the cash available.
