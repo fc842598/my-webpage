@@ -114,3 +114,40 @@ At signing, check the deposit and cancellation terms. During preparation, list t
 Read the birth chart, relevant palaces, decade background, and the two annual layers in that order. Label each transformation by its year. Beside the notes, place the dates for signing, preparation, delivery, acceptance, and payment. Which annual layer applies depends on the dated step and the chosen boundary convention. Pricing and acceptance of the job depend on capacity and contract terms.
 
 ---
+# 2026-12-03 紫微文章源稿
+
+## 4. 双职工跨年团聚总谈不拢？夫妻宫和福德宫怎么看时间分配
+slug：`ziwei-fuqi-fude-shuangzhigong-kuanian-tuanju`
+搜索意图：双职工要安排跨年见面与双方家庭探访时，怎样区分关系期待、个人休息与现实排班。
+参考资料：2026-12-03 https://www.ai-tianji.com/zh-hant/ziwei/fuqi-palace ；https://divinationhub.tw/blog/ziwei/applications/marriage-analysis.html 。采用角度：把夫妻宫的协商方式与福德宫的休息需求放到跨年排班表中核对。与站内租房分工、购房预算和创业风险分担文章不同，本篇解决双职工节日时间分配；已检索文章标题、开头、双语索引、Feed 和 sitemap，未见同一问题与示例。
+正文草稿：
+两人都上班，跨年假期却只有三天。一个人要值班，另一个人希望先回自己父母家，再一起去看对方家人。每次谈到时间就变成“你不重视我”。紫微斗数里的夫妻宫可以帮助辨认关系中的互动习惯，福德宫则提醒个人怎样休息与恢复。它们能帮助把争执拆开，不能替两人决定车票和排班。
+
+### 先把三种时间写在同一张表
+分别列出不能调的值班、可以协调的探访、各自需要的休息。假设甲在一月一日夜间值班，乙只有十二月三十一日和一月一日休假，所谓“三天都陪家人”在日历上就不成立。先核真实可用时段，再谈谁让步。盘中夫妻宫见紫微，不能直接解成一方必须掌控安排；要看同宫、对宫和四化，观察双方在决定顺序时是否都能表达诉求。
+
+### 夫妻宫看协商，福德宫看消耗
+夫妻宫的星曜与化权，可以提示谁习惯先定方案、谁承担通知家人的责任，却不等于某人天生强势。若夫妻宫化忌，重点可放在反复卡住的具体句子：是出发日期、留宿地点，还是“每年都应该一样”的默认规则。福德宫则问假期结束后还有没有恢复空间。比如两天往返三座城市，即使每家都见到了，周一上班前也可能没有休息。若福德宫又受流年牵动，更应把疲劳与实际车程写出来，别用星名给对方贴标签。
+
+### 同一组合也可能有两种安排
+若夫妻宫见化权、福德宫稳定，一种做法是由擅长规划者先列两套路线，再让另一人选择；前提是决策权仍由双方共享。若夫妻宫见化忌、福德宫也显示压力，先缩短本次探访，把视频问候和下次单独拜访纳入方案。两个例子都只是讨论路径，不能从盘面推导“必须去谁家”。现实中的工作许可、交通和双方家人的身体情况仍要逐项核实。
+
+### 排盘后用可执行的约定收尾
+核对出生资料，先看本命夫妻宫及三方四正，再看福德宫与流年触发的层次。把盘面提示转成三个问题：谁负责向家人解释安排，哪段时间完全不能动，何时留下半天休息。最后在共同日历上确认路线、车票和备选方案。若一方临时加班，就按约定调整，而不是把意外解释成关系命定。
+
+英文标题：Zi Wei Dou Shu Relationship and Wellbeing Palaces: Planning a Holiday Together
+英文描述：When two working partners cannot agree on a short holiday, compare relationship habits and recovery needs with actual shifts, travel time, and shared decisions.
+英文正文：
+Two working partners have only a short New Year break. One has an overnight shift; the other hopes to visit both families. Their conversation quickly turns into a dispute about who cares more. In Zi Wei Dou Shu, the Spouse or Relationship Palace can raise questions about how they negotiate. The Wellbeing Palace can raise questions about rest and emotional capacity. Neither palace books the train tickets for them.
+
+### Put the constraints on one calendar
+Start with fixed shifts, flexible family visits, and time each person needs to recover. Suppose one partner works on January 1 while the other is free only on December 31 and January 1. A plan to spend three full days visiting relatives is impossible before any chart interpretation. Check the actual hours first. A prominent star in the Relationship Palace does not prove that one person should control the schedule. Read its companions, the opposite palace, and transformations before turning a chart symbol into a question about communication.
+
+### Negotiation and recovery are separate questions
+A transformation linked to authority in the Relationship Palace may prompt a look at who proposes the route and who tells the families. It does not assign permanent power to one partner. Hua Ji can direct attention to a recurring point of friction: a departure date, an overnight stay, or an unspoken rule that last year's arrangement must be repeated. The Wellbeing Palace asks whether the couple will have enough time to recover before returning to work. Visiting three cities in two days may satisfy a social promise while exhausting both people.
+
+### Compare two workable responses
+If one partner enjoys planning, they can draft two routes and let both choose together. If the discussion repeatedly stalls and travel would be draining, the couple might shorten this visit and arrange a later trip. Those choices come from available leave, travel time, family needs, and a shared agreement. The chart provides prompts for the conversation; it does not dictate which family comes first.
+
+### Finish with a plan both can use
+Confirm the birth information, review the natal Relationship Palace and its connections, then examine Wellbeing and the relevant annual layer. Ask who will explain the plan to relatives, which shift cannot move, and where to reserve half a day of rest. Put the agreed route and a backup for unexpected overtime on a shared calendar. An altered shift is a scheduling problem to solve together, not a fixed verdict about the relationship.
