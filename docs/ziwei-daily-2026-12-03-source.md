@@ -682,3 +682,41 @@ Suppose the project pays 4,000 yuan and was expected to take twenty hours, or 20
 
 ### Improve the next agreement
 Confirm birth details and examine natal Career and Wealth with related palaces before time layers. Tell the client which requests are within the original agreement and which change the price or delivery date. Ask one person to combine feedback. After closing, compare estimated and actual hours. If revisions repeatedly grow without a limit, specify rounds, reshoot prices, response deadlines, and acceptance rules in the next contract. Use the record, not the chart, to improve the business process.
+
+---
+
+## 19. 两人都居家办公，夫妻宫与田宅宫怎么安排共用空间？
+slug：`ziwei-fuqi-tianzhai-shuangren-jiaju-bangong`
+搜索意图：伴侣同时居家办公，怎样安排视频会议、书桌和安静时间，避免把空间冲突误判为感情问题。
+参考资料：2026-12-03 https://www.ai-tianji.com/zh-hant/ziwei/fuqi-palace ；https://esoterrier.com/systems/zwds 。采用角度：夫妻宫问沟通方式，田宅宫问房间使用，官禄宫核工作时段。已查站内文章、双语索引、Feed、sitemap的题目、开头、例子与意图；区别于双职工团聚与家居装修，本文只处理同时居家办公的空间和会议冲突。
+正文草稿：
+一对伴侣最近都改为每周三天在家办公。家里只有一张靠窗书桌，一个人上午十点开客户会，另一个人同时间需要录制课程。两人都觉得自己的工作不能改，争执很快变成“你不尊重我”。紫微斗数中的夫妻宫可用来观察协商习惯，田宅宫可提醒检查空间安排，官禄宫则帮助区分工作任务；不能用盘面证明谁的工作更重要。
+
+### 先画一张空间和时间表
+把每周固定会议、需要安静的录音、可戴耳机完成的任务、通勤到共享办公室的可能性分别写下。十点客户会需要四十分钟，课程录音需要两小时；两件事不一定非要同时占用唯一安静房间。可把书桌、客厅和备用场地标成三种资源，排出至少一周的时间表。若一方要临时占用，应提前说明时长和结束时间，而不是让对方在开会前才发现空间被占。
+
+### 夫妻宫讨论怎么提出要求
+先看双方本命夫妻宫与三方四正，再分开标记大限和流年四化。若一方见化权，可检查是否习惯直接决定谁用书桌；若另一方见化忌，可问需求是否总在最后一刻才说出口。若禄忌同见，也应标出它们各自来源，不把好意和摩擦相抵。盘面不能替双方解释动机，最好用“我周二十点需要安静四十分钟”这类可执行的请求代替人格判断。
+
+### 田宅宫核可改造的环境
+田宅宫在这件事上不是房子好坏评分，而是提醒观察家中空间的实际用法。若靠窗书桌只能容纳一人，可先试移动折叠桌、增加隔音耳机或调整录音时段，再考虑租第二个工位。假设每月共享办公室花八百元，比频繁取消客户会造成的损失小，也许值得；但要用真实使用次数检验，不凭田宅化禄就买设备。房屋租约若限制改造，也须遵守。
+
+### 用两周试运行修正
+确认出生资料，先读本命夫妻、田宅和官禄，再看相关大限与流年。现实上约定每周日晚同步日历，固定会议优先保留，临时任务按截止时间协商；出现撞期时，一方使用备用空间并提前通知。两周后记录被打断次数、额外场地费和双方满意度。若两人的岗位要求都无法让步，需讨论更可靠的第二工位，而不是继续争论谁的命盘显示应迁就。
+
+英文标题：Zi Wei Dou Shu Spouse and Property Palaces: Sharing a Home Office
+英文描述：Two partners work from home with one quiet desk. Coordinate meetings, recording time, and backup space before treating the conflict as personal.
+英文正文：
+Two partners now work from home three days a week. Their apartment has one quiet desk. One has a client call at ten; the other needs to record a lesson then. Both jobs matter, and a space conflict quickly turns into an argument about respect. In Zi Wei Dou Shu, the Spouse Palace can prompt questions about how the partners negotiate. The Property Palace can prompt questions about room use. Career can frame their work demands. No chart can decide whose job deserves the desk.
+
+### Map time and space
+List fixed meetings, recording blocks, tasks that can be done with headphones, and a possible coworking desk. A client call may need forty minutes while recording needs two hours. They need not use the only quiet room at the same time. Treat the desk, living room, and backup site as separate resources in a one-week calendar. A last-minute change should include its expected end time, not arrive just as the other person starts a call.
+
+### Ask Spouse about requests
+Read each natal Spouse Palace with related palaces, then label decade and annual transformations separately. An authority theme may prompt a check on whether one partner simply assigns the desk. A difficult theme may prompt a check on needs disclosed too late. If favorable and difficult symbols appear together, keep their origins distinct rather than canceling them. A specific request such as “I need forty quiet minutes on Tuesday” is more useful than a verdict about personality.
+
+### Test the available rooms
+Property is not a rating for the apartment. Try a folding desk, headphones, or a different recording hour before buying equipment. A coworking desk costing 800 yuan a month might be worthwhile if missed calls cost more, but use real attendance to test that claim. Review the rental agreement before altering the room. The chart can prompt the space question; the floor plan and cost decide which option works.
+
+### Run a two-week trial
+Confirm birth details and read natal Spouse, Property, and Career before adding time layers. Share calendars each Sunday, reserve fixed meetings, and agree how to handle urgent conflicts. Track interruptions, backup-space costs, and each partner's experience for two weeks. If neither job can give up a quiet workstation, plan for a dependable second one. Repeated evidence should change the arrangement, not become another argument over the chart.
