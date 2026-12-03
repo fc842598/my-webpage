@@ -568,3 +568,41 @@ The network area can prompt a practical consent process. If one person invites a
 
 ### Keep deposits and furniture separate
 Suppose the total deposit is 6,000 yuan and each roommate paid 2,000. A refrigerator cost 1,500, with 500 from each. These are different assets and may have different settlement dates. Record paid rent, deposit, furniture value, any repairs, and agreed early-exit cost in separate lines. Confirm birth details and read natal Property, network, and Wealth before labeling the relevant time layers. Settle according to the lease, handover record, and agreed figures rather than the chart.
+
+---
+
+## 16. 寒假托管班预报名，子女宫与财帛宫怎么核安排和退费？
+slug：`ziwei-zinu-caibo-hanjia-tuoguan-yubaoming`
+搜索意图：双职工为孩子预订寒假托管，如何比较接送时段、课程内容、费用和退费条款。
+参考资料：2026-12-03 https://esoterrier.com/systems/zwds ；https://sanwenapp.com/en/ziwei/palaces/caibo/ 。采用角度：子女宫问照护需求与亲子安排，财帛宫核预付费用，官禄宫核家长工作时间。已查站内标题、开头、例子、双语索引、Feed及sitemap；不同于家庭预算、夜校试讲文章，本文处理家长为孩子预报名托管的实际选择。
+正文草稿：
+寒假托管班开放预报名，销售人员说名额快满，要家长先交两千元定金。一对双职工还没有拿到公司的放假安排：孩子上午喜欢画画，下午却容易疲惫，接送点离家也有二十分钟车程。紫微斗数中的子女宫可帮助家长提问孩子真正需要什么，财帛宫提醒核对预付款；不能从盘面判定某个机构一定适合孩子。
+
+### 先核孩子的一天
+列出开班日期、每天接送时间、课程、休息、午餐和紧急联系人。假设班级下午五点结束，家长最早六点下班，就必须确认延时照护是否存在、由谁负责、如何收费。孩子若在陌生环境需要适应，也要留出试听和过渡时间，而不是看到课程表丰富就把一整月排满。托管机构的资质、安全措施和实际师资应另行核实。
+
+### 子女宫问需求，不贴性格标签
+先看本命子女宫与三方四正，相关大限和流年单独标记。若子女宫见化科，可提醒家长问课程如何反馈学习与兴趣；若见化忌，可问孩子是否对陌生节奏有压力。星曜不能证明孩子“适合艺术”或“不适合团体”，更不能代替孩子自己的感受。家长应让孩子参与试听后的讨论，确认哪些活动喜欢、哪些时段太累。
+
+### 财帛宫区分定金与总价
+财帛宫在此只帮助组织付款问题。除了两千元定金，还要问总价、餐费、材料费、延时费、请假退费和机构取消课程时的处理。若四周总价六千元，额外延时每次八十元，一周三次就可能再花九百六十元。财帛见化禄不能让这些费用消失；见化忌也不等于一定被坑。先拿完整合同与收费明细，再决定是否付款。
+
+### 和工作日历对齐
+官禄宫可提示家长工作阶段与请假安排，但实际排班要问雇主。确认出生资料后，依次看本命子女、财帛和官禄，再看大限与流年，不把不同时间层混成一句断语。两位家长分别写出可接送日、备用联系人和可能加班日；与机构确认退款期限、试听安排和安全交接。只有孩子适应、时间接得上、费用可承受，预报名才有意义。
+
+英文标题：Zi Wei Dou Shu Children and Wealth Palaces: Booking a Winter Break Program
+英文描述：Two working parents consider a prepaid winter program. Check the child's daily routine, pickup times, full fees, and refund terms first.
+英文正文：
+A winter break program asks parents for a 2,000-yuan deposit before their employers have confirmed holiday schedules. Their child enjoys drawing in the morning but tires in the afternoon, and the pickup location is a twenty-minute drive from home. In Zi Wei Dou Shu, the Children Palace can frame questions about the child's needs. The Wealth Palace can frame questions about prepayment. Neither proves that a particular program suits a child.
+
+### Map the whole day
+Record dates, pickup time, classes, rest, lunch, and emergency contacts. If the program ends at five but the earliest parent finishes work at six, ask whether extended care exists, who supervises it, and what it costs. Leave room for a trial visit or gradual adjustment. Verify the provider's qualifications, staff, and safety practices directly rather than treating a busy timetable as proof of quality.
+
+### Ask Children about needs
+Read natal Children with related palaces, then label decade and annual layers separately. A reputation-related theme may prompt a question about how teachers report learning and interests. A difficult transformation may prompt a question about adapting to an unfamiliar routine. Neither labels the child as artistic or unsuited to groups. Ask the child what felt enjoyable or tiring after a visit and take that feedback seriously.
+
+### Count the full price
+The Wealth Palace is a prompt to read the payment schedule. Ask about total tuition, meals, materials, extra hours, absence refunds, and what happens if the provider cancels. A four-week price of 6,000 yuan plus three extended-care sessions a week at 80 yuan adds roughly 960 yuan. A favorable chart symbol does not remove that cost; a difficult one does not prove misconduct. Read the complete agreement before paying.
+
+### Match it to the work calendar
+Career can prompt a question about each parent's job schedule, but only the employer can confirm shifts. Check birth details and read natal Children, Wealth, and Career before the relevant time layers. Each parent should list pickup days, a backup contact, and possible overtime. Confirm trial arrangements and refund deadlines with the provider. Book only when the child's experience, the pickup plan, and the full cost fit together.
