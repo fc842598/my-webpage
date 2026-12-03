@@ -226,3 +226,41 @@ If sales prospects look active but the Career side points to concentrated duties
 
 ### Reconcile the chart with the closing sheet
 Confirm the birth data and read natal Wealth and Career first, then the relevant decade and annual layers. After closing, record units sold, average price, leftover stock, custom orders, and hours spent. If only fifteen items sold, determine whether traffic, pricing, or production time caused the shortfall. Use the real figures to decide whether another stall is worth booking.
+
+---
+
+## 7. 夜校邀你试讲一门课，官禄宫与财帛宫怎么核课酬和备课？
+slug：`ziwei-guanlu-caibo-yexiao-shijiang-kecheng`
+搜索意图：首次受邀到社区夜校试讲，如何区分讲课费、无偿备课与后续开班机会。
+参考资料：2026-12-03 https://hieuban.com/en/zi-wei-dou-shu/palaces/career-palace ；https://www.fatestar.top/ziwei-doushu/learn/questions/career 。采用角度：把官禄宫的专业责任拆成试讲、备课与正式开班，财帛宫核实每一阶段的报酬。已查站内文章标题、开头、双语索引、Feed、sitemap，区别于已有乐器老师接演出和项目合同尾款，本文聚焦试讲是否值得投入课程开发。
+正文草稿：
+社区夜校邀请一名插画师试讲九十分钟，试讲费三百元。负责人说报名好就开八周课程，却没有写明最低开班人数、教案归属和正式课酬。若只看官禄宫有化科，就把“有人认可专业”当成稳定工作；若只看财帛宫化禄，又容易把可能的八周收入算进今天的账。读紫微斗数时，应把专业角色和实际收款分开问。
+
+### 先把一次试讲拆成四项工作
+讲台上的九十分钟只是表面。选题、试做样例、备材料、往返交通和课后答疑都要计时。假设准备要六小时、现场含交通三小时，三百元除以九小时，时薪约三十三元，还未扣材料费。若夜校提供材料和助教，工作量会下降；若要求讲师另外提供学员作品点评，投入还会增加。先列出这些任务，再看官禄宫中的星曜和四化提示哪一种责任容易被忽略。
+
+### 官禄谈角色，财帛谈付款条件
+本命官禄宫是工作方式的背景，大限与流年标明阶段性关注点，不能把不同层的化科、化禄混成同一结论。官禄见化科，可问机构是否重视讲师作品和口碑；它不保证后续排课。财帛见化禄，也只提示检查收入机会，不表示报名人数已经达标。把试讲费到账日期、正式课每节费用、材料垫付、取消规则写进邮件，比用一颗星推断收入更可靠。
+
+### 两种盘面提示，对应两种谈法
+若官禄显示专业展示机会、财帛却牵出回款疑问，先把试讲作为一次有限的演示，只交付约定时长和样例，不提前做完八周教案。若财帛的收入条件清楚，官禄却有工作量集中的提示，应询问每班人数上限、作品点评次数、助教支持和补课安排。前者控制无偿投入，后者控制长期履约；具体取舍仍由合同和个人日程决定。
+
+### 正式开班前再做一次核对
+先确认排盘资料，按本命官禄、财帛及三方四正，再看相关大限和流年。试讲后记录实际备课时数、学员提问、材料耗费和机构反馈。若机构只愿口头承诺，先请对方确认课酬、排课和内容使用范围；若报名人数已到门槛，再决定是否制作整套课程。盘面提供复盘问题，真实工时和书面条款决定能否接课。
+
+英文标题：Zi Wei Dou Shu Career and Wealth Palaces: Is a Night School Trial Class Worth Taking?
+英文描述：A community night school offers a paid trial class but only a possible eight-week course. Compare preparation time, teaching duties, and written payment terms.
+英文正文：
+A community night school offers an illustrator 300 yuan for a ninety-minute trial class. The organizer says a successful trial could lead to an eight-week course, but has not stated the minimum enrollment, ownership of lesson materials, or pay for the full course. In Zi Wei Dou Shu, the Career Palace can frame the professional role. The Wealth Palace can frame payment questions. Neither turns a possible course into guaranteed income.
+
+### Count work outside the classroom
+The ninety minutes on stage are only part of the job. The teacher must select exercises, make sample drawings, prepare materials, travel, and perhaps answer questions afterward. If preparation takes six hours and teaching plus travel takes three, the 300-yuan fee works out to about 33 yuan per hour before materials. An assistant or provided supplies could reduce the burden. Required individual feedback could increase it. List each task before using a Career Palace symbol to interpret responsibility.
+
+### Separate recognition from payment
+The natal Career Palace describes a long-running work pattern; decade and annual transformations add different time layers. A reputation-related theme may prompt the teacher to ask whether the school values a portfolio, but it does not secure future classes. A favorable Wealth theme calls attention to an income opportunity, not to a confirmed number of students. Ask for the trial payment date, fee per full class, reimbursement for supplies, and cancellation terms in writing.
+
+### Negotiate according to the actual risk
+If professional exposure is attractive while payment remains uncertain, agree to a limited demonstration and one sample exercise. Do not produce an entire eight-week syllabus for an unconfirmed course. If the pay terms are clear but the workload looks concentrated, ask for class size limits, the number of feedback rounds, assistant support, and a makeup-class policy. These are two different planning responses; the contract and the teacher's available hours decide which is feasible.
+
+### Review the result before accepting a course
+Confirm birth details and read natal Career with Wealth and related palaces, then label the relevant decade and annual layers. After the trial, record preparation hours, student questions, material use, and written feedback. If the organizer only offers a verbal promise, request the schedule, fee, and rights to the teaching material before preparing the full course. Use the chart to organize questions and the actual terms to make the decision.
