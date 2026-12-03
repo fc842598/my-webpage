@@ -5,3 +5,4 @@
 | 顺序 | 状态 | slug | 标题 | 大类 |
 |---|---|---|---|---|
 | 01 | 已发布 2026-12-03 11:03 https://yuetianai.com/articles/ziwei-caibo-jiee-niandi-hongbei-tuanggou.html / https://yuetianai.com/articles/en/ziwei-caibo-jiee-niandi-hongbei-tuanggou.html | ziwei-caibo-jiee-niandi-hongbei-tuanggou | 年末烘焙团购能接多少？财帛宫与疾厄宫怎么核对负荷 | 宫位组合 |
+| 02 | 已发布 2026-12-03 11:08 https://yuetianai.com/articles/ziwei-guanlu-huaji-kefu-gongdan-jiyan.html / https://yuetianai.com/articles/en/ziwei-guanlu-huaji-kefu-gongdan-jiyan.html | ziwei-guanlu-huaji-kefu-gongdan-jiyan | 客服工单积压就是官禄化忌吗？先区分投入和流程风险 | 财运事业 |
