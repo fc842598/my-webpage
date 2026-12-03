@@ -416,3 +416,41 @@ The network area raises practical questions about coworkers and outside contacts
 
 ### Decide from completed work
 Confirm birth details and review natal Career with the network area, then relevant decade and annual layers. Use Wealth to ask about payments only after separating booked from completed work. Track planned versus actual hours, rework, client acceptance, and money received for a week. If a two-person job repeatedly takes six hours instead of four, adjust the price or reduce same-day bookings. Expand only when the team can demonstrate available time and reliable results.
+
+---
+
+## 12. 停车位续租该怎么谈？田宅宫与财帛宫先核合同和替代成本
+slug：`ziwei-tianzhai-caibo-chewei-xuzu-hetong`
+搜索意图：家门口车位年底续租涨价，如何比较通勤便利、合同条款与替代停车成本。
+参考资料：2026-12-03 https://esoterrier.com/systems/zwds ；https://sanwenapp.com/en/ziwei/palaces/caibo/ 。采用角度：田宅宫对应居住配套，财帛宫对应固定支出和现金流。已查站内文章、双语索引、Feed及sitemap的题目、开头、例子与搜索意图；区别于装修尾款和家庭预算文，本文只处理车位续租的选择与合同。
+正文草稿：
+小区车位合同年底到期，房东把月租从六百元涨到八百元。另一处车位便宜一百五十元，但夜间要多走十分钟，出入口也不在常走的路线。拿紫微斗数问“要不要续租”，不能把田宅宫读成车位吉凶，也不能因为财帛宫见化禄就忽略一年多出的支出。先把居住便利和实际成本摆出来。
+
+### 算一年而非只看月租
+原价一年七千二百元，新价九千六百元，差额两千四百元。替代车位每月六百五十元，一年七千八百元，看似省一千八百元；但如果每周两次因绕路增加十五分钟，一年额外约二十六小时。还要核对停车场开放时间、夜间照明、雨天动线和车辆尺寸。时间不一定都能折成钱，但不能在比较中消失。
+
+### 田宅宫提示住居需求
+本命田宅宫可提醒个人对居住稳定和日常配套的重视方式；相关大限、流年再看阶段变化。若田宅见化权，可问家里谁经常用车，谁承担接送；若受化忌牵动，可核是否有频繁搬动或入库困难。两者都不是停车位安全评级。具体安全和便利程度要靠实地走一次夜间路线、看监控与管理规则。
+
+### 财帛宫核支出边界
+财帛宫不只看收入，也可帮助讨论固定费用如何占用可支配现金。假设家庭每月可自由安排三千元，新车位涨价两百元，占约十五分之一；同时若有维修和保险即将付款，先看现金缓冲是否够。若财帛见化禄，也不表示涨价无关紧要；见化忌则提示核账，不等于续租必亏。应列明押金、管理费、提前解约和退款条款，避免只比标价。
+
+### 排盘之后再做实际谈判
+确认出生资料后，先看本命田宅、财帛及相关三方四正，再标清大限与流年四化的来源。现实上向出租方询问涨价依据、期限和是否可按年支付优惠；到备选车位实际停车一次，记录出入耗时。若家里老人晚上也用车，安全与步行距离可能比一千八百元更重要。最终以合同、实际体验和家庭预算决定，盘面负责帮助列清问题。
+
+英文标题：Zi Wei Dou Shu Property and Wealth Palaces: Renewing a Parking Space Lease
+英文描述：A residential parking space rises in price at renewal. Compare the annual cost, walking route, access rules, and contract terms before choosing.
+英文正文：
+A parking lease near home expires at year-end. The monthly price rises from 600 to 800 yuan. Another space costs 650 but adds a ten-minute walk at night and uses a less convenient entrance. In Zi Wei Dou Shu, the Property Palace can frame questions about a home's practical surroundings. The Wealth Palace can frame recurring expense questions. Neither palace rates a parking space for safety or makes a price increase affordable.
+
+### Compare a full year
+The old space costs 7,200 yuan a year; the new price is 9,600, a rise of 2,400. The alternative costs 7,800, saving 1,800 against the new price. Yet two extra fifteen-minute detours a week add about twenty-six hours across a year. Check access hours, lighting, rainy-day walking, and whether the car fits. Time need not be priced in money to matter. Write down both cost and inconvenience rather than comparing monthly rent alone.
+
+### Ask Property about the household routine
+Read the natal Property Palace as a prompt about housing needs, then label relevant decade and annual layers. An authority theme can prompt a question about who uses the vehicle most and who handles family pickup. A difficult transformation can prompt a check on repeated parking trouble. Neither tells you whether the garage is safe. Walk the alternative route after dark and inspect the actual management rules and facilities.
+
+### Put Wealth beside the contract
+The Wealth Palace can prompt a review of how fixed expenses reduce usable cash. If the family has 3,000 yuan a month for flexible spending, the extra 200 is a visible commitment, especially if repairs and insurance are due. A favorable symbol does not erase the bill; a difficult one does not guarantee loss. Compare deposits, management fees, early termination, and refunds. A cheaper headline price might come with less flexible terms.
+
+### Negotiate with evidence
+Confirm birth details and examine natal Property and Wealth with related palaces before adding clearly labeled decade and annual layers. Ask the owner how long the new rate applies and whether annual payment changes it. Park once in the alternative garage and time the route. If an older relative also uses the car at night, distance and lighting may outweigh the saving. Choose using the signed terms, lived route, and family budget; use the chart to organize the questions.
