@@ -530,3 +530,41 @@ The network area can remind the couple that former colleagues, close friends, an
 
 ### Set a table and reply deadline
 Use the Wealth Palace only to review what the budget can bear. Calculate price per table, minimum spend, extra-table limits, and cancellation dates under the actual contract. Each partner might reserve a small number of invitations they choose independently, then decide the remaining seats together. Confirm essential guests first and move unanswered invitations to a waiting list after a stated date. The guest list follows joint consent, the venue contract, and real replies.
+
+---
+
+## 15. 合租室友提前退租，田宅宫与交友宫怎样核押金分摊？
+slug：`ziwei-tianzhai-jiaoyou-hezhu-tangfang-yajin`
+搜索意图：合租人提前搬走，如何分清租约、押金、公共物品和寻找新室友的责任。
+参考资料：2026-12-03 https://esoterrier.com/systems/zwds ；https://sanwenapp.com/en/ziwei/palaces/caibo/ 。采用角度：田宅宫问居住安排，交友宫问共住协作，财帛宫核资金归属。已查站内标题、开头、例子、双语索引、Feed与sitemap；不同于停车位续租和装修尾款，本文聚焦合租中室友提前退租。
+正文草稿：
+三人合租一套房，其中一位计划月底搬走。押金由三人分别转给最早签约的室友，冰箱和餐桌也是共同购买的。留下的两个人担心新租客迟迟找不到，就要替退租者承担下一月房租。用紫微斗数讨论此事，田宅宫可提醒检查居住安排，交友宫可提醒协作关系，财帛宫则提醒把钱的归属写清；不能从任何宫位推断谁“必然不守信用”。
+
+### 先核租约上的当事人
+合同究竟是三人共同签名，还是一人承租再转租给两人？提前解除的通知期、转租是否需房东同意、押金退还条件，都应回到合同和当地规则核对。三人聊天记录能帮助还原约定，却不能自动替代正式租约。退租者应写出搬离日期、房间状态和钥匙交接方式；留住的人也要说明何时开始招新室友。
+
+### 田宅宫问房间如何继续使用
+本命田宅宫关注长期居住习惯；相关大限与流年可提示目前哪类住居问题更突出。田宅见化权，可问谁有权决定新室友和租金分摊；受化忌牵动，可检查维修、卫生及房间空置是否反复起争议。星曜不是房东批准的凭证，更不能据此断言房屋损坏。搬离当天最好共同拍摄房间和公共区域，列出需要修复的项目。
+
+### 交友宫问共同决定的程序
+交友宫在合租场景里对应共同生活的边界。若一人擅自答应朋友接替房间，另两人却未见过对方，问题不在“交友宫吉凶”，而在缺少明确的同意程序。可以规定新室友必须与所有在住人见面、由合同允许的签约方确认；公共用品如何使用、访客和清洁安排应提前说清。若旧室友帮忙找人，也不能把候选人未签约当作押金已可退还。
+
+### 财帛宫核每一笔归属
+假设总押金六千元，三人各出两千；冰箱购置一千五百元，三人各付五百。押金与冰箱不是同一性质，不能用“我搬走了”一句话都要求即时退款。列出已付租金、押金、物品残值、可能的维修及合同约定的退租费用，分别协商。确认出生资料后，先读田宅、交友、财帛本命结构，再标明时间层；最终按合同、交接记录和共同确认的账单结清，不由盘面替代法律与事实。
+
+英文标题：Zi Wei Dou Shu Property and Network Palaces: When a Roommate Leaves Early
+英文描述：Three roommates share a deposit and furniture. Separate lease obligations, room handover, and shared property before settling an early move-out.
+英文正文：
+Three people rent a home together. One plans to leave at the end of the month. Each paid part of the deposit to the first roommate who signed, and all three bought a refrigerator and table. The two remaining tenants worry they may cover an empty room next month. In Zi Wei Dou Shu, the Property Palace can frame housing arrangements, the Friends or network area can frame shared decisions, and the Wealth Palace can frame who paid what. None proves that a person is dishonest.
+
+### Identify the parties to the lease
+Check whether all three signed the lease or one person rents and the others sublet. Review notice periods, permission to replace a tenant, and deposit conditions under the actual agreement and local rules. Chat messages can explain what people discussed but do not automatically replace the signed terms. Put the move-out date, room condition, key transfer, and plan to find a replacement in writing.
+
+### Use Property for the housing plan
+The natal Property Palace may prompt questions about how a person manages a home. Decade and annual layers can draw attention to current housing changes, but cannot approve a new tenant or prove damage. An authority theme may prompt the question of who chooses the next roommate. A difficult transformation may prompt a check on disputed repairs or an empty room. Photograph the bedroom and shared areas together at handover and list any work required.
+
+### Make shared decisions clear
+The network area can prompt a practical consent process. If one person invites a friend to take over without asking the others, the problem is an unclear rule, not a palace verdict. Agree that remaining tenants meet a proposed replacement and that whoever has legal authority confirms the lease change. Discuss use of common items, visitors, and cleaning before a new person moves in. A possible replacement is not a completed transfer.
+
+### Keep deposits and furniture separate
+Suppose the total deposit is 6,000 yuan and each roommate paid 2,000. A refrigerator cost 1,500, with 500 from each. These are different assets and may have different settlement dates. Record paid rent, deposit, furniture value, any repairs, and agreed early-exit cost in separate lines. Confirm birth details and read natal Property, network, and Wealth before labeling the relevant time layers. Settle according to the lease, handover record, and agreed figures rather than the chart.
