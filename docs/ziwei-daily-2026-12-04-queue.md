@@ -1,0 +1,26 @@
+# 2026-12-04 紫微文章候选队列
+
+仅为2026-12-03同行研究后的次日选题与中英短初稿。全部待次日研究复核、站内查重、扩写与单篇审核；未发布，不生成公开页，不计2026-12-04配额。12月4日研究交接未ready前，正式发布器不可处理本队列。
+
+| 顺序 | 状态 | slug | 候选搜索问题 | 大类 |
+|---|---|---|---|---|
+| 01 | 待次日研究复核，未发布 | ziwei-guanlu-qianyi-mendian-kuadian-lunzhi | 跨店轮值要不要接？官禄与迁移先核通勤和岗位 | 财运事业 |
+| 02 | 待次日研究复核，未发布 | ziwei-guanlu-caibo-jiangzuo-luzhi-shouquan | 一次讲座被要求永久录制使用，官禄与财帛怎么谈？ | 财运事业 |
+| 03 | 待次日研究复核，未发布 | ziwei-caibo-guanlu-ershou-shu-jishou-duizhang | 二手书寄售迟迟不结算，财帛与官禄怎么核账？ | 财运事业 |
+| 04 | 待次日研究复核，未发布 | ziwei-guanlu-jiee-yuanyi-niandi-yanghu | 园艺师年末养护预约过满，官禄与疾厄怎么排？ | 宫位组合 |
+| 05 | 待次日研究复核，未发布 | ziwei-caibo-tianzhai-gongzuoshi-shebei-weixiu | 工作室设备坏了，财帛与田宅怎么决定维修预算？ | 宫位组合 |
+| 06 | 待次日研究复核，未发布 | ziwei-fuqi-tianzhai-jieri-qinyou-liusu | 节日亲友要留宿，夫妻与田宅怎么先定边界？ | 宫位组合 |
+| 07 | 待次日研究复核，未发布 | ziwei-fuqi-jiaoyou-tongju-fangke-guize | 同居伴侣常带朋友回家，夫妻与交友怎么谈访客规则？ | 宫位组合 |
+| 08 | 待次日研究复核，未发布 | ziwei-fuqi-qianyi-yidi-tonghua-shijian | 异地伴侣通话时间总错开，夫妻与迁移怎么核节奏？ | 宫位组合 |
+| 09 | 待次日研究复核，未发布 | ziwei-qianyi-guanlu-kuanqu-tongqin-shipao | 跨区换岗前先试跑通勤，迁移与官禄怎么看？ | 财运事业 |
+| 10 | 待次日研究复核，未发布 | ziwei-qianyi-jiee-waidi-peixun-yeqin | 夜班后赶外地培训，迁移与疾厄怎么排休息？ | 大限流年 |
+| 11 | 待次日研究复核，未发布 | ziwei-caibo-guanlu-sheji-jieduan-fukuan | 设计委托分阶段付款，财帛与官禄怎么核交付？ | 财运事业 |
+| 12 | 待次日研究复核，未发布 | ziwei-caibo-jiaoyou-shequ-huodong-canshi | 社区活动餐食预订取消，财帛与交友怎么分摊？ | 宫位组合 |
+| 13 | 待次日研究复核，未发布 | ziwei-zinu-qianyi-ertong-zhoubian-buxing | 带孩子周边出游，子女与迁移怎么选步行路线？ | 宫位组合 |
+| 14 | 待次日研究复核，未发布 | ziwei-qianyi-caibo-gongxiang-che-pingyou | 朋友共享车出行，迁移与财帛怎么分费用？ | 宫位组合 |
+| 15 | 待次日研究复核，未发布 | ziwei-fuqi-fude-zhoumo-geren-shijian | 周末个人时间被家务挤掉，夫妻与福德怎么谈？ | 宫位组合 |
+| 16 | 待次日研究复核，未发布 | ziwei-guanlu-jiaoyou-zhiyuanzhe-lunzhi | 志愿者临时缺席，官禄与交友怎么补位交接？ | 宫位组合 |
+| 17 | 待次日研究复核，未发布 | ziwei-caibo-jiee-shougong-yejian-ganhuo | 手工订单赶夜工，财帛与疾厄怎么核收益和负荷？ | 宫位组合 |
+| 18 | 待次日研究复核，未发布 | ziwei-guanlu-caibo-xiaogongsi-jiangjin-duixian | 小公司年终奖金口头承诺，官禄与财帛怎么核？ | 财运事业 |
+| 19 | 待次日研究复核，未发布 | ziwei-tianzhai-qianyi-banjia-kuaqu-jiaotong | 搬家到新区前，田宅与迁移怎么比较交通？ | 宫位组合 |
+| 20 | 待次日研究复核，未发布 | ziwei-fuqi-caibo-liangdi-qinyou-lipin | 两地亲友送礼预算不同，夫妻与财帛怎么谈？ | 宫位组合 |
