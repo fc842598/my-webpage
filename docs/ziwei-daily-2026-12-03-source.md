@@ -378,3 +378,41 @@ Suppose the family has 50,000 yuan available. The balance is 20,000, while movin
 
 ### Review the chart and the paperwork separately
 Confirm birth details, then read natal Property and Wealth with related palaces before adding clearly labeled decade and annual layers. In the real project, inspect against the contract, keep photographs, agree on the correction list and dates, and identify the clause that triggers final payment. Bring in an appropriate professional for a safety or legal dispute. The chart can help the family set priorities; the decision to pay rests on delivery, obligations, and the cash available.
+
+---
+
+## 11. 家政年底派单接不过来？官禄宫与交友宫先核服务交接
+slug：`ziwei-guanlu-jiaoyou-jiazheng-niandi-paidan`
+搜索意图：小型家政团队年底订单集中，如何分配清洁人员、钥匙和客户要求，避免把接单增长误当交付能力。
+参考资料：2026-12-03 https://www.fatestar.top/ziwei-doushu/learn/questions/career ；https://hieuban.com/en/zi-wei-dou-shu/palaces/career-palace 。采用角度：官禄宫问服务责任，交友宫问团队协作，财帛宫再看已完成订单的收入。已查站内文章标题、开头、例子、索引、Feed、sitemap和搜索意图；区别于已有客服工单积压与夜校课程试讲，本文聚焦上门服务的人员交接和质量验收。
+正文草稿：
+一支四人的家政团队在年底连续接到深度清洁订单。负责人以为一天四户还能再加单，实际上两户需要搬动家具，一户要求使用自备清洁剂，还有一户必须在物业限定的时间进门。用紫微斗数讨论扩单，官禄宫先看谁负责交付，交友宫再看人员如何协作；不能见到有利星曜就假设每单都能准时完成。
+
+### 先算可执行时段
+把每单的面积、服务项目、进门窗口、预计工时和往返交通写进排班表。若一户深度清洁要两人四小时，四人一天的理论工时十六小时并不等于能接四户；两人结伴作业、路上转场及验收都会占用时间。临时加单前先看空档是否真实存在。客户已付定金也不代表服务已完成，不能为了填满日历忽略承诺的项目。
+
+### 官禄宫核岗位责任
+本命官禄宫可作为工作习惯的背景，再分别看大限和流年四化。若官禄见化权，问负责人是否把接单、质量检查与投诉处理都抓在自己手里；若见化科，问服务标准、照片和验收记录是否足以让客户复核。若化忌或煞曜会照，先查返工集中在哪个项目，不把星曜直接说成“这个月注定出错”。宫位提示的问题应能在实际流程里找到证据。
+
+### 交友宫核人和信息的交接
+交友宫在这件事上对应队友与外部协作。两人一组上门时，谁带钥匙、谁确认清洁剂禁忌、谁拍完工照片，应在出发前写清。假设新同事擅长厨房除油，另一位熟悉地板养护，就按技能和客户要求分工，而不是平均分单。若团队换人，交接表要传递客户特殊要求，且钥匙和门禁信息应按隐私与安全要求管理。
+
+### 用实际完成数决定扩单
+排盘先核出生资料，看本命官禄及交友、相关大限和流年，再用财帛宫讨论收款，不把不同层次的化象混成一个预测。连续一周记录预计与实际工时、返工次数、客户验收和到账金额。若两人四小时的订单常延到六小时，就先调整报价或减少同日单量。若服务稳定、团队有空档，再接受新订单。能否扩单，应由可履约的时间和质量证明。
+
+英文标题：Zi Wei Dou Shu Career and Network Palaces: Can a Cleaning Team Take More Jobs?
+英文描述：A four-person home cleaning team faces a crowded year-end calendar. Check staffing, handovers, travel time, and completed work before adding bookings.
+英文正文：
+A four-person home cleaning team receives a rush of year-end requests. Its manager sees four homes on one day and considers accepting more. Two jobs require moving furniture, one client supplies a particular cleaner, and another building restricts entry hours. In Zi Wei Dou Shu, the Career Palace can frame questions about delivery responsibility. The Friends or network area can frame team coordination. Neither symbol creates extra staff hours.
+
+### Calculate usable time
+Record each home's size, requested tasks, access window, expected labor, and travel. A deep clean requiring two people for four hours uses eight staff hours before travel and inspection. Four people working a day do not automatically have room for four such visits. A deposit is a commitment to deliver, not proof that the work has been done. Check real gaps in the schedule before adding a booking.
+
+### Connect Career to duties
+Begin with the natal Career Palace, then label decade and annual transformations separately. An authority theme can prompt a check on whether the manager handles booking, quality control, and complaints alone. A reputation theme can prompt a check on service standards and completion photos. If a difficult pattern appears, identify the task that causes repeated rework instead of predicting that the month will fail. The service log should test the interpretation.
+
+### Make handovers explicit
+The network area raises practical questions about coworkers and outside contacts. Before a two-person team leaves, decide who carries access instructions, who checks restrictions on cleaning products, and who records the finished work. A new worker who handles kitchen grease well can pair with someone experienced in floor care. Assign by skill and the client's requirements rather than dividing jobs evenly. Handle keys and access details under privacy and safety rules.
+
+### Decide from completed work
+Confirm birth details and review natal Career with the network area, then relevant decade and annual layers. Use Wealth to ask about payments only after separating booked from completed work. Track planned versus actual hours, rework, client acceptance, and money received for a week. If a two-person job repeatedly takes six hours instead of four, adjust the price or reduce same-day bookings. Expand only when the team can demonstrate available time and reliable results.
