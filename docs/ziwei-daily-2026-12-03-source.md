@@ -188,3 +188,41 @@ The Wealth Palace helps separate the headline performance fee from rehearsal, tr
 
 ### Make the final call from a calendar
 Confirm birth details and read Career across the natal, decade, and annual layers, then compare Health, Wealth, and the network area. List minimum preparation hours, existing lessons, travel, and rest. If two shows share a program while the third needs a new arrangement, negotiate more preparation time or accept only the first two. The chart organizes the questions; a realistic schedule protects the performance.
+
+---
+
+## 6. 手作市集摊位费已付，财帛宫与官禄宫怎样算保本销量？
+slug：`ziwei-caibo-guanlu-shizhai-shougong-shiji`
+搜索意图：首次参加年末手作市集，怎样把摊位成本、制作工时和实际销售拆开核算，而不是把现场热闹当作盈利。
+参考资料：2026-12-03 https://sanwenapp.com/en/ziwei/palaces/caibo/ ；https://hieuban.com/en/zi-wei-dou-shu/palaces/career-palace 。采用角度：用财帛宫问收入与留存、官禄宫问制作及现场职责，以保本销量检验取舍。已检索站内文章标题、开头、双语索引、Feed、sitemap；区别于现有预收款、合同尾款与烘焙团购产能文章，本篇只解决线下零售摊位的保本定价和库存。
+正文草稿：
+手作店主订了一个周末市集摊位，摊位费已经付出，桌上摆满了耳饰和布包。朋友圈问的人不少，真正付款的却还不确定。有人看财帛宫有化禄，就说这次一定卖得好；也有人看到官禄宫压力，便想取消。紫微斗数可以帮助区分收钱方式与实际工作，却不能替代售价、成本和客流数据。
+
+### 先把保本点算出来
+设摊位费八百元，交通和陈列材料三百元，每件商品售价一百元、材料及包装四十元，暂不计税费和工时，至少要卖十九件才抵掉一千一百元固定支出。若每件还要半小时制作，店主给自己的工时定价二十元，单件贡献便降到四十元，保本销量升到二十八件。这个差别比“现场人多”更有用。财帛宫见天府或化禄，可以提醒检查收入和储备，但库存不等于现金，预期成交也不是已经入账。
+
+### 财帛看钱怎么来，官禄看谁把事做完
+读本命财帛宫时，要连同官禄、命宫及三方四正看；四化还须注明是生年、大限还是流年。若财帛见天机，可能更适合观察款式变化与定制询问，但不能据此给出销量。官禄见化权时，问题是店主能否同时处理收款、讲解、补货和售后，而不是自动变成管理者。若两人轮班，谁掌管收款记录、谁确认定制交期，都要写明。把宫位解释变成可核对的岗位清单，才知道摊位是否忙得过来。
+
+### 两种组合，两种备货办法
+假设财帛有进账机会、官禄任务也集中，可先带二十件现货，再放少量样品接受有明确交期的定制，避免卖得越多、欠下的工时越多。另一种情况是财帛看似平稳，官禄受流年化忌牵动，则先缩小品类，保证每件标签、价格和退换说明清楚，再看现场反馈。两种读法都只是经营问题的提示；实际备货量还要用往期销售、天气、摊位位置和合同退款条款修正。
+
+### 收摊后再核一次盘与账
+排盘先确认出生资料，依次看本命财帛与官禄、相关大限和流年四化，记录每层来源。收摊后把成交件数、客单价、未售库存、定制订单和制作工时放进一张表。若当天只卖十五件，也要分清亏损来自客流、价格还是工时，而不是归咎于一颗星。下一次是否参展，以可复算的保本点和真实反馈决定。
+
+英文标题：Zi Wei Dou Shu Wealth and Career Palaces: Will a Craft Market Stall Break Even?
+英文描述：A craft seller has paid for a weekend stall. Use a break-even calculation and Zi Wei Dou Shu's Wealth and Career Palaces to separate sales potential from workload.
+英文正文：
+A craft seller has paid for a weekend market stall and prepared earrings and fabric bags. People have shown interest online, but interest is not a sale. A favorable symbol in the Wealth Palace cannot promise a profitable Saturday. In Zi Wei Dou Shu, the Wealth Palace helps frame questions about money coming in and staying available. The Career Palace draws attention to the work required to make, sell, and deliver the products. The seller still needs prices and a break-even calculation.
+
+### Calculate the sales threshold
+Suppose the stall costs 800 yuan and transport plus display materials cost another 300. Each item sells for 100 yuan and uses 40 yuan of materials and packaging. Before labor and tax, the seller must sell at least nineteen items to cover the 1,100 yuan fixed cost. If each item takes half an hour to make and that time is valued at 20 yuan, the contribution per item falls from 60 to 40 yuan. The threshold rises to twenty-eight items. A crowded aisle says little about whether either threshold is realistic. Stock is not cash, and hoped-for orders are not paid orders.
+
+### Match money questions to work questions
+Read the natal Wealth Palace with its related palaces, including Career, before adding decade and annual transformations. Label which time layer each transformation belongs to. A flexible star pattern may prompt the seller to track requests for new designs; it does not forecast a number of purchases. A responsibility theme in Career asks who takes payments, explains products, replenishes stock, and handles later complaints. If two people share the stall, assign those duties and record custom-order deadlines. The chart becomes useful when its symbols lead to observable questions.
+
+### Choose stock for the actual workload
+If sales prospects look active but the Career side points to concentrated duties, bring a manageable selection of finished items and accept only custom orders with a clear delivery date. More orders can create a backlog of unpaid work. If the annual Career layer instead raises a difficult process question, reduce the number of styles and make prices and returns clear. These are planning options, not predictions from a star. Past sales, weather, stall location, and contract terms should change the inventory decision.
+
+### Reconcile the chart with the closing sheet
+Confirm the birth data and read natal Wealth and Career first, then the relevant decade and annual layers. After closing, record units sold, average price, leftover stock, custom orders, and hours spent. If only fifteen items sold, determine whether traffic, pricing, or production time caused the shortfall. Use the real figures to decide whether another stall is worth booking.
