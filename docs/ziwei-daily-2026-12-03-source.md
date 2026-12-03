@@ -76,3 +76,41 @@ Career describes responsibilities and working habits. The Friends or network are
 Read natal Career, its related palaces, the decade cycle, and the annual layer. Then compare a week of new tickets, closures, overdue cases, repeat complaints, and time waiting for another team. If repeated self-review drives the queue, shorten that step. If a system loses tickets, fix monitoring and escalation. The chart helps frame the questions; operational records determine the response.
 
 ---
+
+## 3. 跨年口译合同该看哪一年流年？先核年界再分签约与交付
+slug：`ziwei-kuanian-kouyi-hetong-liunian-nianjie`
+搜索意图：口译员在12月签下次年春季项目时，怎样处理流年年界与合同、交付、回款的不同时间。
+参考资料：2026-12-03 https://aiziwei.online/en/blog/2025-2026-zi-wei-dou-shu-trend-analysis-grasp-your-annual-fortune ；https://www.fatestar.top/ziwei-doushu/learn/questions/career 。采用角度：用跨年口译项目拆开签约、准备、现场交付与尾款节点，先说明排盘流年换年口径，再区分本命、大限和年度触发；区别于站内泛论流年年界和换工作时机文章。已查文章、双语索引、Feed、sitemap，未见这一跨年口译合同搜索意图。
+正文草稿：
+口译员在十二月签下一份次年春季的国际会议合同。订金今年到账，术语准备跨过年关，现场工作和尾款却在明年。问“这单看今年还是明年流年”时，先不要把四个时间点压成一个吉凶答案。合同能否履行，仍由条款和准备情况决定；命盘适合帮助分开核对不同阶段的问题。
+
+### 先标出排盘采用的年界
+紫微斗数不同排盘工具对流年换年的设置可能不同。确认出生资料、所在地时区以及工具采用的换年口径，把实际交接日期记在项目时间轴上。不能只因公历到了一月一日，就自动把所有工作都归入新一年的四化。对同一份合同，先按同一工具和同一口径排出两年的流年盘，再比较，避免前后切换规则造成假差异。
+
+### 本命与大限给长期背景
+本命官禄宫看工作的基本方式，财帛宫连到收入结构，迁移宫提示外部场景。大限是较长阶段的背景，不因一份短约而重新起算。比如本命官禄与迁移相接，说明跨语言、跨场地工作值得一起看；若大限财帛牵动官禄，就特别留意合同收款和任务责任如何配套。这些组合都不保证项目获利，也不能替代履约能力评估。
+
+### 把四个节点分别放回现实
+今年签约时核订金和取消条款；跨年准备时核术语资料、彩排和差旅；明年现场交付时核工作时长、设备与替补；尾款阶段核验收标准和付款期限。若今年流年财帛被触发，重点可能是订金安排；明年流年官禄被触发，重点可能转向现场责任。四化落在原盘星曜的位置上读，不要以为本命星曜每年搬家，更不要用“明年化忌”一句话否定已签合同。
+
+### 用两张盘核一张日程表
+按出生信息、本命三宫、大限、两年流年顺序读，给每个四化标明所属年份。再把签约、准备、交付、验收、回款写进同一张表，逐项核对合同与实际资源。哪年看哪一层，取决于项目节点和明确的换年口径；接不接、如何报价，取决于可交付时间和合同风险。
+
+英文标题：Zi Wei Dou Shu Annual Cycle: Which Year Applies to a Cross-Year Interpreting Contract?
+英文描述：An interpreter signs in December but works and gets paid the next spring. Check the annual boundary and separate contract, preparation, delivery, and payment dates.
+英文正文：
+An interpreter signs a conference contract in December for an event the following spring. The deposit arrives this year; terminology preparation crosses the year boundary; the event and final payment come later. Asking which annual Zi Wei Dou Shu chart applies to the entire contract compresses four different decisions into one. The chart can organize them, while the written agreement and available time determine what can actually be delivered.
+
+### Record the annual boundary first
+Chart tools may use different conventions for the start of an annual cycle. Confirm birth inputs, time zone, and the convention selected in the tool, then mark its changeover date on the project timeline. January 1 on a civil calendar is not automatically the boundary used by every chart. Generate both annual views with the same settings so that a change of software setting does not masquerade as a change in the reading.
+
+### Keep natal and decade layers in place
+Natal Career can frame working style, Wealth the income arrangement, and Travel the outside venue. A decade cycle provides longer background; a short contract does not restart it. If Career connects with Travel, working across languages and venues may be a useful theme to inspect. If decade Wealth raises contract responsibility, compare money received with work owed. Neither pattern guarantees profit or substitutes for checking whether the assignment is feasible.
+
+### Review each project date separately
+At signing, check the deposit and cancellation terms. During preparation, list terminology materials, rehearsal, and travel. At delivery, check working hours, equipment, and backup cover. At final payment, check acceptance rules and the due date. An annual Wealth theme during signing may direct attention to the deposit; an annual Career theme at delivery may direct attention to on-site responsibility. Annual transformations are read against the original star positions. The natal stars do not move to new palaces every year.
+
+### Put two charts beside one schedule
+Read the birth chart, relevant palaces, decade background, and the two annual layers in that order. Label each transformation by its year. Beside the notes, place the dates for signing, preparation, delivery, acceptance, and payment. Which annual layer applies depends on the dated step and the chosen boundary convention. Pricing and acceptance of the job depend on capacity and contract terms.
+
+---
