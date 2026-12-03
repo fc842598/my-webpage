@@ -454,3 +454,41 @@ The Wealth Palace can prompt a review of how fixed expenses reduce usable cash. 
 
 ### Negotiate with evidence
 Confirm birth details and examine natal Property and Wealth with related palaces before adding clearly labeled decade and annual layers. Ask the owner how long the new rate applies and whether annual payment changes it. Park once in the alternative garage and time the route. If an older relative also uses the car at night, distance and lighting may outweigh the saving. Choose using the signed terms, lived route, and family budget; use the chart to organize the questions.
+
+---
+
+## 13. 餐厅年底临时调班？官禄宫与疾厄宫先算工作和恢复时间
+slug：`ziwei-guanlu-jiee-canting-niandi-tiaoban`
+搜索意图：餐厅主管年底提出连续夜班替班，员工如何评估职责、工资和恢复时间。
+参考资料：2026-12-03 https://hieuban.com/en/zi-wei-dou-shu/palaces/career-palace ；https://destin-field.com/en/guide/health-palace 。采用角度：官禄宫看岗位职责，疾厄宫看可持续负荷，财帛宫核加班结算。已查站内文章、索引、Feed、sitemap的标题、开头、例子和意图；区别于乐器老师排练和客服工单，本文聚焦餐厅夜班替班与法定休息。
+正文草稿：
+一家餐厅年底客流突然增加，主管请一名白班员工连续五晚替夜班。员工想帮团队，却还要在周末照顾孩子，也不知道调班后补休怎么安排。紫微斗数里，官禄宫可以提醒我们核对岗位责任，疾厄宫提醒关注恢复空间；这些提示不能代替劳动合同、排班记录和当地劳动规定。
+
+### 把五晚拆成真实工时
+先写出每晚开始和结束时间、收店清点、通勤与次日必须完成的家庭任务。若夜班表上是八小时，实际还要半小时结账、四十分钟回家，生活时间就不能按八小时估算。再比较白班是否仍需部分出勤，避免两个班次在同一周叠加。表格应由主管和员工共同确认，临时口头调整容易让补休和工资都失去依据。
+
+### 官禄宫看责任是否变化
+本命官禄宫描述长期工作方式，大限与流年分别加上阶段背景。官禄见化权，可问夜班是否还要处理顾客投诉、结账和带新人；见化科，可问自己擅长的服务质量能否保持。若见化忌，先检查交接清单、收银权限和库存异常该由谁处理，不能直接断言调班会出事故。实际工作内容扩大，就应谈清权限、支持和记录方法。
+
+### 疾厄宫不是疾病预测
+疾厄宫在这里用于检查连续夜班后的睡眠和恢复，而不是推断健康诊断。假设五晚中有三天早上还要送孩子上学，就应诚实计算可睡时段。若同一周还要参加白班培训，可提议分两人各替两三晚，或调整次日任务。具体不适需要按医疗建议处理；排班也须符合实际劳动规则。
+
+### 财帛与排班表一起核对
+财帛宫只能作为收入问题的提问入口：夜班津贴、加班工资、补休与发薪日期分别如何计算。确认出生资料，按本命官禄与疾厄、相关大限及流年逐层读，再核财帛。拿到书面排班后，可提出自己能替的晚数、必须保留的休息时段和交接人员。班次结束后核对实际工时、工资条与恢复情况；若差距明显，下次应调整方案，而不是把辛苦归咎于一颗星。
+
+英文标题：Zi Wei Dou Shu Career and Health Palaces: Handling a Restaurant Night-Shift Swap
+英文描述：A restaurant asks a day-shift worker to cover five nights. Compare duties, recorded hours, pay, and recovery before accepting the schedule.
+英文正文：
+A restaurant becomes busy at year-end and asks a day-shift worker to cover five nights. The worker wants to help but has weekend child-care duties and no clear plan for time off afterward. In Zi Wei Dou Shu, the Career Palace can prompt questions about job responsibility. The Health Palace can prompt questions about recovery. Neither replaces the employment agreement, recorded shifts, or applicable labor rules.
+
+### Calculate the whole shift
+Record start and finish times, closing tasks, travel, and next-day family commitments. An eight-hour shift on paper may include another half hour of cash reconciliation and forty minutes to get home. Check whether the worker is also expected at day-shift training. A written roster shared by worker and manager makes rest and pay easier to verify than a last-minute verbal request.
+
+### Ask Career who owns each task
+Read natal Career as the longer-term work pattern and label decade and annual layers separately. An authority theme can prompt a check on who handles complaints, cash closing, and new staff. A reputation theme can prompt a check on whether service quality can be maintained. A difficult transformation should lead to questions about handovers, register access, and inventory exceptions, not a prediction of an accident. Agree on permissions and support when the role expands.
+
+### Use Health to protect recovery
+The Health Palace is not a diagnosis. It can prompt an honest account of sleep between consecutive nights. If the worker must take a child to school on three mornings, identify the actual sleep window. Two workers might divide the five nights, or morning duties might be moved. Follow professional advice for a real health concern and the applicable rules for rest. A chart symbol should never override either.
+
+### Reconcile pay and the schedule
+Use Wealth to ask how night premiums, overtime, replacement time off, and payday are calculated. Confirm birth details and read natal Career and Health before adding the relevant time layers. Get the roster in writing, state how many nights are feasible, and name a handover contact. Afterward compare recorded hours, the pay statement, and actual recovery. Change the next arrangement if those facts do not match the plan.
