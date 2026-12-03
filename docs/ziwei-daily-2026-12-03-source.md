@@ -302,3 +302,41 @@ The Spouse Palace concerns interaction, not a rule about who must do more. One p
 
 ### Test the rota for two weeks
 Confirm each person's birth details. Read the natal Spouse and Health Palaces first, then label relevant decade and annual layers separately. In real life, assign booking and records to one person and Tuesday transport to the other, with a backup contacted forty-eight hours before a conflict. After two weeks, review leave hours, missed tasks, and the older relative's feedback. Change the plan if it cannot be repeated without exhausting one person.
+
+---
+
+## 9. 保险续保回访排不过来？官禄宫与财帛宫分清服务和佣金
+slug：`ziwei-guanlu-caibo-baoxian-xubao-huifang`
+搜索意图：保险顾问年底续保客户集中，如何分配回访时间并核算实际到账，而不是把签单数当可支配收入。
+参考资料：2026-12-03 https://hieuban.com/en/zi-wei-dou-shu/palaces/career-palace ；https://sanwenapp.com/en/ziwei/palaces/caibo/ 。采用角度：官禄宫检验服务职责和协作，财帛宫检验佣金入账与退保风险。已查站内标题、开头、例子、双语索引、Feed、sitemap；区别于已有一般提成到账文章，聚焦保险续保的回访排期、合同确认与实际结算。
+正文草稿：
+保险顾问年底有四十位客户进入续保期。后台显示的预估佣金让人心动，但客户需要的可能是保障范围解释、缴费提醒或资料更正。若把官禄宫的忙碌直接读成业绩上升，容易漏掉服务工时；把财帛宫的进账机会直接当已到账现金，也会错估收入。紫微斗数在这里适合帮人把两类问题分开。
+
+### 先区分四种客户状态
+把客户分成已确认且待付款、需解释条款、资料待补齐、明确不续保四类。假设四十人中只有十二人已经确认，另有十人要核对受益人或保障范围，所谓“四十张续保单”就不是四十笔收入。回访表应写最后联系时间、客户问题、下一步负责人和缴费截止日；不能为了追求数量而替客户作决定。
+
+### 官禄宫对应实际工作，不对应签单保证
+先看本命官禄宫的工作方式，再看大限与流年四化，分别标清时间层。官禄见化权，可问谁负责复杂条款说明与团队复核；见化科，可问解释是否清楚、记录是否能被客户复查。若官禄受化忌牵动，先找被退回的资料和反复沟通的流程节点，不能由此断定年底必定失业或业绩差。星曜提示的是需要验证的工作问题，不替代合规服务。
+
+### 财帛宫只核算已经成立的收入
+财帛宫要和合同、公司结算规则一起看。假设每笔预计佣金三百元，十二位已确认客户中有八位完成付款，暂时只按这八笔的结算条件列收入，另外四笔列待确认。若存在犹豫期退保或次月才发放的规则，还要把可撤回、未到账部分单列。即使财帛见化禄，也不能把后台预测金额当作现金；若财帛见化忌，更应查退款、垫付和税费，不宜凭化象判客户态度。
+
+### 排盘之后用清单做复盘
+确认出生资料后，按本命官禄与财帛、三方四正、相关大限和当年流年逐层看。随后按截止日期排回访：先处理需要补资料且即将到期者，再安排需要完整解释条款者，已明确不续保者尊重其选择。每周核对预约数、有效解释数、实际付款数和到账数。若回访挤占太多时间，就请求团队分流或减少新客排期；是否调整工作量，以真实服务质量和可核对的结算数据为准。
+
+英文标题：Zi Wei Dou Shu Career and Wealth Palaces: Managing Insurance Renewal Calls
+英文描述：An insurance adviser faces forty year-end renewals. Separate service work from confirmed payments before treating projected commissions as income.
+英文正文：
+An insurance adviser has forty clients approaching renewal at the end of the year. A dashboard shows attractive projected commissions, but some clients need a clear explanation, some must correct details, and others may choose not to renew. In Zi Wei Dou Shu, the Career Palace can frame questions about service duties. The Wealth Palace can frame questions about money actually received. A busy calendar is not proof of forty completed sales.
+
+### Put clients in the right status group
+Separate confirmed but unpaid clients, people who need an explanation, records awaiting correction, and people who decline renewal. If only twelve of the forty have confirmed, do not describe all forty as income. Record the last contact, the client's question, the next owner, and the payment deadline. The point is to give each person accurate information and enough time to decide, not to press for a number on a dashboard.
+
+### Match Career to observable duties
+Read the natal Career Palace first, then label decade and annual transformations as separate layers. An authority theme can prompt a question about who explains complex terms and who checks the answer. A reputation theme can prompt a check on whether clients can review what was said in writing. A difficult transformation should lead to a search for returned forms or repeated handoffs, not a prediction of failed performance. The actual service record is the evidence that matters.
+
+### Count Wealth when the payment qualifies
+Compare the Wealth Palace with the contract and the firm's payment policy. Suppose a renewal would pay 300 yuan in commission. Of twelve clients who confirmed, only eight have paid. List the eight under their actual settlement terms and keep the other four pending. Any cancellation period or following-month payment rule belongs in a separate column. A favorable symbol does not turn a projection into cash. A difficult one can prompt a review of refunds, advances, and taxes without implying that a client will cancel.
+
+### Review the schedule and the ledger
+Confirm the birth details and examine natal Career and Wealth with related palaces before adding decade and annual layers. Then call clients by their real deadlines: correct urgent records, give full explanations where requested, and respect a decision not to renew. Review appointments, useful conversations, completed payments, and money received each week. If service calls crowd out careful work, ask for a team handoff or reduce new-client bookings. Use the chart to frame the questions and the records to decide how to work.
