@@ -606,3 +606,41 @@ The Wealth Palace is a prompt to read the payment schedule. Ask about total tuit
 
 ### Match it to the work calendar
 Career can prompt a question about each parent's job schedule, but only the employer can confirm shifts. Check birth details and read natal Children, Wealth, and Career before the relevant time layers. Each parent should list pickup days, a backup contact, and possible overtime. Confirm trial arrangements and refund deadlines with the provider. Book only when the child's experience, the pickup plan, and the full cost fit together.
+
+---
+
+## 17. 花店预售礼品卡，财帛宫与官禄宫怎么核未交付责任？
+slug：`ziwei-caibo-guanlu-huadian-liwuka-yushou`
+搜索意图：小花店年底预售礼品卡，如何区别收到的现金与未来花材、人工和退款义务。
+参考资料：2026-12-03 https://sanwenapp.com/en/ziwei/palaces/caibo/ ；https://hieuban.com/en/zi-wei-dou-shu/palaces/career-palace 。采用角度：财帛宫看现金归属，官禄宫看未来交付。已查站内文章、索引、Feed、sitemap的题目、开头、例子和意图；区别于买方防预付卡风险、摄影押金与烘焙团购，本文只处理花店作为卖方的未兑付礼品卡。
+正文草稿：
+一家花店在年底卖出五十张两百元礼品卡，账户立刻多了一万元。店主想用这笔钱扩建冷柜，却忘了这些卡可能在情人节集中兑换。紫微斗数里，财帛宫能提醒区分到账与可支配资金，官禄宫能提醒未来交付职责。看到钱进账不能直接判利润增加，看到星曜吉利也不能免除对顾客的承诺。
+
+### 把每张卡看成待完成订单
+先写清可兑换商品、有效期、是否可分次使用、预约方式、退款规则及法律要求。若五十张卡全在同一周使用，店铺要备足花材、包装和人手；若只接受提前预约，就应在销售前说明。可按售出、已预约、已兑换、已退款四类建表，不能把已售卡都写成已完成销售。客户实际要求应有记录，避免到店才发现可选花束与宣传不一致。
+
+### 财帛宫核能动用的现金
+本命财帛宫提示对收入的习惯看法，大限与流年说明阶段压力，不表示卡款可以全部用于新设备。假设一张两百元礼品卡对应约九十元花材、包装和人工，五十张的预计履约成本约四千五百元；再留出损耗和退款缓冲，才能估算可用现金。财帛见化禄也不能把未交付义务变成利润；见化忌则提示查账，不是断言顾客会集中退卡。
+
+### 官禄宫核旺季产能
+官禄宫在此关注谁采购、谁制作、谁回复预约。若官禄见化权，可问店主是否把冷柜采购和每束花的质量检查都集中在自己身上；若见化科，可问是否有清楚的作品样式和交付标准。情人节一周若已有三十单普通订单，再叠加二十张礼品卡兑换，应算每日可制作束数和配送时段，而不是只看总营业额。交友宫还可提示临时花艺师和配送伙伴如何交接。
+
+### 用兑付表决定扩张
+确认出生资料，先看本命财帛与官禄，再标清大限及流年四化，不能把不同层次合成一个“旺财”结论。现实上每周核对礼品卡余额、已兑现成本、可用冷藏空间和客户预约峰值。若冷柜确实会降低损耗，可用扣除履约预留后的现金评估；若只是年底账面好看，就暂缓扩大固定支出。真正能支持扩张的是持续交付后的结算表。
+
+英文标题：Zi Wei Dou Shu Wealth and Career Palaces: A Flower Shop's Gift Cards
+英文描述：A florist sells fifty prepaid gift cards. Separate cash received from future flowers, labor, delivery, and possible refunds before expanding.
+英文正文：
+A small florist sells fifty gift cards at 200 yuan each and sees 10,000 yuan enter its account. The owner considers buying a larger cooler, but many customers may redeem the cards around the same holiday. In Zi Wei Dou Shu, the Wealth Palace can prompt a distinction between incoming cash and money available to spend. The Career Palace can prompt questions about future work. A prepaid card is a promise to deliver, not a completed bouquet.
+
+### Track the unfulfilled cards
+State what each card covers, whether it can be used in parts, how appointments work, and the refund conditions under applicable rules. If all fifty customers arrive in one week, the store needs enough flowers, packaging, and people. If advance booking is required, say so before selling. Keep separate counts for cards sold, booked, redeemed, and refunded. Record what was promised so customers do not discover at the counter that the advertised bouquet is unavailable.
+
+### Reserve money for delivery
+Read natal Wealth first, then label decade and annual layers. No favorable symbol makes the entire 10,000 yuan free cash. Suppose materials, packaging, and labor average 90 yuan per card; fifty redemptions imply about 4,500 yuan in expected delivery cost before loss and refund reserves. A difficult transformation can prompt a careful ledger review, but cannot predict a wave of cancellations. Budget for the obligation before choosing a cooler.
+
+### Check busy-week capacity
+Career can frame who orders flowers, makes arrangements, and answers booking questions. An authority theme may prompt a check on whether the owner holds every decision. A reputation theme may prompt a check on consistent bouquet designs and quality standards. If a holiday week already has thirty regular orders and twenty gift-card redemptions, calculate bouquets per day and delivery slots. The network area can prompt a plan for temporary florists and couriers.
+
+### Decide from redemptions
+Confirm birth details and read natal Wealth with Career and related palaces before adding time layers. Reconcile outstanding card value, actual delivery cost, cooler space, and peak appointments each week. If the cooler would reduce losses and the reserved funds remain intact, estimate whether it pays for itself. If the account only looks full because customers have not redeemed, delay a fixed-cost expansion. Completed service and a reliable ledger should decide.
