@@ -492,3 +492,41 @@ The Health Palace is not a diagnosis. It can prompt an honest account of sleep b
 
 ### Reconcile pay and the schedule
 Use Wealth to ask how night premiums, overtime, replacement time off, and payday are calculated. Confirm birth details and read natal Career and Health before adding the relevant time layers. Get the roster in writing, state how many nights are feasible, and name a handover contact. Afterward compare recorded hours, the pay statement, and actual recovery. Change the next arrangement if those facts do not match the plan.
+
+---
+
+## 14. 婚礼宾客名单总谈不拢？夫妻宫与交友宫分清双方边界
+slug：`ziwei-fuqi-jiaoyou-hunli-binke-mingdan`
+搜索意图：筹备婚礼时两人对亲友邀请人数意见不同，怎样区分两人决定、亲友关系和场地预算。
+参考资料：2026-12-03 https://divinationhub.tw/blog/ziwei/applications/marriage-analysis.html ；https://www.ai-tianji.com/zh-hant/ziwei/fuqi-palace 。采用角度：夫妻宫问协商，交友宫问关系圈，财帛宫核桌数；不照搬原站命例。已查站内标题、开头、例子、双语索引、Feed和sitemap；与既有婚礼预算及夫妻宫通论区分，本文只处理宾客名单分歧和邀请权限。
+正文草稿：
+一对新人订了十五桌婚宴，双方父母各交来一份名单，加起来却有十九桌。一个人觉得应该删去几年没见的朋友，另一个人担心这样伤了长辈的人情。紫微斗数讨论此事，夫妻宫更适合看两人如何协商，交友宫可提醒亲友关系的层次；单凭某颗星不能判谁更顾家，也不能替任何一方决定邀请谁。
+
+### 先把名单分成三种承诺
+把已经正式通知、只是口头提过、还没提及的人分开。前两类的处理成本不同：已经发出请帖的，不能随便撤回；只是长辈提议的，可以先讨论优先级。再按新人共同朋友、双方各自朋友、父母宾客分组，标出谁负责确认出席与座位。若场地只能容纳十五桌，就不能把十九桌的愿望当已落实的安排。
+
+### 夫妻宫读协商，不读胜负
+先看双方各自本命夫妻宫和三方四正，再标清大限、流年四化。若一方夫妻宫见化禄与化忌同时出现，要查两者来自同一生年层还是不同层，不能把它们相抵后说“没有问题”。化禄可提示愿意维持联结的需求，化忌可提示承诺和压力纠缠；真实含义仍须听本人解释。另一方若见化权，应留意是否习惯在时间紧时拍板，但不等于此人控制欲强。
+
+### 交友宫核关系圈和沟通路径
+交友宫帮助区分与老同学、同事、远房亲属的实际联系。假设一方想邀请十二位多年未见的同事，另一方希望把座位留给会到场的家人，可以先分别说明关系价值与出席可能，而不是用“你的人不重要”概括。父母提出的人选由谁回复，也应事先约定。名单不必完全按宫位分类；宫位只是提醒不要把不同圈层的期待揉成一场争吵。
+
+### 用桌数和确认期限收尾
+核对财帛宫时只讨论预算承受，不把化禄当免费增加桌数的理由。按每桌费用、最低消费、加桌上限和取消期限算清额度。两人可以各保留固定人数的自主邀请名额，再共同决定剩余席位。先确认必须邀请且能到场的人，约定回复日期；过期未确认者进入候补。排盘可以帮两人看见各自的协商习惯，最终名单仍由两人、场地合同与实际回复共同确定。
+
+英文标题：Zi Wei Dou Shu Spouse and Network Palaces: Resolving a Wedding Guest List
+英文描述：A couple has room for fifteen tables but receives nineteen tables of proposed guests. Separate firm invitations, family requests, and shared decisions.
+英文正文：
+A couple books a wedding venue for fifteen tables. Their families submit lists that add up to nineteen. One partner wants to remove friends they have not seen for years; the other worries about family expectations. In Zi Wei Dou Shu, the Spouse Palace can frame how the partners negotiate. The Friends or network area can frame the different relationship circles. No star decides which people deserve an invitation.
+
+### Separate promises from suggestions
+Sort names into invitations already sent, people mentioned informally, and proposals not yet discussed. These states carry different obligations. An invitation already sent should not be withdrawn casually. Group the names by shared friends, each partner's friends, and family guests. Decide who confirms attendance and seating. A venue holding fifteen tables cannot turn nineteen tables of wishes into confirmed places.
+
+### Use Spouse to discuss the negotiation
+Read each person's natal Spouse Palace with related palaces, then label decade and annual transformations separately. If favorable and difficult transformations appear together, identify their origins rather than canceling them into a single verdict. One may prompt a question about preserving relationships; the other may prompt a question about pressure from commitments. Ask the person what actually matters. An authority theme in the other chart may prompt a check on whether decisions are being rushed, not a label about personality.
+
+### Map the circles of friends
+The network area can remind the couple that former colleagues, close friends, and distant relatives involve different relationships. If one partner proposes twelve old coworkers while the other wants seats for family who can attend, discuss the value and likelihood of each invitation. Agree who replies to parents' suggestions. The palace provides a prompt to separate expectations, not a formula that ranks people.
+
+### Set a table and reply deadline
+Use the Wealth Palace only to review what the budget can bear. Calculate price per table, minimum spend, extra-table limits, and cancellation dates under the actual contract. Each partner might reserve a small number of invitations they choose independently, then decide the remaining seats together. Confirm essential guests first and move unanswered invitations to a waiting list after a stated date. The guest list follows joint consent, the venue contract, and real replies.
