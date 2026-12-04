@@ -382,11 +382,41 @@ Confirm birth details and annual settings. Read natal Travel, Health, and Career
 
 ---
 
-## 11 设计委托分阶段付款
+## 11. 设计委托分阶段付款，财帛与官禄怎么核交付
 slug：`ziwei-caibo-guanlu-sheji-jieduan-fukuan`
-参考：2026-12-03 https://sanwenapp.com/en/ziwei/palaces/caibo/ 。角度：每阶段交付物与付款条件对应。
-中文短初稿：客户希望设计师先做完整方案，再按最终满意度付款。财帛宫核资金节点，官禄宫核草图、修改和终稿责任；先写每阶段验收和付款时间，不把合作意愿当到账。
-English draft: A client wants a full design before payment. Wealth frames cash milestones; Career frames sketches, revisions, and final files. Tie each deliverable to written acceptance and payment terms.
+搜索意图：设计委托把草图、修改、源文件分段交付时，怎样分别核对工作边界和到账节点。
+参考资料：2026-12-04 https://knowyourself.live/learn/ziwei/twelve-palaces ；https://www.cjr.com.tw/news_detail.php?id=712 。采用角度：宫位先划定工作与现金问题，收入承诺须与实际到账分开。区别于本站财帛空宫回款篇的发票时间线，本篇专看设计稿版本验收、修改次数和源文件交付；已检查 articles、双语索引、Feed、sitemap 的标题与案例。
+正文草稿：
+一位设计师接品牌包装项目，客户说“满意后一次付清”，却要求先拿可印刷的源文件。表面是付款方式，实际同时涉及交付范围与回款风险。用紫微斗数看这件事，可以把官禄宫对应的工作责任和财帛宫对应的资金节点分开问，再拿合同和记录核实。
+
+### 官禄宫先核设计工作到哪一步
+先读本命官禄的主星、对宫及命财官三方，再看大限和流年是否引动任务变化。官禄见化权，可以提醒核谁决定设计方向，不等于客户有权无限修改。比如第一阶段只交两版低清草图，第二阶段按选定方向做三次修改，最后阶段才交印刷文件。若官禄见化科，专业呈现或评价可能是重点，也不能代替写明稿件规格、反馈时限和署名方式。把每一步可验收的文件列出来，才知道“做完”指什么。
+
+### 财帛宫把承诺变成可核的金额
+财帛宫要问收入来源、金额、付款条件及实际留存。例子一，客户支付三成定金后才开始正式绘图；例子二，尾款约定在确认终稿后七日支付，源文件于到账后交付。两套安排的现金压力不同。财帛见化禄不能推出一定准时到账，化忌也不是客户必定拖欠；分别核对定金是否已到、修改增加是否另收费、发票和银行记录是否相符。未到账的尾款不能先当作下月房租。
+
+### 合作变化要回到同一份记录
+若客户在第二阶段临时增加包装尺寸，先确认这属于原修改次数，还是新增工作。交友宫可补看合作沟通，但真正可执行的仍是版本号、邮件确认和补充报价。比如客户周五说“先发源文件给工厂”，设计师可给水印预览或约定付款后发送，并在书面记录里写清楚。这样既不把盘面解释成对客户品格的判断，也不让模糊口头话覆盖已完成的劳动。
+
+### 排盘之后按交付顺序行动
+确认出生资料，先看本命官禄与财帛，再看大限背景和当年四化落宫。把草图、修改、终稿、源文件各自对应到验收人、时间和金额；签约前明确延期反馈和追加需求如何处理。每个节点按实际文件与到账复核，盘面帮助提出问题，付款是否完成仍以银行流水为准。
+
+英文标题：Zi Wei Dou Shu Wealth and Career Palaces: Payment Milestones for a Design Project
+英文描述：A design client wants final files before paying. Use Career and Wealth Palaces to separate deliverables, revision scope, approval, and actual cash received.
+英文正文：
+A freelance designer is asked to deliver print-ready source files before a client pays the full fee. The vague promise of payment after satisfaction hides two questions: what work counts as complete, and when does money arrive? In Zi Wei Dou Shu, the Career Palace helps frame the work obligation; the Wealth Palace frames the cash. Neither replaces a written agreement.
+
+### Define each deliverable
+Read the natal Career Palace with its opposite and related Life and Wealth areas before adding the decade and annual layers. Hua Quan may draw attention to who controls decisions, but it does not grant unlimited revisions. One workable plan is two low-resolution concepts, three revisions to the chosen concept, and print files only at final delivery. Hua Ke may highlight professional presentation, yet file specifications, feedback deadlines, and credit still need to be explicit.
+
+### Connect money to approval
+The Wealth Palace prompts a check on the amount, conditions, and actual receipt of income. A thirty-percent deposit before detailed work is different from a single payment after every file has been handed over. A final payment due seven days after approval also differs from money already in the bank. Hua Lu does not guarantee timely payment; Hua Ji does not prove the client will default. Track the deposit, extra fees, invoice, and bank entry separately.
+
+### Handle a changed brief
+If the client adds a new package size after the second draft, decide whether it falls within the agreed revisions or is new work. Keep version numbers, approval messages, and a supplementary quote. When a printer requests source files early, the designer can send a watermarked preview or agree on release after payment. This is a question of scope and evidence, not a judgment of the client's character from a chart.
+
+### Use the chart with a project timeline
+Confirm birth details and read natal Career and Wealth first, then decade context and annual transformations. List the concepts, revisions, final art, and source files with an approver, deadline, and payment amount for each. Review every stage against actual files and bank records. The chart organizes the questions; the project documents settle what happened.
 
 ## 12 社区活动餐食预订取消
 slug：`ziwei-caibo-jiaoyou-shequ-huodong-canshi`
