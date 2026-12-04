@@ -19,7 +19,7 @@
 | 13 | 已发布 2026-12-04 16:10 https://yuetianai.com/articles/ziwei-zinu-qianyi-ertong-zhoubian-buxing.html / https://yuetianai.com/articles/en/ziwei-zinu-qianyi-ertong-zhoubian-buxing.html | ziwei-zinu-qianyi-ertong-zhoubian-buxing | 带孩子周边出游，子女与迁移怎么选步行路线？ | 宫位组合 |
 | 14 | 已发布 2026-12-04 16:11 https://yuetianai.com/articles/ziwei-qianyi-caibo-gongxiang-che-pingyou.html / https://yuetianai.com/articles/en/ziwei-qianyi-caibo-gongxiang-che-pingyou.html | ziwei-qianyi-caibo-gongxiang-che-pingyou | 朋友共享车出行，迁移与财帛怎么分费用？ | 宫位组合 |
 | 15 | 已发布 2026-12-04 16:12 https://yuetianai.com/articles/ziwei-fuqi-fude-zhoumo-geren-shijian.html / https://yuetianai.com/articles/en/ziwei-fuqi-fude-zhoumo-geren-shijian.html | ziwei-fuqi-fude-zhoumo-geren-shijian | 周末个人时间被家务挤掉，夫妻与福德怎么谈？ | 宫位组合 |
-| 16 | 待次日研究复核，未发布 | ziwei-guanlu-jiaoyou-zhiyuanzhe-lunzhi | 志愿者临时缺席，官禄与交友怎么补位交接？ | 宫位组合 |
+| 16 | 已发布 2026-12-04 16:13 https://yuetianai.com/articles/ziwei-guanlu-jiaoyou-zhiyuanzhe-lunzhi.html / https://yuetianai.com/articles/en/ziwei-guanlu-jiaoyou-zhiyuanzhe-lunzhi.html | ziwei-guanlu-jiaoyou-zhiyuanzhe-lunzhi | 志愿者临时缺席，官禄与交友怎么补位交接？ | 宫位组合 |
 | 17 | 待次日研究复核，未发布 | ziwei-caibo-jiee-shougong-yejian-ganhuo | 手工订单赶夜工，财帛与疾厄怎么核收益和负荷？ | 宫位组合 |
 | 18 | 待次日研究复核，未发布 | ziwei-guanlu-caibo-xiaogongsi-jiangjin-duixian | 小公司年终奖金口头承诺，官禄与财帛怎么核？ | 财运事业 |
 | 19 | 待次日研究复核，未发布 | ziwei-tianzhai-qianyi-banjia-kuaqu-jiaotong | 搬家到新区前，田宅与迁移怎么比较交通？ | 宫位组合 |

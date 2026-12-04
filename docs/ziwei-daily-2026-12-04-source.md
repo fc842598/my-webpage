@@ -566,11 +566,38 @@ Divide tasks into essentials, tasks that can wait, and decisions that need both 
 
 ---
 
-## 16. 志愿者临时缺席
+## 16. 志愿者临时缺席，官禄与交友宫怎么交接岗位
 slug：`ziwei-guanlu-jiaoyou-zhiyuanzhe-lunzhi`
-参考：2026-12-03 https://hieuban.com/en/zi-wei-dou-shu/palaces/career-palace 。角度：活动角色与团队交接。
-中文短初稿：社区义卖当天一名志愿者缺席，负责人只在群里说“谁来顶一下”。官禄宫问收款、签到和安全职责，交友宫问人员协作；先列岗位与替补，不把热心等同于具备权限。
-English draft: A volunteer misses a community sale. Career frames cash, check-in, and safety duties; the network area frames handover. Name a backup for each role rather than relying on a vague group message.
+搜索意图：社区义卖有人临时缺席，收款、签到与现场安全岗位怎样交接。
+参考资料：2026-12-04 https://knowyourself.live/learn/ziwei/twelve-palaces ；https://wene.app/ziwei/sample 。采用角度：官禄宫区分职责，交友宫核协作与授权。区别于本站跨店轮值篇的企业岗位安排，本篇处理临时志愿队与现场权限；已查站内双语文章、索引、Feed、sitemap。
+正文草稿：
+社区义卖开场前半小时，一名负责收款的志愿者突然缺席。负责人在群里问“谁来顶一下”，有人主动应声，却不知道收款码属于谁、退款谁审批。紫微斗数的官禄宫可提示先看职责，交友宫可提示再看协作；实际交接必须落在名单和流程上。
+
+### 官禄宫把岗位拆开
+先看本命官禄的主星、对宫与命财官三方，再叠大限和流年。官禄见化权，可问决策权限是否清楚，不等于热心的人就能接管账款。签到负责人数核对，收款负责交易记录，安全岗位负责通道和应急联系。比如原收款人缺席，可由已经登记授权的副手接班；新人可以协助排队，但不能直接使用他人收款账户。化科提示流程应可查，不只靠口头交代。
+
+### 交友宫核实际协作链
+交友宫问团队中谁能联系到谁，化忌不等于一定有内讧。例子一，替补志愿者会签到，却没看过捐赠品价格表；例子二，带队人知道售价，但无法操作退款。应把岗位、替补、权限和联系电话并排写好。群里一句“收到”也不等于完成交接，需让接班人复述关键步骤，并确认现场负责人知道变更。
+
+### 收款与安全都留双人记录
+交班时记录开始时现金、电子收款账号、待退款事项和未发放物品。若有人要求当场退钱，由有权的人按活动规则处理，并留交易编号。安全岗位还要确认出口、急救用品位置与紧急联系人；不能因为收款最显眼就忽略人流。盘面不能代替财务与安全制度，临时团队尤其需要最简单可核的清单。
+
+### 排盘后复核当日流程
+确认出生资料，先读本命官禄与交友，再看大限和流年四化。开场前用五分钟核岗位名单，换班时双人清点，结束后对交易和物品数量。记录缺席原因与替补经验，下一次提前设轮值。盘面用于提出职责问题，现场执行以授权和记录为准。
+
+英文标题：Zi Wei Dou Shu Career and Friends Palaces: Volunteer Shift Handover
+英文描述：A volunteer misses a community sale. Separate cash, check-in, safety, and backup authority before asking someone to fill the shift.
+英文正文：
+Half an hour before a community sale, the volunteer assigned to payments cannot come. Someone offers to help but does not know whose payment account is used or who approves refunds. In Zi Wei Dou Shu, the Career Palace frames duties and the Friends Palace frames teamwork. A roster and handover records turn those questions into a workable shift.
+
+### Define the jobs
+Read natal Career, its opposite, and connected palaces before decade and annual layers. Hua Quan can highlight authority, but willingness does not grant access to money. Check-in verifies attendance; payment staff track transactions; safety staff monitor exits and emergency contacts. An authorized backup may handle the account while a newcomer helps with the queue. Hua Ke can prompt a clear written procedure.
+
+### Check the team connection
+The Friends Palace asks who can reach whom. Hua Ji does not prove a team dispute. A replacement may know check-in but not the price list. A leader may know prices but lack refund access. Put each role, backup, permission, and contact number in one list. Ask the replacement to repeat the key steps, and tell the on-site lead about the change.
+
+### Record the handover
+Count opening cash with two people, name the electronic account, and list pending refunds and goods. Keep transaction IDs when refunds are approved. Confirm exits and emergency supplies as well as payments. Read the chart in natal, decade, and annual order, then use the roster, permissions, and closing count to judge whether the handover worked.
 
 ---
 
