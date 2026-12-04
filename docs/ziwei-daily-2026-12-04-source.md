@@ -458,11 +458,41 @@ Confirm birth details. Read natal Wealth and Friends, then decade background and
 
 ---
 
-## 13. 带孩子周边出游
+## 13. 带孩子走周边步道，子女与迁移宫怎么选路线
 slug：`ziwei-zinu-qianyi-ertong-zhoubian-buxing`
-参考：2026-12-03 https://esoterrier.com/systems/zwds 。角度：儿童兴趣与路线负荷。
-中文短初稿：家长计划带孩子走十公里郊野路线，孩子只习惯短距离步行。子女宫提醒听孩子的需求，迁移宫提醒路线和天气；准备短线与退出点，不凭星曜保证孩子能走完。
-English draft: Parents plan a ten-kilometer walk with a child used to short outings. Children prompts a check on the child's experience; Travel prompts route and weather planning. Prepare a shorter option.
+搜索意图：家长带孩子周边徒步，如何结合孩子实际步行能力、路线和退出点来安排行程。
+参考资料：2026-12-04 https://knowyourself.live/learn/ziwei/twelve-palaces ；https://recatools.com/ziwei-dou-shu-chart/?lang=en 。采用角度：子女宫是亲子议题入口，迁移宫对应外出条件，宫名不直接预测能否走完。区别于本站亲子相处文章的家庭沟通，本篇只处理步行距离、天气和撤离方案；已检查文章、双语索引、Feed、sitemap 的相近搜索意图。
+正文草稿：
+家长想周末带孩子走十公里郊野步道，孩子平时只走过两公里公园路。看到盘里迁移宫有化禄，就说“出门会顺利”，这无法回答孩子能不能走完。把子女宫与迁移宫放在一起看，更合适的问题是孩子愿不愿意、路线负荷多大，以及中途如何安全返回。
+
+### 子女宫先听孩子的实际反馈
+先看本命子女宫的主星、对宫和相关三方，再看大限与流年是否让亲子安排成为近期重点。子女宫不是孩子体力的检测器。比如孩子喜欢观察昆虫，愿意慢慢走林荫路，却不喜欢连续爬坡；另一个孩子在平路很活跃，但午后容易累。若见化权，可提醒核谁在主导行程，不要把家长的目标当孩子的意愿。若见化科，可以让孩子参与选路线与准备清单，但仍以真实经验为准。
+
+### 迁移宫核路况与退出点
+迁移宫讨论外出环境，不能保证天气或交通。十公里环线没有中途出口，与三公里折返线完全不同。先查坡度、遮阴、厕所、补水点和手机信号，再看公交末班时间。若迁移见化忌，不是“不能出门”，而是提醒把具体障碍查明：是否雨后湿滑、是否有施工封路、是否能在孩子累了时回到起点。化禄也不等于省略备用路线。
+
+### 用短线试走代替硬撑
+第一次可以选三公里路线，约定走一公里后全家一起决定继续还是折返。例子一，孩子走到溪边仍愿意继续，可多走一段但保留回程体力；例子二，出发半小时就频繁停下，改在安全点休息，不用“已经来了”强迫完成。准备饮水、食物、防晒或雨具，按实际天气调整。身体不适时停止行程并按需要寻求专业帮助，不能用盘面作健康判断。
+
+### 排盘后把计划写成两套
+确认出生资料，先读本命子女与迁移，再结合大限背景和当年四化。列出主线、短线、折返点、回程交通和联系办法；出发前再核天气及园区公告。让孩子知道可随时提出休息或返回。盘面帮家长提出更细的问题，是否继续走由当下状态和安全条件决定。
+
+英文标题：Zi Wei Dou Shu Children and Travel Palaces: Plan a Family Walking Route
+英文描述：A ten-kilometer trail may be too much for a child used to short walks. Use Children and Travel Palaces to frame route, weather, rest, and exit questions.
+英文正文：
+A family plans a ten-kilometer trail, but the child has only walked two kilometers in a park. Hua Lu in the Travel Palace cannot prove that the child will finish. In Zi Wei Dou Shu, the Children Palace can frame the child's experience and the Travel Palace the outside conditions. A practical route needs distance, rest stops, and a way back.
+
+### Ask about the child's experience
+Read the natal Children Palace, its opposite, and connected areas before adding decade and annual context. The palace does not measure stamina. One child may enjoy looking for insects on a shaded path but dislike steep climbs. Another may be energetic in the morning and tired after lunch. Hua Quan may prompt a question about who controls the plan. Hua Ke may encourage involving the child in choosing a route. Actual walking history matters more than a label on the chart.
+
+### Check the route and exits
+The Travel Palace concerns conditions away from home. A ten-kilometer loop with no exit differs from a three-kilometer out-and-back path. Check slopes, shade, water, toilets, phone coverage, and the last bus. Hua Ji is a reason to identify a specific obstacle, such as a muddy trail or a closed bridge, not a ban on going out. Hua Lu does not remove the need for a shorter backup route.
+
+### Try a shorter walk first
+Start with three kilometers and agree to decide together after the first kilometer. A child who remains comfortable at a stream may continue while saving energy for the return. A child who needs frequent stops in the first half-hour may need a rest and an early return. Pack water, food, and weather protection. Stop when someone feels unwell and seek appropriate help when needed; a chart cannot assess health.
+
+### Make two usable plans
+Confirm birth details. Read natal Children and Travel first, then decade background and annual transformations. Write down the main path, short path, turning point, return transport, and contact plan. Check the latest weather and park notice before leaving. Let the child ask to rest or turn back. Real conditions decide whether the walk continues.
 
 ---
 
