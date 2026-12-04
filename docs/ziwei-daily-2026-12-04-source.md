@@ -1,6 +1,6 @@
 # 2026-12-04 候选中英文短初稿
 
-2026-12-04 同行研究交接已核验为10篇/10域名。第01至03篇已按当天研究复核、站内查重并补成完整中英文稿；第04至20篇仍是短初稿，未发布，不得直接作为正式稿。
+2026-12-04 同行研究交接已核验为10篇/10域名。第01至04篇已按当天研究复核、站内查重并补成完整中英文稿；第05至20篇仍是短初稿，未发布，不得直接作为正式稿。
 
 ## 1. 跨店轮值还要带新人？官禄与迁移先核权限和交接
 slug：`ziwei-guanlu-qianyi-mendian-kuadian-lunzhi`
@@ -116,11 +116,43 @@ Confirm birth details. Read natal Wealth and Career with their connected palaces
 
 ---
 
-## 04 园艺师年末养护预约过满
+## 4. 园艺师一天接四处修剪？官禄与疾厄先算清现场和恢复时间
 slug：`ziwei-guanlu-jiee-yuanyi-niandi-yanghu`
-参考：2026-12-03 https://destin-field.com/en/guide/health-palace 。角度：室外养护工时与恢复空间。
-中文短初稿：园艺师一天排了四处上门修剪，路程和清理枝叶的时间却没算进去。官禄宫问交付标准，疾厄宫问连续体力活能否持续；先量工时与交通，再决定是否增单。
-English draft: A gardener schedules four homes in one day without travel or cleanup time. Career frames delivery, Health frames workload. Calculate time on site and recovery before accepting more appointments.
+搜索意图：园艺师年末连续接单，如何区分能交付的工作量与身体恢复所需时间。
+参考资料：2026-12-04 https://knowyourself.live/learn/ziwei/twelve-palaces ；https://starnum.com.tw/blog/zh-TW/2026-ziwei-annual 。采用角度：宫位只界定问题，官禄化权先问是否有调度权，疾厄只用于复核工作负荷。站内已有餐厅调班与乐器演出排练文章，但都不涉及户外修剪、工具装卸、枝叶清运和天气取消；已查标题、索引、Feed、sitemap及相关开头和例子。
+正文草稿：
+园艺师把周六排成四户上门修剪，每户估计两小时，表面刚好八小时。第一户离第二户二十分钟，修下的枝叶还要装袋带走，最后一户又要求天黑前收工。排盘时看官禄宫，不是为了断言能否赚到这四笔钱，而是检查接单、现场交付和调度责任；疾厄宫则提醒把连续劳动与恢复安排算进日程。
+
+### 官禄宫核对承诺的工作范围
+先看本命官禄宫的主星、对宫和命财官三方，再看大限与流年是否让接单扩张成为当下议题。若官禄见化权，重点是实际能否决定上门顺序、停工条件和加价项目。客户说“顺手修一下侧院”，可能多出一小时，若报价只写前院，你需要在开工前确认新增范围。官禄见化忌也不等于这天一定出错；应查反复卡住的是客户临时变更、工具准备，还是清运安排。
+
+### 疾厄宫不替代工时和身体记录
+疾厄宫用于观察负荷与恢复问题，不能从星曜诊断伤病。四户各两小时之外，若每次装卸工具十五分钟、三段转场合计七十分钟、清运一小时，全天已超过十小时。若前一晚还做过高梯修枝，第二天手臂疲劳是现实记录，不该被一句“身体宫位好”抹去。出现不适要按实际情况休息或求助专业人员；盘面只帮助你记得问这个问题。
+
+### 把天气和付款也放进排班
+迁移宫可提示核实不同社区的路程、停车和进场规则，财帛宫则核定金、追加服务费与取消条款。比如上午降雨使两户延期，下午客户是否仍愿等候？若临时加清运费，由谁确认、何时支付？把每户预计作业、工具装卸、路程、午间休息和天黑时间写成同一张表。无法留下缓冲的第四户，先改约日期，而不是依赖“化禄”猜测一定顺利完成。
+
+### 排盘后先做一周实测
+确认出生资料及流年口径，按本命官禄、疾厄和三方四正，大限背景，流年四化落点的顺序看。随后记录一周每单实际用时、转场、清运与收款；把估计与实际相差最大的环节写回报价模板。若连续两天都超时，先减少预约或请人协助，再决定是否扩单。紫微给的是提问顺序，能否接单仍要以时间、天气和身体状态核实。
+
+英文标题：Zi Wei Dou Shu Career and Health Palaces: Can a Gardener Fit Four Jobs into One Day?
+英文描述：Four garden jobs look like eight hours until travel, cleanup, and recovery are counted. Use a Zi Wei Dou Shu chart to frame scheduling questions, then check the real hours.
+英文正文：
+A gardener books four homes for Saturday, allowing two hours at each. The calendar appears full but possible. It leaves out driving between clients, unloading tools, bagging branches, and the last client's request to finish before dark. In Zi Wei Dou Shu, the Career Palace can frame the work promised, while the Health Palace can prompt questions about sustained physical effort. Neither palace supplies missing hours.
+
+### Define the job before accepting another booking
+Read the natal Career Palace, its opposite palace, and the Life and Wealth connections before adding decade and annual signals. Hua Quan can draw attention to responsibility and control. Can the gardener change the visit order, refuse an extra task, or charge for clearing the side yard? A client who asks for “a quick additional trim” may add an hour. Agree on the area, cleanup, and change approval before work starts. Hua Ji, if present, is a reason to inspect repeated delays, not proof that a job will fail.
+
+### Count physical work beyond the advertised slot
+The Health Palace is not a medical diagnosis. It prompts a practical workload check. Four two-hour visits already use eight hours. Fifteen minutes of tool handling at each stop, seventy minutes of travel, and an hour of waste disposal push the day well beyond ten hours. If ladder work the previous evening left the gardener tired, that observation belongs in the schedule. Rest and professional care, when needed, depend on real symptoms rather than a chart label.
+
+### Add weather and payment terms
+Travel can frame parking and access at each property. Wealth can frame deposits, extra cleanup fees, and cancellations. If rain delays the morning visits, which customer can move and who agrees to the new time? Put the arrival window, task, travel, cleanup, break, and daylight limit on one sheet. Move the fourth appointment when there is no buffer. A favorable annual transformation does not shorten the drive.
+
+### Test the estimate for a week
+Confirm birth details and the annual setting. Read natal Career and Health in context, then the decade cycle and annual transformations. Compare that framework with a week's actual job times and payments. Update the quote for the task that repeatedly runs long. If two days in a row exceed the planned hours, reduce bookings or arrange help before expanding the calendar.
+
+---
 
 ## 05 工作室设备坏了要不要修
 slug：`ziwei-caibo-tianzhai-gongzuoshi-shebei-weixiu`
