@@ -1,6 +1,6 @@
 # 2026-12-04 候选中英文短初稿
 
-2026-12-04 同行研究交接已核验为10篇/10域名。第01、02篇已按当天研究复核、站内查重并补成完整中英文稿；第03至20篇仍是短初稿，未发布，不得直接作为正式稿。
+2026-12-04 同行研究交接已核验为10篇/10域名。第01至03篇已按当天研究复核、站内查重并补成完整中英文稿；第04至20篇仍是短初稿，未发布，不得直接作为正式稿。
 
 ## 1. 跨店轮值还要带新人？官禄与迁移先核权限和交接
 slug：`ziwei-guanlu-qianyi-mendian-kuadian-lunzhi`
@@ -78,11 +78,43 @@ Confirm the birth information and annual setting, review natal Career and Wealth
 
 ---
 
-## 03 二手书寄售迟迟不结算
+## 3. 二手书寄售已卖却未结算？财帛与官禄分开核账
 slug：`ziwei-caibo-guanlu-ershou-shu-jishou-duizhang`
-参考：2026-12-03 https://sanwenapp.com/en/ziwei/palaces/caibo/ 。角度：寄售库存、已售金额、实际回款三层分开。
-中文短初稿：独立书店收了二十本寄售书，只报卖出数量，未给结算明细。财帛宫提醒区分库存与现金，官禄宫提醒谁负责盘点、退货和付款日期；先核单据而非断言店家失信。
-English draft: An independent bookshop reports units sold but not settlement. Wealth frames the difference between stock, sales, and cash received; Career frames inventory and return duties. Request a dated ledger.
+搜索意图：个人把二手书交给独立书店寄售，店方只报销量却没有付款时，如何区分库存、销售和实际回款。
+参考资料：2026-12-04 https://www.cjr.com.tw/news_detail.php?id=712 ；https://knowyourself.live/learn/ziwei/twelve-palaces 。采用角度：今日研究提出“进账与留存不同”，本站落到二手书寄售三本账，区分财帛的现金与官禄的交付责任。区别于已有的保险佣金、摄影器材押金和手作市集保本文，均不讨论寄售库存、退书与结算周期；查了文章、双语索引、Feed、sitemap 的标题、开头和例子。
+正文草稿：
+你把二十本二手书交给独立书店寄售。一个月后店主说卖掉八本，却只发来一句“月底再结”，没有每本售价、折扣和应付金额。命盘中的财帛宫不能代替对账单；它能提醒你把“东西已经卖出”和“钱已经收到”分开看。官禄宫则帮助梳理谁负责盘点、定价和退货。
+
+### 财帛宫先核三本账
+排盘先看本命财帛宫的主星、对宫及命财官三方，再分清大限和流年引动。寄售至少有三项数字：交去的库存、实际售出的金额、扣除佣金后的到账。假如八本书标价合计四百元，其中两本打折，店方再扣三成服务费，最后可收的钱就不是四百元。财帛见化禄可以提示关注资源流入，但不能把尚未结算的销售额写进可用现金；化忌也不能直接证明店家赖账，应先索要明细。
+
+### 官禄宫查交付和责任
+官禄宫在这个问题里对应实际工作：谁录入书目、贴价格、保管书、通知售出以及处理退回。若官禄化权，可能提醒你谈清对定价和促销的决定权；如果书店可自行低价打包，而寄售人没有知情权，结算争议很容易发生。若官禄化忌，先记录反复卡住的是盘点、核价还是付款审批，不能一句“事业不顺”代替流程分析。交友宫还可用于检查合作关系和沟通人，避免只和店员口头确认却找不到负责结账的人。
+
+### 用一页表把争议缩小
+按书名列出交付日期、原定价格、允许折扣、售出日期、实收价、店方佣金、应付金额和到账日。若店主说八本已卖却只能查到六本记录，先核另外两本是退货、损坏还是未录入。合同若约定每月五日结账，就在当日核对余额；若没有约定，双方先补一个具体周期。紫微的财帛与官禄组合提供提问角度，真实的债权和付款仍以凭证为准。
+
+### 排盘顺序与下一步
+确认出生资料，先读本命财帛、官禄及三方四正，再看大限背景与流年四化落点。对照库存表和收款记录，优先补齐缺失的销售明细，再商量退回未售书与以后如何结算。不要因为盘面见禄就继续追加库存，也不要因见忌就直接指控对方；先把每一本书和每一笔钱对上。
+
+英文标题：Zi Wei Dou Shu Wealth and Career Palaces: Sold Books, but Where Is the Consignment Payment?
+英文描述：A bookshop reports consignment sales without a settlement statement. Separate stock, sale value, commission, and received cash before interpreting the Wealth Palace.
+英文正文：
+You leave twenty used books with an independent bookshop on consignment. A month later, the owner says eight have sold but provides no prices, discounts, or payment date. The Wealth Palace in a Zi Wei Dou Shu chart cannot replace a ledger. It can help you ask whether stock, sales, and cash have been confused. The Career Palace can frame who handles inventory and returns.
+
+### Keep three numbers apart
+Review the natal Wealth Palace, its opposite palace, and its Life and Career connections before adding decade or annual triggers. In a consignment deal, count the books delivered, the value of books actually sold, and the amount due after commission. If eight books were listed for 400 yuan, two sold at a discount, and the shop keeps a 30 percent fee, the amount due is not 400 yuan. Hua Lu in Wealth does not turn an unsettled sale into spendable cash. Hua Ji does not prove dishonesty; first ask for the transaction list.
+
+### Identify who controls each step
+Career concerns the work behind the sale: cataloging, pricing, storage, notification, and returns. Hua Quan may draw attention to authority over discounts. If the shop can mark books down without telling the owner, the agreement needs a clearer approval rule. Hua Ji may point to a repeated bottleneck, but the records must show whether that bottleneck is inventory, pricing, or payment approval. The network palace can prompt a check of which employee is responsible for the account.
+
+### Build a one-page reconciliation
+List each title with delivery date, agreed price, permitted discount, sale date, actual price, commission, amount due, and payment date. If the shop says eight books sold while the report names only six, ask whether the other two were returned, damaged, or missed in the register. Agree on a settlement cycle and a way to return unsold stock. A chart can guide the questions; receipts and the signed agreement determine the actual amount owed.
+
+### Read the chart, then the ledger
+Confirm birth details. Read natal Wealth and Career with their connected palaces, then the decade cycle and annual transformations. Compare that framework with inventory and bank records. Fill gaps in the sales list before sending more books or accusing anyone of withholding payment.
+
+---
 
 ## 04 园艺师年末养护预约过满
 slug：`ziwei-guanlu-jiee-yuanyi-niandi-yanghu`
