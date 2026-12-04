@@ -496,11 +496,38 @@ Confirm birth details. Read natal Children and Travel first, then decade backgro
 
 ---
 
-## 14. 朋友共享车出行
+## 14. 朋友拼租一辆车，迁移与财帛宫怎么分改程费用
 slug：`ziwei-qianyi-caibo-gongxiang-che-pingyou`
-参考：2026-12-03 https://esoterrier.com/systems/zwds 。角度：同行路线与费用分摊。
-中文短初稿：四位朋友共用一辆租车，途中有人临时提前回程。迁移宫问路线变化，财帛宫核租金、燃油和改签费用；出发前写明驾驶资格、保险和费用分摊。
-English draft: Four friends share a rental car and one may return early. Travel frames route changes; Wealth frames rent, fuel, and amendment costs. Agree on drivers, insurance, and cost sharing.
+搜索意图：四人拼租车出游，一人提前返程，租金、油费和改车费如何分。
+参考资料：2026-12-04 https://knowyourself.live/learn/ziwei/twelve-palaces ；https://www.cjr.com.tw/news_detail.php?id=712 。采用角度：迁移宫核出行变化，财帛宫核支出留存。区别于本站跨区通勤篇的个人上班试跑，本篇处理同行者临时分路与共同租车账目；已查双语文章、索引、Feed、sitemap。
+正文草稿：
+四位朋友拼租车去海边，原计划周日一起还车。出发后有人要周六提前返程，大家才发现订单不能免费改还车点。紫微斗数的迁移宫可帮助提问路线变化，财帛宫可帮助整理费用；不能拿某人的盘断定谁该多付。
+
+### 迁移宫先核实际行程
+先看本命迁移宫与对宫、三方，再看大限和流年。迁移见化权，可问谁负责驾驶和变更路线，不代表此人有权替全员决定。比如提前返程者可以乘火车走，车仍由其余三人按原路线归还；若必须改还车点，就要先问租车公司新价格。见化忌时查清跨城限制、最后还车时间和驾驶人资格，不把它写成“旅途必有阻”。
+
+### 财帛宫把共同费用拆开
+财帛见化禄不等于费用会自然公平，见化忌也不等于朋友一定失和。租金按约定天数、油费按实际里程、停车费按用车地点、改程费按触发原因分别记录。例子一，四人共同决定绕路游玩，新增油费可共同承担；例子二，某人临时独自改变还车地点，新增手续费要先协商，不宜直接平摊。押金还可能在归还后才退，不能当作已经结清。
+
+### 交友宫补看通知与授权
+交友宫涉及同行合作，但盘面不替代明确同意。出发前发一张费用表：谁可驾驶、保险覆盖谁、交通违章和车辆损伤按什么规则处理。有人改变计划时，先在群里列两个报价方案，让每人确认，再由订单持有人修改。口头说“到时候再算”容易把押金、违章预授权和实际租金混成一笔。
+
+### 排盘之后留存账单
+确认出生资料，按本命迁移、财帛、交友，大限和流年四化的顺序看；再把租车合同、保单、车程与付款截图放在一处。返车后等押金实际退回，按事前约定结算。盘只帮忙发现需要问的领域，费用依据订单和大家确认的安排。
+
+英文标题：Zi Wei Dou Shu Travel and Wealth Palaces: Split a Shared Rental Car Bill
+英文描述：Four friends share a rental car and one leaves early. Separate route changes, rental fees, fuel, deposits, and who agreed to the new plan.
+英文正文：
+Four friends rent a car for a weekend trip. One needs to return home a day early, and changing the drop-off point carries a fee. In Zi Wei Dou Shu, the Travel Palace frames the route question and the Wealth Palace the cost question. A chart cannot decide which friend owes what; the booking and the group's agreement can.
+
+### Check the changed route
+Read natal Travel with its opposite and connected palaces before decade and annual layers. Hua Quan may raise a question about who drives or changes the booking. It does not give that person authority to decide for everyone. The departing friend might take a train while the others return the car as planned. If the car must change destination, get a firm quote first. Hua Ji prompts a check on driving eligibility, cross-city limits, and return time rather than predicting trouble.
+
+### Split distinct costs
+Record rental days, actual fuel, parking, a route-change fee, and the refundable deposit separately. If all four choose a sightseeing detour, they may share the extra fuel. If one person requests a new drop-off point, discuss that fee before modifying the booking. Hua Lu does not make the bill fair by itself; Hua Ji does not prove a friendship will fail. A deposit is not settled until it returns.
+
+### Get agreement before editing the booking
+The Friends Palace adds a cooperation question. List approved drivers, insurance coverage, damage rules, and who holds the booking. When plans change, post two priced options and let everyone confirm. After the car is returned, compare the contract, receipts, and deposit refund with the agreed split. Read the chart in natal, decade, and annual order, then settle the bill using records.
 
 ---
 
