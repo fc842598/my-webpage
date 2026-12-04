@@ -636,11 +636,38 @@ Career adds a question about deliverables. If the client requests a new size on 
 
 ---
 
-## 18. 年终奖金口头承诺
+## 18. 年终奖只有口头承诺，官禄与财帛宫怎么分开核
 slug：`ziwei-guanlu-caibo-xiaogongsi-jiangjin-duixian`
-参考：2026-12-03 https://www.fatestar.top/ziwei-doushu/learn/questions/career 。角度：工作表现与奖金到账分开。
-中文短初稿：主管说项目完成就有年终奖，工资单却还没有金额和日期。官禄宫核项目责任与绩效记录，财帛宫核书面规则和实付时间；别把口头表扬提前算进家庭预算。
-English draft: A manager promises a year-end bonus when a project closes, without an amount or payday. Career frames documented work; Wealth frames the actual payment rule. Keep promised money out of a spending plan.
+搜索意图：小公司主管说项目做完有年终奖，却没有金额和发放日期，员工怎么核对。
+参考资料：2026-12-04 https://starnum.com.tw/blog/zh-TW/2026-ziwei-annual ；https://www.cjr.com.tw/news_detail.php?id=712 。采用角度：官禄宫看岗位贡献，财帛宫看金额是否入账。区别于本站预算审批篇的公司采购款，本篇处理员工个人奖金承诺；已查 articles、双语索引、Feed、sitemap。
+正文草稿：
+小公司主管说项目按时交付就会有年终奖，员工于是打算用奖金支付春节旅行。项目做完后，金额、发放日期和计算标准仍未写清。紫微斗数看官禄宫可以整理工作贡献，看财帛宫可以整理收入状态；两者不能混成一句“事业好就会有钱”。
+
+### 官禄宫先核做了什么
+读本命官禄的主星、对宫和命财官三方，再看大限与流年如何引动岗位。官禄见化权，可能提示责任或决策权是观察重点，不等于奖金必定兑现。比如员工负责上线验收和客户培训，这两项有交付记录；如果只是临时支援而未列入考核，奖金资格就要另问。见化科可留意专业成果如何被记录，别把主管口头表扬误当正式绩效结果。
+
+### 财帛宫核钱什么时候成为收入
+财帛宫见化禄，也要看薪酬制度、金额和实际入账。例子一，公司书面规定项目利润达到一定水平才发奖金；例子二，主管只说“年底会考虑”，但未说明计算口径。这两句话的确定性不同。见化忌并非必然拿不到，而是提醒问付款条件、审批人和发放时间。没有到工资单或账户的金额，不应先覆盖确定要付的房租或机票。
+
+### 把问话聚焦在可回答的项目
+和主管沟通时，拿出交付清单与约定时间，问奖金是否属于劳动合同或奖金制度，考核指标是什么，何时确认金额、何时发放。若财务说要等客户结算，还应问这是公司内部流程还是原先承诺的条件变化。避免用“你之前说过”单独争论，尽量把问题落到可核的记录，也不凭盘面推断主管动机。
+
+### 排盘之后保留两套预算
+确认出生资料，先看本命官禄与财帛，再叠大限和流年四化。把已领工资与待确认奖金分两栏；确定支出只用已到账资金安排。项目结束后保存验收、绩效与沟通记录，等金额和日期明确再更新计划。盘面提示分层，收入以实际规则和到账为准。
+
+英文标题：Zi Wei Dou Shu Career and Wealth Palaces: A Verbal Year-End Bonus
+英文描述：A manager promises a bonus without an amount or payday. Separate documented project work from a confirmed payment rule and money received.
+英文正文：
+A small-company manager says a year-end bonus will follow a completed project. The employee begins planning a holiday trip, although no amount or payday is recorded. In Zi Wei Dou Shu, Career frames the work contribution and Wealth frames the money. Good performance and an actual payment are separate facts.
+
+### Document the work
+Read natal Career with its opposite and connected palaces before decade and annual layers. Hua Quan can highlight responsibility or decision power, but it does not guarantee a bonus. An employee may have records of launch approval and client training. Temporary support may need a different eligibility rule. Hua Ke can prompt the employee to document professional results; praise is not a formal pay decision.
+
+### Check the payment rule
+Hua Lu in Wealth does not put money in the bank. A written policy tied to project profit is different from a manager saying the company will consider a bonus. Hua Ji need not mean the payment will fail; ask for the amount, conditions, approver, and date. Do not fund a fixed expense with a sum that has not appeared on a pay slip or account.
+
+### Ask specific questions
+Bring a list of deliverables and ask whether the bonus is covered by a contract or written policy, how it is calculated, and when the decision is made. If finance says customer settlement comes first, clarify whether this was an original condition or a new one. Confirm birth details and read natal, decade, then annual chart layers. Keep received wages and unconfirmed bonuses in separate budget columns.
 
 ---
 
