@@ -344,11 +344,43 @@ Confirm birth details and annual settings. Read natal Career and Travel first, t
 
 ---
 
-## 10 夜班后赶外地培训
+## 10. 夜班后赶外地培训？迁移与疾厄宫先核休息和行程
 slug：`ziwei-qianyi-jiee-waidi-peixun-yeqin`
-参考：2026-12-03 https://destin-field.com/en/guide/health-palace 。角度：工作夜班后的跨城培训与休息。
-中文短初稿：员工凌晨下夜班，上午要坐车去外地培训。迁移宫问行程变数，疾厄宫问睡眠与恢复；先核培训是否可改签或线上参加，避免把赶路视为必须完成的表现。
-English draft: A worker finishes a night shift and faces a morning trip for training. Travel frames the itinerary; Health frames rest. Ask about rescheduling or remote attendance before committing to a rushed journey.
+搜索意图：夜班结束后需要跨城参加培训，如何比较到场要求、路程和恢复时间。
+参考资料：2026-12-04 https://knowyourself.live/learn/ziwei/twelve-palaces ；https://jiaofengshuigo.com/2027-%E7%B4%AB%E5%BE%AE%E6%B5%81%E5%B9%B4%E5%88%A4%E8%AE%80/ 。采用角度：宫位提示提问领域，按本命、大限、流年分层；疾厄宫不替代实际健康判断。区别于本站餐厅年底调班文章核班次与家庭任务，本篇处理夜班结束后跨城培训、交通选择与到场方式；已查文章、索引、Feed、sitemap 的相近选题与例子。
+正文草稿：
+一位员工凌晨两点下夜班，早上七点要坐车去另一座城市参加九点培训。主管只发了培训地址，没有说能否线上听课。看到流年迁移宫有化权，不应直接理解为“必须抓住出行机会”；先核课程是否必须现场完成，以及夜班后是否有足够休息和可靠交通。
+
+### 迁移宫问行程怎样落地
+先看本命迁移宫的主星、对宫与三方四正，再看大限和流年实际引动。迁移宫讨论离开熟悉环境后的条件，不能替车票和路况作保证。例子一：七点列车八点半到站，但车站到培训点仍需四十分钟，实际迟到风险很高；例子二：改乘前一夜车，夜班却无法提前结束。若迁移见化禄，可观察课程带来的外部资源；若见化忌，找清楚卡在车次、换乘还是报名手续，不把它概括为“出门不利”。
+
+### 疾厄宫提醒核恢复条件
+疾厄宫可以帮助把身体负荷纳入问题，但不能诊断疾病，也不能凭星曜判断能否安全出行。夜班后最要紧的是实际睡眠、是否需要驾驶、课程时长与回程安排。若疾厄见煞曜，优先检查自己近期是否已经连续加班、是否有可休息的时间和地点。培训只有两小时，却要往返六小时，和当地有住宿、次日再返程是不同负荷；两套方案要分开比较。
+
+### 官禄宫核谁要求到场
+官禄宫对应工作职责和单位安排。若公司要求培训作为岗位资格，问清是否有补休、差旅报销和改签规则；若只是可选讲座，线上参加或看回放可能同样达到目的。把夜班结束时间、出发、到站、培训结束和返程逐项写成表，再请主管确认。不要把“积极”解释为必须用休息时间填补排班冲突，也不要未经沟通就缺席必要课程。
+
+### 排盘之后做一张可执行日程
+确认出生资料和流年口径，先读本命迁移、疾厄与官禄，再看大限背景和当年四化。对照真实班表、课程要求、车次与可休息的时段，优先争取换班、改期、线上参与或住宿。若行程改变，就更新负责人和费用记录。盘面只帮你提出应核的问题，能否出行要依据当日状态及具体安排决定。
+
+英文标题：Zi Wei Dou Shu Travel and Health Palaces: Training After a Night Shift
+英文描述：A morning trip after a night shift needs a realistic schedule. Use Travel, Health, and Career Palaces to frame questions about rest, transport, and attendance rules.
+英文正文：
+An employee finishes a night shift at 2 a.m. A training course in another city begins at 9 a.m., but the manager has sent only an address. Hua Quan in the annual Travel Palace does not mean the employee must take the trip. First ask whether attendance has to be in person and whether the journey leaves any workable time for rest.
+
+### Check the whole route
+Read the natal Travel Palace, its opposite, and connected palaces before adding decade and annual signals. Travel frames conditions outside the familiar workplace; it cannot guarantee a train connection. A 7 a.m. train may arrive at 8:30, but the venue may be forty minutes from the station. A train the previous night may clash with the existing shift. Hua Lu can prompt a question about useful outside contacts. Hua Ji can prompt a check of a specific obstacle, such as booking, transfer, or registration, rather than a blanket warning about travel.
+
+### Include actual recovery time
+The Health Palace can remind a reader to account for physical load. It does not diagnose an illness or determine fitness to travel. Record recent shifts, sleep, whether driving is required, course length, and the return journey. A two-hour session that requires six hours of travel is different from one with a hotel room and a next-day return. Compare those arrangements with the worker's actual condition, not with a star label.
+
+### Ask what the employer requires
+Career frames the job requirement. If the course is mandatory for the role, clarify time off, expenses, and rescheduling rules. If it is optional, a livestream or recording may meet the same learning goal. Put the shift end, departure, arrival, course end, and return on one timeline and ask the manager to approve a workable version. Taking initiative should include naming a schedule conflict early.
+
+### Make a usable plan
+Confirm birth details and annual settings. Read natal Travel, Health, and Career first, then the decade context and annual transformations. Compare those questions with the real roster, course rules, transport, and rest window. Request a shift swap, later course, remote place, or overnight stay when needed. A chart organizes the questions; the day's actual schedule determines the practical choice.
+
+---
 
 ## 11 设计委托分阶段付款
 slug：`ziwei-caibo-guanlu-sheji-jieduan-fukuan`
