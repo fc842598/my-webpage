@@ -420,11 +420,41 @@ Confirm birth details and read natal Career and Wealth first, then decade contex
 
 ---
 
-## 12. 社区活动餐食预订取消
+## 12. 社区活动人数骤减，财帛与交友宫怎么核餐食取消费
 slug：`ziwei-caibo-jiaoyou-shequ-huodong-canshi`
-参考：2026-12-03 https://sanwenapp.com/en/ziwei/palaces/caibo/ 。角度：社区组织者和供餐方的取消责任。
-中文短初稿：社区活动临时少了三十位参加者，预订餐食却已备料。财帛宫核已发生成本与退款，交友宫核组织者、供餐方和参与者的通知；先查订单条款和实际备料记录。
-English draft: A community event loses thirty attendees after catering is ordered. Wealth frames incurred costs and refunds; the network area frames who informs the caterer and guests. Check the written terms.
+搜索意图：社区活动报名人数临时下降，已预订餐食的取消费、退款和通知由谁处理。
+参考资料：2026-12-04 https://knowyourself.live/learn/ziwei/twelve-palaces ；https://www.cjr.com.tw/news_detail.php?id=712 。采用角度：交友宫核合作关系，财帛宫分清预付款与真正发生的成本。区别于本站社区预算审批文章的批准日与入账日，本篇处理临时少人后的供餐取消与通知链；已查 articles、双语索引、Feed、sitemap。
+正文草稿：
+社区讲座原定八十人用餐，活动前一天只有五十人确认到场。组织者想直接要求供餐方退三十份钱，供餐方却说食材已经备好。紫微斗数不能替双方裁定责任；财帛宫和交友宫可以提醒把钱与合作分开核，先弄清订单、备料和通知的实际时间。
+
+### 财帛宫核每笔钱的状态
+先读本命财帛的主星、对宫与命财官三方，再看大限和流年如何引动这类收支议题。财帛见化禄，也要分清报名费已收、餐费已付、尚可退回各是多少；化忌则提示找具体卡点，不能直接断定一定赔钱。比如组织者付了八十份的五成定金，其中五十份已备餐，另外三十份仅预留材料；能否退还后者，要按原订单的截止时间和供餐方的采购凭证谈。把预计退款和已收到退款分开记账。
+
+### 交友宫核谁与谁约定
+交友宫对应团队、合作人脉的实际安排。例子一，报名者在群里说不来，却没有向负责统计的人登记；例子二，负责人知道人数下降，却在取消截止后才通知供餐方。这两种情况不能用一句“供餐方不配合”概括。若交友见化权，可问谁有权变更订单；见化科，可留意沟通与公开说明是否清楚。盘面不能代替聊天记录、合同联系人及签收时间。
+
+### 把损失分成可处理的几类
+已经采购、已经加工和仍可调整的餐食，处理办法不同。对能冷藏转用的餐食，可商量转给下一场活动；对已经制作且无法转用的部分，核实际成本与合同约定。参与者的退款又是另一笔：若报名页承诺可在前一天取消，组织者不能把自己的供餐损失自动转给参加者。即便最后产生缺口，也应在活动预算里写清承担主体，不把所有款项混成一个“运势不好”的数字。
+
+### 排盘之后做一次时间线
+确认出生信息，先看本命财帛、交友，再加大限背景和流年四化。列出报名截止、变更通知、食材采购、加工与付款的时间，并保存对应凭证。负责人先与供餐方核可调整份数，再向参与者发准确通知；事后为下次活动设双重确认和取消节点。盘用于整理问题，结算依实际协议和凭证。
+
+英文标题：Zi Wei Dou Shu Wealth and Friends Palaces: Catering Cancellation Costs
+英文描述：When a community event loses attendees, separate prepaid meals, incurred costs, refunds, and who notified the caterer before settling the bill.
+英文正文：
+A community event planned meals for eighty people, but only fifty confirm the day before. The organizer asks for a refund on thirty meals; the caterer says ingredients have already been bought. Zi Wei Dou Shu cannot decide the contract dispute. The Wealth Palace can frame the money question and the Friends Palace the cooperation question. The order and timestamps provide the evidence.
+
+### Sort the money into stages
+Read the natal Wealth Palace with its opposite and related palaces before adding decade and annual context. Separate registration payments, the catering deposit, meals already prepared, and money that may still be refundable. Hua Lu is not proof that a refund will arrive. Hua Ji is not proof of a loss. If fifty meals are already prepared and thirty only have reserved ingredients, ask for the contract cutoff and purchase records. Record a proposed refund separately from money actually received.
+
+### Find who could change the order
+The Friends Palace raises questions about collaborators and communication. A guest may post a cancellation in a group chat without reaching the person who tallies meals. A coordinator may learn the new count but tell the caterer only after the deadline. Hua Quan may prompt a check on who had authority to revise the order; Hua Ke may highlight the need for a clear public explanation. Neither transformation replaces messages, a named contact, and the actual notice time.
+
+### Separate avoidable and incurred costs
+Ingredients bought, food prepared, and meals that can still be changed need different treatment. Reusable food may be transferred to another event; finished meals may carry a cost under the agreement. Participant refunds are a separate obligation. If the sign-up page promised cancellations until the previous day, the organizer cannot automatically pass the catering loss to those guests. Write down which party bears each remaining amount.
+
+### Use a timeline after reading the chart
+Confirm birth details. Read natal Wealth and Friends, then decade background and annual transformations. Put registration cutoff, notice, purchasing, preparation, and payment on one timeline with records. Confirm the revised count with the caterer, then inform participants accurately. The chart helps organize questions; the agreement and receipts determine settlement.
 
 ---
 
