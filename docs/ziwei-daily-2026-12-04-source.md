@@ -671,11 +671,38 @@ Bring a list of deliverables and ask whether the bonus is covered by a contract 
 
 ---
 
-## 19. 搬家到新区前比较交通
+## 19. 搬去新区房租省五百，田宅与迁移宫怎么比通勤
 slug：`ziwei-tianzhai-qianyi-banjia-kuaqu-jiaotong`
-参考：2026-12-03 https://esoterrier.com/systems/zwds 。角度：租金与实际跨区通勤。
-中文短初稿：新区房租每月便宜五百元，通勤却要换乘两次。田宅宫问住房条件，迁移宫问每日路线；在早晚高峰试走，再算交通费与时间，不凭单一房租价作决定。
-English draft: A new district saves 500 yuan in rent but requires two transfers. Property frames housing needs; Travel frames the repeated commute. Test rush-hour trips and compare fares and time.
+搜索意图：搬家到新区房租便宜五百但通勤变长，怎样同时核住房条件与交通成本。
+参考资料：2026-12-04 https://knowyourself.live/learn/ziwei/twelve-palaces ；https://guidingstar.ai/2027-fortune 。采用角度：田宅宫问居住基础，迁移宫问每天的外部条件。区别于本站跨区换岗篇的岗位升迁选择，本篇固定工作地点，只比较换房地址；已查文章、双语索引、Feed、sitemap。
+正文草稿：
+一处新区房子每月便宜五百元，面积还大一点，但去公司要换乘两次。只看田宅宫容易忽略每天的路，只看迁移宫又可能忘记房屋本身是否适合住。紫微斗数可把两个领域分开，再用实测通勤和租约核算。
+
+### 田宅宫核房子是否真合适
+先读本命田宅的主星、对宫和三方，再加大限与流年。田宅见化禄不能直接推出低租金就是好房；要看采光、噪声、维修责任和押金条款。比如便宜五百，却要自购空调并承担维修；另一处虽然小些，离学校和超市更近。见化忌也不意味着不能搬，而是找出合同、邻里或设施上的具体不确定处。房屋现场检查比一句宫位吉凶有用。
+
+### 迁移宫核反复发生的路程
+迁移宫看离开熟悉环境后的条件。导航在周日显示四十五分钟，周一早高峰可能是一小时二十分钟；晚班结束后最后一班地铁也可能赶不上。若迁移见化权，可问自己能否调整出发时间，不能据此保证交通通畅。两个普通工作日按实际上班时间试走，记录门到门耗时、换乘、票价与晚归替代方案。往返多出的四十分钟乘以每月工作日，才是可感知的长期代价。
+
+### 财帛宫补算总支出
+五百元租金差额还要扣新增车费、偶发打车、搬家费用与可能的宽带安装费。例子一，月车费多三百，实际只省两百；例子二，公司每周允许两天远程，交通成本就不同。押金退还可能晚于新房押金支付，现金周转要单独列。别把“便宜”当唯一指标，也别把所有通勤疲惫用钱简单抵消。
+
+### 排盘后做三个月试算
+确认出生信息，先看本命田宅、迁移，再叠大限和当年四化。把两套住房的租约、实测通勤、生活设施与费用放进同一张表。签约前核退租条件和交房日期，试算三个月现金与时间负担。盘面帮你列问题，真正选择依住房检查和路线体验。
+
+英文标题：Zi Wei Dou Shu Property and Travel Palaces: Cheaper Rent, Longer Commute
+英文描述：A new home saves 500 yuan in rent but adds two transfers. Compare housing terms, rush-hour travel, fares, and moving cash flow.
+英文正文：
+An apartment in a new district costs 500 yuan less each month and offers more space. The trip to work requires two transfers. In Zi Wei Dou Shu, Property frames the home and Travel frames the repeated journey. Neither palace can replace a housing inspection or a rush-hour test.
+
+### Inspect the home
+Read natal Property with its opposite and related palaces before decade and annual context. Hua Lu does not make every cheap apartment a good deal. Check light, noise, repairs, deposits, and the lease. A place may save rent but require a new air conditioner. Hua Ji calls for a specific check of uncertainty rather than a blanket refusal to move.
+
+### Test the real commute
+Travel frames conditions outside the home. A route that takes forty-five minutes on Sunday may take eighty on Monday morning. A late shift may miss the last train. Hua Quan does not guarantee control over traffic. Try the route on two ordinary workdays at the actual start and end times. Record door-to-door minutes, fares, transfers, and a late-return option.
+
+### Compare total cost and time
+Extra fares, occasional rides, moving expenses, and a delayed deposit refund can narrow the 500-yuan saving. If fares add 300 per month, the cash difference is only 200. Two remote-work days may change that calculation. Confirm birth details and read natal Property and Travel, then decade and annual transformations. Compare two leases and three months of actual cash and travel time before signing.
 
 ---
 

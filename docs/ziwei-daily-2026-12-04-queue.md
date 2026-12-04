@@ -22,5 +22,5 @@
 | 16 | 已发布 2026-12-04 16:13 https://yuetianai.com/articles/ziwei-guanlu-jiaoyou-zhiyuanzhe-lunzhi.html / https://yuetianai.com/articles/en/ziwei-guanlu-jiaoyou-zhiyuanzhe-lunzhi.html | ziwei-guanlu-jiaoyou-zhiyuanzhe-lunzhi | 志愿者临时缺席，官禄与交友怎么补位交接？ | 宫位组合 |
 | 17 | 已发布 2026-12-04 16:14 https://yuetianai.com/articles/ziwei-caibo-jiee-shougong-yejian-ganhuo.html / https://yuetianai.com/articles/en/ziwei-caibo-jiee-shougong-yejian-ganhuo.html | ziwei-caibo-jiee-shougong-yejian-ganhuo | 手工订单赶夜工，财帛与疾厄怎么核收益和负荷？ | 宫位组合 |
 | 18 | 已发布 2026-12-04 16:15 https://yuetianai.com/articles/ziwei-guanlu-caibo-xiaogongsi-jiangjin-duixian.html / https://yuetianai.com/articles/en/ziwei-guanlu-caibo-xiaogongsi-jiangjin-duixian.html | ziwei-guanlu-caibo-xiaogongsi-jiangjin-duixian | 小公司年终奖金口头承诺，官禄与财帛怎么核？ | 财运事业 |
-| 19 | 待次日研究复核，未发布 | ziwei-tianzhai-qianyi-banjia-kuaqu-jiaotong | 搬家到新区前，田宅与迁移怎么比较交通？ | 宫位组合 |
+| 19 | 已发布 2026-12-04 16:16 https://yuetianai.com/articles/ziwei-tianzhai-qianyi-banjia-kuaqu-jiaotong.html / https://yuetianai.com/articles/en/ziwei-tianzhai-qianyi-banjia-kuaqu-jiaotong.html | ziwei-tianzhai-qianyi-banjia-kuaqu-jiaotong | 搬家到新区前，田宅与迁移怎么比较交通？ | 宫位组合 |
 | 20 | 待次日研究复核，未发布 | ziwei-fuqi-caibo-liangdi-qinyou-lipin | 两地亲友送礼预算不同，夫妻与财帛怎么谈？ | 宫位组合 |
