@@ -5,7 +5,7 @@
 | 顺序 | 状态 | slug | 候选搜索问题 | 大类 |
 |---|---|---|---|---|
 | 01 | 已发布 2026-12-04 09:06 https://yuetianai.com/articles/ziwei-guanlu-qianyi-mendian-kuadian-lunzhi.html / https://yuetianai.com/articles/en/ziwei-guanlu-qianyi-mendian-kuadian-lunzhi.html | ziwei-guanlu-qianyi-mendian-kuadian-lunzhi | 跨店轮值还要带新人？官禄与迁移先核权限和交接 | 财运事业 |
-| 02 | 待次日研究复核，未发布 | ziwei-guanlu-caibo-jiangzuo-luzhi-shouquan | 一次讲座被要求永久录制使用，官禄与财帛怎么谈？ | 财运事业 |
+| 02 | 已发布 2026-12-04 09:09 https://yuetianai.com/articles/ziwei-guanlu-caibo-jiangzuo-luzhi-shouquan.html / https://yuetianai.com/articles/en/ziwei-guanlu-caibo-jiangzuo-luzhi-shouquan.html | ziwei-guanlu-caibo-jiangzuo-luzhi-shouquan | 一场讲座被要求永久使用录像？官禄与财帛分清授课和授权 | 财运事业 |
 | 03 | 待次日研究复核，未发布 | ziwei-caibo-guanlu-ershou-shu-jishou-duizhang | 二手书寄售迟迟不结算，财帛与官禄怎么核账？ | 财运事业 |
 | 04 | 待次日研究复核，未发布 | ziwei-guanlu-jiee-yuanyi-niandi-yanghu | 园艺师年末养护预约过满，官禄与疾厄怎么排？ | 宫位组合 |
 | 05 | 待次日研究复核，未发布 | ziwei-caibo-tianzhai-gongzuoshi-shebei-weixiu | 工作室设备坏了，财帛与田宅怎么决定维修预算？ | 宫位组合 |

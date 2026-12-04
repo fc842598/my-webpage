@@ -1,6 +1,6 @@
 # 2026-12-04 候选中英文短初稿
 
-2026-12-04 同行研究交接已核验为10篇/10域名。第01篇已按当天研究复核、站内查重并补成完整中英文稿；第02至20篇仍是短初稿，未发布，不得直接作为正式稿。
+2026-12-04 同行研究交接已核验为10篇/10域名。第01、02篇已按当天研究复核、站内查重并补成完整中英文稿；第03至20篇仍是短初稿，未发布，不得直接作为正式稿。
 
 ## 1. 跨店轮值还要带新人？官禄与迁移先核权限和交接
 slug：`ziwei-guanlu-qianyi-mendian-kuadian-lunzhi`
@@ -40,11 +40,43 @@ Confirm birth details and the annual boundary used by the chart tool. Read natal
 
 ---
 
-## 02 一次讲座被要求永久录制使用
+## 2. 一场讲座被要求永久使用录像？官禄与财帛分清授课和授权
 slug：`ziwei-guanlu-caibo-jiangzuo-luzhi-shouquan`
-参考：2026-12-03 https://hieuban.com/en/zi-wei-dou-shu/palaces/career-palace 。角度：讲座现场职责与录播使用授权分开。
-中文短初稿：机构付一场讲座费用，却希望永久使用录像。官禄宫可提醒核授课、答疑与修改任务；财帛宫核一次报酬是否包含长期授权。签约前把使用期限、平台与二次剪辑写清。
-English draft: A speaker is paid for one talk while the organizer wants permanent use of the recording. Separate live teaching from reuse rights, and put duration, platforms, editing rights, and fees in writing.
+搜索意图：讲师拿到一次性讲座邀约，却被要求长期开放录像时，如何区分授课职责和持续使用的收益。
+参考资料：2026-12-04 https://knowyourself.live/learn/ziwei/twelve-palaces ；https://www.cjr.com.tw/news_detail.php?id=712 。采用角度：将官禄的具体工作与财帛的真实回款分开，收入不能只看一个口头数字。不同于站内夜校试讲讨论备课工时和后续课酬，本篇处理已完成讲座录像的长期授权、剪辑和分发范围；检索了文章、双语索引、Feed、sitemap 的标题、开头和例子。
+正文草稿：
+讲师接了一场两小时的讲座，机构支付固定讲课费，合同却写“录像可永久用于宣传及课程销售”。这不只是讲完当天的课：以后谁能剪辑、在哪些平台播放、是否还能单独售卖，都影响劳动范围和收入。用紫微斗数讨论时，官禄宫先看实际承担的工作，财帛宫再看钱如何进入与留存。
+
+### 官禄宫：现场交付和后续任务分开
+先核本命官禄的主星、对宫与命财官三方，再看大限、流年是否使授课或合作成为当下重点。官禄化权若出现，可提醒你检查主导权：讲师能否审核剪辑后的片段，能否拒绝让姓名出现在不相关广告上？化科若在官禄，公开展示专业能力可能有价值，但“有曝光”仍不能替代约定的使用范围。若合同还要求每月更新课件和线上答疑，这些是新增交付，不能混进两小时讲课费。
+
+### 财帛宫：一次收入不等于永久授权价
+财帛宫讨论收入方式及现金安排。假设现场讲座费为三千元，机构把录像拆成十二节收费课，讲师只收到原先的三千元。看见财帛化禄不能据此断言后续一定有分成；先看合同是一次买断、限期许可，还是按销售额分成。若财帛化忌，也不要立刻认定合作会亏损，而应核实付款日、税费、退款和二次使用的计价方式。金额写清、到账可查，才是实际收入。
+
+### 两宫一起看授权边界
+官禄回答“你交付什么”，财帛回答“对应拿到什么”。再看迁移宫，检查录像是否跨平台传播；看交友宫，检查机构、剪辑团队及合作方各能接触哪些素材。例如机构只需三个月的活动回放，可约定仅在自有网站展示，不允许转售；若希望长期卖课，则另谈期限、分成、改编审核和撤下条件。这里讨论的是谈判清单，具体合同仍以双方书面约定为准。
+
+### 排盘后回到条款
+确认出生时辰及所用流年口径，先看本命官禄与财帛的组合，随后看大限、流年四化的实际落点。再把合同拆成现场授课、录像制作、公开展示、商业售卖、后续答疑五项，逐项写明负责人、期限和费用。若条款仍用“永久使用”一笔带过，先要求补充细节，再决定是否签署。
+
+英文标题：Zi Wei Dou Shu Career and Wealth Palaces: Is a One-Time Lecture Fee Enough for Video Rights?
+英文描述：A lecture contract may grant permanent video rights for one speaking fee. Use the Career and Wealth Palaces to frame questions about deliverables, reuse, and payment.
+英文正文：
+An instructor is paid to give a two-hour talk. The organizer's contract also says the recording may be used forever for promotion and paid courses. The live talk and the future use of the video are different pieces of work. In a Zi Wei Dou Shu reading, the Career Palace can frame the deliverables while the Wealth Palace frames how money is earned and received.
+
+### Separate the talk from later work
+Begin with the natal Career Palace, the opposite palace, and its Life and Wealth connections. Then check whether the decade or annual cycle makes teaching or partnership especially relevant now. Hua Quan in Career may highlight a question of control: can the speaker review edited clips or decline an unrelated advertisement using their name? Hua Ke may support professional visibility, but exposure does not define the rights granted. Monthly slides, revisions, or online questions are additional work even when the organizer calls them part of the talk.
+
+### Price the actual rights
+Suppose the speaking fee is 3,000 yuan. The organizer later cuts the recording into twelve paid lessons, but the instructor receives no further payment. Hua Lu in Wealth is not evidence of automatic royalties. Read the contract: is this a full buyout, a time-limited license, or a share of course sales? If Hua Ji is present, check payment dates, tax, refunds, and the price for a second use rather than predicting a loss. A written amount and a verifiable payment matter more than a favorable label in the chart.
+
+### Check where the recording can travel
+Career describes what is delivered; Wealth describes what is paid. Travel can prompt a check of distribution across websites and social platforms. The network palace can prompt a check of who may edit or share the files. A three-month event replay on the organizer's own site is different from an open-ended right to sell edited courses. Record the permitted platforms, term, commercial uses, approval process, payment, and takedown conditions separately.
+
+### Use the chart with the agreement
+Confirm the birth information and annual setting, review natal Career and Wealth first, and then place decade and annual transformations on top. Beside the chart, divide the agreement into live teaching, production, public replay, paid resale, and later support. Name the owner, deadline, and fee for each item. If “permanent use” is the only description, ask for precise terms before signing.
+
+---
 
 ## 03 二手书寄售迟迟不结算
 slug：`ziwei-caibo-guanlu-ershou-shu-jishou-duizhang`
