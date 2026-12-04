@@ -601,11 +601,38 @@ Count opening cash with two people, name the electronic account, and list pendin
 
 ---
 
-## 17. 手工订单赶夜工
+## 17. 手工订单加价三百却要熬夜，财帛与疾厄怎么核
 slug：`ziwei-caibo-jiee-shougong-yejian-ganhuo`
-参考：2026-12-03 https://destin-field.com/en/guide/health-palace 。角度：加急费与夜间工作负荷。
-中文短初稿：手作商家接到加急订单，加价三百元，却需连续三晚熬夜。财帛宫问加价是否覆盖工时，疾厄宫问恢复空间；先算材料、返工和交期，必要时拒绝超量。
-English draft: A maker receives a rush order with a 300-yuan premium but three late nights of work. Wealth frames the fee; Health frames capacity. Calculate materials, rework, and delivery time.
+搜索意图：手作商家接加急单，多收三百元是否值得连续熬夜制作。
+参考资料：2026-12-04 https://knowyourself.live/learn/ziwei/twelve-palaces ；https://www.cjr.com.tw/news_detail.php?id=712 。采用角度：财帛宫核收入留存，疾厄宫核负荷边界。区别于本站夜班外地培训篇的员工行程，本篇处理独立手作者的加急报价与交付能力；已查双语文章、索引、Feed、sitemap。
+正文草稿：
+一位手作商家接到周五交货的加急订单，客户愿多付三百元。现有订单已排满，若接单需连续三个晚上赶工。财帛宫可以提醒算清这三百元是否真是收益，疾厄宫可以提醒核持续工作后的状态；单凭星曜不能替人决定接不接。
+
+### 财帛宫算净收入而非加价数字
+先看本命财帛与对宫、命财官三方，再叠大限和流年。化禄不等于加急费可以全留下。例子一，特殊材料要加订一百元，快递加急八十元，三百元只剩一百二十元可覆盖额外工时；例子二，客户还要求增加包装，成本更高。化忌也不能断言必亏，先列材料、返工、平台手续费与真实收款时间。若定金未到，不要将口头加价写进现金计划。
+
+### 疾厄宫问可承受的工作量
+疾厄宫不能诊断健康，也不能保证连续熬夜没事。它提醒问过去一周工时、手部操作是否需要高度精细、睡眠和下一个订单的交期。若疾厄见煞曜，不应推成具体疾病；先检查是否已有疲劳信号和可以调整的工序。把三晚各要完成的步骤写出来，留出质检与返工时间。如果时间表无余量，即使钱够也可能损害后续订单。
+
+### 官禄宫核承诺的交付范围
+官禄宫补问客户买的是哪种成品、几次修改和什么包装。比如原订单只含一款颜色，客户周三又要改尺寸，这已经改变制作时间。接单前给出两个方案：按原规格周五交货，或改规格顺延到下周；各自价格清楚写在确认信息里。拒绝不可能完成的交期，比先答应再拖延更能维护合作。
+
+### 排盘后用产能表作决定
+确认出生信息，按本命财帛、疾厄、官禄，大限和流年四化的顺序看。列出材料、小时、休息、质检和快递截单时间，扣除现有订单占用。若无法保留合理缓冲，就协商交期或不接。盘面整理问题，真实产能与订单条款决定行动。
+
+英文标题：Zi Wei Dou Shu Wealth and Health Palaces: Is a Rush Craft Order Worth It?
+英文描述：A 300-yuan rush fee may require three late nights. Compare materials, labor, delivery time, quality checks, and recovery before accepting.
+英文正文：
+A craft seller is offered an extra 300 yuan for Friday delivery, but existing orders already fill the week. Taking the job would mean three late nights. In Zi Wei Dou Shu, the Wealth Palace frames the income question and the Health Palace the workload question. A star cannot decide whether this order is viable.
+
+### Calculate what remains
+Read natal Wealth and its connected palaces before decade and annual layers. Hua Lu does not make the whole rush fee profit. Special materials might cost 100 yuan and express shipping another 80, leaving 120 for extra labor. Additional packaging may cut that further. Hua Ji does not prove a loss. List materials, rework, platform fees, and when payment actually arrives. Do not budget money promised but not paid.
+
+### Check real capacity
+The Health Palace cannot diagnose illness or guarantee that lost sleep is harmless. Review recent work hours, the precision needed, sleep, and the next order's deadline. A difficult star is a reason to ask about actual strain, not predict a disease. Put each night's steps on a schedule and leave time for quality checks and rework. A fee that covers cost may still be a poor fit when no buffer remains.
+
+### Clarify the promise
+Career adds a question about deliverables. If the client requests a new size on Wednesday, the work changes. Offer a Friday delivery at the original specification or a later delivery for the revised version, with clear prices. Confirm birth details and read natal, decade, then annual chart layers; make the final choice using the production schedule and written order.
 
 ---
 
