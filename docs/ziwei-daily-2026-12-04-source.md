@@ -1,6 +1,6 @@
 # 2026-12-04 候选中英文短初稿
 
-2026-12-04 同行研究交接已核验为10篇/10域名。第01至05篇已按当天研究复核、站内查重并补成完整中英文稿；第06至20篇仍是短初稿，未发布，不得直接作为正式稿。
+2026-12-04 同行研究交接已核验为10篇/10域名。第01至06篇已按当天研究复核、站内查重并补成完整中英文稿；第07至20篇仍是短初稿，未发布，不得直接作为正式稿。
 
 ## 1. 跨店轮值还要带新人？官禄与迁移先核权限和交接
 slug：`ziwei-guanlu-qianyi-mendian-kuadian-lunzhi`
@@ -192,11 +192,43 @@ Confirm birth details. Read natal Property, Wealth, and Career together, then th
 
 ---
 
-## 06 节日亲友要留宿
+## 6. 节日亲友要住三晚？夫妻与田宅先谈值班空间
 slug：`ziwei-fuqi-tianzhai-jieri-qinyou-liusu`
-参考：2026-12-03 https://www.ai-tianji.com/zh-hant/ziwei/fuqi-palace 。角度：两人共同决定留宿时间与房间使用。
-中文短初稿：一方答应亲友节日住三晚，另一方却需要在家远程值班。夫妻宫问承诺如何共同作出，田宅宫问安静空间和生活安排；先谈人数、时间与备用住宿。
-English draft: One partner promises relatives a three-night stay while the other has remote on-call work. Spouse frames joint decisions; Property frames room use. Agree on dates, quiet hours, and backup lodging.
+搜索意图：伴侣已经答应亲友留宿，却与另一方远程值班冲突，如何协调承诺和家中空间。
+参考资料：2026-12-04 https://knowyourself.live/learn/ziwei/twelve-palaces ；https://xingge.tw/zh-hant/notes/2027-liunian-fuqi 。采用角度：夫妻宫不判谁对谁错，先核共同承诺；田宅宫核实际空间。不同于站内一般探亲和同居沟通文，本篇聚焦三晚留宿与夜间值班的物理冲突；已查文章、双语索引、Feed、sitemap的标题、开头与例子。
+正文草稿：
+节日前，一方先答应两位亲友在家住三晚，另一方才知道自己那几天需要在客厅连夜远程值班。争论很容易变成“你不欢迎我家人”或“你总不先问我”。紫微斗数的夫妻宫可以帮助把共同承诺与沟通方式拆开，田宅宫则提醒检查房间、噪声和作息。两宫都不能替任何人宣布谁有权独占这个家。
+
+### 夫妻宫先核承诺怎样作出
+看本命夫妻宫的主星、对宫及与命宫、福德宫的联系，再看大限和流年是否让相处安排成为近期议题。夫妻见化权时，不应直接给一方贴“强势”标签；应问谁先答应、谁有改期权、被影响的人何时被告知。假如一方负责采购床品，另一方却要把客厅留给值班设备，双方付出的成本不同。夫妻见化忌时，也别凭一次争执断定关系恶化，先找反复发生的通知问题。
+
+### 田宅宫把空间画出来
+田宅宫可用于整理居住空间与家庭安排，但不能从星曜推断房子一定够住。把两间卧室、客厅、洗手间和厨房画在纸上，标出晚上十点到早上六点的使用人。值班需要开麦会议，亲友可能早睡；沙发床放在客厅就会与会议冲突。若田宅见化禄，也要量出实际可用的安静区域；见化忌则先查插座、网络和隔音等具体限制。
+
+### 给亲友一个可执行的选项
+迁移宫可以提示亲友到达和外宿交通，财帛宫则核住宿预算。比如亲友第一晚住家里，后两晚住附近旅馆；或值班者在单位可用房间办公，但须确认网络与门禁。双方先说清哪晚可留宿、晚间安静时段、早餐和清洁由谁负责，再由先作承诺的人向亲友解释变更。这样处理的是实际安排，不用盘面给亲友或伴侣评等级。
+
+### 排盘后回到日历
+核准出生资料与流年口径，先读本命夫妻和田宅的宫位组合，再看大限、流年四化的落点。把值班表、亲友车票和房间使用时间放在同一张日历；若夜间会议与留宿重叠，先改住宿或办公地点。节后再回看双方通知和决定的时间，约定下次邀请过夜客人之前先互相确认。
+
+英文标题：Zi Wei Dou Shu Spouse and Property Palaces: Can Relatives Stay During an On-Call Shift?
+英文描述：A partner promises relatives a three-night stay while the other must work remotely at night. Use the Spouse and Property Palaces to frame a workable household plan.
+英文正文：
+One partner promises two relatives a three-night holiday stay. The other then discovers an overnight remote on-call shift that requires video meetings in the living room. The argument quickly becomes personal. A Zi Wei Dou Shu reading can separate the joint promise from the physical room problem: the Spouse Palace frames how the couple makes commitments, and the Property Palace frames how the home is used. Neither assigns ownership of the decision to one partner.
+
+### Ask how the promise was made
+Read the natal Spouse Palace with its opposite and connected Life and inner-life areas before adding decade and annual signals. Hua Quan can raise a question of decision authority, but it does not label one person controlling. Who invited the guests, who can change the plan, and when was the other resident told? One partner may buy bedding while the other needs a quiet room and working internet. If Hua Ji appears, look for a repeated notification problem rather than treating one disagreement as a verdict on the relationship.
+
+### Draw the floor plan and the hours
+Property concerns the actual living setup. Mark the bedrooms, living room, bathroom, and kitchen, then write who needs each space between 10 p.m. and 6 a.m. A sofa bed in the living room may block a confidential work call. A favorable transformation cannot create an extra quiet room. Check outlets, Wi-Fi, doors, and sleep needs before deciding where anyone stays.
+
+### Offer guests a specific alternative
+Travel can frame the relatives' arrival and a nearby hotel; Wealth can frame the cost. The guests might stay at home for one night and at a hotel for two, or the worker may use an office room if access and connectivity are confirmed. Agree on nights, quiet hours, breakfast, and cleaning. The person who made the original promise should explain any change to the guests without blaming the other partner.
+
+### Put the plan on one calendar
+Confirm birth information and annual settings. Read natal Spouse and Property together, then add the decade context and annual transformations. Put shifts, train tickets, and room use on the same calendar. If an overnight meeting overlaps a guest's sleeping space, change the accommodation or work location before the holiday. Later, agree to check with each other before inviting overnight visitors again.
+
+---
 
 ## 07 同居伴侣常带朋友回家
 slug：`ziwei-fuqi-jiaoyou-tongju-fangke-guize`
