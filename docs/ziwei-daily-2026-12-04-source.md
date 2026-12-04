@@ -531,11 +531,38 @@ The Friends Palace adds a cooperation question. List approved drivers, insurance
 
 ---
 
-## 15. 周末个人时间被家务挤掉
+## 15. 周末总被家务占满，夫妻与福德宫怎么商量独处时间
 slug：`ziwei-fuqi-fude-zhoumo-geren-shijian`
-参考：2026-12-03 https://www.ai-tianji.com/zh-hant/ziwei/fuqi-palace 。角度：夫妻协商与个人恢复时间。
-中文短初稿：两人都说周末要休息，家务却常在周日晚上堆积。夫妻宫问分工怎么谈，福德宫问各自需要的安静时段；把必须做的家务与可延后的任务分开。
-English draft: Two partners want a quiet weekend, but chores pile up on Sunday. Spouse frames negotiation; the Wellbeing Palace frames recovery. Separate essential chores from tasks that can wait.
+搜索意图：伴侣都想在周末休息，家务与个人时间冲突时怎样协商。
+参考资料：2026-12-04 https://xingge.tw/zh-hant/notes/2027-liunian-fuqi ；https://knowyourself.live/learn/ziwei/twelve-palaces 。采用角度：夫妻宫问分工协商，福德宫问恢复空间；不以盘面评判谁更懒。区别于本站访客规则篇的外来朋友边界，本篇处理两个人自己的周末时间表；已查文章、双语索引、Feed、sitemap。
+正文草稿：
+两人都说周末想休息，周日晚上却发现洗衣、采购和打扫还没做。一方希望上午独处，另一方觉得这意味着自己要独扛家务。紫微斗数的夫妻宫能提醒沟通方式，福德宫能提醒各自的恢复需要；这件事仍要靠具体任务与时间协商。
+
+### 夫妻宫先问责任怎么说清
+读本命夫妻宫的主星、对宫和三方，再看大限与流年是否引动关系议题。化权可能让“谁来决定”更显眼，不等于某人天生要做更多家务。比如一人负责采购与做饭，另一人负责洗衣和收拾厨房；只说“你多帮一点”则很难核对。夫妻宫见化忌也不是感情必坏，先看分工是否总在疲惫时临时提出，还是已经有可执行的约定。
+
+### 福德宫核真正能恢复的时段
+福德宫不是享乐许可，而是问个人如何从一周工作中恢复。例子一，有人周六上午需要安静读书，下午可以集中打扫；例子二，有人周日要陪孩子出门，周六晚适合处理衣物。两种安排的空档不同。若福德见化禄，也不能自动推断“可以什么都不做”；见化忌，则核是否休息被反复打断、任务太晚才开始。不要用星曜替对方定义他需要怎样放松。
+
+### 把任务分成三栏
+把必须当周完成的洗衣、食材采购列第一栏；可推迟的整理旧物列第二栏；需要共同决定的维修或访客安排列第三栏。先估每件事的时间，再划出各自不被打扰的两个时段。如果一方临时加班，约定如何换班，而不是留到周日晚争执。家务清单是可更改的试行方案，不能成为给伴侣打分的工具。
+
+### 排盘之后试行两个周末
+确认出生信息，按本命夫妻、福德，大限和流年四化的顺序阅读。把任务、负责人、完成时间和个人休息时段写在一张表上。两个周末后看哪些任务总被漏掉、谁的休息常被打断，再重新分配。盘面帮忙找提问方向，实际公平感要由两人自己表达和调整。
+
+英文标题：Zi Wei Dou Shu Spouse and Wellbeing Palaces: Plan Chores and Personal Time
+英文描述：Two partners both need a restful weekend. Use Spouse and Wellbeing Palaces to discuss chores, protected time, and a practical two-week trial.
+英文正文：
+Both partners want a quiet weekend. By Sunday evening, laundry, shopping, and cleaning remain undone. One asks for a private morning; the other hears a request to carry all the chores. The Spouse Palace in Zi Wei Dou Shu can frame negotiation, and the Wellbeing Palace can frame recovery. Neither assigns chores by fate.
+
+### Name the responsibility
+Read natal Spouse with its opposite and connected palaces, then decade and annual context. Hua Quan can highlight who makes decisions, but it does not decide who should do more. One partner might shop and cook while the other handles laundry and the kitchen. That is clearer than asking someone to help more. Hua Ji need not predict a relationship failure; check whether plans are made only when both are exhausted.
+
+### Protect actual rest
+The Wellbeing Palace raises the question of what helps each person recover. One may need a quiet Saturday morning and be ready to clean later. The other may spend Sunday with a child and prefer to finish laundry Saturday night. Hua Lu is not permission to ignore shared work. Hua Ji can prompt a check on interruptions or late tasks. Ask each person rather than defining their needs from stars.
+
+### Try a two-week schedule
+Divide tasks into essentials, tasks that can wait, and decisions that need both people. Estimate time, assign owners, and protect a quiet block for each person. Agree on swaps when overtime changes the plan. After two weekends, review which work was missed and whose rest was interrupted. Confirm chart details and read natal, decade, then annual layers; let the real trial guide the next arrangement.
 
 ---
 
