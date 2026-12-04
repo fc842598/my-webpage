@@ -1,10 +1,10 @@
 # 2026-12-04 紫微文章候选队列
 
-仅为2026-12-03同行研究后的次日选题与中英短初稿。全部待次日研究复核、站内查重、扩写与单篇审核；未发布，不生成公开页，不计2026-12-04配额。12月4日研究交接未ready前，正式发布器不可处理本队列。
+2026-12-04同行研究已交接10篇/10域名。第01篇已按今日研究复核并完成中英正文，待正式发布；其余仍为待复核短初稿，不生成公开页或计入配额。
 
 | 顺序 | 状态 | slug | 候选搜索问题 | 大类 |
 |---|---|---|---|---|
-| 01 | 待次日研究复核，未发布 | ziwei-guanlu-qianyi-mendian-kuadian-lunzhi | 跨店轮值要不要接？官禄与迁移先核通勤和岗位 | 财运事业 |
+| 01 | 已发布 2026-12-04 09:06 https://yuetianai.com/articles/ziwei-guanlu-qianyi-mendian-kuadian-lunzhi.html / https://yuetianai.com/articles/en/ziwei-guanlu-qianyi-mendian-kuadian-lunzhi.html | ziwei-guanlu-qianyi-mendian-kuadian-lunzhi | 跨店轮值还要带新人？官禄与迁移先核权限和交接 | 财运事业 |
 | 02 | 待次日研究复核，未发布 | ziwei-guanlu-caibo-jiangzuo-luzhi-shouquan | 一次讲座被要求永久录制使用，官禄与财帛怎么谈？ | 财运事业 |
 | 03 | 待次日研究复核，未发布 | ziwei-caibo-guanlu-ershou-shu-jishou-duizhang | 二手书寄售迟迟不结算，财帛与官禄怎么核账？ | 财运事业 |
 | 04 | 待次日研究复核，未发布 | ziwei-guanlu-jiee-yuanyi-niandi-yanghu | 园艺师年末养护预约过满，官禄与疾厄怎么排？ | 宫位组合 |

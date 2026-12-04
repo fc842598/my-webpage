@@ -1,12 +1,44 @@
 # 2026-12-04 候选中英文短初稿
 
-基于2026-12-03已ready的10篇/10域名同行研究形成20个不同问题；研究来源数仍为10，不冒称20。此文件只供次日编辑，不是可直接发布的完整正文。2026-12-04须先完成当天同行研究交接，再逐篇复核研究相关性、站内标题/开头/例子/意图、扩写原创正文及英文自然改写。全部待次日研究复核，未发布。
+2026-12-04 同行研究交接已核验为10篇/10域名。第01篇已按当天研究复核、站内查重并补成完整中英文稿；第02至20篇仍是短初稿，未发布，不得直接作为正式稿。
 
-## 01 跨店轮值要不要接？
+## 1. 跨店轮值还要带新人？官禄与迁移先核权限和交接
 slug：`ziwei-guanlu-qianyi-mendian-kuadian-lunzhi`
-参考：2026-12-03 https://www.fatestar.top/ziwei-doushu/learn/questions/career 。角度：把长期岗位适配与临时轮值拆开，比较通勤与实际权限。
-中文短初稿：连锁店请员工连续两周去另一门店轮值。官禄宫先问工作职责是否变化，迁移宫再问通勤和外部环境；若只是换地点却要额外带新人，须核补贴、排班和交接，不能凭化权就答应。
-English draft: A retailer asks an employee to cover another branch for two weeks. Career frames the new duties; Travel frames the commute. Compare training responsibility, schedule, and travel allowance before agreeing.
+搜索意图：员工临时跨店轮值并承担新人培训时，怎样分辨岗位责任、实际权限和外部环境成本。
+参考资料：2026-12-04 https://starnum.com.tw/blog/zh-TW/2026-ziwei-annual ；https://knowyourself.live/learn/ziwei/twelve-palaces 。采用角度：把化权对应的责任与可调用资源分开核实，并将官禄、迁移放进具体轮值合同。不同于站内跨区换岗文章讨论长期岗位和每日通勤，本篇处理两周临时支援、新人培训和交接授权；已检索文章标题、索引、Feed、sitemap 与相关开头及例子。研究来源为10篇/10域名，本篇不把两条来源误计为两篇本站文章。
+正文草稿：
+连锁店临时请你去另一门店轮值两周，原本只说代班，排班表上却又加了带新人、处理退货和闭店盘点。看到流年官禄宫有化权，不能直接解释成“升职机会”；先问新职责由谁授权、出问题由谁签字。紫微斗数在这里提供的是分工检查的顺序。
+
+### 官禄宫先分清岗位与权限
+先看本命官禄宫原有主星和三方四正，再区分大限与流年引动。官禄宫谈做事方式与职业职责，化权可以提示责任或主导权成为焦点，却不能证明公司已给出相应权限。假设你被要求培训三位新人，却没有调整班次或批准退货的权力，责任已增加，资源未跟上。若官禄又见化忌，进一步核实反复返工的是收银流程、人员不足，还是自己不放心；不能把它笼统写成“工作不顺”。
+
+### 迁移宫核外店的真实条件
+迁移宫可帮助观察离开熟悉岗位后的外部环境。两家门店同属一家公司，客流、退货规则和晚班交通仍可能不同。例如新店晚十点闭店，末班公交九点半发车；轮值津贴若只按打卡天数算，夜间回程成本就不在账面上。若迁移见化禄，可把新客户或合作资源列为观察点，但必须看它是否能转成可用的经验或报酬。若迁移有煞曜会照，先检查实际路程和应急安排，不凭星曜预测交通事故。
+
+### 把宫位组合落到交接单
+官禄与迁移一起看，回答的是“到另一处承担什么工作”，而非单独问哪个宫吉。再看财帛宫，核津贴、加班和交通费；看交友宫，核谁能支援新人和晚班。可以向主管要一张交接单：两周起止日期、培训对象、退货审批人、盘点签字人、交通补贴及原岗位由谁接手。若官禄化权而财帛没有相应调整，也不必马上拒绝；可以先谈试行三天、减少原岗位任务，再评估结果。
+
+### 排盘后按事实复核
+核准出生资料与流年口径，先读本命官禄、迁移及命财官三方，再看这十年的大限，最后标记今年四化实际落宫。把盘面提示与轮值通知逐项对应；没有书面授权的职责，先确认，不因“化权”自行承诺。三天后记录新店客流、培训用时、晚班回程和加班时长，再决定是否完成两周轮值或重新谈条件。
+
+英文标题：Zi Wei Dou Shu Career and Travel Palaces: Should You Cover Another Store and Train Staff?
+英文描述：A temporary store transfer can add training and closing duties. Use the Career and Travel Palaces to frame questions about authority, handover, commute, and pay.
+英文正文：
+A retail employee is asked to cover another branch for two weeks. The request sounds like a simple change of location, but the rota also assigns trainee coaching, returns, and closing inventory. Seeing Hua Quan in the annual Career Palace of a Zi Wei Dou Shu chart does not prove this is a promotion. It is a reason to ask who has authority and who carries the risk.
+
+### Match responsibility with authority
+Start with the natal Career Palace, its main stars, and the connected Life and Wealth areas. Then separate the decade background from the annual trigger. Hua Quan can make responsibility and leadership more visible. It cannot grant a workplace permission that the manager has not given. If the employee must coach three new hires but cannot change shifts or approve returns, the assignment needs a named decision maker. Hua Ji, if present, calls for a closer look at recurring work: is the delay caused by a broken process, understaffing, or repeated personal checking?
+
+### Check what changes at the other branch
+The Travel Palace frames the external setting. Two stores under one company can still have different customer volume, return rules, and closing hours. Imagine the temporary branch closes at 10 p.m. while the last bus leaves at 9:30 p.m. A daily allowance may not cover the ride home. A favorable annual signal does not erase that schedule. Even a difficult star is a prompt to inspect the actual route and backup plan, not a prediction of an accident.
+
+### Put the chart beside a handover sheet
+Read Career and Travel together, then use Wealth for allowance and overtime, and the network palace for available colleagues. Ask for the start and end dates, the trainees' names, the returns approver, the person who signs inventory, travel reimbursement, and coverage for the original role. If the new assignment offers useful experience without more pay, a three-day trial with fewer old tasks may be a reasonable negotiation. The chart cannot make that tradeoff for the employee.
+
+### Recheck after three days
+Confirm birth details and the annual boundary used by the chart tool. Read natal Career and Travel first, the decade cycle next, and annual transformations last. Compare that interpretation with the written rota. After three shifts, record customer volume, coaching time, overtime, and the journey home. Use those observations to accept the remaining assignment or renegotiate its terms.
+
+---
 
 ## 02 一次讲座被要求永久录制使用
 slug：`ziwei-guanlu-caibo-jiangzuo-luzhi-shouquan`
