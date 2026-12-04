@@ -706,8 +706,35 @@ Extra fares, occasional rides, moving expenses, and a delayed deposit refund can
 
 ---
 
-## 20. 两地亲友送礼预算不同
+## 20. 两地亲友送礼预算不同，夫妻与财帛宫怎么谈
 slug：`ziwei-fuqi-caibo-liangdi-qinyou-lipin`
-参考：2026-12-03 https://divinationhub.tw/blog/ziwei/applications/marriage-analysis.html 。角度：双方关系期待与共同预算。
-中文短初稿：两人给各自亲友准备节日礼物，一方习惯逐人送，另一方想把费用留给探亲交通。夫妻宫问如何表达期待，财帛宫问共同预算；先定总额和例外，不用星曜评判哪边亲戚更重要。
-English draft: Partners differ over holiday gifts for relatives in two cities. Spouse frames expectations; Wealth frames the shared budget. Set a total amount and exceptions without ranking either family through the chart.
+搜索意图：伴侣分居两地亲友圈，节日送礼与探亲交通都要花钱，怎样协商共同预算。
+参考资料：2026-12-04 https://xingge.tw/zh-hant/notes/2027-liunian-fuqi ；https://www.cjr.com.tw/news_detail.php?id=712 。采用角度：夫妻宫处理期待与表达，财帛宫处理共同现金与例外。区别于本站亲友留宿篇的住家空间，本篇处理跨地探亲交通与礼物支出；已查双语文章、索引、Feed、sitemap。
+正文草稿：
+春节前，两人计划去两座城市探亲。一方习惯给每位亲戚准备礼物，另一方想把更多钱留给车票和长辈看望。若只说“你家花太多”，讨论很容易变成谁的亲戚更重要。夫妻宫可提醒表达期待，财帛宫可提醒两人看同一份预算，星曜不能替双方判高低。
+
+### 夫妻宫先把期待说具体
+先读本命夫妻宫的主星、对宫和三方，再看大限与流年。夫妻见化权，可问谁在制定拜访顺序，不意味着一方应该支配另一方。比如一方重视每户都带一份小礼，另一方重视留时间陪年长亲人；这可能是表达方式不同，不必直接解释成不尊重。见化忌时先核是否有未说出口的压力：是否怕失礼、怕交通太累，或怕共同储蓄被用尽。
+
+### 财帛宫先定总额再分项目
+财帛见化禄也要看能实际支付多少，见化忌也不表示不能送礼。把往返车票、当地交通、住宿和礼物列成四栏，先留必须的交通费，再给双方各自家庭的礼物设范围。例子一，十位亲戚每人一百元，与两份三百元的长辈礼物是不同方案；例子二，车票涨价后，可减少普通礼物数量，不一定取消必要探望。信用卡额度不等于可支配现金。
+
+### 例外情况另行商量
+某位亲人近期生病或刚搬家，可能需要额外关照；这类例外应在总额之外明确讨论，而不是临时从另一方预算中扣。亲友宫位可以补看关系网络，但不能用盘面给亲属排重要性。若两人已有共同账户，也要区分共同礼物与个人自愿追加的钱。购买前互相确认金额与收件人，避免到付款时才争论。
+
+### 排盘后用一张清单执行
+确认出生资料，先看本命夫妻与财帛，再叠大限和流年四化。把探亲顺序、车票、礼物上限、例外预算写在同一页；回程后对账，看看哪些支出超出原计划。盘面提供讨论顺序，最后的分配由两人共同决定。
+
+英文标题：Zi Wei Dou Shu Spouse and Wealth Palaces: Gifts for Families in Two Cities
+英文描述：Partners disagree on holiday gifts while paying for travel to two cities. Set transport costs, gift limits, exceptions, and shared spending first.
+英文正文：
+Two partners plan holiday visits in two cities. One wants a gift for every relative; the other would reserve more money for train tickets and time with older family members. Saying that one family costs too much can turn a budget question into a ranking of relatives. In Zi Wei Dou Shu, Spouse frames expectations and Wealth frames shared cash. Stars do not decide which family matters more.
+
+### Say what each person values
+Read natal Spouse with its opposite and connected palaces before decade and annual context. Hua Quan may raise a question about who sets the visit order, not grant control to one partner. One person may value a small gift for each household; the other may value a longer visit with an elderly relative. Hua Ji can prompt a check on unspoken worries about manners, fatigue, or savings. Ask directly rather than guessing from a chart.
+
+### Put travel and gifts on one budget
+Read Wealth as a question about money actually available. List long-distance tickets, local transport, lodging, and gifts separately. Reserve essential travel costs first. Ten 100-yuan gifts differ from two 300-yuan gifts for older relatives. If fares rise, reduce an optional gift category before deciding whether a visit must change. A credit limit is not cash available to spend.
+
+### Agree on exceptions
+An ill relative or someone who has just moved may need extra support. Discuss such cases openly rather than taking money from the other partner's allocation. Separate shared gifts from a personal contribution. Confirm recipients and amounts before buying. After the trip, compare receipts with the plan. Read the chart in natal, decade, then annual order; let the two people decide the final allocation together.
