@@ -230,17 +230,77 @@ Confirm birth information and annual settings. Read natal Spouse and Property to
 
 ---
 
-## 07 同居伴侣常带朋友回家
+## 7. 同居伴侣常带朋友回家？夫妻与交友宫怎么谈访客规则
 slug：`ziwei-fuqi-jiaoyou-tongju-fangke-guize`
-参考：2026-12-03 https://divinationhub.tw/blog/ziwei/applications/marriage-analysis.html 。角度：夫妻宫和交友宫区分伴侣协商与朋友往来。
-中文短初稿：一方常临时带朋友回家，另一方希望提前知道来访时间。夫妻宫不能判谁“控制欲强”，交友宫也不能要求断交；把通知期限、公共空间和留宿规则写成双方都能遵守的约定。
-English draft: A partner often invites friends without notice. Spouse can prompt a discussion of consent; the network area can prompt boundaries with guests. Set notice, shared-room, and overnight rules.
+搜索意图：同居者频繁临时邀友到家，如何协商通知、公共空间及留宿边界。
+参考资料：2026-12-04 https://knowyourself.live/learn/ziwei/twelve-palaces ；https://wene.app/ziwei/sample 。采用角度：宫位只定位关系议题，以盘面事实、有限解释和具体约定逐层复核。区别于本站节日亲友留宿文章讨论三晚亲属住宿与夜间值班，本篇讨论日常朋友来访频率、公共空间和双方决定权。已查文章、双语索引、Feed 与 sitemap 的标题、开头和场景。
+正文草稿：
+同居后，一方周五下班常带两三位朋友回家，另一方到门口才知道，原定的线上面试只好改在卧室。争执不是“朋友该不该交”，而是两人怎样共同决定家中空间的使用。紫微斗数的夫妻宫可帮助整理伴侣间的协商方式，交友宫则提醒外部人际往来；都不能代替双方明确说出需求。
 
-## 08 异地伴侣通话时间总错开
+### 夫妻宫看共同决定的方式
+先核本命夫妻宫主星、对宫与三方四正，再区分大限背景和流年触发。若夫妻宫见化权，留意双方是否都能参与决定，而不是给一方贴“控制欲强”的标签。比如一人认为发条消息就是通知，另一人需要至少提前一天确认时间；两人对“告知”和“同意”的理解不同。若见化忌，先找反复卡住的具体环节：来访时间、音量，还是事后清洁，不把一次争执断成感情结局。
+
+### 交友宫看朋友往来如何进入家庭
+交友宫涉及与朋友和团队的互动，不意味着必须减少社交。例子一是同事临时来取东西，只停留十分钟；例子二是三位朋友在客厅打游戏到午夜。两种来访对共同生活的影响完全不同。若交友宫见化禄，朋友来往可能带来支持，但仍须看实际是否占用伴侣的休息和工作空间；见煞曜也不能据此断言某位朋友有问题。具体判断靠人数、频率、时长与边界。
+
+### 把田宅宫和实际空间一起核对
+田宅宫帮助检查房屋条件。单间公寓、合租客厅和有独立书房的两居室，能承受的访客安排不同。先在日历标出面试、远程会议与睡眠时间，再约定普通来访提前多久说、超过几人要共同确认、是否可留宿、客人离开后谁整理。临时有急事的朋友可另设例外，但例外也要说清结束时间。这样讨论的是一套可执行规则，不是用命盘决定谁有最终解释权。
+
+### 排盘后用一周试行
+确认出生资料，先读本命夫妻与交友，再看田宅、大限和流年四化落宫。把盘面提示写成可观察的问题，试行一周：是否提前通知、原有安排是否被打断、家务由谁完成。周末复盘不满意的条款，调整通知时间或来访区域。若双方需求始终冲突，先讨论可用空间和替代聚会地点，不因一个宫位的好坏要求谁放弃朋友。
+
+英文标题：Zi Wei Dou Shu Spouse and Friends Palaces: How Can Partners Set Home Guest Rules?
+英文描述：Unexpected visits can disrupt a shared home. Use Spouse, Friends, and Property Palaces to frame a practical agreement on notice, space, and overnight guests.
+英文正文：
+One partner regularly brings two or three friends home on Friday evenings. The other learns about it at the door, just before an online job interview. The practical issue is how both residents decide when shared space is available. In Zi Wei Dou Shu, the Spouse Palace frames the couple's way of negotiating, while the Friends Palace frames outside relationships. Neither palace gives one person the final vote.
+
+### Separate notice from agreement
+Begin with the natal Spouse Palace, its opposite palace, and connected areas before adding decade and annual signals. Hua Quan can raise a question about decision authority. It does not diagnose a controlling partner. One person may think a text message counts as notice; the other needs a day to rearrange work. If Hua Ji appears, identify the repeated point of friction: time, noise, overnight stays, or cleanup. A chart cannot turn one dispute into a forecast for the relationship.
+
+### Compare the actual visits
+The Friends Palace does not ask anyone to end a friendship. A colleague who collects a package for ten minutes and three guests who play games until midnight make different demands on a home. A favorable sign may suggest social support, but the real test is frequency, head count, and the effect on the other resident. A difficult sign is not proof that a particular friend is harmful.
+
+### Write rules for the space available
+Check the Property Palace alongside the floor plan. A studio apartment offers fewer alternatives than a two-bedroom home with a separate office. Put interviews, calls, and sleep hours on a shared calendar. Agree how much notice a routine visit needs, when both people must approve a larger group, whether anyone may stay overnight, and who cleans afterward. Include a narrow exception for a friend in genuine difficulty, with a clear end time.
+
+### Test and revise
+Confirm birth details and the annual settings. Read natal Spouse and Friends first, then Property and the decade and annual transformations. Try the agreement for a week and record interruptions and missed notice. Adjust the rule around observable problems. If the home cannot support a visit, meeting friends elsewhere is a practical option; no palace label decides the matter for the couple.
+
+## 8. 异地伴侣通话时间总错开？夫妻与迁移宫先核真实作息
 slug：`ziwei-fuqi-qianyi-yidi-tonghua-shijian`
-参考：2026-12-03 https://www.ai-tianji.com/zh-hant/ziwei/fuqi-palace 。角度：关系需求与外地作息分开。
-中文短初稿：两人异地工作，晚间一个在通勤、另一个刚开始值班。夫妻宫可提醒怎样表达联系需求，迁移宫提醒跨地节奏；先核每周真正重合的时段，不用一次漏接给关系下结论。
-English draft: Two partners work in different cities and miss evening calls. Spouse frames the need for contact; Travel frames differing routines. Find reliable overlapping windows instead of reading one missed call as a verdict.
+搜索意图：异地工作和轮班让伴侣频繁漏接电话，怎样区分沟通期待与客观行程冲突。
+参考资料：2026-12-04 https://xingge.tw/zh-hant/notes/2027-liunian-fuqi ；https://knowyourself.live/learn/ziwei/twelve-palaces 。采用角度：夫妻宫定位相处议题，迁移宫核不同城市的移动和外部条件，流年只作当年待验证的触发点。区别于本站远程办公与异地发展文章聚焦职业地点，本篇聚焦轮班、通话窗口和漏接后的补救；已查站内文章、双语索引、Feed、sitemap 与相关开头和例子。
+正文草稿：
+两人在不同城市工作。一人晚七点下班后要坐地铁四十分钟，另一人七点半开始餐饮晚班。连续三天没接上电话，双方都觉得自己被忽视。排盘时若只见流年夫妻宫有化忌，就说“关系要出问题”，会跳过最关键的事实：两人的清醒、安静与空闲时间究竟何时重合。
+
+### 夫妻宫先看期待怎样表达
+核本命夫妻宫的主星、对宫与三方四正，再把大限和流年放在后面。夫妻宫对应相处与承诺，不给任何一方打分。若化权落此处，可问两人由谁决定固定通话时间、临时改期时谁来提出替代方案；不能断定一方必然强势。若见化忌，先记录重复的误会来自没提前说、不能接电话，还是接通后只谈工作。比如一方只要十分钟报平安，另一方期待一小时长聊，这两种需求要先讲清。
+
+### 迁移宫核跨地生活的实际限制
+迁移宫在这个问题里不是“会不会分手”的判断，而是跨城市生活的外部条件。例子一：地铁途中信号不稳，也不便谈私事；例子二：餐厅晚班只在十点后有休息时间，而另一人次日六点起床。即使迁移见化禄，也不会让时差和排班自动消失。若见煞曜或化忌，优先核交通、网络和临时加班造成的变化，不把星曜当成对方不在乎的证据。
+
+### 一张表找可持续的联系窗口
+把一周班表、通勤、睡眠和休假写在同一张表上，找出双方都能稳定使用的两个十五分钟窗口。工作日可短语音报平安，周末再安排长通话；当天错过就发一条说明和下次可聊的时间。若一方临时换班，提前约定由谁更新共享日历。交友宫可用来观察朋友和同事活动是否占去时间，但不能用它要求对方退出社交。持续执行两周后再谈频率是否合适。
+
+### 排盘顺序与复核
+确认出生时间、所在地和流年口径，先读本命夫妻、迁移及相连宫位，再看大限背景和今年四化落点。把盘面提示转成“怎样联系”和“什么条件妨碍联系”两个问题。记录两周实际接通次数、取消原因和补聊安排；若仍感受疏远，讨论相处目标与见面计划，而不是把一次漏接解释成关系结局。
+
+英文标题：Zi Wei Dou Shu Spouse and Travel Palaces: Why Do Long-Distance Calls Keep Missing?
+英文描述：Different shifts and commutes can make calls hard to schedule. Read the Spouse and Travel Palaces alongside real calendars before drawing relationship conclusions.
+英文正文：
+Two partners work in different cities. One spends forty minutes on the subway after a 7 p.m. finish. The other starts a restaurant shift at 7:30. After three missed calls, both feel ignored. Hua Ji in the annual Spouse Palace does not establish why a call was missed. First check when both people are awake, free, and able to speak privately.
+
+### Clarify the contact each person wants
+Read the natal Spouse Palace, its opposite, and connected palaces before adding the decade and annual layers. Hua Quan can raise a question about who sets the call schedule or proposes a new time after a cancellation. It cannot label either person as domineering. Hua Ji can prompt a review of repeated friction. Is the problem missing notice, an unanswered call, or a conversation dominated by work? A ten-minute check-in and an hour-long catch-up are different requests.
+
+### Put Travel beside the shift rota
+The Travel Palace can frame the conditions of living and moving between places. A subway call may drop out or leave no privacy. A restaurant worker may get a break only after 10 p.m., when the other person needs to sleep before an early start. A favorable transformation does not change those hours. A difficult one is not proof of indifference. Check the commute, signal, overtime, and days off instead.
+
+### Find a repeatable window
+Place shifts, commutes, sleep, and days off on one weekly calendar. Look for two reliable fifteen-minute windows. A short voice message on a workday and a longer weekend call may serve different needs. If a call fails, send a brief explanation and propose the next available time. Agree who updates the shared calendar after a shift change. Test the plan for two weeks before changing the frequency.
+
+### Recheck chart and experience
+Confirm birth details and annual settings. Read natal Spouse and Travel first, the decade context next, and annual transformations last. Then compare the questions raised by the chart with actual call attempts, cancellation reasons, and replacements. If the couple still feels distant, discuss the purpose of contact and a realistic visit plan. A missed call alone cannot decide the relationship's future.
 
 ## 09 跨区换岗前先试跑通勤
 slug：`ziwei-qianyi-guanlu-kuanqu-tongqin-shipao`
