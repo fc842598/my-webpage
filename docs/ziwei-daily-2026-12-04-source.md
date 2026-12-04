@@ -306,11 +306,43 @@ Confirm birth details and annual settings. Read natal Spouse and Travel first, t
 
 ---
 
-## 09 跨区换岗前先试跑通勤
+## 9. 跨区换岗前先试跑通勤？迁移与官禄宫这样分开核
 slug：`ziwei-qianyi-guanlu-kuanqu-tongqin-shipao`
-参考：2026-12-03 https://www.fatestar.top/ziwei-doushu/learn/questions/career 。角度：岗位长期收益与每日实际路程。
-中文短初稿：新岗位职责更好，通勤却增加四十分钟。官禄宫看任务和发展，迁移宫看每天移动的代价；在真实上班时段试跑两次，再与工资、弹性工时一起比较。
-English draft: A better role adds forty minutes to the commute. Career frames duties and growth; Travel frames the daily move. Test the route at working hours and compare pay and schedule flexibility.
+搜索意图：长期换岗看起来有发展，实际通勤增加时，如何比较岗位收益与每日路程。
+参考资料：2026-12-04 https://starnum.com.tw/blog/zh-TW/2026-ziwei-annual ；https://knowyourself.live/learn/ziwei/twelve-palaces 。采用角度：官禄化权只提示核职责与资源，迁移宫核外部环境及可持续的移动成本。区别于本站今日跨店轮值篇讨论两周支援、带新人和临时授权，本篇讨论长期岗位变更后的五日通勤、弹性工时和生活安排；已查文章、索引、Feed、sitemap 与相关开头、例子。
+正文草稿：
+公司给你一个跨区岗位，工作内容更接近想做的项目，基本工资增加八百元，单程通勤却多四十分钟。直接把流年官禄化权当成“应该升职”，会漏掉每天重复付出的时间。紫微斗数可把问题拆成官禄宫的任务与权限，以及迁移宫的外部环境；最后仍要用真实路程和合同数字决定。
+
+### 官禄宫核新岗位到底改变什么
+先看本命官禄的主星、对宫和命财官三方，再分清大限方向与流年触发。化权若在官禄，留意责任、决策权是否同时增加。比如新岗位负责排项目优先级，还是只多接两组客户，却没有调配预算和人员的权限？两者都叫“升岗”，实际成长不同。若官禄见化科，专业展示可能增多，但仍要问考核标准、培训和成果归属。不能凭单个四化把换岗写成必然有利。
+
+### 迁移宫算每天的外部成本
+迁移宫对应离开熟悉环境后的条件。例子一：导航显示单程五十分钟，周一早高峰却需九十分钟；例子二：末班车早，项目加班后要自费打车。即使迁移见化禄，也只说明可以观察新环境的资源，不替代高峰实测。见煞曜或化忌时，也不把它解释成路上必出事；先核换乘、停车、晚归和照顾家人的安排。把新增八十分钟往返乘以每周五天，才看得到长期代价。
+
+### 财帛与福德补足比较
+财帛宫核八百元加薪是否覆盖车费、餐费与偶发打车；福德宫核睡眠和能恢复的个人时间。若公司允许每周两天远程，新岗位与每日到岗是不同方案。列出三个月试行条件：每周到岗天数、弹性上班时段、试用期目标、交通补贴和回原岗位的流程。不要把口头承诺当成固定福利，也不要只因为路远放弃确实有价值的任务。
+
+### 排盘后先试跑再谈条件
+确认出生资料与流年设置，先读本命官禄、迁移，再看大限和当年四化落宫。选两个真实工作日，按实际打卡时间出发，记录门到门时长、票价和回程。把测得的数字与岗位说明并排给主管，谈可执行的工时和考核约定。试行一个月后用项目进展与疲劳程度复核，而不是依赖“迁移好坏”的一句话。
+
+英文标题：Zi Wei Dou Shu Career and Travel Palaces: Test the Commute Before a Long-Term Transfer
+英文描述：A better role may add a long daily commute. Read Career and Travel with actual route times, decision authority, pay, and flexible hours.
+英文正文：
+A company offers a role in another district. The work is more interesting and base pay rises by 800 yuan, but each one-way trip may take forty minutes longer. Hua Quan in the annual Career Palace is not an instruction to accept. Zi Wei Dou Shu can separate the job's duties from the outside conditions of getting there. A timetable and a written offer must answer the practical question.
+
+### Define what changes at work
+Read the natal Career Palace, its opposite, and its Life and Wealth connections before adding the decade and annual layers. Hua Quan can highlight responsibility and authority. Will the employee set project priorities, or merely take two more clients without control over staffing or budget? Both may be described as advancement. Hua Ke could make expertise more visible, but the employee still needs clear targets, training, and credit for the work. No transformation guarantees that the role will fit.
+
+### Measure the repeated journey
+The Travel Palace frames the outside setting. A navigation app may show a fifty-minute route on Sunday; a Monday rush-hour test may take ninety. A late project meeting may also require an expensive ride home after the last train. Hua Lu does not erase those costs. Hua Ji or a difficult star does not predict an accident. Check transfers, parking, late shifts, and family obligations. Multiply the extra round-trip time by five workdays to understand the weekly burden.
+
+### Compare more than salary
+Use Wealth to check whether the raise covers fares, meals, and occasional rides. Use the inner-life palace to ask whether enough sleep and personal time remain. Two remote days each week can change the calculation. Put attendance days, flexible start times, trial goals, travel support, and a way back to the old role in writing. An informal promise of flexibility is weaker than a specific arrangement.
+
+### Run two real trials
+Confirm birth details and annual settings. Read natal Career and Travel first, then the decade context and the annual transformations. On two ordinary workdays, travel at the proposed start and finish times. Record door-to-door minutes and cost, then discuss those figures with the manager. After a month, compare project progress and fatigue with the plan. The chart helps organize questions; measured experience supports the decision.
+
+---
 
 ## 10 夜班后赶外地培训
 slug：`ziwei-qianyi-jiee-waidi-peixun-yeqin`

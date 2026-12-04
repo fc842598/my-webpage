@@ -12,7 +12,7 @@
 | 06 | 已发布 2026-12-04 10:03 https://yuetianai.com/articles/ziwei-fuqi-tianzhai-jieri-qinyou-liusu.html / https://yuetianai.com/articles/en/ziwei-fuqi-tianzhai-jieri-qinyou-liusu.html | ziwei-fuqi-tianzhai-jieri-qinyou-liusu | 节日亲友要住三晚？夫妻与田宅先谈值班空间 | 宫位组合 |
 | 07 | 已发布 2026-12-04 11:00 https://yuetianai.com/articles/ziwei-fuqi-jiaoyou-tongju-fangke-guize.html / https://yuetianai.com/articles/en/ziwei-fuqi-jiaoyou-tongju-fangke-guize.html | ziwei-fuqi-jiaoyou-tongju-fangke-guize | 同居伴侣常带朋友回家，夫妻与交友怎么谈访客规则？ | 宫位组合 |
 | 08 | 已发布 2026-12-04 11:01 https://yuetianai.com/articles/ziwei-fuqi-qianyi-yidi-tonghua-shijian.html / https://yuetianai.com/articles/en/ziwei-fuqi-qianyi-yidi-tonghua-shijian.html | ziwei-fuqi-qianyi-yidi-tonghua-shijian | 异地伴侣通话时间总错开，夫妻与迁移怎么核节奏？ | 宫位组合 |
-| 09 | 待次日研究复核，未发布 | ziwei-qianyi-guanlu-kuanqu-tongqin-shipao | 跨区换岗前先试跑通勤，迁移与官禄怎么看？ | 财运事业 |
+| 09 | 已发布 2026-12-04 11:04 https://yuetianai.com/articles/ziwei-qianyi-guanlu-kuanqu-tongqin-shipao.html / https://yuetianai.com/articles/en/ziwei-qianyi-guanlu-kuanqu-tongqin-shipao.html | ziwei-qianyi-guanlu-kuanqu-tongqin-shipao | 跨区换岗前先试跑通勤，迁移与官禄怎么看？ | 财运事业 |
 | 10 | 待次日研究复核，未发布 | ziwei-qianyi-jiee-waidi-peixun-yeqin | 夜班后赶外地培训，迁移与疾厄怎么排休息？ | 大限流年 |
 | 11 | 待次日研究复核，未发布 | ziwei-caibo-guanlu-sheji-jieduan-fukuan | 设计委托分阶段付款，财帛与官禄怎么核交付？ | 财运事业 |
 | 12 | 待次日研究复核，未发布 | ziwei-caibo-jiaoyou-shequ-huodong-canshi | 社区活动餐食预订取消，财帛与交友怎么分摊？ | 宫位组合 |
