@@ -1,6 +1,6 @@
 # 2026-12-04 候选中英文短初稿
 
-2026-12-04 同行研究交接已核验为10篇/10域名。第01至04篇已按当天研究复核、站内查重并补成完整中英文稿；第05至20篇仍是短初稿，未发布，不得直接作为正式稿。
+2026-12-04 同行研究交接已核验为10篇/10域名。第01至05篇已按当天研究复核、站内查重并补成完整中英文稿；第06至20篇仍是短初稿，未发布，不得直接作为正式稿。
 
 ## 1. 跨店轮值还要带新人？官禄与迁移先核权限和交接
 slug：`ziwei-guanlu-qianyi-mendian-kuadian-lunzhi`
@@ -154,11 +154,43 @@ Confirm birth details and the annual setting. Read natal Career and Health in co
 
 ---
 
-## 05 工作室设备坏了要不要修
+## 5. 工作室打印机停机？财帛与田宅先核维修、租机和交期
 slug：`ziwei-caibo-tianzhai-gongzuoshi-shebei-weixiu`
-参考：2026-12-03 https://esoterrier.com/systems/zwds 。角度：工作空间中的设备维修与现金储备。
-中文短初稿：打印工作室的主设备突然停机，维修报价与更换成本差距不大。田宅宫可提醒工作场地与设备如何配合，财帛宫核维修、租借替代设备及停工损失；以报价和交期决定。
-English draft: A studio printer fails during a busy week. Property frames the workspace setup; Wealth frames repair, rental backup, and downtime costs. Compare written quotes and delivery dates.
+搜索意图：打印工作室主设备坏了，如何比较维修、更换和短租的真实成本。
+参考资料：2026-12-04 https://www.cjr.com.tw/news_detail.php?id=712 ；https://knowyourself.live/learn/ziwei/twelve-palaces 。采用角度：实际留存须扣掉设备和停工费用；田宅用于核工作空间，财帛用于核现金。站内未见打印工作室设备停机、短租替代与客户交期组合，已查文章标题、开头、双语索引、Feed及sitemap。
+正文草稿：
+打印工作室的主机在交付海报前停机。维修师傅报价两千元，最快后天到；新机要七千元，明天能送；附近店铺还提供按天租机。若只问紫微盘里财帛宫有无化禄，就会漏掉延期赔偿和客户流失。这里先把田宅宫当作工作空间条件的提问入口，再用财帛宫核现金流，而不是让星曜代替报价。
+
+### 田宅宫看设备能否融入场地
+先读本命田宅宫的主星、对宫和三方四正，再分清大限与流年变化。田宅不只对应住房，也可帮助梳理长期使用的空间与资产。新机虽然明天到，但工作室电源负荷、通风、纸张规格和进门宽度是否适合？如果只能放在走道，就算买得起也未必能安全开工。田宅见化权时可问谁决定场地调整；见化忌时则核实反复出现的空间限制，不能直接说设备必坏。
+
+### 财帛宫算出三种方案的现金差
+财帛宫要看可动用的钱，不把营业额等同余额。假设维修两千元但要停两天，未交订单可能少收三千元；新机七千元可明天开工，但要占用下月房租；租机每天六百元，可先交完这一批。把维修费、停工损失、租金、运输与耗材分别列出。财帛化禄也不能保证新机回本；化忌可提示核紧现金，但不能据此拒绝所有投入。
+
+### 官禄宫补看客户交付
+官禄宫回答工作承诺。先给每位客户列交期、是否可外包、延期通知时间和违约成本。例如今天要印五十张活动海报，可以先找合作店代印；下周的大批量订单再用维修后的设备。若官禄化权，核实你是否有权改交付方式和确认色差；若客户要求同一机器的颜色标准，外包前必须征得同意。这样选择设备方案时，才不会只盯价格。
+
+### 排盘后用报价单做决定
+确认出生资料，先看本命田宅、财帛与官禄的关系，再看大限背景和流年四化落宫。拿到书面维修诊断、租机条款和新机安装条件，按未来七天的现金与交付列一张比较表。若修理能及时恢复且留有备用机，维修可能合适；若修复时间不确定，就先用短租或外包守住交期。最终以可核实的成本和设备条件作决定。
+
+英文标题：Zi Wei Dou Shu Wealth and Property Palaces: Repair, Replace, or Rent a Studio Printer?
+英文描述：A studio printer fails before a client deadline. Compare repair, replacement, rental, and lost work with the Wealth and Property Palaces as a question framework.
+英文正文：
+A print studio's main machine stops just before posters are due. A repair costs 2,000 yuan but the technician cannot visit until the day after tomorrow. A replacement costs 7,000 yuan and could arrive tomorrow. A nearby shop rents a machine by the day. The Wealth Palace in a Zi Wei Dou Shu chart does not choose the cheapest quote. It helps frame what cash is available after the decision. The Property Palace brings the workspace into view.
+
+### Ask whether the machine fits the room
+Start with the natal Property Palace and its connected areas before adding decade and annual influences. Property can frame the long-term space and equipment used for work. Check electrical capacity, ventilation, paper size, and the doorway before ordering a new printer. If it blocks the only walkway, fast delivery solves little. Hua Quan may highlight who can approve a room change. Hua Ji calls for checking an actual repeated constraint, not predicting another breakdown.
+
+### Compare cash, downtime, and backup costs
+Wealth concerns usable cash rather than gross sales. A 2,000-yuan repair may also mean two days without orders. A 7,000-yuan replacement may consume next month's rent reserve. A 600-yuan daily rental might bridge one urgent batch. Put repair, rental, shipping, materials, and potential lost revenue on separate lines. Hua Lu does not guarantee that a new machine pays for itself. Hua Ji is a prompt to inspect liquidity, not a ban on spending.
+
+### Protect the client promise
+The Career Palace can frame deliverables. List each order's deadline, outsourcing option, notice period, and cost of delay. Fifty event posters due today might be printed by a partner shop while a larger order next week waits for the repaired machine. Ask the client before changing production if color consistency matters. Authority over the workflow must be agreed in the real contract, whatever the annual chart suggests.
+
+### Decide with written quotes
+Confirm birth details. Read natal Property, Wealth, and Career together, then the decade context and annual transformations. Obtain a written diagnosis, rental terms, and installation requirements. Compare seven days of cash and delivery obligations. A reliable repair with a backup may win; uncertain repair timing may make a short rental or outsourcing safer for this batch.
+
+---
 
 ## 06 节日亲友要留宿
 slug：`ziwei-fuqi-tianzhai-jieri-qinyou-liusu`

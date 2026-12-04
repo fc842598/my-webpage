@@ -1,6 +1,6 @@
 # 2026-12-04 紫微文章候选队列
 
-2026-12-04同行研究已交接10篇/10域名。第01至04篇已按今日研究复核并发布；第05至20篇仍为待复核短初稿，不生成公开页或计入配额。
+2026-12-04同行研究已交接10篇/10域名。第01至05篇已按今日研究复核并发布；第06至20篇仍为待复核短初稿，不生成公开页或计入配额。
 
 | 顺序 | 状态 | slug | 候选搜索问题 | 大类 |
 |---|---|---|---|---|
@@ -8,7 +8,7 @@
 | 02 | 已发布 2026-12-04 09:09 https://yuetianai.com/articles/ziwei-guanlu-caibo-jiangzuo-luzhi-shouquan.html / https://yuetianai.com/articles/en/ziwei-guanlu-caibo-jiangzuo-luzhi-shouquan.html | ziwei-guanlu-caibo-jiangzuo-luzhi-shouquan | 一场讲座被要求永久使用录像？官禄与财帛分清授课和授权 | 财运事业 |
 | 03 | 已发布 2026-12-04 09:12 https://yuetianai.com/articles/ziwei-caibo-guanlu-ershou-shu-jishou-duizhang.html / https://yuetianai.com/articles/en/ziwei-caibo-guanlu-ershou-shu-jishou-duizhang.html | ziwei-caibo-guanlu-ershou-shu-jishou-duizhang | 二手书寄售已卖却未结算？财帛与官禄分开核账 | 财运事业 |
 | 04 | 已发布 2026-12-04 09:59 https://yuetianai.com/articles/ziwei-guanlu-jiee-yuanyi-niandi-yanghu.html / https://yuetianai.com/articles/en/ziwei-guanlu-jiee-yuanyi-niandi-yanghu.html | ziwei-guanlu-jiee-yuanyi-niandi-yanghu | 园艺师一天接四处修剪？官禄与疾厄先算清现场和恢复时间 | 宫位组合 |
-| 05 | 待次日研究复核，未发布 | ziwei-caibo-tianzhai-gongzuoshi-shebei-weixiu | 工作室设备坏了，财帛与田宅怎么决定维修预算？ | 宫位组合 |
+| 05 | 已发布 2026-12-04 10:01 https://yuetianai.com/articles/ziwei-caibo-tianzhai-gongzuoshi-shebei-weixiu.html / https://yuetianai.com/articles/en/ziwei-caibo-tianzhai-gongzuoshi-shebei-weixiu.html | ziwei-caibo-tianzhai-gongzuoshi-shebei-weixiu | 工作室打印机停机？财帛与田宅先核维修、租机和交期 | 宫位组合 |
 | 06 | 待次日研究复核，未发布 | ziwei-fuqi-tianzhai-jieri-qinyou-liusu | 节日亲友要留宿，夫妻与田宅怎么先定边界？ | 宫位组合 |
 | 07 | 待次日研究复核，未发布 | ziwei-fuqi-jiaoyou-tongju-fangke-guize | 同居伴侣常带朋友回家，夫妻与交友怎么谈访客规则？ | 宫位组合 |
 | 08 | 待次日研究复核，未发布 | ziwei-fuqi-qianyi-yidi-tonghua-shijian | 异地伴侣通话时间总错开，夫妻与迁移怎么核节奏？ | 宫位组合 |
