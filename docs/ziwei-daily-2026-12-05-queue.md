@@ -1,0 +1,26 @@
+# 2026-12-05 紫微文章候选队列
+
+以下 20 题仅为 12 月 4 日研究交接后的次日待复核草稿，均未发布、未生成公开页面、不计入 12 月 5 日配额。12 月 5 日先核验当天同行研究，再逐篇核对站内标题、开头、例子及搜索意图，扩写编辑后按正式发布器逐篇上线；不合格的题目换题。
+
+| 顺序 | 状态 | slug | 候选搜索问题 |
+|---|---|---|---|
+| 01 | 待次日研究复核，未发布 | ziwei-caibo-guanlu-dianzi-fapiao-shoukuan | 电子发票已开却未到账，财帛与官禄怎样分开核？ |
+| 02 | 待次日研究复核，未发布 | ziwei-jiaoyou-caibo-shequ-shuzhan-tanwei | 社区书展摊位费怎么分，交友与财帛看什么？ |
+| 03 | 待次日研究复核，未发布 | ziwei-qianyi-zinu-chongwu-jiesong-shijian | 宠物接送临时改时，迁移与子女怎样排责任？ |
+| 04 | 待次日研究复核，未发布 | ziwei-guanlu-qianyi-shipin-erci-jianji | 合作视频被二次剪辑，官禄与迁移如何查授权？ |
+| 05 | 待次日研究复核，未发布 | ziwei-guanlu-jiaoyou-gongpai-yishi-jiaojie | 值班工牌遗失，官禄与交友如何补交接？ |
+| 06 | 待次日研究复核，未发布 | ziwei-guanlu-qianyi-yuancheng-jiaojie-shiqu | 远程项目跨时区交接，官禄与迁移怎么定截止？ |
+| 07 | 待次日研究复核，未发布 | ziwei-caibo-jiaoyou-tuanggou-tuikuan | 邻里团购退款迟到，财帛与交友先查哪笔账？ |
+| 08 | 待次日研究复核，未发布 | ziwei-tianzhai-caibo-yueqi-jicun-baoxian | 乐器寄存受潮，田宅与财帛怎样核保管费？ |
+| 09 | 待次日研究复核，未发布 | ziwei-caibo-guanlu-kecheng-tuifei-kecheng | 课程退费后仍要求答疑，财帛与官禄如何划边界？ |
+| 10 | 待次日研究复核，未发布 | ziwei-caibo-tianzhai-niandian-panku-kucun | 年末盘点账实不符，财帛与田宅如何分损耗？ |
+| 11 | 待次日研究复核，未发布 | ziwei-qianyi-caibo-zhanhui-yangpin-huishou | 展会样品退回少件，迁移与财帛如何对清单？ |
+| 12 | 待次日研究复核，未发布 | ziwei-tianzhai-caibo-jiu-shebei-huishou | 旧设备回收抵款，田宅与财帛如何算净值？ |
+| 13 | 待次日研究复核，未发布 | ziwei-fuqi-jiee-jiating-kanhu-lunban | 家庭看护轮班总落一人，夫妻与疾厄怎么排休息？ |
+| 14 | 待次日研究复核，未发布 | ziwei-qianyi-caibo-jichang-jiebo-gaidian | 机场接驳点临时更改，迁移与财帛怎么核费用？ |
+| 15 | 待次日研究复核，未发布 | ziwei-jiaoyou-caibo-hehuo-baoxiao-pingju | 合伙报销缺凭据，交友与财帛怎样补核？ |
+| 16 | 待次日研究复核，未发布 | ziwei-guanlu-jiee-yejian-zhibo-xiuxi | 夜间直播接连加场，官禄与疾厄怎么看负荷？ |
+| 17 | 待次日研究复核，未发布 | ziwei-fuqi-qianyi-yuyue-gaoqi | 两人出行预约改期，夫妻与迁移怎么重新分工？ |
+| 18 | 待次日研究复核，未发布 | ziwei-caibo-zinu-ertong-huodong-yucun | 儿童活动预存款未用完，子女与财帛怎么核余额？ |
+| 19 | 待次日研究复核，未发布 | ziwei-guanlu-fude-nianmo-zhilibiao | 年末值班表压缩休息，官禄与福德怎么谈调班？ |
+| 20 | 待次日研究复核，未发布 | ziwei-guanlu-caibo-kehu-yanqi-yanshou | 客户延期验收却要求新功能，官禄与财帛如何拆交付？ |

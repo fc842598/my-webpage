@@ -1,0 +1,185 @@
+# 2026-12-05 中英文候选短初稿
+
+仅基于 2026-12-04 已交接的 10 篇同行研究形成问题候选。以下均为待次日研究复核、未发布的短初稿，不是可直接交给发布器的定稿。12 月 5 日必须先核验当日研究，再逐篇重新查重、核正文事实、扩写并编辑英文；任何候选都不能仅凭本文件发布。写作角度来自研究，正文须保持原创，不引用同行句子或结构。
+
+已预查 `articles/`、双语索引、Feed 与 sitemap：下面的具体场景与 12 月 4 日已发的跨店轮值、录像授权、寄售、园艺、打印机、亲友留宿、访客、异地通话、通勤、夜班培训、设计分款、餐食、出游、共享车、家务、志愿轮值、夜间手工、奖金、搬家和送礼场景不同。相似度仍须次日逐篇人工判断。
+
+## 01 电子发票已开却未到账，财帛与官禄怎样分开核？
+
+slug：`ziwei-caibo-guanlu-dianzi-fapiao-shoukuan`
+研究参考：2026-12-04 https://www.cjr.com.tw/news_detail.php?id=712
+差异：现有寄售对账谈货款，本题谈开票与实际到账的时间差。
+
+中文短稿：客户催开电子发票，会计系统显示“已完成”，银行却没有入账。紫微斗数里官禄宫先看谁负责交付和确认，财帛宫再看钱是否真正进入账户。即使财帛见禄，也不能把发票金额当现金；若官禄见权，还要查谁有权限签收验收。先对合同、开票日、付款日与银行流水，再看本命、大限、流年的相关落宫。
+English draft: An invoice is issued, but the bank account is still empty. In Zi Wei Dou Shu, use the Career Palace to frame delivery and approval, then the Wealth Palace to frame actual cash received. A favorable money marker does not turn a billed amount into available cash. Compare the contract, invoice date, due date, and bank record before interpreting the annual chart.
+
+## 02 社区书展摊位费怎么分，交友与财帛看什么？
+
+slug：`ziwei-jiaoyou-caibo-shequ-shuzhan-tanwei`
+研究参考：2026-12-04 https://knowyourself.live/learn/ziwei/twelve-palaces
+差异：现有社区餐食文谈退订，本题谈联合摊位的固定费用与分账。
+
+中文短稿：三位摊主共用一个书展摊位，只有一人先付场地费。交友宫提示核对合作角色，财帛宫提示核对各自收入与固定成本，不能由“关系好”推出平均分账。若一人多占陈列位、一人负责收银，先写清面积、工时、流水归属与剩书处理。排盘时先看本命两宫的联系，再看流年是否让合作或现金流成为重点。
+English draft: Three sellers share a book fair booth, but one pays the organizer upfront. The Friends Palace frames each person's role; the Wealth Palace frames costs and proceeds. Friendship alone does not set the split. Record display space, cashier duty, sales records, and what happens to unsold books before comparing natal and annual palace links.
+
+## 03 宠物接送临时改时，迁移与子女怎样排责任？
+
+slug：`ziwei-qianyi-zinu-chongwu-jiesong-shijian`
+研究参考：2026-12-04 https://recatools.com/ziwei-dou-shu-chart/?lang=en
+差异：既有宠物寄养文谈预收款，本题谈接送时窗与照料交接。
+
+中文短稿：寄养店把接宠物时间提前两小时，家里却无人能赶到。迁移宫用于梳理路线与时间，子女宫可作为照料安排的提问入口，不能据宫名断言宠物会出事。先确认谁接、备用联系人、笼具和疫苗材料，再核交通时间。命盘只提示应检查的领域；具体安排要用店家确认单和家人的实际班表落实。
+English draft: A pet boarding service moves pickup two hours earlier. The Travel Palace frames the route and timing, while the Children Palace can prompt questions about care duties. Neither palace predicts an incident. Confirm the pickup person, backup contact, carrier, documents, and travel time against the service's written schedule.
+
+## 04 合作视频被二次剪辑，官禄与迁移如何查授权？
+
+slug：`ziwei-guanlu-qianyi-shipin-erci-jianji`
+研究参考：2026-12-04 https://wene.app/ziwei/sample
+差异：现有讲座录像文谈永久售卖，本题谈合作短视频被改编后跨平台传播。
+
+中文短稿：品牌把合作短片剪成十秒广告并投到新平台，创作者原本只同意在活动页展示。官禄宫先问原交付是什么，迁移宫再问素材传播到哪里；若官禄见权，应检查实际审批权，而非直接推断能控制传播。保存原约定、剪辑版本、平台链接及撤下流程，再回看本命和流年落宫。
+English draft: A brand recuts a collaboration video into a short ad on another platform. Career frames the agreed deliverable; Travel frames where the work circulates. Hua Quan may prompt a question about approval rights, but the written agreement decides those rights. Save the original terms, edited versions, platform links, and removal procedure.
+
+## 05 值班工牌遗失，官禄与交友如何补交接？
+
+slug：`ziwei-guanlu-jiaoyou-gongpai-yishi-jiaojie`
+研究参考：2026-12-04 https://wene.app/ziwei/sample
+差异：现有值班轮替文谈缺席补位，本题谈门禁凭证与权限暂停。
+
+中文短稿：交接时找不到值班工牌，下一班同事无法进门。官禄宫看岗位职责与门禁流程，交友宫看接班者、管理员和备用联系人。即使流年化忌落在相关宫位，也不能把失物归咎于谁；应先暂停旧卡、登记最后使用时间、发临时凭证，再追查交接记录。本命格局用于梳理责任边界，不代替安全流程。
+English draft: A duty badge disappears before the next shift. Career frames the access procedure, and Friends frames the handoff network. An annual Hua Ji does not identify a culprit. Disable the old badge, log its last use, issue temporary access, and check the handoff record before using the chart to discuss responsibility.
+
+## 06 远程项目跨时区交接，官禄与迁移怎么定截止？
+
+slug：`ziwei-guanlu-qianyi-yuancheng-jiaojie-shiqu`
+研究参考：2026-12-04 https://knowyourself.live/learn/ziwei/twelve-palaces
+差异：既有异地伴侣通话文谈关系，本题处理跨时区项目交接与验收。
+
+中文短稿：国内团队说“周五下班前交”，海外同事理解成当地周五。官禄宫要看交付、审批和留痕，迁移宫要看跨地沟通条件。先把截止写成具体时区和时间，注明提交入口、复核者与异步回复窗口。读盘时先看本命官禄与迁移，再看大限和年度变化，不能靠星曜替代时区换算。
+English draft: A Friday deadline means different hours to two teams. Career frames delivery and signoff; Travel frames the cross-border setting. State the time zone, exact hour, upload location, reviewer, and response window. Read natal Career and Travel before annual triggers, while using a real calendar for the deadline.
+
+## 07 邻里团购退款迟到，财帛与交友先查哪笔账？
+
+slug：`ziwei-caibo-jiaoyou-tuanggou-tuikuan`
+研究参考：2026-12-04 https://www.cjr.com.tw/news_detail.php?id=712
+差异：现有餐食退订文谈预订成本，本题谈团购退款的收款人与转付链路。
+
+中文短稿：商家已把退款打给团长，几位邻居还没收到。财帛宫先问钱进了哪个账户、何时可分，交友宫再问谁代收与通知。财帛化禄不代表每人已收款，交友见忌也不能指控团长。按订单编号、退款流水、每户金额和转付日期逐项核对，最后再把盘面提示放回实际合作关系。
+English draft: A store refunds the group organizer, yet neighbors have not received their shares. Wealth frames the money trail; Friends frames who collected and communicates it. Neither Hua Lu nor Hua Ji proves a transfer or wrongdoing. Match order IDs, refund records, household amounts, and transfer dates before interpreting the chart.
+
+## 08 乐器寄存受潮，田宅与财帛怎样核保管费？
+
+slug：`ziwei-tianzhai-caibo-yueqi-jicun-baoxian`
+研究参考：2026-12-04 https://knowyourself.live/learn/ziwei/twelve-palaces
+差异：现有设备维修文谈生产停机，本题谈寄存环境、保管责任和赔付范围。
+
+中文短稿：琴盒从寄存柜取出后发潮，保管方说只收“空间费”。田宅宫看存放环境与使用边界，财帛宫看保管费、维修费及保险。先拍状态、查湿度记录和寄存条款，区分自然变化与可证明的保管缺失。盘上若见化忌，只能提醒检查损耗和费用，不足以单独认定责任。
+English draft: A stored instrument appears damp when retrieved. Property frames the storage conditions; Wealth frames fees, repair costs, and insurance. Photograph the condition and review humidity logs and storage terms. Hua Ji may prompt closer inspection of loss, but the chart cannot assign liability by itself.
+
+## 09 课程退费后仍要求答疑，财帛与官禄如何划边界？
+
+slug：`ziwei-caibo-guanlu-kecheng-tuifei-kecheng`
+研究参考：2026-12-04 https://www.cjr.com.tw/news_detail.php?id=712
+差异：现有讲座录像文谈内容授权，本题谈退课后服务是否继续。
+
+中文短稿：学员退了课，却继续在群里要求老师批改作业。财帛宫先核退款完成时间和已消费课时，官禄宫再核答疑是否原本属于服务范围。老师不能因为盘面见权就自行扩大义务，也不能把化忌当作拒答理由。核对报名协议、退款通知、群权限与截止日，给双方一个清楚的交接点。
+English draft: A student receives a course refund but continues requesting homework feedback. Wealth frames the refunded amount and consumed sessions; Career frames the teacher's service duties. Chart markers do not rewrite the agreement. Check the enrollment terms, refund notice, group access, and support cutoff date.
+
+## 10 年末盘点账实不符，财帛与田宅如何分损耗？
+
+slug：`ziwei-caibo-tianzhai-niandian-panku-kucun`
+研究参考：2026-12-04 https://www.cjr.com.tw/news_detail.php?id=712
+差异：现有寄售书对账文谈代卖结算，本题谈自有库房实物与账面差异。
+
+中文短稿：年末仓库记录有一百箱，实际只点到九十七箱。田宅宫引导检查储存位置和出入库，财帛宫引导核算可确认的损耗。不能据流年化忌推断有人偷拿；先查调拨单、退货区、报损单和重复计数。确认差额后再讨论谁负责补登、保险是否覆盖，以及盘面反映的是哪类管理压力。
+English draft: The inventory ledger lists one hundred cartons, while the count finds ninety-seven. Property frames storage and movement; Wealth frames the verified financial difference. Hua Ji does not prove theft. Check transfer slips, returns, write-offs, and duplicate counts before assigning a loss or discussing annual pressure.
+
+## 11 展会样品退回少件，迁移与财帛如何对清单？
+
+slug：`ziwei-qianyi-caibo-zhanhui-yangpin-huishou`
+研究参考：2026-12-04 https://jiaofengshuigo.com/2027-%E7%B4%AB%E5%BE%AE%E6%B5%81%E5%B9%B4%E5%88%A4%E8%AE%80/
+差异：现有跨区通勤文谈人员移动，本题谈跨地样品流转及押金。
+
+中文短稿：展会撤场寄回十二件样品，仓库签收只有十一件。迁移宫问运输与交接节点，财帛宫问押金、货值及可赔付金额。先核出库照片、展位清单、快递称重和签收记录；不能仅凭流年迁移见忌判定遗失地点。再用本命与大限背景区分偶发事件和长期流程问题。
+English draft: Twelve samples leave an exhibition, but only eleven reach the warehouse. Travel frames transport and handoff points; Wealth frames deposits and documented value. Compare departure photos, booth lists, package weight, and receipt records. An annual marker alone cannot locate the missing item.
+
+## 12 旧设备回收抵款，田宅与财帛如何算净值？
+
+slug：`ziwei-tianzhai-caibo-jiu-shebei-huishou`
+研究参考：2026-12-04 https://www.cjr.com.tw/news_detail.php?id=712
+差异：现有打印机维修文谈修或租，本题谈旧设备折抵新设备价款。
+
+中文短稿：商家把旧电脑估价两千元抵新机，却另收清除数据与搬运费。田宅宫用于检查设备归属与存放，财帛宫用于核算抵款净额。先确认设备序列号、数据清除证明、搬运费和发票金额，再比较其他回收报价。太阴化禄若出现，也只是一条关注资源的线索，不是估价保证。
+English draft: A store offers trade-in credit for an old computer but charges for data wiping and pickup. Property frames ownership and physical custody; Wealth frames the net credit. Verify serial numbers, wiping proof, fees, and the invoice before comparing offers. Hua Lu is not a guaranteed valuation.
+
+## 13 家庭看护轮班总落一人，夫妻与疾厄怎么排休息？
+
+slug：`ziwei-fuqi-jiee-jiating-kanhu-lunban`
+研究参考：2026-12-04 https://xingge.tw/zh-hant/notes/2027-liunian-fuqi
+差异：现有周末家务文谈个人时间，本题谈照护轮班及替班条件。
+
+中文短稿：两人约定轮流陪护长辈，临时请假总由一人补位。夫妻宫看分工与沟通，疾厄宫看照护者的睡眠与负荷，但不拿命盘判断病情。先列夜间、就诊和取药三类任务，写明替班联系人与可用服务。观察本命关系后，再看流年是否放大了协调需求，最后按真实时间表调整。
+English draft: Two partners agree to alternate elder care, but one keeps covering missed shifts. The Relationship Palace frames communication; the Health Palace frames the caregiver's rest, not a medical diagnosis. List night duty, appointments, and medication tasks with a backup contact, then compare the plan with actual hours.
+
+## 14 机场接驳点临时更改，迁移与财帛怎么核费用？
+
+slug：`ziwei-qianyi-caibo-jichang-jiebo-gaidian`
+研究参考：2026-12-04 https://recatools.com/ziwei-dou-shu-chart/?lang=en
+差异：现有共享车文谈朋友分摊，本题谈商家临时改接驳点后的加价。
+
+中文短稿：司机把接机点从航站楼改到停车场，旅客因此多走路还被加收等待费。迁移宫用于检查路线和外部条件，财帛宫用于核对约定价格和额外费用。先保存订单地点、航班落地时间与平台消息，再核加价规则。流年四化只用于提出问题，不能替平台判定收费是否成立。
+English draft: A pickup driver changes the airport meeting point and adds a waiting fee. Travel frames the route and conditions; Wealth frames the agreed price and added charge. Save the booking, landing time, and platform messages. Annual chart signals can organize questions, but the service terms govern the fee.
+
+## 15 合伙报销缺凭据，交友与财帛怎样补核？
+
+slug：`ziwei-jiaoyou-caibo-hehuo-baoxiao-pingju`
+研究参考：2026-12-04 https://www.cjr.com.tw/news_detail.php?id=712
+差异：现有奖金承诺文谈雇佣收入，本题谈合伙团队共同支出及报销证据。
+
+中文短稿：合伙人用个人账户垫付物料，回来只报一个总数。交友宫先问谁采购、谁审批，财帛宫再问实际花了多少、由哪个账户承担。财帛见禄不等于总数准确，交友见忌也不能直接怀疑伙伴。补齐订单、收据、退货和转账记录，再把审核规则写进下一次采购流程。
+English draft: A partner buys supplies with personal funds and submits only a total. Friends frames who ordered and approved; Wealth frames the documented cost. Palace markers do not verify an amount or accuse a partner. Match orders, receipts, returns, and transfers, then set a clearer process for the next purchase.
+
+## 16 夜间直播接连加场，官禄与疾厄怎么看负荷？
+
+slug：`ziwei-guanlu-jiee-yejian-zhibo-xiuxi`
+研究参考：2026-12-04 https://starnum.com.tw/blog/zh-TW/2026-ziwei-annual
+差异：现有手工赶夜工文谈按件收益，本题谈连续直播场次与白天岗位恢复。
+
+中文短稿：主播连续三晚临时加场，白天仍要备货和处理售后。官禄宫看可交付的班次和职责，疾厄宫提醒核睡眠与恢复。化权若落官禄，可讨论谁决定加场；不能把它当成能熬夜的证明。记下每场时长、次日工作量与替班选项，先定停播时间，再评估收入是否值得额外负荷。
+English draft: A host adds three late streams while still handling daytime orders. Career frames scheduling and responsibility; Health frames sleep and recovery. Hua Quan may raise a question about who can approve extra shows, not prove endurance. Record stream hours, next-day tasks, coverage, and a firm stopping time.
+
+## 17 两人出行预约改期，夫妻与迁移怎么重新分工？
+
+slug：`ziwei-fuqi-qianyi-yuyue-gaoqi`
+研究参考：2026-12-04 https://xingge.tw/zh-hant/notes/2027-liunian-fuqi
+差异：现有异地通话文谈联系频率，本题谈共同出行预约变更后的退改责任。
+
+中文短稿：两人订好的周末行程被场馆改期，车票和住宿却不能同时退。夫妻宫问谁负责沟通、双方能否接受新时间；迁移宫问路线和交通条件。若流年夫妻宫受四化触动，也不能据此认定谁应该让步。列出票、房、门票各自的截止时间和费用，再决定改期或取消。
+English draft: A venue reschedules a couple's trip, while train and hotel policies differ. Relationship frames the shared decision; Travel frames transport and timing. Annual palace changes do not decide who must compromise. List each booking's deadline and cost, then choose whether to reschedule or cancel.
+
+## 18 儿童活动预存款未用完，子女与财帛怎么核余额？
+
+slug：`ziwei-caibo-zinu-ertong-huodong-yucun`
+研究参考：2026-12-04 https://knowyourself.live/learn/ziwei/twelve-palaces
+差异：现有儿童周边出游文谈路线，本题谈活动预存款和未用额度。
+
+中文短稿：家长给周末活动账户预存五百元，孩子只参加两次，剩余金额却不能直接退。子女宫提示核活动安排，财帛宫提示核已消费、余额和退款条件。不能以财帛化禄推断预存款会退回。对照签到、扣费明细、有效期和转课规则，再决定继续使用、转让或提出退款。
+English draft: A family prepays for children's activities but uses only two sessions. Children frames the activity plan; Wealth frames charges, balance, and refund terms. Hua Lu does not guarantee a refund. Compare attendance, deductions, expiry dates, and transfer rules before deciding what to do with the balance.
+
+## 19 年末值班表压缩休息，官禄与福德怎么谈调班？
+
+slug：`ziwei-guanlu-fude-nianmo-zhilibiao`
+研究参考：2026-12-04 https://starnum.com.tw/blog/zh-TW/2026-ziwei-annual
+差异：现有志愿者轮值文谈缺席补位，本题谈正式年末排班与连续休息。
+
+中文短稿：年末值班表把两次晚班和周末早班排在一起，员工担心没有完整休息日。官禄宫看岗位与排班权限，福德宫看恢复和私人时间。即使官禄化权，也要先查制度允许谁批准换班。标出连续工时、交接人和可交换的班次，再把实际负荷与盘面提示对照，不做绝对吉凶判断。
+English draft: A year-end rota places two late shifts beside an early weekend shift. Career frames duties and who can approve changes; the Wellbeing Palace frames recovery time. Hua Quan does not override the schedule policy. Mark consecutive hours, handoff coverage, and possible swaps before discussing the chart.
+
+## 20 客户延期验收却要求新功能，官禄与财帛如何拆交付？
+
+slug：`ziwei-guanlu-caibo-kehu-yanqi-yanshou`
+研究参考：2026-12-04 https://wene.app/ziwei/sample
+差异：现有设计阶段付款文谈原合同节点，本题谈延期验收期间新增功能的范围。
+
+中文短稿：客户拖延确认已交的网页，却继续提出新的功能。官禄宫问原交付是否完成、谁能签字；财帛宫问尾款与追加费用何时到账。官禄见科不能把口头夸奖当验收，财帛见忌也不等于款项必然坏账。列出已交文件、反馈截止、新需求报价和付款条件，再按本命、大限、流年的顺序核现实重点。
+English draft: A client delays signoff on a delivered website while requesting new features. Career frames completion and approval; Wealth frames the final payment and change fees. Praise is not acceptance, and Hua Ji does not prove a bad debt. List delivered files, feedback deadlines, new scope, price, and payment terms before interpreting annual signals.
