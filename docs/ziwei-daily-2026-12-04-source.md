@@ -418,55 +418,73 @@ If the client adds a new package size after the second draft, decide whether it 
 ### Use the chart with a project timeline
 Confirm birth details and read natal Career and Wealth first, then decade context and annual transformations. List the concepts, revisions, final art, and source files with an approver, deadline, and payment amount for each. Review every stage against actual files and bank records. The chart organizes the questions; the project documents settle what happened.
 
-## 12 社区活动餐食预订取消
+---
+
+## 12. 社区活动餐食预订取消
 slug：`ziwei-caibo-jiaoyou-shequ-huodong-canshi`
 参考：2026-12-03 https://sanwenapp.com/en/ziwei/palaces/caibo/ 。角度：社区组织者和供餐方的取消责任。
 中文短初稿：社区活动临时少了三十位参加者，预订餐食却已备料。财帛宫核已发生成本与退款，交友宫核组织者、供餐方和参与者的通知；先查订单条款和实际备料记录。
 English draft: A community event loses thirty attendees after catering is ordered. Wealth frames incurred costs and refunds; the network area frames who informs the caterer and guests. Check the written terms.
 
-## 13 带孩子周边出游
+---
+
+## 13. 带孩子周边出游
 slug：`ziwei-zinu-qianyi-ertong-zhoubian-buxing`
 参考：2026-12-03 https://esoterrier.com/systems/zwds 。角度：儿童兴趣与路线负荷。
 中文短初稿：家长计划带孩子走十公里郊野路线，孩子只习惯短距离步行。子女宫提醒听孩子的需求，迁移宫提醒路线和天气；准备短线与退出点，不凭星曜保证孩子能走完。
 English draft: Parents plan a ten-kilometer walk with a child used to short outings. Children prompts a check on the child's experience; Travel prompts route and weather planning. Prepare a shorter option.
 
-## 14 朋友共享车出行
+---
+
+## 14. 朋友共享车出行
 slug：`ziwei-qianyi-caibo-gongxiang-che-pingyou`
 参考：2026-12-03 https://esoterrier.com/systems/zwds 。角度：同行路线与费用分摊。
 中文短初稿：四位朋友共用一辆租车，途中有人临时提前回程。迁移宫问路线变化，财帛宫核租金、燃油和改签费用；出发前写明驾驶资格、保险和费用分摊。
 English draft: Four friends share a rental car and one may return early. Travel frames route changes; Wealth frames rent, fuel, and amendment costs. Agree on drivers, insurance, and cost sharing.
 
-## 15 周末个人时间被家务挤掉
+---
+
+## 15. 周末个人时间被家务挤掉
 slug：`ziwei-fuqi-fude-zhoumo-geren-shijian`
 参考：2026-12-03 https://www.ai-tianji.com/zh-hant/ziwei/fuqi-palace 。角度：夫妻协商与个人恢复时间。
 中文短初稿：两人都说周末要休息，家务却常在周日晚上堆积。夫妻宫问分工怎么谈，福德宫问各自需要的安静时段；把必须做的家务与可延后的任务分开。
 English draft: Two partners want a quiet weekend, but chores pile up on Sunday. Spouse frames negotiation; the Wellbeing Palace frames recovery. Separate essential chores from tasks that can wait.
 
-## 16 志愿者临时缺席
+---
+
+## 16. 志愿者临时缺席
 slug：`ziwei-guanlu-jiaoyou-zhiyuanzhe-lunzhi`
 参考：2026-12-03 https://hieuban.com/en/zi-wei-dou-shu/palaces/career-palace 。角度：活动角色与团队交接。
 中文短初稿：社区义卖当天一名志愿者缺席，负责人只在群里说“谁来顶一下”。官禄宫问收款、签到和安全职责，交友宫问人员协作；先列岗位与替补，不把热心等同于具备权限。
 English draft: A volunteer misses a community sale. Career frames cash, check-in, and safety duties; the network area frames handover. Name a backup for each role rather than relying on a vague group message.
 
-## 17 手工订单赶夜工
+---
+
+## 17. 手工订单赶夜工
 slug：`ziwei-caibo-jiee-shougong-yejian-ganhuo`
 参考：2026-12-03 https://destin-field.com/en/guide/health-palace 。角度：加急费与夜间工作负荷。
 中文短初稿：手作商家接到加急订单，加价三百元，却需连续三晚熬夜。财帛宫问加价是否覆盖工时，疾厄宫问恢复空间；先算材料、返工和交期，必要时拒绝超量。
 English draft: A maker receives a rush order with a 300-yuan premium but three late nights of work. Wealth frames the fee; Health frames capacity. Calculate materials, rework, and delivery time.
 
-## 18 年终奖金口头承诺
+---
+
+## 18. 年终奖金口头承诺
 slug：`ziwei-guanlu-caibo-xiaogongsi-jiangjin-duixian`
 参考：2026-12-03 https://www.fatestar.top/ziwei-doushu/learn/questions/career 。角度：工作表现与奖金到账分开。
 中文短初稿：主管说项目完成就有年终奖，工资单却还没有金额和日期。官禄宫核项目责任与绩效记录，财帛宫核书面规则和实付时间；别把口头表扬提前算进家庭预算。
 English draft: A manager promises a year-end bonus when a project closes, without an amount or payday. Career frames documented work; Wealth frames the actual payment rule. Keep promised money out of a spending plan.
 
-## 19 搬家到新区前比较交通
+---
+
+## 19. 搬家到新区前比较交通
 slug：`ziwei-tianzhai-qianyi-banjia-kuaqu-jiaotong`
 参考：2026-12-03 https://esoterrier.com/systems/zwds 。角度：租金与实际跨区通勤。
 中文短初稿：新区房租每月便宜五百元，通勤却要换乘两次。田宅宫问住房条件，迁移宫问每日路线；在早晚高峰试走，再算交通费与时间，不凭单一房租价作决定。
 English draft: A new district saves 500 yuan in rent but requires two transfers. Property frames housing needs; Travel frames the repeated commute. Test rush-hour trips and compare fares and time.
 
-## 20 两地亲友送礼预算不同
+---
+
+## 20. 两地亲友送礼预算不同
 slug：`ziwei-fuqi-caibo-liangdi-qinyou-lipin`
 参考：2026-12-03 https://divinationhub.tw/blog/ziwei/applications/marriage-analysis.html 。角度：双方关系期待与共同预算。
 中文短初稿：两人给各自亲友准备节日礼物，一方习惯逐人送，另一方想把费用留给探亲交通。夫妻宫问如何表达期待，财帛宫问共同预算；先定总额和例外，不用星曜评判哪边亲戚更重要。

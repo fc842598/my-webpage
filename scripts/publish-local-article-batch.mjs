@@ -34,11 +34,15 @@ const explicitTimes = parseTimesArg(args.times);
 const overwriteExisting = args["overwrite-existing"] === true;
 const includePublished = args["include-published"] === true;
 const skipCollections = args["skip-collections"] === true;
-if (skipCollections && productionRoot) {
+const repairExisting = args["repair-existing"] === true;
+if (skipCollections && productionRoot && !repairExisting) {
   fail("--skip-collections is only allowed with a separate --output-root for isolated tests.");
 }
 if (productionRoot && overwriteExisting) fail("--overwrite-existing is forbidden in production publishing.");
 if (productionRoot && includePublished) fail("--include-published is forbidden in production publishing.");
+if (repairExisting && (!productionRoot || !requestedOrder || count !== 1 || !skipCollections)) {
+  fail("Production repair requires --order, --count 1 and --skip-collections.");
+}
 if (!/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(publishTime)) {
   fail("--time must use HH:MM in Asia/Shanghai time.");
 }
@@ -145,7 +149,7 @@ const queueRaw = readFileSync(queuePath, "utf8");
 const sourceRaw = readFileSync(sourcePath, "utf8");
 const rows = parseQueue(queueRaw)
   .filter((row) => includePublished || (productionRoot && dailyQueueDate
-    ? row.status === "待发布"
+    ? (repairExisting ? row.status.startsWith("已发布 ") : row.status === "待发布")
     : !row.status.includes("http")))
   .filter((row) => !requestedOrder || String(row.order).padStart(2, "0") === requestedOrder)
   .filter((row) => !requestedSlug || row.slug === requestedSlug);
@@ -198,8 +202,16 @@ for (const [index, article] of articles.entries()) {
   article.publishTime = time;
   const zhPath = path.join(root, "articles", `${article.slug}.html`);
   const enPath = path.join(root, "articles", "en", `${article.slug}.html`);
-  if (existsSync(zhPath) && !overwriteExisting) fail(`Article already exists: ${zhPath}`);
-  if (existsSync(enPath) && !overwriteExisting) fail(`English article already exists: ${enPath}`);
+  if (repairExisting) {
+    if (!existsSync(zhPath) || !existsSync(enPath)) fail("Repair requires both existing article pages.");
+    for (const rel of [`articles/${article.slug}.html`, `articles/en/${article.slug}.html`]) {
+      try { execFileSync("git", ["ls-files", "--error-unmatch", rel], { cwd: root, stdio: "ignore", windowsHide: true }); }
+      catch { fail(`Repair requires tracked article: ${rel}`); }
+    }
+  } else {
+    if (existsSync(zhPath) && !overwriteExisting) fail(`Article already exists: ${zhPath}`);
+    if (existsSync(enPath) && !overwriteExisting) fail(`English article already exists: ${enPath}`);
+  }
   writeFileSync(zhPath, chinesePage(article, time), "utf8");
   writeFileSync(enPath, normalizeEnglishZiweiTerms(englishPage(article, time)), "utf8");
   generatedArticlePaths.add(`articles/${article.slug}.html`);
