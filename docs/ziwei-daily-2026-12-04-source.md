@@ -266,6 +266,8 @@ Check the Property Palace alongside the floor plan. A studio apartment offers fe
 ### Test and revise
 Confirm birth details and the annual settings. Read natal Spouse and Friends first, then Property and the decade and annual transformations. Try the agreement for a week and record interruptions and missed notice. Adjust the rule around observable problems. If the home cannot support a visit, meeting friends elsewhere is a practical option; no palace label decides the matter for the couple.
 
+---
+
 ## 8. 异地伴侣通话时间总错开？夫妻与迁移宫先核真实作息
 slug：`ziwei-fuqi-qianyi-yidi-tonghua-shijian`
 搜索意图：异地工作和轮班让伴侣频繁漏接电话，怎样区分沟通期待与客观行程冲突。
@@ -301,6 +303,8 @@ Place shifts, commutes, sleep, and days off on one weekly calendar. Look for two
 
 ### Recheck chart and experience
 Confirm birth details and annual settings. Read natal Spouse and Travel first, the decade context next, and annual transformations last. Then compare the questions raised by the chart with actual call attempts, cancellation reasons, and replacements. If the couple still feels distant, discuss the purpose of contact and a realistic visit plan. A missed call alone cannot decide the relationship's future.
+
+---
 
 ## 09 跨区换岗前先试跑通勤
 slug：`ziwei-qianyi-guanlu-kuanqu-tongqin-shipao`
