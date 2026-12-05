@@ -183,3 +183,44 @@ slug：`ziwei-guanlu-caibo-kehu-yanqi-yanshou`
 
 中文短稿：客户拖延确认已交的网页，却继续提出新的功能。官禄宫问原交付是否完成、谁能签字；财帛宫问尾款与追加费用何时到账。官禄见科不能把口头夸奖当验收，财帛见忌也不等于款项必然坏账。列出已交文件、反馈截止、新需求报价和付款条件，再按本命、大限、流年的顺序核现实重点。
 English draft: A client delays signoff on a delivered website while requesting new features. Career frames completion and approval; Wealth frames the final payment and change fees. Praise is not acceptance, and Hua Ji does not prove a bad debt. List delivered files, feedback deadlines, new scope, price, and payment terms before interpreting annual signals.
+
+---
+
+## 1. 电子发票已开却未到账，财帛与官禄怎样分开核？
+
+slug：`ziwei-caibo-guanlu-dianzi-fapiao-shoukuan`
+研究参考：2026-12-05 https://www.meetziwei.com/2027/minggong-tianji
+采用角度：以特定盘型的流年命财官联动为方法线索，处理开票、验收、到账三种不同节点。
+与旧文区别：站内开票抬头文讨论票据错误，尾款文讨论合同节点；本篇聚焦发票已开但资金仍未入账的核对顺序。
+
+正文草稿：
+客户要求先开电子发票，财务系统显示开票成功，项目负责人却在银行流水里找不到这笔钱。若把“已开票”直接当“已收款”，下个月支付外包费时就可能出现缺口。用紫微斗数看这类问题，先分开官禄宫的交付责任与财帛宫的实际资金，再看两宫如何联系。
+
+### 官禄先核什么，财帛再核什么
+官禄宫在这里对应工作交付、验收和签字流程。网页已经交给客户，并不等于客户完成验收；发票开出，也不等于付款指令已经执行。先列出合同约定的交付物、验收人、反馈期限和开票条件。财帛宫再对应应收金额、到账日期和可动用余额。把发票号码、合同号、银行入账记录分列，才能看出卡在交付还是付款。若客户已验收却未付款，重点在财帛；若交付仍被要求修改，重点仍在官禄。
+
+### 四化落宫只能提出问题
+2027丁未年常用的四化表里有天机化科与巨门化忌，但不能把“巨门忌”笼统说成收不回钱。先确认自己的盘上这颗星落在哪一宫、是否牵动官禄，再核其与财帛三方四正的关系。若官禄被触动，口头验收与书面确认的差异值得查；若财帛有禄，也只表示资源议题被强调，不代表发票款已入账。同一个人还要把生年、大限、流年分层，不能拿年度一颗星覆盖长期合作背景。
+
+### 两组实际情况怎样分开
+第一组：设计师交稿后客户邮件确认“可以上线”，会计当天开票，付款条款却写验收后十五个工作日。此时要先确认邮件是否符合约定的验收形式，再算付款日，不宜因当周未到账就判定坏账。第二组：客户已经签署验收单，付款日也已过去，银行仍无记录。此时应请对方提供付款凭证，核对收款账户和转账日期，并在现金流表里把这笔款列为未收。两组都有发票，官禄与财帛的卡点却不同。
+
+### 回到自己的盘怎么用
+先从本命官禄、财帛看工作方式和收入路径，再看大限是否让合作或回款成为持续课题，最后核流年四化的实际落宫。排盘只帮你决定优先检查哪个环节；现实处理仍按合同、验收文件、发票和银行流水逐项核对。在钱真正入账前，不把应收款当作可支付的现金。
+
+英文标题：Invoice Issued but Payment Missing? Read Career and Wealth Palaces in Zi Wei Dou Shu
+英文描述：Use Zi Wei Dou Shu to separate project acceptance, invoicing, and cash received. A practical Career and Wealth Palace reading for unpaid invoices.
+英文正文：
+An electronic invoice can show as issued while the bank account shows no payment. Those are different events. If you use the invoiced amount to plan next month's contractor payment, the cash gap becomes a real operating problem. In a Zi Wei Dou Shu chart, the Career Palace helps frame delivery and approval, while the Wealth Palace helps frame the money that actually arrives.
+
+### Separate acceptance from cash
+Start with the work agreement. What was due, who could sign off, and what form of approval counted? A completed website may still be awaiting written acceptance. An issued invoice may still be inside a fifteen business day payment term. Put the contract number, invoice number, acceptance record, due date, and bank entry on separate lines. If the client has not accepted the work, examine the Career side of the process. If acceptance and the due date have passed, focus on the Wealth side and the payment trail.
+
+### How annual markers help
+The 2027 Ding Wei annual chart is often discussed through transformations such as Tian Ji Hua Ke and Ju Men Hua Ji. First check where those stars actually land in your own chart. A communication marker touching Career can prompt a review of verbal approval versus written signoff. A favorable marker involving Wealth does not prove that an invoice has been paid. Read natal structure first, the ten year period next, and the annual trigger last. One annual marker cannot replace the contract or the bank statement.
+
+### Two invoices, two different problems
+A designer delivers files and receives an email saying the site may launch. The invoice goes out the same day, but the agreement allows fifteen business days after formal acceptance. The first question is whether that email meets the acceptance rule, then when payment is due. In another case, the client signs an acceptance document, the due date passes, and no money appears. Ask for payment proof, confirm the receiving account, and keep the amount in accounts receivable rather than available cash. The invoice looks the same in both cases; the blocked step differs.
+
+### A useful reading order
+Review natal Career and Wealth for the work and income pattern. Add the ten year period for the longer business context, then inspect the annual transformation and the palaces it connects. Use the chart to prioritize questions. Use the signed terms, invoice, acceptance record, and bank statement to answer them. Until funds clear, do not treat billed revenue as spendable cash.
