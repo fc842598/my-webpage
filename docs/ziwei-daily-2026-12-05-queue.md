@@ -9,7 +9,7 @@
 | 03 | 已发布 2026-12-05 09:04 https://yuetianai.com/articles/ziwei-qianyi-zinu-chongwu-jiesong-shijian.html / https://yuetianai.com/articles/en/ziwei-qianyi-zinu-chongwu-jiesong-shijian.html | ziwei-qianyi-zinu-chongwu-jiesong-shijian | 宠物接送临时改时，迁移与子女怎样排责任？ |
 | 04 | 已发布 2026-12-05 09:59 https://yuetianai.com/articles/ziwei-guanlu-qianyi-shipin-erci-jianji.html / https://yuetianai.com/articles/en/ziwei-guanlu-qianyi-shipin-erci-jianji.html | ziwei-guanlu-qianyi-shipin-erci-jianji | 合作视频被二次剪辑，官禄与迁移如何查授权？ |
 | 05 | 已发布 2026-12-05 10:00 https://yuetianai.com/articles/ziwei-guanlu-jiaoyou-gongpai-yishi-jiaojie.html / https://yuetianai.com/articles/en/ziwei-guanlu-jiaoyou-gongpai-yishi-jiaojie.html | ziwei-guanlu-jiaoyou-gongpai-yishi-jiaojie | 值班工牌遗失，官禄与交友如何补交接？ |
-| 06 | 待次日研究复核，未发布 | ziwei-guanlu-qianyi-yuancheng-jiaojie-shiqu | 远程项目跨时区交接，官禄与迁移怎么定截止？ |
+| 06 | 已发布 2026-12-05 10:02 https://yuetianai.com/articles/ziwei-guanlu-qianyi-yuancheng-jiaojie-shiqu.html / https://yuetianai.com/articles/en/ziwei-guanlu-qianyi-yuancheng-jiaojie-shiqu.html | ziwei-guanlu-qianyi-yuancheng-jiaojie-shiqu | 远程项目跨时区交接，官禄与迁移怎么定截止？ |
 | 07 | 待次日研究复核，未发布 | ziwei-caibo-jiaoyou-tuanggou-tuikuan | 邻里团购退款迟到，财帛与交友先查哪笔账？ |
 | 08 | 待次日研究复核，未发布 | ziwei-tianzhai-caibo-yueqi-jicun-baoxian | 乐器寄存受潮，田宅与财帛怎样核保管费？ |
 | 09 | 待次日研究复核，未发布 | ziwei-caibo-guanlu-kecheng-tuifei-kecheng | 课程退费后仍要求答疑，财帛与官禄如何划边界？ |

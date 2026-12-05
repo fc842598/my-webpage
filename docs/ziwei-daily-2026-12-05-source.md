@@ -388,3 +388,44 @@ In one case the previous worker signed out the badge and forgot to return it. Th
 
 ### Use the chart for review
 Read natal Career and Friends, then the ten year background and the annual placement. If Ju Men Hua Ji connects with these palaces in the actual chart, review where spoken assumptions and written logs diverged. It cannot tell you who lied. Disable or restore access correctly, reconcile the log, and improve the handoff form before closing the incident.
+
+---
+
+## 6. 远程项目跨时区交接，官禄与迁移怎么定截止？
+
+slug：`ziwei-guanlu-qianyi-yuancheng-jiaojie-shiqu`
+研究参考：2026-12-05 https://zhizhou.app/zh-tw/method/ziwei-sihua
+采用角度：借生年、大限、流年三个层次的核盘方法，区分长期远程协作习惯与当年的交付沟通问题。
+与旧文区别：站内异地通话文谈伴侣关系，本题处理跨时区项目的截止时间、审批人和版本交接。
+
+正文草稿：
+国内设计师说“周五下班前交”，在加拿大的客户理解成当地周五下午。等设计师周末打开邮箱，又看到修改意见和一句“已经超时”。问题不是谁的命盘不顺，而是双方从未写明时区、提交入口和谁有权验收。用紫微斗数分析，官禄宫先看工作交付，迁移宫再看跨地条件。
+
+### 官禄宫先界定交付
+把成品文件、格式、版本号和审批人写清。发送邮件不一定等于客户收齐材料，云盘上传成功也不一定等于通过验收。官禄宫若有化权，可以追问谁能确认最终版本；若见化科，则检查展示给谁、反馈以何种形式成立。这些只是盘面的提问方向，真正的截止和责任以双方确认的项目约定为准。
+
+### 迁移宫核对跨地环节
+“周五17:00”必须附城市或时区，例如北京时间周五17:00，并换算为对方当地的日期与时间。还要考虑夏令时、节假日、跨境文件传输与异步回复窗口。流年四化若碰迁移，提醒重视外部协调，不表示海外客户一定难沟通。先看本命官禄与迁移如何连接，再看大限是否长期处于跨地合作，最后才判断流年的短期触发。
+
+### 两种延误分开处理
+第一种，设计师按北京时间周五发出文件，客户直到当地周五上班才开始审核。若约定明确，等待审核不算设计师迟交；应写好回执和反馈时限。第二种，设计师上传的是旧版本，虽然时间准时，客户无法验收。此时要补正确文件、保留版本记录，重新约定验收点。前者是时区与流程差异，后者是交付内容问题，不宜都归因于一颗化忌。
+
+### 用盘面复盘再落实日历
+按本命、大限、流年的顺序看官禄和迁移，若巨门化忌实际牵动沟通，可重点检查“下班前”“尽快”这样的模糊表达。随后在项目表写出时区、准确时间、上传位置、文件版本、接收人和反馈截止。让双方确认同一行信息，比凭印象争论谁先说过什么更有效。
+
+英文标题：Cross Time Zone Project Handoffs: Career and Travel Palaces in Zi Wei Dou Shu
+英文描述：Use Zi Wei Dou Shu to organize delivery duties and cross time zone coordination, then set exact deadlines, versions and approval rules.
+英文正文：
+A designer in China promises delivery “by Friday evening.” A client in Canada hears Friday in their own time zone. By the time both read the email thread, each thinks the other has missed a deadline. A Zi Wei Dou Shu reading can separate the Career question of what was delivered from the Travel question of where and when the handoff occurred. It cannot replace a shared calendar or the project agreement.
+
+### Define what counts as delivery
+List the finished files, formats, version number, upload location, and person who may approve the work. Sending an email is not always the same as giving the client access to the complete files. A cloud upload is not necessarily formal acceptance. Hua Quan touching Career may prompt a question about approval authority. Hua Ke may prompt a check of how the finished work is presented and acknowledged. The agreed terms still decide the deadline.
+
+### Add a location to every time
+“Friday at 5 pm” needs a city or time zone and a converted local date for the other team. Check daylight saving time, holidays, file transfer delays, and the expected response window. An annual transformation connected with Travel can make external coordination a useful area to inspect. It does not mean an overseas client will be difficult. Review natal Career and Travel first, the ten year work setting next, and the annual trigger last.
+
+### Two missed handoffs
+In one case the designer sends the right files by the agreed Beijing deadline. The client does not review them until their own Friday morning. If the terms are clear, that wait is a review interval, not late delivery; record the receipt and feedback window. In another case the designer uploads an outdated version on time. The timestamp is correct, but the work is not ready for acceptance. Send the correct version, preserve the change record, and agree on a new review point. The first problem is scheduling; the second is content.
+
+### Make the next handoff testable
+Read natal structure, the ten year period, and the annual placement in sequence. If Ju Men Hua Ji actually touches communication in this chart, inspect vague phrases such as “end of day” or “as soon as possible.” Then enter the time zone, exact hour, upload path, file version, recipient, and feedback deadline in one shared project record. Ask both teams to acknowledge that line before work resumes.
