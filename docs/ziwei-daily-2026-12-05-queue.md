@@ -5,7 +5,7 @@
 | 顺序 | 状态 | slug | 候选搜索问题 |
 |---|---|---|---|
 | 01 | 已发布 2026-12-05 08:59 https://yuetianai.com/articles/ziwei-caibo-guanlu-dianzi-fapiao-shoukuan.html / https://yuetianai.com/articles/en/ziwei-caibo-guanlu-dianzi-fapiao-shoukuan.html | ziwei-caibo-guanlu-dianzi-fapiao-shoukuan | 电子发票已开却未到账，财帛与官禄怎样分开核？ |
-| 02 | 待次日研究复核，未发布 | ziwei-jiaoyou-caibo-shequ-shuzhan-tanwei | 社区书展摊位费怎么分，交友与财帛看什么？ |
+| 02 | 已发布 2026-12-05 09:02 https://yuetianai.com/articles/ziwei-jiaoyou-caibo-shequ-shuzhan-tanwei.html / https://yuetianai.com/articles/en/ziwei-jiaoyou-caibo-shequ-shuzhan-tanwei.html | ziwei-jiaoyou-caibo-shequ-shuzhan-tanwei | 社区书展摊位费怎么分，交友与财帛看什么？ |
 | 03 | 待次日研究复核，未发布 | ziwei-qianyi-zinu-chongwu-jiesong-shijian | 宠物接送临时改时，迁移与子女怎样排责任？ |
 | 04 | 待次日研究复核，未发布 | ziwei-guanlu-qianyi-shipin-erci-jianji | 合作视频被二次剪辑，官禄与迁移如何查授权？ |
 | 05 | 待次日研究复核，未发布 | ziwei-guanlu-jiaoyou-gongpai-yishi-jiaojie | 值班工牌遗失，官禄与交友如何补交接？ |

@@ -224,3 +224,44 @@ A designer delivers files and receives an email saying the site may launch. The 
 
 ### A useful reading order
 Review natal Career and Wealth for the work and income pattern. Add the ten year period for the longer business context, then inspect the annual transformation and the palaces it connects. Use the chart to prioritize questions. Use the signed terms, invoice, acceptance record, and bank statement to answer them. Until funds clear, do not treat billed revenue as spendable cash.
+
+---
+
+## 2. 社区书展摊位费怎么分，交友与财帛看什么？
+
+slug：`ziwei-jiaoyou-caibo-shequ-shuzhan-tanwei`
+研究参考：2026-12-05 https://xingge.tw/zh-hant/notes/2027-dingwei-sihua
+采用角度：把流年四化的落宫判断用于合作权限与费用分配，先核实际宫位，不按年度标签给所有合作下同一结论。
+与旧文区别：社区餐食文谈退订成本，本篇处理联合摊位的场租、收银和剩书归属。
+
+正文草稿：
+三位摊主约好参加周末社区书展，场地只接受一个账户付款。甲先垫摊位费，乙占了大半陈列桌，丙负责收银。散场时大家说“收入平分”，却没说清场租与刷卡手续费如何承担。用紫微斗数讨论这件事，交友宫先看合作角色，财帛宫再看各人的真实收支，不宜直接从关系亲疏推断分账比例。
+
+### 先把费用与收入分开
+场租是共同的固定费用，售书款则可能各归各的。先列每人陈列面积、卖出的书、优惠券和退货，再列甲垫付的场租、收银设备费及运输费。如果丙统一收款，须能从订单号追溯每位摊主的净销售额。财帛宫若见禄，只提示资源流动值得关注，不能把丙账户中的总流水全当丙的收入。交友宫若有煞曜，也不能据此怀疑有人私吞。
+
+### 2027四化要落到自己的宫位
+丁未年常见四化表中有天同化权、巨门化忌。它们不是“合作一定争吵”的年度断语。先在自己的盘上查星曜与四化是否真牵动交友、财帛或其三方四正。若权落合作相关宫位，可问谁能决定调价、退货与临时加位；若忌落沟通相关位置，可问口头约定是否需要补成文字。还要先看本命合作方式与大限背景，再看流年触发，不能只因同一年就推给三位摊主同一个结果。
+
+### 两种分账例子
+第一种，三人各自收款，只共同租一个摊位。可按实际使用桌面比例分场租，另把共享横幅费用平均分；各自书款不用再平分。第二种，丙统一收款并组织促销，两本不同摊主的书打包出售。要先写组合定价与拆分规则，再从总款扣退款和支付手续费，最后按明细结算。两种安排都叫“合摊”，财帛的核账对象和交友的职责却不同。
+
+### 排盘与现实核对顺序
+先看本命交友与财帛怎样连接，再看大限是否持续出现合作经营，最后核当年四化的真实落宫。现实里在开摊前把垫款、定价权、收银人、退货和剩书搬运写进一张清单。盘面帮助提出问题，清单与流水才决定这次活动怎样公平结算。
+
+英文标题：Sharing a Community Book Fair Booth: Friends and Wealth Palaces in Zi Wei Dou Shu
+英文描述：A practical Zi Wei Dou Shu guide to sharing booth fees, sales, and payment duties at a community book fair.
+英文正文：
+Three sellers share a community book fair booth. One pays the venue, another uses most of the display table, and a third runs the card reader. At closing time, saying “split everything equally” leaves too many questions unanswered. In Zi Wei Dou Shu, the Friends Palace helps describe the working relationship. The Wealth Palace helps frame who paid, who collected, and what each person actually earned.
+
+### Keep shared costs separate from sales
+The booth fee is a common cost. Book sales may belong to individual sellers. Record display space, books sold, discounts, returns, the venue fee, card processing charges, and transport separately. If one person collects every payment, each order still needs to identify its seller. A favorable Wealth marker does not make the collector's gross receipts personal income. A difficult Friends marker does not prove dishonesty.
+
+### Read the 2027 chart conditionally
+Common Ding Wei transformation tables for 2027 include Tian Tong Hua Quan and Ju Men Hua Ji. They do not predict a dispute for every partnership. First check whether those stars and their transformations touch Friends, Wealth, or connected palaces in the actual chart. Hua Quan may raise a practical question about who can set prices or approve a refund. Hua Ji may prompt a closer look at an unclear verbal agreement. The natal chart describes the longer pattern, the ten year period adds context, and the annual chart points to a current pressure point.
+
+### Two possible arrangements
+In the first arrangement, each seller takes payment for their own books. They share the venue fee according to table space and split a common banner equally. There is no reason to combine all book revenue. In the second arrangement, one seller collects all payments and offers bundles containing books from different owners. Decide how a bundle price is divided before the event. At closing, subtract refunds and processing fees from the right orders, then settle from an itemized record. Both are shared booths, but their money trails differ.
+
+### Use the chart and the ledger together
+Read natal Friends and Wealth, then the ten year context and the annual transformations where they actually land. Before opening the booth, write down advance payments, pricing authority, the cashier, returns, and who takes unsold books home. The chart can organize the questions. The agreement and transaction records determine the settlement.
