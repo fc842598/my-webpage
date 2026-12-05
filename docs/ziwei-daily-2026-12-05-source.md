@@ -675,3 +675,73 @@ In the first case, the seller pays the organizer on Monday, but the notification
 
 ### Close the ledger
 Use the chart to decide what to ask about the relationship and the money. Then keep one row per household with the order ID, amount due, actual receipt, second transfer date, and remaining balance. Ask recipients to confirm payment before closing the group purchase. The transaction record, not a chart marker, answers where the refund went.
+---
+
+## 13. 家庭看护轮班总落一人，夫妻与疾厄怎么排休息？
+
+slug：`ziwei-fuqi-jiee-jiating-kanhu-lunban`
+研究参考：2026-12-05 https://zhizhou.app/zh-tw/method/ziwei-sihua
+采用角度：用本命、大限、流年三层读法区分长期分工与近期照护压力，不用四化替家人分配责任。
+与旧文区别：站内家务分配题讨论日常劳动，本题限定家人术后陪护、夜班和休息窗口。
+
+正文草稿：
+父亲出院后需要两周夜间照看。夫妻俩口头说轮流，实际连续四晚都是一人起床，另一人白天请假取药。争执焦点不是谁更孝顺，而是夜间、白天和突发情况没有分别排班。紫微斗数的夫妻宫可以帮助梳理双方协商，疾厄宫则提醒核照护者自己的体力；它不能代替医嘱或认定谁该牺牲睡眠。
+
+### 把照护拆成几个班次
+先写明夜间观察、早晨送诊、取药、餐食和与医院联系各需要多少时间。夫妻宫若见化权，可追问谁实际有权调整安排，不能读成一方必须负责全部决定。疾厄宫若见化忌，适合检查连续夜醒和恢复不足，但不能推断疾病。以当事人的实际工作时间、可用亲属和医生要求定班表。
+
+### 两种失衡处理不同
+若一人能夜间看护，另一人白天补药与接送，双方应把白天任务也写进清单，避免只数夜班。若两人都需清晨上班，连续夜班就不宜靠一句“再坚持几天”延长；应询问亲属轮替或符合要求的照护服务。第一种是劳动看不见，第二种是可用人手不足。先算每人连续休息时段，再谈怎么换班。
+
+### 盘面与现实怎样对照
+先看本命夫妻、疾厄与福德的联系，再看大限是否已有长期照护责任，最后核流年星曜实际落宫。巨门化忌若碰相关宫位，可提示把“我以为你会接班”改成有时间的交接记录，不能用它判断谁说谎。每天确认下一班接手人、用药清单、紧急联系人和各自完整睡眠时段；若身体不适，按医疗建议处理。
+
+英文标题：Family Care Shifts Fall on One Person: Relationship and Health Palaces in Zi Wei Dou Shu
+英文描述：Use Zi Wei Dou Shu to discuss care duties and rest while planning actual night shifts, handoffs and backup help.
+英文正文：
+A parent returns home after surgery and needs help at night. A couple agrees to take turns, yet one person wakes four nights in a row while the other handles medicine and transport during the day. The Relationship Palace can frame the agreement between them; the Health Palace can prompt a check of each caregiver's capacity. Neither decides medical care or assigns blame.
+
+### List the work by time of day
+Separate night checks, morning appointments, medicine, meals and calls to the clinic. Record the hours and the person available for each task. Hua Quan connected with Relationship may prompt a question about who can change the plan, but it grants no authority on its own. Hua Ji connected with Health is a reason to check lost sleep, not a diagnosis.
+
+### Tell two shortages apart
+One partner takes nights while the other handles daytime trips. Put both kinds of work on the same schedule before deciding the split is unfair. In another household both partners start work early, so neither can safely absorb repeated night shifts. Ask relatives or an appropriate care service about coverage. The first case hides daytime work; the second lacks enough available hours.
+
+### Check the chart, then confirm the rota
+Read natal Relationship, Health and Wellbeing, followed by the ten year setting and the annual placement actually shown in the chart. If Ju Men Hua Ji touches communication, turn vague promises into a handoff with a named person and time. Keep the medicine list, emergency contact and uninterrupted rest windows visible to both people. Follow clinical advice when symptoms or care needs change.
+
+---
+
+## 14. 机场接驳点临时更改，迁移与财帛怎么核费用？
+
+slug：`ziwei-qianyi-caibo-jichang-jiebo-gaidian`
+研究参考：2026-12-05 https://www.phongthuythuctam.com/tu-vi/xem-la-so-tu-vi-nam-2027/
+采用角度：把流年迁移议题落实到实际移动节点，再把财帛议题落实到有凭据的加价。
+与旧文区别：已有共享车分摊文章讲同行者均摊，本题处理服务商改接机位置与等待费。
+
+正文草稿：
+旅客预订航站楼出口接机，落地后司机通知改到停车场，还要求多付等待费。先不要凭迁移宫见忌就说这趟行程注定不顺，也不要因为财帛宫见禄就忽略小额收费。这里有两个独立问题：接驳位置是谁改的，新增费用依据哪条约定。
+
+### 迁移宫先画路线
+把订单上的航站楼、出口、集合时间和新的停车区标在同一张行程单。核司机通知时间、航班实际落地、旅客出关时间和步行所需时间。若平台指定上车区本来就在停车场，可能是订单显示或理解有差异；若司机临时换点，则要保存消息。迁移宫提醒检查外部条件，不能代替平台定位记录。
+
+### 财帛宫核增量
+原车费、停车费、等待费和取消重订成本分别列出。第一种情况是航班延误，合同约定的免费等待时段已用完，需按条款核起算点。第二种是司机自行改点造成旅客多走二十分钟，却把这段时间算作旅客迟到，应先向平台提交订单和消息核对。即便金额相同，费用形成原因也不同。
+
+### 如何用盘而不误判
+先看本命迁移与财帛之间的联系，再看大限是否常有跨地出行，最后看流年四化是否实际触及这两宫。四化只能帮助决定先问路线还是账目，不能裁定商家收费是否合法。现实中保留订单、航班时间、定位截图、沟通记录和收据；在平台规则内核费或申诉，再决定是否接受新接驳点。
+
+英文标题：Airport Pickup Point Changed: Travel and Wealth Palaces in Zi Wei Dou Shu
+英文描述：Separate a changed airport pickup route from an added waiting fee, then check records before reading annual chart markers.
+英文正文：
+A traveler books a pickup outside the terminal. After landing, the driver moves the meeting point to a parking area and asks for a waiting fee. In Zi Wei Dou Shu, Travel frames the route and Wealth frames the charge. A difficult annual marker cannot establish who changed the booking or whether the fee is valid.
+
+### Map the pickup route
+Compare the terminal, exit, meeting time and parking area shown in the booking and messages. Check when the flight landed, when the traveler cleared the airport and when the driver sent the change. A platform may have designated a parking zone from the start, or the driver may have moved the point later. The booking and location record distinguish these cases.
+
+### Calculate each added cost
+Keep the base fare, parking charge, waiting fee and cost of rebooking on separate lines. If the flight was delayed, check the contract's free waiting period and its starting time. If the driver changed the point and the extra walk caused the delay, submit the messages before accepting a late arrival charge. Equal fees can arise from different facts.
+
+### Use the chart in order
+Read natal Travel and Wealth, the longer ten year travel setting, then the annual placement in the actual chart. The transformation helps organize questions, not settle a service dispute. Save the booking, flight time, location screenshots, chat and receipt. Use the platform's stated process to confirm the charge or request a review.
+
