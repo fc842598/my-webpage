@@ -1,12 +1,12 @@
 # 2026-12-05 紫微文章候选队列
 
-以下 20 题仅为 12 月 4 日研究交接后的次日待复核草稿，均未发布、未生成公开页面、不计入 12 月 5 日配额。12 月 5 日先核验当天同行研究，再逐篇核对站内标题、开头、例子及搜索意图，扩写编辑后按正式发布器逐篇上线；不合格的题目换题。
+以下 20 题原为 12 月 4 日准备的次日候选。12 月 5 日逐篇按当天研究复核、扩写、发布；实际状态以队列行及线上数量核验为准。未发布候选不计入配额，不合格题目需换题。
 
 | 顺序 | 状态 | slug | 候选搜索问题 |
 |---|---|---|---|
 | 01 | 已发布 2026-12-05 08:59 https://yuetianai.com/articles/ziwei-caibo-guanlu-dianzi-fapiao-shoukuan.html / https://yuetianai.com/articles/en/ziwei-caibo-guanlu-dianzi-fapiao-shoukuan.html | ziwei-caibo-guanlu-dianzi-fapiao-shoukuan | 电子发票已开却未到账，财帛与官禄怎样分开核？ |
 | 02 | 已发布 2026-12-05 09:02 https://yuetianai.com/articles/ziwei-jiaoyou-caibo-shequ-shuzhan-tanwei.html / https://yuetianai.com/articles/en/ziwei-jiaoyou-caibo-shequ-shuzhan-tanwei.html | ziwei-jiaoyou-caibo-shequ-shuzhan-tanwei | 社区书展摊位费怎么分，交友与财帛看什么？ |
-| 03 | 待次日研究复核，未发布 | ziwei-qianyi-zinu-chongwu-jiesong-shijian | 宠物接送临时改时，迁移与子女怎样排责任？ |
+| 03 | 已发布 2026-12-05 09:04 https://yuetianai.com/articles/ziwei-qianyi-zinu-chongwu-jiesong-shijian.html / https://yuetianai.com/articles/en/ziwei-qianyi-zinu-chongwu-jiesong-shijian.html | ziwei-qianyi-zinu-chongwu-jiesong-shijian | 宠物接送临时改时，迁移与子女怎样排责任？ |
 | 04 | 待次日研究复核，未发布 | ziwei-guanlu-qianyi-shipin-erci-jianji | 合作视频被二次剪辑，官禄与迁移如何查授权？ |
 | 05 | 待次日研究复核，未发布 | ziwei-guanlu-jiaoyou-gongpai-yishi-jiaojie | 值班工牌遗失，官禄与交友如何补交接？ |
 | 06 | 待次日研究复核，未发布 | ziwei-guanlu-qianyi-yuancheng-jiaojie-shiqu | 远程项目跨时区交接，官禄与迁移怎么定截止？ |

@@ -1,6 +1,6 @@
 # 2026-12-05 中英文候选短初稿
 
-仅基于 2026-12-04 已交接的 10 篇同行研究形成问题候选。以下均为待次日研究复核、未发布的短初稿，不是可直接交给发布器的定稿。12 月 5 日必须先核验当日研究，再逐篇重新查重、核正文事实、扩写并编辑英文；任何候选都不能仅凭本文件发布。写作角度来自研究，正文须保持原创，不引用同行句子或结构。
+原有短初稿仅基于 2026-12-04 的研究，不能直接发布。后附按 2026-12-05 研究复核、扩写的正式稿；具体发表状态以队列及线上核验为准。未完成复核的候选仍需逐篇查重、核事实、编辑中英文；正文不引用同行句子或结构。
 
 已预查 `articles/`、双语索引、Feed 与 sitemap：下面的具体场景与 12 月 4 日已发的跨店轮值、录像授权、寄售、园艺、打印机、亲友留宿、访客、异地通话、通勤、夜班培训、设计分款、餐食、出游、共享车、家务、志愿轮值、夜间手工、奖金、搬家和送礼场景不同。相似度仍须次日逐篇人工判断。
 
@@ -265,3 +265,44 @@ In the first arrangement, each seller takes payment for their own books. They sh
 
 ### Use the chart and the ledger together
 Read natal Friends and Wealth, then the ten year context and the annual transformations where they actually land. Before opening the booth, write down advance payments, pricing authority, the cashier, returns, and who takes unsold books home. The chart can organize the questions. The agreement and transaction records determine the settlement.
+
+---
+
+## 3. 宠物接送临时改时，迁移与子女怎样排责任？
+
+slug：`ziwei-qianyi-zinu-chongwu-jiesong-shijian`
+研究参考：2026-12-05 https://www.phongthuythuctam.com/tu-vi/xem-la-so-tu-vi-nam-2027/
+采用角度：先核本命与年度流曜的层次，再将移动条件与照护安排分成两个待核环节。
+与旧文区别：已有宠物寄养文讨论预收款，本篇专门讨论接送时间变更、备用照护人和交接证据。
+
+正文草稿：
+寄养店临时把接宠物的时间提前两小时。家里原本约好下班后再去，突然无人能按时抵达。有人看到流年迁移宫有化忌，就担心路上会出事；也有人把照料问题全推到子女宫。这样读盘太快。先把“怎么移动”和“谁负责照护”分开，才能找到真正需要调整的步骤。
+
+### 迁移宫先核路线和时间
+迁移宫可用来整理外出、跨地沟通和行程变化。现实里先确认店家新截止时间、交通时长、停车条件与能否延后交接。若下班高峰车程通常四十分钟，就不能把地图标出的二十分钟当作可靠计划。流年四化若触动迁移，只提示这一层值得多核，不会告诉你宠物一定遇险，也不会替你算出路上要多久。
+
+### 子女宫在这里怎样用
+子女宫可以作为被照料者与照护投入的提问入口，但不能凭宫名把宠物等同子女，更不能断言健康结果。要核的是真实责任：谁领走宠物、谁带笼具和疫苗资料、谁能在主人迟到时作决定。再看本命宫位之间是否把照护与移动连在一起，大限是否让家庭安排持续吃紧，最后才看年度触发。命盘的层次不能取代店家确认单。
+
+### 两种临时改时
+第一种，店家提前通知一天，主人能请邻居代接。应把邻居姓名、电话和授权方式提前交给店家，确认宠物交到谁手中。第二种，店家当天中午才改时，原定接送人无法离岗，备用联系人也不在城里。此时先问能否付费延时或改由店家送回，核费用与交接照片，避免多人在群里口头说“我来处理”却没有实际执行人。两种情况都涉及迁移和照护，解决点却不同。
+
+### 排盘后的行动顺序
+先看本命迁移与相关照护宫位，再叠大限和流年；若某颗化星落宫不同，别套用别人的年度结论。现实上用一张清单确认接送人、备用人、时间窗口、物品和交接凭据。先解决当日可核实的安排，再用盘面复盘自己常在哪个环节估时不足或责任不清。
+
+英文标题：Pet Pickup Time Changed? Travel and Care Duties in Zi Wei Dou Shu
+英文描述：Use a Zi Wei Dou Shu chart to organize travel timing and pet care handoffs when a boarding service changes pickup hours.
+英文正文：
+A boarding service moves a pet's pickup time two hours earlier. The owner planned to arrive after work, and no one can now reach the shop by closing. It is tempting to treat a difficult annual marker in the Travel Palace as a prediction of trouble. A more useful Zi Wei Dou Shu reading separates the route from the care handoff and checks both against the real schedule.
+
+### Start with the travel constraint
+The Travel Palace can frame changes in location, timing, and coordination outside the home. Confirm the new deadline, a realistic commute during rush hour, parking, and whether the service can extend the pickup window. A twenty minute estimate on an empty road is not a safe plan for a forty minute evening trip. An annual transformation touching Travel may make this a useful area to inspect. It does not predict an accident or calculate the journey for you.
+
+### Who can accept the pet?
+The Children Palace can sometimes open a conversation about care duties, but a pet is not literally a child in every chart method. The practical questions are who will collect the animal, who brings the carrier and vaccination record, and who is authorized to decide if plans change again. Review the natal palace relationships, add the ten year context, and only then look at an annual trigger. The chart cannot replace the boarding service's release rules.
+
+### Two different changes
+If the shop gives one day's notice, a neighbor may be able to help. Give the shop that person's name and contact number and confirm the required authorization. If the shop changes the time at noon, the original pickup person may be stuck at work and the backup may be out of town. Ask whether late pickup or delivery is possible, confirm its fee, and request a handoff photo. A group chat full of offers is not the same as one named person who will actually arrive.
+
+### Finish with a written handoff
+Read natal Travel and the relevant care context, then the ten year period and the annual placements that actually appear in the chart. Write down the pickup person, backup, time window, supplies, and proof of collection. Resolve today's logistics first. Use the chart later to reflect on recurring problems with timing or unclear responsibility.
