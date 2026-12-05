@@ -1,0 +1,26 @@
+# 2026-12-06 紫微文章候选队列
+
+基于 2026-12-05 已交接的同行研究准备。以下 20 题均为**待次日研究复核，未发布**；不是 12 月 6 日的研究成果或正式发布队列。12 月 6 日先完成当天同行检索，再逐题核对研究映射、站内标题/开头/例子/搜索意图，扩写并编辑中英文；重题换题。不得提前生成公开页面或计入配额。
+
+| 顺序 | 状态 | slug | 候选搜索问题 |
+|---|---|---|---|
+| 01 | 待次日研究复核，未发布 | ziwei-guanlu-qianyi-bowuguan-daolan-gengban | 博物馆导览临时换班，官禄与迁移先看哪项责任？ |
+| 02 | 待次日研究复核，未发布 | ziwei-tianzhai-jiaoyou-gongxiang-bangong-menjin | 共享办公室门禁卡外借，田宅与交友怎么划权限？ |
+| 03 | 待次日研究复核，未发布 | ziwei-tianzhai-caibo-minsu-weixiu-yusuan | 民宿水管维修超预算，田宅与财帛怎样核支出？ |
+| 04 | 待次日研究复核，未发布 | ziwei-guanlu-caibo-tupian-shouquan-fanwei | 图片授权被扩大使用，官禄与财帛怎么核范围？ |
+| 05 | 待次日研究复核，未发布 | ziwei-jiaoyou-caibo-gongyi-juan-kuan-duizhang | 公益活动捐款与收据不齐，交友与财帛如何对账？ |
+| 06 | 待次日研究复核，未发布 | ziwei-guanlu-jumen-zimu-yanshou | 翻译字幕已交却被反复修改，官禄与巨门如何核验收？ |
+| 07 | 待次日研究复核，未发布 | ziwei-caibo-qianyi-xiangji-zujie-yajin | 相机外借押金何时退，财帛与迁移怎么核交还？ |
+| 08 | 待次日研究复核，未发布 | ziwei-zinu-jiaoyou-yundongchang-yuyue | 社区运动场预约冲突，子女与交友怎样排时段？ |
+| 09 | 待次日研究复核，未发布 | ziwei-tianzhai-fuqi-jiazheng-yaoshi | 家政钥匙由谁保管，田宅与夫妻怎样定交接？ |
+| 10 | 待次日研究复核，未发布 | ziwei-tianzhai-caibo-duanzu-qingjie-yajin | 短租退房清洁费从押金扣，田宅与财帛怎么核？ |
+| 11 | 待次日研究复核，未发布 | ziwei-guanlu-zinu-shougong-cailiaobao | 手作课材料包不足，官禄与子女怎么补课？ |
+| 12 | 待次日研究复核，未发布 | ziwei-jiaoyou-caibo-nongmao-shiji-tanwei | 农贸市集共用摊位，交友与财帛如何分电费？ |
+| 13 | 待次日研究复核，未发布 | ziwei-guanlu-jumen-zhibo-zimu-jiaodui | 直播字幕出错后谁改，官禄与巨门怎样核版本？ |
+| 14 | 待次日研究复核，未发布 | ziwei-tianzhai-fude-jiushu-xiufu | 旧书修复占用客厅，田宅与福德怎样留工作边界？ |
+| 15 | 待次日研究复核，未发布 | ziwei-tianzhai-caibo-cangchu-gui-xufei | 临时储物柜自动续费，田宅与财帛先核哪条款？ |
+| 16 | 待次日研究复核，未发布 | ziwei-qianyi-caibo-juchang-daoju-jieyong | 剧场道具跨城借用，迁移与财帛怎样查归还成本？ |
+| 17 | 待次日研究复核，未发布 | ziwei-guanlu-jiaoyou-zhanyuan-daolan-peixun | 展馆志愿导览改路线，官禄与交友如何同步培训？ |
+| 18 | 待次日研究复核，未发布 | ziwei-caibo-tianzhai-sheying-baoxian-fanwei | 摄影器材保险不含配件，财帛与田宅怎样核清单？ |
+| 19 | 待次日研究复核，未发布 | ziwei-guanlu-qianyi-yuancheng-kouyi-paiban | 远程口译临时加场，官禄与迁移怎样核时区和工时？ |
+| 20 | 待次日研究复核，未发布 | ziwei-tianzhai-jiee-gongxiang-chufang-weisheng | 共享厨房卫生检查前，田宅与疾厄怎样分工？ |
