@@ -186,6 +186,88 @@ English draft: A client delays signoff on a delivered website while requesting n
 
 ---
 
+## 11. 展会样品退回少件，迁移与财帛如何对清单？
+
+slug：`ziwei-qianyi-caibo-zhanhui-yangpin-huishou`
+研究参考：2026-12-05 https://www.phongthuythuctam.com/tu-vi/xem-la-so-tu-vi-nam-2027/
+采用角度：按流年宫位落点检查跨地移动与资金后果，落实到展会样品的交接节点。
+与旧文区别：已有展位、通勤题关注费用或人员移动，这篇核对样品从撤场到仓库签收的数量差。
+
+正文草稿：
+撤展时装了十二件样品，仓库签收单却写十一件。销售、物流和仓库都接触过货物，少件发生在哪一段还不知道。迁移宫提示先画出跨地移动路线，财帛宫提示再算押金和可证明的货值；不能看一颗流年化忌就说货丢在运输途中。
+
+### 迁移宫对应哪些交接
+列出展位打包、现场揽收、中转、仓库签收四个节点，每个节点都要有时间、数量和经手记录。若撤展照片清楚显示十二件，但揽收称重只相当于十一件，重点是打包到交运之间。若揽收与出库都一致，签收时才发现少件，则要查看外箱封口和异常签收备注。迁移的“动”应落实为可核的移动，不是抽象的奔波。
+
+### 财帛宫不等于立刻赔付
+一件样品标价三千元，成本价可能只有八百元；主办方押金、物流保价和客户预订款又是不同账。先核所有权、报价单、保价金额和押金条款。第一组是样品被留在展位仓储区，找回后只产生额外运费。第二组是包裹破损且确实少一件，才讨论货值和赔付。不能把两个结果都记成三千元损失。
+
+### 四化与盘面层次
+若流年四化牵动迁移，可以优先检查外部合作和运输节点；若牵动财帛，就多查费用、押金与款项归属。前提是确认星曜实际落宫，再看三方四正，不能凭年度通用说法套个人事件。本命显示合作方式，大限显示近期业务规模，流年只提供当年的观察重点。
+
+### 最后怎样核
+排盘先看本命迁移与财帛，再看大限、流年。现实按展位清单、装箱照片、称重、运单和签收单逐项销差；确定缺件的节点和金额以后，再决定追运、补寄或申请赔付。
+
+英文标题：Exhibition Samples Come Back Short: Travel and Wealth Palaces in Zi Wei Dou Shu
+英文描述：Trace a missing exhibition sample through handoff records before calculating deposits, value and compensation with Zi Wei Dou Shu.
+英文正文：
+Twelve samples leave an exhibition, but the warehouse signs for eleven. Sales staff, a carrier and the warehouse have all handled the shipment. In Zi Wei Dou Shu, the Travel Palace frames movement and handoffs; the Wealth Palace frames deposits and documented monetary impact. The chart cannot locate a missing object.
+
+### Trace each handoff
+List booth packing, carrier pickup, transfer and warehouse receipt with times and counts. If a booth photo shows twelve items but the pickup weight fits eleven, inspect the first handoff. If pickup records agree and the discrepancy appears only on receipt, inspect the seal and delivery exception note. Travel should translate into a route you can verify.
+
+### Separate value from payment
+A sample with a retail price of three thousand may cost far less to replace. The organizer's deposit, shipping insurance and any customer prepayment are separate amounts. In one case the item remains in booth storage and only an extra shipping fee results. In another the parcel is damaged and the item is truly missing, making compensation relevant. Do not record the same loss in both cases.
+
+### Read the annual chart carefully
+An annual transformation involving Travel can prompt questions about outside partners and transport. One involving Wealth can prompt a review of fees and ownership. Confirm the star's actual palace and its linked palaces first. Natal structure gives the working pattern, the ten year cycle gives business context, and the annual layer identifies a current question.
+
+### Finish with records
+Read natal Travel and Wealth, then the ten year and annual layers. Reconcile the booth list, packing photos, weights, waybill and receipt before seeking a replacement or claim.
+
+---
+
+## 12. 旧设备回收抵款，田宅与财帛如何算净值？
+
+slug：`ziwei-tianzhai-caibo-jiu-shebei-huishou`
+研究参考：2026-12-05 https://www.etuvi.vn/kien-thuc/so-lieu-tu-vi/
+采用角度：宫位资料用于区分设备归属与净现金结果，避免把报价当最终抵款。
+与旧文区别：已有打印机维修题讨论修理或租赁，本篇讨论旧设备回收抵新机的实际净额。
+
+正文草稿：
+旧电脑标价抵两千元，付款时却另收数据清除和上门搬运费。看起来抵了钱，实际少付多少还没算清。田宅宫先问设备的归属、保管和交付，财帛宫再问抵扣、费用与最终现金差额，二者不能只看商家广告上的一个数字。
+
+### 田宅先核设备交付
+设备是否属于个人、公司或共同购置？硬盘、配件和电源是否都在报价范围内？先记录序列号、外观、配件清单和交机日期，再要求数据清除证明。若公司电脑含客户资料，不能只凭店员口头说“已经删掉”便交出。田宅在这里指可管理的实物资源，盘面不替代所有权文件。
+
+### 财帛核净抵扣
+第一种报价是旧机抵两千，清除费二百、搬运费一百，实际抵扣只有一千七。第二种是免费清除和自送到店，但旧机只估一千八，净额反而更高。还应核新机是否因参加回收而失去其他折扣，发票上旧机抵款是否单列。财帛见禄不能保证商家给出最高价；关键是总应付金额。
+
+### 星曜怎样提供问题
+若太阴与田宅联系，可提醒关注长期持有的设备与保管记录；若四化触到财帛，则要看费用是否吞掉名义优惠。星曜位置必须在自己的盘上核准，不能把“有禄”读成确定升值。先看本命对资源和收入的使用方式，再看大限是否涉及更新设备，最后看流年落宫对应哪一笔实际决定。
+
+### 最后比较什么
+把两家报价统一成新机最终付款、旧机净抵扣、数据清除责任和交付时间四列。排盘按本命田宅、财帛，大限，流年的顺序阅读；作购买决定仍按书面报价、隐私处理证明和发票核算。
+
+英文标题：Trading In Old Equipment: Property and Wealth Palaces in Zi Wei Dou Shu
+英文描述：Calculate the net trade-in value after data wiping, transport fees and discounts using a practical Zi Wei Dou Shu reading order.
+英文正文：
+A shop advertises a two thousand unit credit for an old computer, then charges for data wiping and pickup. The advertised credit is not the amount saved. In Zi Wei Dou Shu, the Property Palace frames ownership and custody of the device; the Wealth Palace frames the net payment.
+
+### Confirm what is being handed over
+Who owns the machine, and which drives, accessories and cables are included? Record its serial number, condition and handoff date. Ask for written proof of data wiping, especially if the machine held customer information. A chart cannot establish ownership or prove that a drive was cleared.
+
+### Compare net offers
+One store offers two thousand in credit but charges two hundred for wiping and one hundred for pickup, leaving seventeen hundred in net credit. Another offers eighteen hundred with no fees if you bring the machine in. Check whether a trade-in also removes another new-device discount. Compare the final amount due, not the headline number.
+
+### Place chart markers in context
+A Property link may draw attention to equipment held over time. An annual transformation involving Wealth may prompt a closer look at fees. Neither promises a favorable valuation. Confirm the star's position in your own chart, then read natal resource habits, the ten year equipment cycle and the annual decision separately.
+
+### Make the decision
+Compare written offers using four columns: final new-device payment, net trade-in credit, data handling and handoff date. Read natal Property and Wealth before the ten year and annual layers. Let the invoice and data-wiping certificate settle the actual transaction.
+
+---
+
 ## 8. 乐器寄存受潮，田宅与财帛怎样核保管费？
 
 slug：`ziwei-tianzhai-caibo-yueqi-jicun-baoxian`
