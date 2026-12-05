@@ -23,5 +23,5 @@
 | 17 | 已发布 2026-12-05 16:04 https://yuetianai.com/articles/ziwei-fuqi-qianyi-yuyue-gaoqi.html / https://yuetianai.com/articles/en/ziwei-fuqi-qianyi-yuyue-gaoqi.html | ziwei-fuqi-qianyi-yuyue-gaoqi | 两人出行预约改期，夫妻与迁移怎么重新分工？ |
 | 18 | 已发布 2026-12-05 16:04 https://yuetianai.com/articles/ziwei-caibo-zinu-ertong-huodong-yucun.html / https://yuetianai.com/articles/en/ziwei-caibo-zinu-ertong-huodong-yucun.html | ziwei-caibo-zinu-ertong-huodong-yucun | 儿童活动预存款未用完，子女与财帛怎么核余额？ |
 | 19 | 已发布 2026-12-05 16:04 https://yuetianai.com/articles/ziwei-guanlu-fude-nianmo-zhilibiao.html / https://yuetianai.com/articles/en/ziwei-guanlu-fude-nianmo-zhilibiao.html | ziwei-guanlu-fude-nianmo-zhilibiao | 年末值班表压缩休息，官禄与福德怎么谈调班？ |
-| 20 | 待发布 | ziwei-guanlu-caibo-kehu-yanqi-yanshou | 客户延期验收却要求新功能，官禄与财帛如何拆交付？ |
+| 20 | 已发布 2026-12-05 16:04 https://yuetianai.com/articles/ziwei-guanlu-caibo-kehu-yanqi-yanshou.html / https://yuetianai.com/articles/en/ziwei-guanlu-caibo-kehu-yanqi-yanshou.html | ziwei-guanlu-caibo-kehu-yanqi-yanshou | 客户延期验收却要求新功能，官禄与财帛如何拆交付？ |
 
