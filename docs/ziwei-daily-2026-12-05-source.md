@@ -429,3 +429,44 @@ In one case the designer sends the right files by the agreed Beijing deadline. T
 
 ### Make the next handoff testable
 Read natal structure, the ten year period, and the annual placement in sequence. If Ju Men Hua Ji actually touches communication in this chart, inspect vague phrases such as “end of day” or “as soon as possible.” Then enter the time zone, exact hour, upload path, file version, recipient, and feedback deadline in one shared project record. Ask both teams to acknowledge that line before work resumes.
+
+---
+
+## 7. 邻里团购退款迟到，财帛与交友先查哪笔账？
+
+slug：`ziwei-caibo-jiaoyou-tuanggou-tuikuan`
+研究参考：2026-12-05 https://www.meetziwei.com/2027/minggong-tianji
+采用角度：从命财官联动中提取资金决定与书面分工的核对顺序，用于退款先到团长账户的具体链路。
+与旧文区别：餐食退订文重在预订成本，本题重在商家、团长与各户之间的退款接力。
+
+正文草稿：
+邻居们一起订了二十箱水果，商家因缺货退了其中五箱。团长截图显示“退款成功”，几户人家却还没收到钱。此时直接说团长扣款，或凭财帛宫见禄认定钱已经回来了，都跳过了关键一步：退款到底到了哪个账户。紫微斗数可把财帛的资金路径与交友的代收关系分开核。
+
+### 先找到账账户
+商家的退款可能原路退到团长的支付账户，也可能分批退到不同订单。按订单号记录原付款人、退款金额、发起时间、到账账户和状态。财帛宫用来提醒现金流与可支配余额是两个问题：平台显示“处理中”的钱不能算已到手，团长收到的总额也不是个人收入。若流年财帛见禄，仍要核实每户分配；见忌也不能预判坏账。
+
+### 再明确代收责任
+交友宫对应团长与邻居的合作链条。谁发起订单、谁统一付款、谁通知退款、谁负责二次转账，应在群里写明。巨门化忌若实际落在相关宫位，可提醒核口头承诺与支付记录是否冲突，却不能认定有人不诚实。先看本命财帛、交友如何连接，再看大限合作背景，最后核年度四化真实落宫。
+
+### 两种迟到原因
+第一种，商家周一退到团长账户，团长周三才看到通知。应按每户退货箱数转款，并附流水编号。第二种，商家只批准退款，支付平台尚未入账。团长此时不应在群里写“钱已经收到”，可发处理状态与预计复查时间。若有人另用优惠券抵扣，还需区分现金退款与券额。两种情况都叫退款迟到，处理顺序却不同。
+
+### 排盘后落到清单
+看本命财帛与交友，再叠大限和流年；对盘上提示保持条件式解释。现实中做一张逐户清单，列订单号、应退额、实际到账、二次转款日期及未结余额。让每户确认收款后再结案。命盘负责提醒哪里要问清楚，账单负责回答钱去了哪里。
+
+英文标题：A Group Buy Refund Is Late: Wealth and Friends Palaces in Zi Wei Dou Shu
+英文描述：Follow a group purchase refund from the seller to the organizer and each household while reading Wealth and Friends Palaces carefully.
+英文正文：
+Neighbors buy fruit together, and the seller refunds several unavailable boxes. The organizer shares a screenshot marked “refund successful,” but some households still have no money. Before blaming anyone, identify which account received the refund. In Zi Wei Dou Shu, Wealth helps frame the money trail and Friends the agreement between the organizer and buyers. Neither palace proves a transfer happened.
+
+### Locate the first payment
+The seller may refund the organizer's original payment account or process several orders separately. For each order, note who paid, how much should return, when the request began, where the money should arrive, and its current status. A platform message saying “processing” is not cleared cash. Money held temporarily by the organizer is not personal revenue. Even if an annual Hua Lu touches Wealth, verify each household's share before treating the refund as complete.
+
+### Define the organizer's role
+Record who placed the order, collected contributions, told the group about shortages, and makes the second transfer. Friends frames that cooperation. If Ju Men Hua Ji actually connects with Friends or Wealth in this chart, compare spoken promises with payment records. It cannot establish dishonesty. Read natal Wealth and Friends first, add the longer ten year cooperation pattern, and only then inspect the annual transformation.
+
+### Two reasons for delay
+In the first case, the seller pays the organizer on Monday, but the notification is missed until Wednesday. Divide the refund by each household's returned quantity and attach the transfer reference. In the second, the seller approves a refund that the payment platform has not yet settled. The organizer should share its status and a time to check again, rather than saying the money has arrived. A coupon adjustment also needs its own line because credit is different from cash.
+
+### Close the ledger
+Use the chart to decide what to ask about the relationship and the money. Then keep one row per household with the order ID, amount due, actual receipt, second transfer date, and remaining balance. Ask recipients to confirm payment before closing the group purchase. The transaction record, not a chart marker, answers where the refund went.
