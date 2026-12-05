@@ -15,7 +15,7 @@
 | 09 | 已发布 2026-12-05 11:07 https://yuetianai.com/articles/ziwei-caibo-guanlu-kecheng-tuifei-kecheng.html / https://yuetianai.com/articles/en/ziwei-caibo-guanlu-kecheng-tuifei-kecheng.html | ziwei-caibo-guanlu-kecheng-tuifei-kecheng | 课程退费后仍要求答疑，财帛与官禄如何划边界？ |
 | 10 | 已发布 2026-12-05 11:07 https://yuetianai.com/articles/ziwei-caibo-tianzhai-niandian-panku-kucun.html / https://yuetianai.com/articles/en/ziwei-caibo-tianzhai-niandian-panku-kucun.html | ziwei-caibo-tianzhai-niandian-panku-kucun | 年末盘点账实不符，财帛与田宅如何分损耗？ |
 | 11 | 已发布 2026-12-05 11:10 https://yuetianai.com/articles/ziwei-qianyi-caibo-zhanhui-yangpin-huishou.html / https://yuetianai.com/articles/en/ziwei-qianyi-caibo-zhanhui-yangpin-huishou.html | ziwei-qianyi-caibo-zhanhui-yangpin-huishou | 展会样品退回少件，迁移与财帛如何对清单？ |
-| 12 | 待发布 | ziwei-tianzhai-caibo-jiu-shebei-huishou | 旧设备回收抵款，田宅与财帛如何算净值？ |
+| 12 | 已发布 2026-12-05 11:10 https://yuetianai.com/articles/ziwei-tianzhai-caibo-jiu-shebei-huishou.html / https://yuetianai.com/articles/en/ziwei-tianzhai-caibo-jiu-shebei-huishou.html | ziwei-tianzhai-caibo-jiu-shebei-huishou | 旧设备回收抵款，田宅与财帛如何算净值？ |
 | 13 | 待次日研究复核，未发布 | ziwei-fuqi-jiee-jiating-kanhu-lunban | 家庭看护轮班总落一人，夫妻与疾厄怎么排休息？ |
 | 14 | 待次日研究复核，未发布 | ziwei-qianyi-caibo-jichang-jiebo-gaidian | 机场接驳点临时更改，迁移与财帛怎么核费用？ |
 | 15 | 待次日研究复核，未发布 | ziwei-jiaoyou-caibo-hehuo-baoxiao-pingju | 合伙报销缺凭据，交友与财帛怎样补核？ |
