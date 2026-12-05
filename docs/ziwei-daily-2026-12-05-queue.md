@@ -18,10 +18,10 @@
 | 12 | 已发布 2026-12-05 11:10 https://yuetianai.com/articles/ziwei-tianzhai-caibo-jiu-shebei-huishou.html / https://yuetianai.com/articles/en/ziwei-tianzhai-caibo-jiu-shebei-huishou.html | ziwei-tianzhai-caibo-jiu-shebei-huishou | 旧设备回收抵款，田宅与财帛如何算净值？ |
 | 13 | 已发布 2026-12-05 12:04 https://yuetianai.com/articles/ziwei-fuqi-jiee-jiating-kanhu-lunban.html / https://yuetianai.com/articles/en/ziwei-fuqi-jiee-jiating-kanhu-lunban.html | ziwei-fuqi-jiee-jiating-kanhu-lunban | 家庭看护轮班总落一人，夫妻与疾厄怎么排休息？ |
 | 14 | 已发布 2026-12-05 12:04 https://yuetianai.com/articles/ziwei-qianyi-caibo-jichang-jiebo-gaidian.html / https://yuetianai.com/articles/en/ziwei-qianyi-caibo-jichang-jiebo-gaidian.html | ziwei-qianyi-caibo-jichang-jiebo-gaidian | 机场接驳点临时更改，迁移与财帛怎么核费用？ |
-| 15 | 待次日研究复核，未发布 | ziwei-jiaoyou-caibo-hehuo-baoxiao-pingju | 合伙报销缺凭据，交友与财帛怎样补核？ |
-| 16 | 待次日研究复核，未发布 | ziwei-guanlu-jiee-yejian-zhibo-xiuxi | 夜间直播接连加场，官禄与疾厄怎么看负荷？ |
-| 17 | 待次日研究复核，未发布 | ziwei-fuqi-qianyi-yuyue-gaoqi | 两人出行预约改期，夫妻与迁移怎么重新分工？ |
-| 18 | 待次日研究复核，未发布 | ziwei-caibo-zinu-ertong-huodong-yucun | 儿童活动预存款未用完，子女与财帛怎么核余额？ |
-| 19 | 待次日研究复核，未发布 | ziwei-guanlu-fude-nianmo-zhilibiao | 年末值班表压缩休息，官禄与福德怎么谈调班？ |
-| 20 | 待次日研究复核，未发布 | ziwei-guanlu-caibo-kehu-yanqi-yanshou | 客户延期验收却要求新功能，官禄与财帛如何拆交付？ |
+| 15 | 已发布 2026-12-05 16:03 https://yuetianai.com/articles/ziwei-jiaoyou-caibo-hehuo-baoxiao-pingju.html / https://yuetianai.com/articles/en/ziwei-jiaoyou-caibo-hehuo-baoxiao-pingju.html | ziwei-jiaoyou-caibo-hehuo-baoxiao-pingju | 合伙报销缺凭据，交友与财帛怎样补核？ |
+| 16 | 待发布 | ziwei-guanlu-jiee-yejian-zhibo-xiuxi | 夜间直播接连加场，官禄与疾厄怎么看负荷？ |
+| 17 | 待发布 | ziwei-fuqi-qianyi-yuyue-gaoqi | 两人出行预约改期，夫妻与迁移怎么重新分工？ |
+| 18 | 待发布 | ziwei-caibo-zinu-ertong-huodong-yucun | 儿童活动预存款未用完，子女与财帛怎么核余额？ |
+| 19 | 待发布 | ziwei-guanlu-fude-nianmo-zhilibiao | 年末值班表压缩休息，官禄与福德怎么谈调班？ |
+| 20 | 待发布 | ziwei-guanlu-caibo-kehu-yanqi-yanshou | 客户延期验收却要求新功能，官禄与财帛如何拆交付？ |
 

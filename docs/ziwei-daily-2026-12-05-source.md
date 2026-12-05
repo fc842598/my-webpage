@@ -186,6 +186,216 @@ English draft: A client delays signoff on a delivered website while requesting n
 
 ---
 
+## 15. 合伙报销缺凭据，交友与财帛怎样补核？
+
+slug：`ziwei-jiaoyou-caibo-hehuo-baoxiao-pingju`
+研究参考：2026-12-05 https://www.meetziwei.com/2027/minggong-tianji
+采用角度：把合作分工与实际资金分开核对，年度四化只作为提问线索。
+与旧文区别：奖金承诺文核雇佣收入，本题核合伙采购的凭据、退货和审批链。
+
+正文草稿：
+三人合办活动，一位伙伴先垫付展架和印刷品，结算时只发来“共计三千元”。另外两人想报销，却不知道其中有多少是退货后的净额。交友宫可帮助追问合作角色，财帛宫则提醒核每笔现金；盘上见禄或忌都不能代替收据。
+
+### 先分采购与审批
+把采购人、提出需求的人、验收人分开写。若本命交友宫与财帛宫相连，重点问合作决定怎样影响共同账户。若官禄化权实际落到审批相关位置，也只是提醒确认权限，不意味着任何一人可以事后改价。先看订单日期、商品数量和交付照片。
+
+### 两种缺单不能混算
+一种是电子订单存在，只缺纸质票据：可用平台订单、支付流水和交付记录交叉核对。另一种是总价里含个人用品：即便有完整发票，也要把共同支出和个人支出拆行。若部分材料退货，按实退金额冲减成本，不把原订单总额直接分摊。
+
+### 从盘面回到结算表
+先核本命交友与财帛，再看大限的合作背景，最后看流年四化是否触及相关宫位。现实结算列采购单、付款账户、退货额、应分摊额、审核人和转账日期；缺证据的项目先标待核。下次采购前约定金额上限和留单方式，比用命盘猜测伙伴动机更有效。
+
+英文标题：Missing Partnership Receipts: Friends and Wealth Palaces in Zi Wei Dou Shu
+英文描述：Separate purchasing roles from actual shared costs when a partner requests reimbursement without full records.
+英文正文：
+Three partners run an event. One buys displays and printing with personal funds, then sends a single total for reimbursement. The others cannot tell whether returned goods were deducted. In Zi Wei Dou Shu, Friends frames the partnership roles and Wealth frames the money trail. Neither palace verifies a receipt.
+
+### Separate the decisions
+Record who requested each item, who bought it, who approved the budget, and who received the goods. If the natal Friends and Wealth Palaces connect, use that link to ask how shared decisions affect the account. Hua Quan in a relevant position may prompt a check of approval authority; it does not grant retroactive permission to change a price.
+
+### Check two different gaps
+An electronic order with no paper receipt can still be checked against payment and delivery records. A complete invoice that includes personal purchases is a different problem: split private items from shared costs. Subtract any refund before dividing the bill. The original order total is not the final expense.
+
+### Close the shared ledger
+Read natal links, the longer cooperation setting, then annual transformations actually shown in the chart. Keep each order, payment account, refund, share, reviewer, and transfer date in one table. Mark unsupported costs as pending and agree on a spending limit for the next purchase.
+
+---
+
+## 16. 夜间直播接连加场，官禄与疾厄怎么看负荷？
+
+slug：`ziwei-guanlu-jiee-yejian-zhibo-xiuxi`
+研究参考：2026-12-05 https://fusang-vision.com/zh-hant/blogs/ziwei-knowledge/zi-wei-dou-shu-2027-forecast
+采用角度：把责任增加和身体恢复拆开，避免把化权读成无限加班能力。
+与旧文区别：手工赶夜工讨论单件收益，本题核直播加场、售后和连续休息。
+
+正文草稿：
+主播连续三晚临时加播，第二天仍要备货、剪短视频和回复退货。流水增加了，团队却没算补货与恢复时间。官禄宫用于梳理岗位交付，疾厄宫提醒核实际负荷；不能因为官禄见权就说人可以一直熬夜，也不能由疾厄见忌推断疾病。
+
+### 把一场直播算完整
+场次不仅有开播两小时，还包括选品、设备检查、打包和售后。记录开始与结束时刻、第二天固定任务和可替班的人。官禄若受四化触动，可追问谁决定加场、谁承担延迟发货；疾厄提示检查睡眠时段，但健康判断以现实状况和专业建议为准。
+
+### 两种加场代价
+一场临时加播由另一人接手早晨打包，主播能保留完整休息，这属于团队重新分工。若同一人连播、次日还处理投诉，新增收入要和错发、退货及休息不足一起评估。前者需要清楚交接，后者需要减少场次或调整白天任务；不能只比较直播成交额。
+
+### 按层次读盘再排班
+先看本命官禄与疾厄的联系，再看大限工作节奏，最后核流年真实落宫。若巨门化忌触及沟通，尤其要写清临时取消和售后交接规则。排出每晚停播时刻、次日接手人和完整休息窗口，再决定是否接下一场。
+
+英文标题：Too Many Late Streams: Career and Health Palaces in Zi Wei Dou Shu
+英文描述：Use Career and Health Palaces to frame livestream duties while checking real hours, handoffs and rest.
+英文正文：
+A host adds three late livestreams while still packing orders and answering returns the next day. Sales rise, but the team has not counted preparation, follow-up work, or rest. Career frames the promised work; Health prompts a check of capacity. Hua Quan does not prove a person can work indefinitely, and Hua Ji is not a diagnosis.
+
+### Count the whole shift
+List product selection, equipment checks, the live session, packing, and customer support. Record start and end times and who can cover the following morning. A transformation touching Career can raise a question about who approves another show. Actual symptoms and professional advice guide health decisions.
+
+### Compare two staffing plans
+If someone else handles morning packing, the host may keep a full rest window; document the handoff. If the same person streams late and handles complaints early, compare added revenue with errors, returns, and lost recovery time. Reduce the number of sessions or move daytime duties before agreeing to more work.
+
+### Read and schedule
+Check natal Career and Health, the ten year work setting, and the annual placement in that order. If Ju Men Hua Ji touches communication, spell out cancellation and support handoffs. Set an end time, next-day owner, and uninterrupted rest period in the rota.
+
+---
+
+## 17. 两人出行预约改期，夫妻与迁移怎么重新分工？
+
+slug：`ziwei-fuqi-qianyi-yuyue-gaoqi`
+研究参考：2026-12-05 https://xingge.tw/zh-hant/notes/2027-dingwei-sihua
+采用角度：分清关系协商与路线变更，并核年度宫名在个人盘上的实际落点。
+与旧文区别：异地通话文谈联系节奏，本题谈门票改期引发的交通和住宿损失。
+
+正文草稿：
+两人订好周末展览，场馆突然改期。门票可免费换日，车票改签要付费，酒店却只给一次修改机会。争论表面上是“谁迁就谁”，实际要先算每项预约的截止时间。夫妻宫帮助讨论共同决定，迁移宫帮助核路线与时间；命盘不能替任何一方作出让步。
+
+### 先确认改动来自哪里
+保存场馆通知、原票面日期、车次和酒店条款。若场馆改期，两人可以向服务方询问补救；若其中一人临时有工作，则处理方式不同。迁移宫若见化忌，只提醒核外部变动与行程衔接，不证明旅行必然不顺。
+
+### 两种选择分别算账
+若新日期两人都能出行，列出车票差价、住宿改期费和请假成本，再一起决定是否保留。若只有一人有空，考虑单人使用、转让或退款；不要把一方已经付的钱默认为另一方必须承担。夫妻宫见化权时，可追问谁有权确认取消，仍须双方明确同意。
+
+### 用盘后落实新分工
+先看本命夫妻与迁移，再看大限的关系与出行背景，最后核流年宫位和四化。把每项预约的办理人、最晚操作时间、预计损失和确认回执写成清单。讨论的是可执行的选项，而不是从星曜推断谁更在意这段关系。
+
+英文标题：A Couple's Trip Is Rescheduled: Relationship and Travel in Zi Wei Dou Shu
+英文描述：Compare booking deadlines and costs while using Relationship and Travel Palaces to frame a shared decision.
+英文正文：
+A venue moves an exhibition to another weekend. The tickets can change dates, the train charges a fee, and the hotel permits only one modification. A disagreement about who should compromise hides a practical question: what must be changed first? In Zi Wei Dou Shu, Relationship frames the shared decision and Travel frames the route and timing. The chart cannot choose for either person.
+
+### Identify the cause
+Keep the venue notice, original tickets, train booking, and hotel policy. A change made by the venue may allow a different remedy from a personal scheduling conflict. Hua Ji connected with Travel is a prompt to inspect the itinerary, not proof that the trip will fail.
+
+### Price each option
+If both can travel on the new date, compare fare differences, hotel fees, and time off work. If only one can go, check single use, transfer, or refund rules. Do not assume that the person who paid first must absorb every loss. Hua Quan in Relationship may prompt a question about who confirms the cancellation; both still need to agree.
+
+### Assign the next steps
+Read natal Relationship and Travel, the longer setting, then the actual annual placement. List each booking, responsible person, deadline, likely cost, and confirmation number. Decide from these options and the couple's preferences.
+
+---
+
+## 18. 儿童活动预存款未用完，子女与财帛怎么核余额？
+
+slug：`ziwei-caibo-zinu-ertong-huodong-yucun`
+研究参考：2026-12-05 https://zhizhou.app/zh-tw/method/ziwei-sihua
+采用角度：用宫位分开孩子的参加安排与家长的预付款，不用化禄推断退款结果。
+与旧文区别：儿童周边出游文讲路线，本题核预存额度、扣费和有效期。
+
+正文草稿：
+家长预存五百元给孩子参加周末活动。孩子只去了两次，账户显示还有余额，工作人员却说不能直接退。子女宫用于梳理活动是否适合继续参加，财帛宫用于核余额性质；账面余额、可转课额度和可退现金不是一回事。
+
+### 把余额拆成三行
+先核充值金额、每次签到、实际扣费和赠送额度。有的账户把现金和赠送积分放在同一个数字里，有的活动占名额后即扣费。若财帛宫见禄，也不能把所有显示余额看作可取回现金；需要以合同、订单和支付记录为准。
+
+### 两个家庭的选择不同
+一位孩子喜欢课程，只是某周请假，可以查补课或转到下月的条件。另一位孩子已不适合这个活动，继续报名会增加沉没成本，应核未使用现金、过期日和退款程序。子女宫关注孩子的实际需求，不能用宫位评价家长该不该坚持。
+
+### 排盘后核清单
+先看本命子女与财帛，再看大限家庭安排，最后核流年四化落宫。若巨门化忌碰到沟通事项，把口头的“以后还能用”改成书面有效期和可转让规则。拿签到表、扣费明细与服务条款逐项核对，再决定继续用、转课或申请退款。
+
+英文标题：Unused Children's Activity Credit: Children and Wealth in Zi Wei Dou Shu
+英文描述：Distinguish prepaid cash, promotional credit and used sessions before choosing a refund or transfer.
+英文正文：
+A parent prepays for weekend activities, but the child attends only twice. The account shows a balance that the provider says cannot be refunded. Children frames the child's actual activity plan; Wealth frames the nature of the balance. An account number may combine cash, promotional credit, and reservations already charged.
+
+### Reconcile the balance
+Compare the original payment with attendance, per-session deductions, and bonus credit. Some providers charge when a place is reserved, while others charge after attendance. Hua Lu in Wealth does not turn every displayed credit into refundable cash. Read the order and service terms.
+
+### Consider two families
+One child enjoys the course but missed a weekend; a make-up class or later date may help. Another no longer wants to attend. Forcing more sessions to use the balance may add costs. Check unused paid credit, expiry, transfer rules, and the refund process. The Children Palace helps frame needs; it does not judge the parent's choice.
+
+### Use the chart and records
+Read natal Children and Wealth, the longer family setting, then annual transformations actually present. If Ju Men Hua Ji touches communication, request a written expiry and transfer rule. Match attendance with charges before deciding whether to continue, transfer, or request a refund.
+
+---
+
+## 19. 年末值班表压缩休息，官禄与福德怎么谈调班？
+
+slug：`ziwei-guanlu-fude-nianmo-zhilibiao`
+研究参考：2026-12-05 https://www.etuvi.vn/kien-thuc/so-lieu-tu-vi/
+采用角度：将工作责任与个人恢复时间分别核，年度信号不能覆盖实际排班制度。
+与旧文区别：志愿者轮值文谈临时缺席，本题谈正式岗位连续晚班与周末早班。
+
+正文草稿：
+年末排班把周四、周五晚班和周六早班排给同一人。表上每班都有人，实际上周五收尾与周六交接之间只剩很短休息。官禄宫可梳理岗位责任，福德宫提醒核私人时间与恢复；两宫都不能替代实际工时和单位制度。
+
+### 找出真正冲突的时段
+不要只数一周上了几班。记录每班结束、通勤、交接、下一班开始以及必须处理的临时消息。官禄若见化权，可问谁有权批准调班，不表示员工必须承担所有空档。福德若受四化触动，重点核是否还有完整可用的休息段。
+
+### 两种调法各有条件
+若同事可以接周六早班，先核岗位资格、交接内容和批准流程。若无人可换，主管需要重排周五晚班或减少次日额外任务，而不是只要求当事人“早点睡”。第一种改变接手人，第二种改变工作量；都应留下新版班表。
+
+### 命盘提示如何落地
+先看本命官禄、福德的联系，再核大限工作节奏与流年触发。若巨门化忌碰沟通位置，调班申请要写清具体时段、替班人和已完成工作。依据实际排班规则提出方案，健康不适时按专业建议处理，不用星曜下绝对判断。
+
+英文标题：Year End Shifts Cut Rest: Career and Wellbeing in Zi Wei Dou Shu
+英文描述：Map late and early shifts, handoffs and rest time before discussing a practical rota change.
+英文正文：
+A year-end rota assigns Thursday and Friday late shifts plus an early Saturday shift to one employee. Every slot has coverage, but the interval between closing and opening leaves little rest. Career frames duties; Wellbeing prompts a check of recovery time. The actual hours and workplace rules decide what can change.
+
+### Locate the tight interval
+Record when each shift ends, travel time, handoff tasks, the next start, and messages handled after work. Hua Quan in Career may raise a question about who can approve a swap; it does not require one person to cover every gap. A transformation in Wellbeing is a cue to inspect uninterrupted time off.
+
+### Compare two changes
+If a qualified coworker can take Saturday morning, confirm the handoff and approval. If nobody can, a manager may need to move Friday's late duty or reduce Saturday's extra work. One option changes the owner; the other changes the load. Both need a revised schedule.
+
+### Turn the reading into a request
+Read natal Career and Wellbeing, the ten year work setting, then the annual placement. If Ju Men Hua Ji touches communication, name the exact hours, replacement, and completed tasks in the request. Follow workplace procedures and seek appropriate advice if health is affected.
+
+---
+
+## 20. 客户延期验收却要求新功能，官禄与财帛如何拆交付？
+
+slug：`ziwei-guanlu-caibo-kehu-yanqi-yanshou`
+研究参考：2026-12-05 https://menh.guru/vi/explorer/article/la-so-tu-vi-2027
+采用角度：用官禄与财帛区分既有交付验收和新增功能报价，不由四化推断坏账。
+与旧文区别：设计阶段付款文聚焦原合同节点，本题处理延期验收期间滚动新增的范围。
+
+正文草稿：
+网页已经按约交付，客户迟迟不签验收，却连续提出会员页和新的报表。团队担心拒绝会拖尾款，全部接下又可能变成无期限免费修改。官禄宫帮助核交付责任，财帛宫帮助核尾款和新增费用；“客户说做得好”并不等于正式验收。
+
+### 固定原交付边界
+列出合同约定的页面、文件版本、测试结果、交付日期和有权签字的人。官禄若见化科，可提醒把成果展示清楚，但不能把口头称赞当确认。若客户指出原范围内的缺陷，按约修复；新增报表是否在原范围，要看需求记录和条款。
+
+### 拆成两个付款问题
+一种是客户已确认原交付，只因内部流程延迟付款：保存确认与发票，按约定催办。另一种是客户仍在审核，却要求加入全新功能：给新功能单独列范围、工期、报价和验收点。财帛化忌若落相关宫位，只提醒检查现金流和合同风险，不证明款项必然收不回。
+
+### 排盘顺序与下一步
+先看本命官禄和财帛，再看大限合作背景，最后核流年四化实际落宫。向客户发送两栏清单：原交付待确认事项与新增需求报价。约定反馈截止和联系人，把旧项目是否验收与新功能是否开工分开决定。
+
+英文标题：Client Delays Signoff and Requests Features: Career and Wealth in Zi Wei Dou Shu
+英文描述：Separate acceptance of delivered work from the price and schedule for new features.
+英文正文：
+A website team delivers the agreed pages. The client delays formal signoff while asking for a member area and a new report. Accepting everything without a boundary could turn a fixed project into open-ended work. Career frames what was delivered; Wealth frames the final payment and the cost of new scope. Praise is not formal acceptance.
+
+### Record the original scope
+List the contracted pages, file version, test results, delivery date, and person authorized to approve them. Hua Ke touching Career may prompt clearer presentation of the work, but it cannot replace a signoff. Fix defects within the agreed scope; compare a new report request against the written requirements.
+
+### Separate two payment paths
+If the client has accepted the original work but internal payment is delayed, retain the confirmation and invoice and follow the agreed process. If acceptance is still open and the client adds features, quote their scope, schedule, price, and separate review point. Hua Ji in Wealth is a reason to inspect cash flow and terms, not proof of a bad debt.
+
+### Set the next decision
+Read natal Career and Wealth, the ten year cooperation setting, then the annual placement. Send two lists to the client: open items in the original delivery and a proposal for new features. Name the feedback deadline and contact. Decide acceptance and new work separately.
+
+---
+
 ## 11. 展会样品退回少件，迁移与财帛如何对清单？
 
 slug：`ziwei-qianyi-caibo-zhanhui-yangpin-huishou`
