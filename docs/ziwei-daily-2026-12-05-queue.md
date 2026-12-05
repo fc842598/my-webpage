@@ -11,9 +11,9 @@
 | 05 | 已发布 2026-12-05 10:00 https://yuetianai.com/articles/ziwei-guanlu-jiaoyou-gongpai-yishi-jiaojie.html / https://yuetianai.com/articles/en/ziwei-guanlu-jiaoyou-gongpai-yishi-jiaojie.html | ziwei-guanlu-jiaoyou-gongpai-yishi-jiaojie | 值班工牌遗失，官禄与交友如何补交接？ |
 | 06 | 已发布 2026-12-05 10:02 https://yuetianai.com/articles/ziwei-guanlu-qianyi-yuancheng-jiaojie-shiqu.html / https://yuetianai.com/articles/en/ziwei-guanlu-qianyi-yuancheng-jiaojie-shiqu.html | ziwei-guanlu-qianyi-yuancheng-jiaojie-shiqu | 远程项目跨时区交接，官禄与迁移怎么定截止？ |
 | 07 | 已发布 2026-12-05 10:04 https://yuetianai.com/articles/ziwei-caibo-jiaoyou-tuanggou-tuikuan.html / https://yuetianai.com/articles/en/ziwei-caibo-jiaoyou-tuanggou-tuikuan.html | ziwei-caibo-jiaoyou-tuanggou-tuikuan | 邻里团购退款迟到，财帛与交友先查哪笔账？ |
-| 08 | 待次日研究复核，未发布 | ziwei-tianzhai-caibo-yueqi-jicun-baoxian | 乐器寄存受潮，田宅与财帛怎样核保管费？ |
-| 09 | 待次日研究复核，未发布 | ziwei-caibo-guanlu-kecheng-tuifei-kecheng | 课程退费后仍要求答疑，财帛与官禄如何划边界？ |
-| 10 | 待次日研究复核，未发布 | ziwei-caibo-tianzhai-niandian-panku-kucun | 年末盘点账实不符，财帛与田宅如何分损耗？ |
+| 08 | 已发布 2026-12-05 11:07 https://yuetianai.com/articles/ziwei-tianzhai-caibo-yueqi-jicun-baoxian.html / https://yuetianai.com/articles/en/ziwei-tianzhai-caibo-yueqi-jicun-baoxian.html | ziwei-tianzhai-caibo-yueqi-jicun-baoxian | 乐器寄存受潮，田宅与财帛怎样核保管费？ |
+| 09 | 待发布 | ziwei-caibo-guanlu-kecheng-tuifei-kecheng | 课程退费后仍要求答疑，财帛与官禄如何划边界？ |
+| 10 | 待发布 | ziwei-caibo-tianzhai-niandian-panku-kucun | 年末盘点账实不符，财帛与田宅如何分损耗？ |
 | 11 | 待次日研究复核，未发布 | ziwei-qianyi-caibo-zhanhui-yangpin-huishou | 展会样品退回少件，迁移与财帛如何对清单？ |
 | 12 | 待次日研究复核，未发布 | ziwei-tianzhai-caibo-jiu-shebei-huishou | 旧设备回收抵款，田宅与财帛如何算净值？ |
 | 13 | 待次日研究复核，未发布 | ziwei-fuqi-jiee-jiating-kanhu-lunban | 家庭看护轮班总落一人，夫妻与疾厄怎么排休息？ |

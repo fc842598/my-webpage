@@ -186,6 +186,129 @@ English draft: A client delays signoff on a delivered website while requesting n
 
 ---
 
+## 8. 乐器寄存受潮，田宅与财帛怎样核保管费？
+
+slug：`ziwei-tianzhai-caibo-yueqi-jicun-baoxian`
+研究参考：2026-12-05 https://zhizhou.app/zh-tw/method/ziwei-sihua
+采用角度：以四化落宫的实际位置提示保管与费用问题，区分存放条件、损失和理赔。
+与旧文区别：既有设备维修文处理停机决策，本篇处理寄存物受潮后的证据与保管边界。
+
+正文草稿：
+一把琴寄放在共享琴房，取回时琴盒内衬发潮，琴主已经按月付了保管费。收费并不自动说明对方承担一切损失；田宅宫与财帛宫也不能替代寄存协议。读盘先分清物品在哪里、谁能进入，再核费用和可证明的损害。
+
+### 田宅先看存放条件
+田宅宫在这件事里用来检查空间、设备和使用权：柜子是否靠外墙，是否有湿度记录，管理员何时开过柜。若是琴主自行租柜并保留钥匙，和店家承诺恒温保管，是两种不同安排。先保存寄存单、取物照片、湿度日志与出入记录，不要仅凭琴盒外观推断受潮发生的时间。
+
+### 财帛再算实际费用
+财帛宫提醒分开看已付保管费、修复估价和保险赔付。比如琴盒清洁费二百元与琴体检修费两千元，证据和赔付条款可能不同。另一种情形是保单仅保盗损、不保潮损；即使财帛见禄，也不等于保险一定覆盖。先请维修人员写明受损部位和可能成因，再按条款核对金额。
+
+### 四化与两种组合
+若流年化忌实际牵动田宅，可优先检查存放环境；若牵动财帛，就留意费用与赔付的拉扯。它们都不是责任认定。第一组是寄存柜多件乐器同时受潮，店方湿度记录缺档，重点在共同环境。第二组是只有一把琴受潮，而琴主取回后又在车里放了一夜，重点是时间线。两组都要把本命背景、大限和流年分层，再回到记录核实。
+
+### 排盘与处理顺序
+先看本命田宅和财帛的连接，再看大限是否有长期保管或支出压力，最后看当年四化落到哪里。现实操作按照片、合同、日志、维修报告和保单逐项核对；需要协商时只谈能证实的费用，不用星曜给任何一方定责。
+
+英文标题：A Stored Instrument Gets Damp: Property and Wealth Palaces in Zi Wei Dou Shu
+英文描述：Use Zi Wei Dou Shu to organize storage conditions, documented damage, fees and insurance after an instrument appears damp.
+英文正文：
+A musician pays monthly to store an instrument, then finds moisture inside the case. The storage fee alone does not define every liability. In a Zi Wei Dou Shu chart, the Property Palace can frame the physical setting and access, while the Wealth Palace frames fees, repair costs and possible insurance payment.
+
+### Inspect the storage setting
+Was the case near an outside wall? Did the service promise controlled humidity, or merely rent a locker? Who held the key? Save the agreement, photographs, access log and humidity records. A damp case does not by itself tell you when the moisture appeared.
+
+### Separate costs from coverage
+A small case cleaning bill and an expensive instrument repair need separate evidence. Ask a technician to describe the affected parts and possible cause. Then compare that report with the policy: some plans cover theft but exclude moisture. A favorable Wealth marker cannot turn an exclusion into coverage.
+
+### Two different timelines
+Several instruments are damp and the facility has a gap in its humidity log. The shared environment deserves attention. In another case, only one instrument is affected and it spent a night in a car after pickup. Establish the timeline before assigning responsibility. Annual Hua Ji touching Property may prompt an inspection of storage; touching Wealth may prompt a review of costs. Neither marker proves fault.
+
+### Reading order
+Read natal Property and Wealth first, the ten year period next, and the annual transformation last. Use the chart to form questions. Use the contract, logs, repair report and policy to answer them.
+
+---
+
+## 9. 课程退费后仍要求答疑，财帛与官禄如何划边界？
+
+slug：`ziwei-caibo-guanlu-kecheng-tuifei-kecheng`
+研究参考：2026-12-05 https://www.meetziwei.com/2027/minggong-tianji
+采用角度：命财官联动用于区分退款金额与服务义务，先问课程交付范围。
+与旧文区别：既有讲座录像文讨论内容授权，本篇讨论退款后的答疑截止和群权限。
+
+正文草稿：
+一名学员退了线上课程费用，仍在班级群里请求老师逐题批改。老师觉得已经退款，学员觉得购买期间提交的作业还应有反馈。这里不能只问“该不该答”，先把财帛宫对应的款项和官禄宫对应的服务拆开。
+
+### 财帛核退款账
+财帛宫提醒看实际退了多少、何时到账，以及已经上过的课如何结算。全额退费与扣除已消费课时后退余额，后续服务边界可能不同。第一组是开课前取消，款项全退且没有提交作业；第二组是上完三节后按规则退余款，作业在退款申请前已交。两组都写着“已退款”，需要处理的承诺却不同。
+
+### 官禄核服务范围
+官禄宫对应教师的交付：课时、批改次数、群内答疑时间和反馈形式。先找报名页、服务协议、作业提交时间与退款确认邮件。若协议写明退款即时终止答疑，向学员说明截止点并归档已提交资料。若承诺退款前已交作业仍会批改，就约定一次明确的反馈时间，不让群聊不断延长义务。
+
+### 四化只提示核对点
+若官禄宫见化权，要问谁有权批准例外服务；财帛见化忌，则重点核实退费争议和到账差额。不能因为盘上有权就认定老师必须继续答，也不能用忌作为拒绝沟通的依据。先读本命的工作与收入结构，再看大限合作方式，最后查流年实际落宫，避免把年度标签贴到每个退费个案。
+
+### 怎样收尾
+把退款金额、到账日、已交作业、待给反馈与群权限列成一张交接清单，双方确认后关闭或调整访问。排盘时从本命官禄、财帛起，依次加上大限与流年；解决争议仍以实际协议和时间记录为准。
+
+英文标题：Refunded Course, Continued Questions? Career and Wealth Palaces in Zi Wei Dou Shu
+英文描述：Separate the refund from promised tutoring, homework feedback and group access with a practical Zi Wei Dou Shu reading order.
+英文正文：
+A student receives a course refund but continues requesting homework feedback in the class chat. The teacher sees a closed account; the student remembers an assignment submitted earlier. Zi Wei Dou Shu can help separate two questions: the Wealth Palace frames the payment, and the Career Palace frames the teaching service.
+
+### Reconcile the refund
+Check how much was returned and when it cleared. A full refund before classes begin differs from a partial refund after three lessons. One student has never submitted work; another submitted homework before requesting a refund. Both accounts can say refunded, while the promised follow-up differs.
+
+### Define the service cutoff
+Review the enrollment page, support terms, assignment timestamp and refund message. If support ends when a refund is approved, state that cutoff and archive submitted material. If earlier submissions still receive feedback, name the final response date. Make group access follow the written service rule instead of leaving an open-ended chat obligation.
+
+### Read markers in context
+Hua Quan touching Career can prompt a question about who may approve an exception. Hua Ji touching Wealth can prompt a check of disputed amounts. Neither marker rewrites the agreement. Read the natal work and income pattern, then the ten year context, then the actual annual palace placement.
+
+### Close the handoff
+List the refunded amount, clearance date, submitted assignments, remaining feedback and group access. Confirm the list with both sides. The chart organizes the inquiry; the agreement and timestamped records settle the service boundary.
+
+---
+
+## 10. 年末盘点账实不符，财帛与田宅如何分损耗？
+
+slug：`ziwei-caibo-tianzhai-niandian-panku-kucun`
+研究参考：2026-12-05 https://www.etuvi.vn/kien-thuc/so-lieu-tu-vi/
+采用角度：用宫位层级区分实物所在与可确认损失，不从单颗四化推断失窃。
+与旧文区别：既有寄售对账文处理代卖结算，本篇是自有库房年末盘点差额。
+
+正文草稿：
+账上有一百箱材料，年末仓库只点到九十七箱。先别把三箱都算成损失，也别急着追责。田宅宫可帮助梳理物品、空间和出入库，财帛宫再帮助梳理差额对账及最终金额。这是一套提问顺序，结论仍要靠库存记录。
+
+### 田宅检查实物去向
+先封存当天盘点表，核库位、临时退货区和借出登记。比如三箱被调到展位却未在系统扣账，实物并没有丢；另一种是外包装破损后拆成零件存放，计量单位变了。田宅宫有动象时可提醒关注搬运和存放，但不能据此猜出哪位员工经手。
+
+### 财帛确认金额
+复核进货价、已报损数量和可退供应商的部分。若九十七箱中有两箱待退，账面差额不等于最终损失。若三箱确实缺失，还要分清成本价、销售价与保险可赔金额。财帛见禄也不代表差额自动补平；先在表里标明“待核”，避免把未确认金额写成确定亏损。
+
+### 两类差额与四化
+第一类是调拨单没录入，库房与展位合计仍是一百箱，重点在流程补登。第二类是核完各库位、退货单和称重后仍少三箱，才进入损耗调查。流年化忌若牵动田宅，先看存放与交接；若牵动财帛，先看金额、赔付与现金流。四化提供关注点，不是偷拿或失职的证据。
+
+### 从盘面回到账本
+读本命田宅、财帛的关系，加入大限的经营背景，再核当年的实际落宫。现实处理则按盘点复数、出入库单、调拨、退货和保险材料逐项销差。等数量与金额各自核实，再讨论责任及制度调整。
+
+英文标题：Inventory Count Does Not Match? Property and Wealth Palaces in Zi Wei Dou Shu
+英文描述：Use Property and Wealth Palaces to separate missing stock, transfer records and confirmed financial loss during inventory review.
+英文正文：
+The ledger lists one hundred cartons, but the year-end count finds ninety-seven. Do not book three cartons as a final loss yet. In Zi Wei Dou Shu, the Property Palace frames where goods are stored and moved. The Wealth Palace frames the amount that can actually be confirmed.
+
+### Trace the physical stock
+Keep the count sheet, then inspect each storage location, temporary returns area and loan register. Three cartons may have moved to an event booth without a system entry. Or damaged cartons may have been unpacked into smaller units. A movement marker involving Property can guide questions about storage and handoffs; it cannot identify an employee.
+
+### Calculate only a confirmed difference
+Compare purchase cost, documented write-offs and goods eligible for supplier return. A carton awaiting return is different from one that is missing. If stock is truly absent, distinguish cost from retail price and any insurance recovery. Mark unresolved amounts as pending rather than final loss. A favorable Wealth marker does not fix the ledger.
+
+### Two inventory outcomes
+In one case, the booth transfer explains the full difference, so the task is to repair the record. In another, all locations, returns and shipment weights are checked and three cartons remain unaccounted for. Only then does a loss investigation begin. Annual Hua Ji touching Property may point to storage controls; touching Wealth may point to the monetary impact. It proves neither theft nor negligence.
+
+### Reading order
+Read natal Property and Wealth, add the ten year business context, and inspect the annual placement. Resolve the real discrepancy with recounts, transfer slips, return records and insurance documents before changing the ledger or assigning responsibility.
+
+---
+
 ## 1. 电子发票已开却未到账，财帛与官禄怎样分开核？
 
 slug：`ziwei-caibo-guanlu-dianzi-fapiao-shoukuan`
