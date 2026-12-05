@@ -306,3 +306,85 @@ If the shop gives one day's notice, a neighbor may be able to help. Give the sho
 
 ### Finish with a written handoff
 Read natal Travel and the relevant care context, then the ten year period and the annual placements that actually appear in the chart. Write down the pickup person, backup, time window, supplies, and proof of collection. Resolve today's logistics first. Use the chart later to reflect on recurring problems with timing or unclear responsibility.
+
+---
+
+## 4. 合作视频被二次剪辑，官禄与迁移如何查授权？
+
+slug：`ziwei-guanlu-qianyi-shipin-erci-jianji`
+研究参考：2026-12-05 https://www.meetziwei.com/2027/minggong-tianji
+采用角度：借命财官联动的读盘顺序，区分作品交付、传播范围与报酬；以巨门化忌提出沟通留痕问题，不套用年度断语。
+与旧文区别：已有讲座录像文章处理永久售卖，本题限定合作短视频的二次剪辑和跨平台投放。
+
+正文草稿：
+摄影师为一家咖啡馆拍了三十秒活动短片，合同只写在店铺账号发布。两周后，品牌把镜头重新剪成十秒广告，放到另一个平台投流。摄影师在意的是有没有授权、能否要求修改、追加使用费怎么算。紫微斗数可以帮助拆开这些问题，不能代替合同判断谁对谁错。
+
+### 先分交付与传播
+官禄宫用来梳理工作内容：原片、字幕、修改次数和验收人分别是什么。迁移宫用来追问作品离开原场景后的使用范围：哪个账号、哪个平台、投放多久、覆盖哪些地区。即使官禄见化权，也不代表创作者拥有所有版本的最终审批权；实际权限要在签署条款和往来邮件里找。若迁移被流年触动，重点是核传播路径，不是断言一定会发生侵权。
+
+### 2027四化怎样落进这个问题
+常见丁年四化中，巨门化忌提醒读者核对争议中的说法，但不能直接断为口舌官司。先在自己的命盘找到巨门所在宫，看它是否与官禄、迁移或财帛相连，再分生年、大限、流年三层。比如巨门落官禄相关位置，优先检查“允许改尺寸”是否被误听成“允许改变广告用途”；若不触及相关宫位，就不应硬套这颗星。四化帮助整理疑问，授权边界仍由证据决定。
+
+### 两种剪辑要区别处理
+第一种，品牌只把横屏片裁成竖屏，发布账号和活动期限没变。先查合同是否允许适配比例，并逐帧确认是否改变原意。第二种，品牌加入新的促销口号，跨平台付费投放半年。此时要另核商业用途、投放期限、肖像和音乐授权，再谈新增费用或撤稿。两种都叫二次剪辑，工作量与传播风险并不相同。
+
+### 排盘后的现实动作
+先看本命官禄与迁移的联系，再看大限背景和流年实际落宫。随后保存原合同、初版和改版文件、平台链接、投放截图及沟通记录，列出希望保留、修改或撤下的具体片段。先与合作方核对事实和补充协议，再决定后续处理；不要仅凭一颗化星给对方定性。
+
+英文标题：A Collaboration Video Was Recut: Career and Travel Palaces in Zi Wei Dou Shu
+英文描述：Use Zi Wei Dou Shu to separate delivery, distribution and payment questions when a client recuts a collaboration video for another platform.
+英文正文：
+A filmmaker delivers a short video for a cafe's own account. Two weeks later, the brand edits it into a paid ad on another platform. The practical questions are whether the new use was licensed, who approves the edit, and whether another fee applies. Zi Wei Dou Shu can organize those questions through the Career and Travel Palaces, while the written agreement determines the rights.
+
+### Define the original job
+Career frames the promised work: the master file, captions, revision rounds, and person authorized to accept delivery. Travel frames where the finished work goes: accounts, platforms, regions, and campaign length. Hua Quan touching Career can prompt a question about decision authority, but it does not grant approval rights by itself. If an annual marker touches Travel, inspect the actual distribution route rather than predicting a legal dispute.
+
+### Read the annual marker in its place
+Ju Men Hua Ji appears in common Ding Wei transformation tables for 2027. It can prompt a closer look at ambiguous wording. Find Ju Men in the individual's chart and check whether its palace connects with Career, Travel, or Wealth. An agreement to resize a clip may have been mistaken for permission to change its advertising use. Read natal structure, the ten year period, and the annual layer in that order. If the star has no relevant connection, do not force it into this dispute.
+
+### Two edits with different scope
+One brand crops a horizontal video into a vertical format but keeps the same account and campaign dates. Check the agreed adaptation clause and whether the crop changes the message. Another adds a new sales claim and pays to run the clip on a second platform for six months. That needs a separate review of commercial use, term, likeness, music rights, and any extra fee. Both are edits; their scope and evidence differ.
+
+### Finish with documents
+Compare natal Career and Travel, then the longer period and the actual annual placement. Save the original agreement, both video versions, platform links, ad screenshots, and messages. List the exact clips to keep, revise, or remove. Discuss a written amendment with the client after the facts are clear. A chart marker cannot settle ownership or blame.
+
+---
+
+## 5. 值班工牌遗失，官禄与交友如何补交接？
+
+slug：`ziwei-guanlu-jiaoyou-gongpai-yishi-jiaojie`
+研究参考：2026-12-05 https://fusang-vision.com/zh-hant/blogs/ziwei-knowledge/zi-wei-dou-shu-2027-forecast
+采用角度：把四化从年度情绪标签转成岗位权限与沟通的具体核对问题。
+与旧文区别：已有值班轮替文章讨论缺席补位，本篇处理门禁工牌失踪后的权限暂停与交接证据。
+
+正文草稿：
+夜班交接时，下一位同事发现门禁工牌不在钥匙盒里。群里有人说“上一班肯定拿走了”，却没有人查最后一次刷卡时间。此时最要紧的是恢复安全的交接流程，而不是拿盘上的化忌猜是谁弄丢的。官禄宫帮助拆岗位规则，交友宫帮助看协作关系。
+
+### 工作职责与协作链分开
+官禄宫对应谁保管工牌、如何登记、遗失后谁有权停卡；交友宫对应接班人、管理员和备用联系人。先核交班表、签收栏和门禁日志，确认最后使用位置。若官禄见权，值得核谁能发临时卡与解除旧权限；若交友见忌，只表示协作信息可能需要澄清，不能据此指认某人。人际判断要服从可核的记录。
+
+### 先止损再追查
+第一步由有权限的人停用旧卡，记录时间和卡号；第二步按机构流程给接班者临时通行方式；第三步核当日访客和其他共用设备。若工牌只是落在更衣室，找回后仍应确认旧卡是否已被停用、能否安全恢复。若确定遗失在公共交通上，则要核是否含姓名、工作地点或其他可识别信息，按单位规定继续报告。
+
+### 两种交接差错
+第一种，上一班签收后忘了放回，门禁日志也显示最后一次刷卡在办公室。先联系本人和现场管理员复核，避免在群里公开指责。第二种，工牌由多人共用，交接表只写“已移交”，没有接收人和时间。此时就算找回，也要补签具体记录并改流程。前者是单次位置问题，后者是制度缺口；不能用同一种星曜解释替代查证。
+
+### 盘面怎么复盘
+先看本命官禄与交友的联系，再看大限和流年是否把岗位协作凸显出来。若丁年巨门化忌恰在相关宫位，可把“口头猜测和书面记录是否冲突”列为复盘题；不应推断谁撒谎。现实中完成停卡、补卡、日志核对和交接表修订，才算把这次问题处理完。
+
+英文标题：A Duty Badge Goes Missing: Career and Friends Palaces in Zi Wei Dou Shu
+英文描述：A practical Zi Wei Dou Shu reading for lost work badges, access control and shift handoffs without treating chart markers as evidence of blame.
+英文正文：
+At a night shift handoff, the next worker cannot find the access badge. Someone in the group chat blames the previous shift, yet nobody has checked the last access log. The urgent job is to secure the entrance and restore a documented handoff. In Zi Wei Dou Shu, Career can frame the workplace rule and Friends can frame the people who must coordinate. Neither palace identifies a culprit.
+
+### Separate roles from the handoff network
+Career asks who keeps the badge, signs for it, and can disable it. Friends asks who receives the next shift, who administers access, and who can be contacted if the primary person is absent. Compare the shift roster, signout sheet, and door log. Hua Quan connected with Career may prompt a check of actual authority to issue temporary access. Hua Ji connected with Friends is a reason to clarify conflicting messages, not proof that a colleague took the badge.
+
+### Secure access before investigating
+Have an authorized administrator disable the missing card and record its number and time. Provide temporary access through the approved procedure. Then check visitor activity and shared equipment. If the badge turns up in a locker room, confirm whether the old card can safely be restored. If it was lost on public transport, assess what identifying information it carries and follow the organization's reporting rule.
+
+### Two different failures
+In one case the previous worker signed out the badge and forgot to return it. The access log places its last use in the office. Contact that worker and the on site manager privately before assigning blame. In another, several people share a badge and the form says only “handed over,” with no recipient or time. Finding the card does not fix the missing chain of custody. Add a named recipient and timestamp to the process. One case is a misplaced object; the other is a recording problem.
+
+### Use the chart for review
+Read natal Career and Friends, then the ten year background and the annual placement. If Ju Men Hua Ji connects with these palaces in the actual chart, review where spoken assumptions and written logs diverged. It cannot tell you who lied. Disable or restore access correctly, reconcile the log, and improve the handoff form before closing the incident.
