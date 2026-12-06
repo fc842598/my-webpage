@@ -6,8 +6,8 @@
 |---|---|---|---|
 | 01 | 已发布 2026-12-06 09:00 https://yuetianai.com/articles/ziwei-2027-liuyao-jiuyao-taiyin-qubie.html / https://yuetianai.com/articles/en/ziwei-2027-liuyao-jiuyao-taiyin-qubie.html | ziwei-2027-liuyao-jiuyao-taiyin-qubie | 2027紫微流曜太阴与九曜太阴是同一颗星吗？ |
 | 02 | 已发布 2026-12-06 09:03 https://yuetianai.com/articles/ziwei-tongdizhi-benming-daxian-liunian-sangongming.html / https://yuetianai.com/articles/en/ziwei-tongdizhi-benming-daxian-liunian-sangongming.html | ziwei-tongdizhi-benming-daxian-liunian-sangongming | 紫微盘同一个地支为何有三个宫名？本命大限流年怎样叠看 |
-| 03 | 待次日研究复核，未发布 | ziwei-tianzhai-caibo-minsu-weixiu-yusuan | 民宿水管维修超预算，田宅与财帛怎样核支出？ |
-| 04 | 待次日研究复核，未发布 | ziwei-guanlu-caibo-tupian-shouquan-fanwei | 图片授权被扩大使用，官禄与财帛怎么核范围？ |
+| 03 | 已发布 2026-12-06 15:59 https://yuetianai.com/articles/ziwei-tianzhai-caibo-minsu-weixiu-yusuan.html / https://yuetianai.com/articles/en/ziwei-tianzhai-caibo-minsu-weixiu-yusuan.html | ziwei-tianzhai-caibo-minsu-weixiu-yusuan | 民宿水管维修超预算，田宅与财帛怎样核支出？ |
+| 04 | 待发布 | ziwei-guanlu-caibo-tupian-shouquan-fanwei | 图片授权被扩大使用，官禄与财帛怎么核范围？ |
 | 05 | 待次日研究复核，未发布 | ziwei-jiaoyou-caibo-gongyi-juan-kuan-duizhang | 公益活动捐款与收据不齐，交友与财帛如何对账？ |
 | 06 | 待次日研究复核，未发布 | ziwei-guanlu-jumen-zimu-yanshou | 翻译字幕已交却被反复修改，官禄与巨门如何核验收？ |
 | 07 | 待次日研究复核，未发布 | ziwei-caibo-qianyi-xiangji-zujie-yajin | 相机外借押金何时退，财帛与迁移怎么核交还？ |

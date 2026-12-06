@@ -16,19 +16,89 @@ slug：`ziwei-tianzhai-jiaoyou-gongxiang-bangong-menjin`
 中文短稿：一位合作者把共享办公室的门禁卡借给临时摄影师，其他租户担心夜间进入。田宅宫问空间使用规则，交友宫问借卡人与访客之间的责任。先核租约、访客登记、有效时段和卡片回收；宫位与四化只能帮助整理问题，不能代替门禁记录。
 English draft: A collaborator lends a shared office access card to a temporary photographer. Property frames space rules and Friends frames the handoff of trust. Check the lease, visitor log, active hours, and return of the card before using transformations to interpret the relationship.
 
-## 03 民宿水管维修超预算，田宅与财帛怎样核支出？
+## 03. 民宿水管维修超预算，田宅与财帛怎样核支出？
 slug：`ziwei-tianzhai-caibo-minsu-weixiu-yusuan`
-研究参考：2026-12-05 https://xingge.tw/zh-hant/notes/2027-dingwei-sihua
-差异：既有工作室设备维修谈停机和租机，本题谈房屋维修报价与入住影响。
-中文短稿：民宿水管漏水，师傅拆墙后报出第二笔费用，下一位住客却快到了。田宅宫看房屋使用和维修范围，财帛宫看预留金、加项报价与退款。核对照片、工单、住客安排，再看本命与年度的两层宫位；太阴化禄不意味着维修成本已经覆盖。
-English draft: A guesthouse pipe repair becomes more expensive after a wall is opened. Property frames the room and repair scope; Wealth frames cash reserve, added work, and guest refunds. Compare photos, work orders, and booking terms before reading natal and annual palace labels.
+研究参考：2026-12-06 https://www.tuvithientuong.vn/kien-thuc/cung-tai-bach-nam-2027-co-gi-dang-chu-y
+差异：既有工作室设备维修谈停机和租机；本题聚焦民宿漏水后的房屋可用性、维修增项与住客退款，将进账和可用现金分开。
+正文草稿：
+民宿漏水后，最难回答的未必是“这笔钱能否赚回来”，而是拆墙后的加项要不要马上做、下一位住客还能不能入住。看紫微盘时，田宅宫和财帛宫要各问一件事，再合起来看现金安排。
 
-## 04 图片授权被扩大使用，官禄与财帛怎么核范围？
+### 田宅宫先确定房间能否交付
+
+田宅宫对应空间和使用条件。漏水涉及哪间房、管线是否共用、修完是否需要晾干，都属于房屋交付问题。即使田宅宫见太阴，也不能只凭星曜认定房屋状态稳定。先看本宫主星及辅煞，再看对宫和三方四正有没有把问题牵到经营或人际协作。
+
+例子一：二楼浴室渗水，但一楼客房仍可使用。维修范围、停房时段和住客安排应按房间区分，不能把整栋房一概算成停业。例子二：拆墙发现旧管线也要更换，先留照片和新增工单，确认这项工程是否属于原报价。
+
+### 财帛宫分开看收入和留存
+
+财帛宫看钱如何进入和支出，不能把当月订房收入当作随时可动用的维修款。把已经到账、可能退款、维修首款和追加款列成四栏，才能看出短期缺口。若讨论丁年的太阴化禄，也要先确认它落在个人盘的哪一宫，以及本命财帛的用钱方式；化禄不能替代账户余额。
+
+例子三：月底有三笔预订，但其中两笔尚未过免费取消期。把它们全算作维修资金，会高估可用现金。若财帛宫又见巨门化忌关联合同，重点是核报价与退款条款，不能直接断定师傅会加价。
+
+### 再叠大限与流年，安排处理顺序
+
+本命盘看长期经营习惯，大限看这十年的资源配置，流年看这一次支出如何被触发。先核实际漏点、报价和住客订单，再在盘上标出田宅、财帛及相关四化；最后决定先修哪段管、是否停房、需要预留多少退款。盘面帮助梳理问题，施工安全和合同仍以现场证据为准。
+
+英文标题：Guesthouse Repair Costs: Reading the Property and Wealth Palaces in Zi Wei Dou Shu
+英文描述：Use Property and Wealth Palace questions to separate room readiness, repair additions, booking income, and available cash.
+英文正文：
+A leaking pipe at a guesthouse creates two different problems. Is the room still fit for the next guest? Can the operator pay for the repair and any refunds? Zi Wei Dou Shu can organize these questions, but it cannot establish the condition of a pipe or the balance in a bank account.
+
+### Start with the room, not the invoice
+
+The Property Palace frames the usable space. Identify which room is affected, whether the pipe serves another unit, and how long the wall needs to dry. A Property Palace containing Tai Yin does not prove that a room is safe or ready. Read the natal stars and supporting indicators, then check how the connected palaces affect operations.
+
+For example, a leak upstairs may leave a ground-floor room usable. A second example is a contractor who discovers an old pipe after opening the wall. Photograph the finding and obtain a separate work order before accepting the additional scope.
+
+### Separate booked revenue from cash on hand
+
+The Wealth Palace frames inflows and outflows. List money received, possible guest refunds, the original repair payment, and the added quote separately. Bookings that can still be canceled are not the same as spendable cash. If annual Tai Yin Hua Lu is relevant, locate it in this particular chart and compare it with the natal Wealth Palace. The transformation does not pay the invoice.
+
+If a contract dispute appears alongside Ju Men Hua Ji, inspect the quote and refund terms rather than assuming misconduct. Finally, compare the natal pattern, the ten-year cycle, and the annual trigger. The practical order is to verify the leak and bookings, calculate the short-term cash gap, and only then use the chart to frame what deserves attention.
+
+---
+
+## 04. 图片授权被扩大使用，官禄与财帛怎么核范围？
 slug：`ziwei-guanlu-caibo-tupian-shouquan-fanwei`
-研究参考：2026-12-05 https://tomingli.com/learn/huaji
-差异：已有合作视频二次剪辑谈视频使用，本题聚焦静态图片跨平台授权期限。
-中文短稿：设计师只同意在活动页放一张图，客户后来又印成宣传册。官禄宫问交付版本和批准流程，财帛宫问新增媒介是否另计授权费。巨门化忌若触及工作宫位，可提醒把口头约定写清；实际范围仍以合同、邮件和使用记录为准。
-English draft: A designer licenses an image for an event page, then finds it in print. Career frames the approved deliverable; Wealth frames whether print use has a separate fee. Ju Men Hua Ji may prompt clearer written terms, while the contract and usage record decide the practical scope.
+研究参考：2026-12-06 https://wiki.openfate.ai/zh-hans/insights/ziwei-four-transformations-2027
+差异：既有合作视频二次剪辑谈剪辑使用；本题只讨论静态图片从活动网页扩展到印刷品时，交付审批与授权费用如何分开。
+正文草稿：
+设计师授权一张图片用于活动网页，后来发现它被印进宣传册。读紫微盘不能把“官禄宫有变化”直接说成客户违约。先把交付责任和钱的边界拆开，才看得清争议究竟卡在哪一步。
+
+### 官禄宫看交付和批准链
+
+官禄宫与工作方式、交付成果相关。先确认原文件是什么版本、谁有权签收、活动网页与印刷品是否属于同一份交付。官禄宫见天机化科，可以提示把修改记录整理成可追溯的版本；若有巨门化忌，也只是提醒用词和沟通可能成了卡点，不能据此判断哪一方说谎。
+
+例子一：客户只收到带网页尺寸的压缩图，印刷部门后来索要高清源文件。这两个交付物的用途不同，应查邮件和下载记录。例子二：合同写“本次活动使用”，却没有写渠道和期限，先列出双方各自理解，再补确认文件。
+
+### 财帛宫看新增使用的计价
+
+财帛宫不是“有没有财运”的单一标签。这里要问的是网页授权费是否已涵盖印刷数量、线下分发和后续复用。看本命财帛的交易习惯，再看流年四化落在个人盘何处；化禄代表资源机会，也不自动扩大授权范围。
+
+例子三：同一张图从活动页复制到一万份手册，新增的是媒介和印量，不是简单改一个文件名。先核已付款项目、合同附件和实际印量，再谈追加费用或撤回使用。若客户只是内部打样，处理方式也应与公开分发区分。
+
+### 用三层盘复盘，不用盘面代替合同
+
+本命盘呈现长期工作与议价习惯，大限提供阶段背景，流年显示这次问题在哪个宫位被触发。排盘时先定位官禄、财帛及对宫，再核相关星曜和四化，最后回到合同、邮件和使用证据。让负责审批的人、使用范围与费用口径落在纸面上，争议才有可处理的边界。
+
+英文标题：Image Licensing Scope: Career and Wealth Palaces in Zi Wei Dou Shu
+英文描述：When an image moves from an event page to print, separate delivery approval from licensing fees before reading the chart.
+英文正文：
+A designer grants permission to use one image on an event page, then discovers it in a printed brochure. The practical issue is the approved use, not a general prediction of conflict. In Zi Wei Dou Shu, the Career and Wealth Palaces help separate delivery from payment.
+
+### Identify who approved which deliverable
+
+The Career Palace frames the work product and approval chain. Find the exact file version, the person who signed off, and whether the printed piece was part of the original brief. Tian Ji Hua Ke in a relevant palace can be a prompt to organize the version history. Ju Men Hua Ji can call attention to disputed wording; neither marker proves who was truthful.
+
+For example, a web-sized image delivered for an event page differs from a high-resolution source later requested by a print team. In another case, the agreement says "for this event" without naming channels or a term. Put each party's interpretation in writing before negotiating a correction.
+
+### Price the additional use separately
+
+The Wealth Palace frames how the license was priced. Check whether the original fee covered print quantity, physical distribution, and later reuse. A copy printed in ten thousand brochures is a new use to assess, even though the image itself has not changed. Confirm the contract, invoice, and actual circulation before discussing an additional fee or withdrawal. An internal proof may require a different response from a public release.
+
+To read the chart, locate the natal Career and Wealth Palaces, compare the ten-year context, and then place the annual transformations in the person's own chart. This order helps identify a question to investigate. The agreement and usage record determine the actual licensing scope.
+
+---
 
 ## 05 公益活动捐款与收据不齐，交友与财帛如何对账？
 slug：`ziwei-jiaoyou-caibo-gongyi-juan-kuan-duizhang`
