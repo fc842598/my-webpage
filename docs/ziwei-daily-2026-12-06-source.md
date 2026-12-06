@@ -310,19 +310,85 @@ Finally, specify whom the cleaner should call if a leak is found and whether ent
 
 ---
 
-## 10 短租退房清洁费从押金扣，田宅与财帛怎么核？
+## 10. 短租退房清洁费从押金扣，田宅与财帛怎么核？
 slug：`ziwei-tianzhai-caibo-duanzu-qingjie-yajin`
-研究参考：2026-12-05 https://shindan-note.com/ziwei/2027/
-差异：既有民宿维修题谈修缮增项，本题专看退房照片与清洁费标准。
-中文短稿：房东退押金时扣了深度清洁费，房客认为只是正常使用痕迹。田宅宫看交付与退房状态，财帛宫看押金、收费标准和实际支出。先对照入住前后照片、合同附表及清洁发票；化忌只能提醒争议点，不能代替证据认定。
-English draft: A short-stay host deducts deep cleaning from a deposit, while the guest calls it normal wear. Property frames the room condition; Wealth frames the deduction and invoice. Compare before-and-after photos and the agreement before interpreting Hua Ji as a dispute prompt.
+研究参考：2026-12-06 https://www.tuvithientuong.vn/kien-thuc/cung-tai-bach-nam-2027-co-gi-dang-chu-y
+差异：民宿维修题处理入住期间修缮超支；相机押金题处理物品交还。本题处理退房房况、预收押金和清洁收费的证据链，不重复两篇的费用场景。
+正文草稿：
+短租退房后，房东从押金里扣了一笔“深度清洁费”，房客却说照片里的痕迹在入住时就有。读紫微盘时，田宅宫回答空间交付和退还的问题，财帛宫回答押金如何变成实际扣款。把两件事混在一起，很容易把“需要打扫”直接当成“可以扣这笔钱”。
 
-## 11 手作课材料包不足，官禄与子女怎么补课？
+### 田宅宫核房况，不凭星曜判责任
+
+先看本命田宅的主星、辅曜以及三方四正，再把当前大限和流年叠上去，辨认这次争议是否集中在空间使用、交接或管理环节。太阴化禄若关联田宅，可能提醒人关注空间资源，却不能证明房间交付时无污渍。真正能分辨新旧痕迹的是入住、退房同角度照片，带时间的交接记录与双方确认的房况表。
+
+例如餐桌有一处油渍，入住照片已有相同位置的印迹，就不能只凭退房照片定为新损。又如垃圾未清与墙面旧划痕属于不同事项，清洁项目和损坏项目应分别记录，不能合成一个模糊的扣费理由。
+
+### 财帛宫把押金、报价和实际支出拆开
+
+财帛宫看资金怎样进入与流出，不把押金当作已经赚到的房费。逐项核合同中的清洁范围、约定收费标准、清洁服务报价和最终支付凭证；如果房东自己清理，也应按事先约定的计价方式说明时间与项目。巨门化忌若牵涉财帛，更适合提醒核对双方说法与文字条款，不是自动支持任何一方。
+
+例如合同只写普通退房清洁，房东另请除味服务，就要问除味是否因本次租住造成、是否有事先约定。若押金为一千元、清洁实际支付一百二十元，结算应分别列出押金、扣款依据和应退金额，不能只发一句“扣完还剩多少”。
+
+### 排盘顺序与实际处理
+
+先在本命盘看田宅、财帛各自的长期习惯，再看大限背景和流年触发；若四化跨宫，写清是哪一层的化曜、落到哪一宫。现实中先保存照片和房况表，再核合同、收费项目与付款凭证，最后给出逐项结算。命盘帮助发现问题落点，费用是否成立仍由实际证据和约定决定。
+
+英文标题：Can Cleaning Fees Come Out of a Deposit? Property and Wealth Palaces in Zi Wei Dou Shu
+英文描述：Separate room condition from a short-stay deposit deduction with Property and Wealth Palace questions and a clear evidence trail.
+英文正文：
+A host deducts a deep-cleaning charge after a short stay. The guest says the marks were already visible at check-in. In Zi Wei Dou Shu, the Property Palace frames the condition and handover of the room. The Wealth Palace frames the deposit, the agreed charge, and the final settlement. These are related questions, but they need separate evidence.
+
+### Establish what changed in the room
+
+Compare check-in and check-out photos taken from similar angles, the dated handover record, and any condition list both sides accepted. An old scratch and newly left rubbish should not become one vague cleaning claim. Read the natal Property Palace, its supporting stars and the surrounding palace relationships for context, then add the ten-year and annual layers. A Tai Yin Hua Lu connection to Property does not prove that the room was clean at either handover.
+
+### Itemize the money
+
+Keep the deposit separate from rent and from actual cleaning expense. Match each proposed deduction to the contract, an agreed fee schedule, and a receipt or a documented method for valuing work done by the host. If a special odor-removal service was ordered, ask whether it was covered by the agreement and tied to this stay. Ju Men Hua Ji may prompt closer review of wording and conflicting accounts; it cannot decide the claim.
+
+Finally, list the original deposit, each supported deduction, and the refund. Read Property and Wealth in the natal chart first, then the current decade and annual trigger, recording which transformation belongs to which layer. Use the chart to organize questions and the written records to settle the charge.
+
+---
+
+## 11. 手作课材料包不足，官禄与子女怎么补课？
 slug：`ziwei-guanlu-zinu-shougong-cailiaobao`
-研究参考：2026-12-05 https://www.meetziwei.com/2027/minggong-tianji
-差异：已有课程退费谈退出服务，本题谈正在进行的儿童手作课补料。
-中文短稿：十名孩子报名手作课，只到了八份材料包。官禄宫看课程交付责任，子女宫看儿童等待和替代安排。先清点报名、到货与备用材料，再让家长选择补课或退款；天机化科更适合作为流程改进提示，不是“聪明就能应付”的保证。
-English draft: Ten children enroll in a craft class, but only eight kits arrive. Career frames the provider's delivery; Children frames the participants' immediate needs. Match enrollment and inventory, then offer a documented makeup session or refund; Tian Ji Hua Ke suggests process review, not automatic recovery.
+研究参考：2026-12-06 https://zishuju.com/zh/guide/teach/gong-zinu
+差异：旧课程退费文关注退课退款，本题关注课程进行中材料不足时的儿童等待、安全和补课安排。
+正文草稿：
+周末手作课来了十名孩子，材料包却只有八份。老师让两人先旁观，家长则问课程还能不能完整完成。紫微斗数里，官禄宫先看课程服务与组织责任，子女宫再看孩子实际参与和照护；不能只按“少两份材料”计算退款，就忽略当下课堂秩序。
+
+### 官禄宫先核承诺与供应链
+
+官禄宫在这件事里对应课程如何交付。查本宫主星、辅曜与三方四正，再叠大限和流年，重点是报名数量、采购数量、到货清点和替补方案在哪一步断开。天机化科如果牵涉官禄，可以提醒教师把流程说明白，却不代表临场点子一定能补齐材料。
+
+例如报名表有十人、仓库发出十包、现场只收到八包，先查运输交接；若只采购了八包，则应由组织方解释容量设定。两种原因不同，给家长的处理方案也不该用同一句话敷衍。
+
+### 子女宫看每个孩子能否真实参与
+
+子女宫不只指亲生子女，在教学项目中也可帮助提问：参与者能否得到同等操作机会，等待时由谁看护。若课堂使用剪刀和热胶枪，让缺料孩子临时共用设备，要先确认人数、教师视线和安全条件。子女宫的星曜不能替代年龄要求和现场安全规则。
+
+例如两位孩子可先做不需主材料的设计步骤，再预约同等时长的补做；若他们因此错过核心制作，应给家长选择完整补课或相应退款。对需要带走作品的课程，替代材料是否能达到原承诺，也要明说。
+
+### 如何按盘和记录安排补救
+
+先看本命官禄与子女的基本结构，判断组织能力和参与需求，再看当前大限、流年是否把交付问题推到眼前。现实执行则记录缺包原因、受影响名单、现场替代活动、补课日期和退费选项。先让孩子安全且有事可做，再向家长逐一确认补救，而不是用盘面猜谁会接受安排。
+
+英文标题：Craft Class Kits Run Short: Career and Children Palaces in Zi Wei Dou Shu
+英文描述：Use Zi Wei Dou Shu palace questions to separate a class provider's delivery duty from children's participation and safe makeup options.
+英文正文：
+Ten children arrive for a craft class, but only eight kits are on the table. The provider must find out where the shortage occurred while keeping every child supervised. In Zi Wei Dou Shu, the Career Palace frames the promised service and its delivery chain. The Children Palace frames the participants' actual experience. A refund calculation alone does not settle what happens during the class.
+
+### Find the failed handoff
+
+Match enrollment, purchase orders, warehouse dispatch, and the count received by the teacher. Ten kits sent but eight received is a handoff issue; eight kits purchased for ten bookings is a capacity issue. Read Career's natal stars and surrounding palaces, then add the ten-year and annual layers to organize the question. Tian Ji Hua Ke can suggest making the method visible, but it does not create missing supplies.
+
+### Keep participation and safety together
+
+The Children Palace prompts a check on who can join each step and who supervises anyone waiting. Sharing scissors or a hot-glue station changes the safety plan, especially with younger children. Two participants might start a design stage without the main kit, but they still need the promised hands-on time. If substitute materials cannot deliver the same result, tell parents clearly.
+
+Record which children were affected, the temporary activity, the date for a complete makeup session, and the refund choice. Read Career and Children in the natal chart before interpreting an annual trigger. The chart helps structure the review; the roster, inventory, and parent agreement determine the remedy.
+
+---
 
 ## 12 农贸市集共用摊位，交友与财帛如何分电费？
 slug：`ziwei-jiaoyou-caibo-nongmao-shiji-tanwei`
