@@ -1,6 +1,6 @@
 # 2026-12-06 紫微文章中英文候选短稿
 
-20 个不同搜索问题，全部**待次日研究复核，未发布**。研究来源只有 2026-12-05 已核验的 10 篇/10 域名，不把 20 个选题当成 20 篇来源。预查 `articles/`、双语索引、双语 Feed 和 sitemap 的标题与场景词；下面只提供选题与初稿，不能直接送正式发布器。次日须以 12 月 6 日研究重映射、人工核对开头/例子/搜索意图，扩写并审校中英文。正文只借用宫位与四化的分析方法，不引用同行语句、结构或摘要。
+20 个不同搜索问题。01–06、08、07、09 已按 2026-12-06 研究逐篇复核、扩写和发布；10–20 仍是前日候选短稿，待当日研究重映射、查重、扩写和审校，不能直接送正式发布器。今日研究实际合格 10 篇、10 个独立域名，来源数不等于本站文章数。正文只借用宫位与四化的分析方法，不引用同行语句、结构或摘要。
 
 ## 01 博物馆导览临时换班，官禄与迁移先看哪项责任？
 slug：`ziwei-guanlu-qianyi-bowuguan-daolan-gengban`
@@ -270,12 +270,45 @@ The natal Children Palace frames a longer pattern of mentoring. The ten-year cyc
 
 ---
 
-## 09 家政钥匙由谁保管，田宅与夫妻怎样定交接？
+## 09. 家政钥匙由谁保管，田宅与夫妻怎样定交接？
 slug：`ziwei-tianzhai-fuqi-jiazheng-yaoshi`
-研究参考：2026-12-05 https://menh.guru/vi/explorer/article/la-so-tu-vi-2027
-差异：既有亲友留宿与访客规则谈使用空间，本题谈钥匙保管和应急联系人。
-中文短稿：夫妻俩都以为对方已经把备用钥匙交给家政人员，实际钥匙仍在楼下柜台。田宅宫看进屋权限，夫妻宫看双方分工和知情。写清领用人、保管期限、遗失处理与应急联系人，再把盘上组合用于提醒哪一步容易漏。
-English draft: Two partners each assume the other handed over the spare key to a home helper. Property frames access to the home; Spouse frames the couple's handoff. Record who holds the key, when it must be returned, and the emergency contact before reading the palace combination.
+研究参考：2026-12-06 https://www.meetziwei.com/2027/fuqi-kong-gong
+差异：已有亲友留宿文谈访客使用空间；本题处理家政临时改期时夫妻双方的钥匙授权、取还时间与应急联系人。借鉴夫妻空宫需保留本宫信息的分层方法，不把空宫读成无协商。
+正文草稿：
+家政人员临时改为周四上门，夫妻二人都不在家，备用钥匙由邻居暂存。谁能同意取钥匙，什么时候归还？紫微斗数里先把田宅宫的空间规则和夫妻宫的双方协商分开，再看它们怎样相互牵动。
+
+### 田宅宫先定进门边界
+
+田宅宫看居住空间的使用条件。查本宫主星与辅煞、对宫和三方四正时，重点是“谁可以进入、进入哪些房间、何时离开”。即使太阴在田宅，也不能凭它证明门锁可靠。应以门禁记录和实际授权为准。
+
+例如邻居只负责交出钥匙，不负责确认清洁范围；如果家政人员被要求顺便进书房收拾，就需要另行确认授权。又如门禁卡可复制，交还卡片并不等于权限已撤销，应核系统中的有效期。
+
+### 夫妻宫看共同决定
+
+夫妻宫在这里不是预测婚姻好坏，而是提醒两位共同居住者是否知晓同一安排。若夫妻宫无十四主星，可借对宫官禄主星观察处理分工，但本宫辅曜与四化仍要读，不能把对宫整套事务搬过来。巨门化忌若牵涉夫妻，宜核聊天中的不同说法，不据此判定谁失信。
+
+例如一方同意周四上午清洁，另一方只同意原定周六；改期前应重新取得一致确认。若临时发现漏水，也要写明家政人员先联系谁、能否请物业入内，避免把日常清洁授权当作应急维修授权。
+
+### 排盘与现实如何接上
+
+先按本命田宅、夫妻看长期相处与空间习惯，再叠大限、流年找这次协商被触发的层次。实际执行则写成四项：取钥匙人、可进入时段、可做事项、归还及撤权办法。盘面帮助厘清责任，钥匙交接仍以双方记录为准。
+
+英文标题：Who Holds the House Key? Property and Spouse Palaces in Zi Wei Dou Shu
+英文描述：Use Property and Spouse Palace questions to clarify a cleaner's access, shared consent, key return, and emergency authority.
+英文正文：
+A cleaner moves a visit to Thursday while both partners are away. A neighbor holds the spare key. The immediate issue is who can authorize entry and when that authority ends. In Zi Wei Dou Shu, Property frames access to the home, while Spouse frames agreement between the people sharing it.
+
+### Define access before reading the chart
+
+Write down who releases the key, which rooms the cleaner may enter, the hours of access, and how the key or card is returned. A neighbor who hands over a key does not approve extra work in a private office. Returning a card may leave a digital permission active. These are practical checks, regardless of which star sits in the Property Palace.
+
+### Keep both partners in the same decision
+
+One partner may have approved a Saturday visit while the other accepts Thursday. The changed schedule needs a fresh shared answer. If the Spouse Palace has no main star, read its opposite Career Palace for borrowed main-star context, while retaining the Spouse Palace's own supporting stars and transformations. An annual Ju Men Hua Ji can prompt careful wording; it does not prove deception.
+
+Finally, specify whom the cleaner should call if a leak is found and whether entry by building staff is permitted. Compare natal habits, the ten-year context, and the annual trigger only after permissions are written down. The chart organizes the discussion; the recorded authorization governs the visit.
+
+---
 
 ## 10 短租退房清洁费从押金扣，田宅与财帛怎么核？
 slug：`ziwei-tianzhai-caibo-duanzu-qingjie-yajin`

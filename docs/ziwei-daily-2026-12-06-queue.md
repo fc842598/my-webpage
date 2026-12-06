@@ -12,7 +12,7 @@
 | 06 | 已发布 2026-12-06 16:02 https://yuetianai.com/articles/ziwei-guanlu-jumen-zimu-yanshou.html / https://yuetianai.com/articles/en/ziwei-guanlu-jumen-zimu-yanshou.html | ziwei-guanlu-jumen-zimu-yanshou | 翻译字幕已交却被反复修改，官禄与巨门如何核验收？ |
 | 07 | 已发布 2026-12-06 21:05 https://yuetianai.com/articles/ziwei-caibo-qianyi-xiangji-zujie-yajin.html / https://yuetianai.com/articles/en/ziwei-caibo-qianyi-xiangji-zujie-yajin.html | ziwei-caibo-qianyi-xiangji-zujie-yajin | 相机外借押金何时退，财帛与迁移怎么核交还？ |
 | 08 | 已发布 2026-12-06 20:00 https://yuetianai.com/articles/ziwei-zinu-jiaoyou-yundongchang-yuyue.html / https://yuetianai.com/articles/en/ziwei-zinu-jiaoyou-yundongchang-yuyue.html | ziwei-zinu-jiaoyou-yundongchang-yuyue | 社区运动场预约冲突，子女与交友怎样排时段？ |
-| 09 | 待次日研究复核，未发布 | ziwei-tianzhai-fuqi-jiazheng-yaoshi | 家政钥匙由谁保管，田宅与夫妻怎样定交接？ |
+| 09 | 已发布 2026-12-06 21:08 https://yuetianai.com/articles/ziwei-tianzhai-fuqi-jiazheng-yaoshi.html / https://yuetianai.com/articles/en/ziwei-tianzhai-fuqi-jiazheng-yaoshi.html | ziwei-tianzhai-fuqi-jiazheng-yaoshi | 家政钥匙由谁保管，田宅与夫妻怎样定交接？ |
 | 10 | 待次日研究复核，未发布 | ziwei-tianzhai-caibo-duanzu-qingjie-yajin | 短租退房清洁费从押金扣，田宅与财帛怎么核？ |
 | 11 | 待次日研究复核，未发布 | ziwei-guanlu-zinu-shougong-cailiaobao | 手作课材料包不足，官禄与子女怎么补课？ |
 | 12 | 待次日研究复核，未发布 | ziwei-jiaoyou-caibo-nongmao-shiji-tanwei | 农贸市集共用摊位，交友与财帛如何分电费？ |
