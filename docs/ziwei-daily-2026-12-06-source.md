@@ -184,12 +184,45 @@ The Wealth Palace then frames included revision rounds and the price of extra ho
 
 ---
 
-## 07 相机外借押金何时退，财帛与迁移怎么核交还？
+## 07. 相机外借押金何时退，财帛与迁移怎么核交还？
 slug：`ziwei-caibo-qianyi-xiangji-zujie-yajin`
-研究参考：2026-12-05 https://www.phongthuythuctam.com/tu-vi/xem-la-so-tu-vi-nam-2027/
-差异：已有摄影器材押金文谈店家扩张现金流，本题谈单次租借的归还验机。
-中文短稿：相机在外景地归还，出租方两天后才发现镜头盖缺失，押金暂未退。迁移宫问交还地点和运输过程，财帛宫问押金是否可扣、何时结算。照片、序列号与双方验机单是先手证据；年度流曜只是帮助确定要追问的环节。
-English draft: A rented camera is returned at a field location, and a missing lens cap is reported two days later. Travel frames handoff and transit; Wealth frames the refundable deposit. Compare serial numbers, photos, and joint inspection notes before drawing meaning from annual indicators.
+研究参考：2026-12-06 https://www.tuvithientuong.vn/kien-thuc/cung-tai-bach-nam-2027-co-gi-dang-chu-y
+差异：既有摄影器材押金文谈店家扩张的现金占用；本题只核单次外景归还的验机时间、扣款依据与押金余额，不混同租赁收入。
+正文草稿：
+相机在外景地交还，出租方过了两天才说镜头盖不见了，押金要先扣住。紫微斗数可用迁移宫和财帛宫把争议拆开：交还发生在哪里、谁接手；押金又在什么条件下退。盘面不能替双方补一份验机记录。
+
+### 迁移宫核交还链条
+
+迁移宫不仅指远方，也可提示人在外部场景如何完成交接。先看交还地点、接收人、时间和运输方式，再读迁移宫主星、本宫辅煞及对宫关系。若天机化科与迁移宫有关，适合把交接步骤做成清单；不能据此断言哪方有错。
+
+例如摄影师在公园门口把相机交给店员，双方只拍了机身，没有拍配件袋。这里缺的是配件清点。又如设备由快递退回，签收与开箱隔了两天，应分别留存物流签收和连续开箱录像，不能把两个时点当一次验机。
+
+### 财帛宫分清押金与扣款
+
+财帛宫关心资金的进出和留存。押金不是租金收入，扣款也须对应租约中的项目、金额和证据。看财帛宫主星与三方四正时，仍要把预付押金、已确认损失、待核损失列为三栏。若巨门化忌关联财帛，可提醒核对口头承诺与书面条款，不等于一定有欺骗。
+
+例如镜头盖单独标价八十元，却扣留全部一千元押金，读者应先要求扣款明细和退还余额的日期。另一种情况是镜头本身有新划痕，则要对照借出和归还照片，避免把旧损伤算进本次。
+
+### 回到自己的盘怎样看
+
+先用本命盘看长期处理金钱和外部合作的习惯，再叠大限、流年看这次争议是否触及相关宫位。实际处理先核合同、序列号和交接照片，再定验机时间、扣款和退款；盘面只帮助把问题问完整。
+
+英文标题：Camera Rental Deposit Dispute: Wealth and Travel Palaces in Zi Wei Dou Shu
+英文描述：Separate equipment handoff evidence from deposit deductions when reading Wealth and Travel in a Chinese astrology chart.
+英文正文：
+A rented camera is handed back at an outdoor location. Two days later, the owner reports a missing lens cap and holds the deposit. In Zi Wei Dou Shu, the Travel Palace helps frame the handoff outside the usual premises. The Wealth Palace frames the deposit, the deduction, and the remaining balance. Neither palace establishes what was in the bag.
+
+### Reconstruct the handoff
+
+Record the location, time, receiver, serial number, and method of return. A handoff to a staff member at a park differs from a courier delivery: a courier receipt proves delivery, while an opening video may show what was inside. If Tian Ji Hua Ke connects with Travel in the chart, use it as a prompt for a clear checklist, not as a verdict on fault.
+
+### Keep the deposit separate from rent
+
+A refundable deposit is not rental revenue. Compare the agreement, the listed replacement cost, photos taken before and after use, and the deadline for returning the balance. If an eighty-dollar cap is missing, retaining a thousand-dollar deposit requires an itemized explanation. If a lens scratch is alleged, compare the image of the same serial number at both handoffs.
+
+Read natal Wealth and Travel with their opposite and supporting palaces, then add the ten-year and annual layers. In real life, establish the evidence and refund date first; use the chart to organize questions about money and external handoffs.
+
+---
 
 ## 08. 社区运动场预约冲突，子女与交友怎样排时段？
 slug：`ziwei-zinu-jiaoyou-yundongchang-yuyue`
