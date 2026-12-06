@@ -191,12 +191,51 @@ slug：`ziwei-caibo-qianyi-xiangji-zujie-yajin`
 中文短稿：相机在外景地归还，出租方两天后才发现镜头盖缺失，押金暂未退。迁移宫问交还地点和运输过程，财帛宫问押金是否可扣、何时结算。照片、序列号与双方验机单是先手证据；年度流曜只是帮助确定要追问的环节。
 English draft: A rented camera is returned at a field location, and a missing lens cap is reported two days later. Travel frames handoff and transit; Wealth frames the refundable deposit. Compare serial numbers, photos, and joint inspection notes before drawing meaning from annual indicators.
 
-## 08 社区运动场预约冲突，子女与交友怎样排时段？
+## 08. 社区运动场预约冲突，子女与交友怎样排时段？
 slug：`ziwei-zinu-jiaoyou-yundongchang-yuyue`
-研究参考：2026-12-05 https://tuvingaymai.com/cam-nang/tuoi-nao-may-man-nhat-2027
-差异：既有儿童活动预存款谈余额，本题谈场地时段和带队人。
-中文短稿：儿童队和成人队都拿到周六上午的场地截图。子女宫问孩子活动的安全与带队安排，交友宫问两组组织者如何协商。先找原始预约编号、开放时段和替代场地；天同化权若落相关宫位，也只是提示确认谁有改期权限。
-English draft: A children's team and an adult group both claim the same court slot. Children frames supervision and safety; Friends frames coordination between organizers. Check the booking IDs and authorized rescheduling process; Tian Tong Hua Quan does not itself grant scheduling authority.
+研究参考：2026-12-06 https://zishuju.com/zh/guide/teach/gong-zinu
+差异：既有儿童活动预存款文聚焦余额和退费，本题聚焦同一场地的预约证据、带队责任及跨团体改期。研究将子女宫视为长期养育与带领过程；本文限定一次具体活动，另合交友宫处理组织者之间的协商。
+正文草稿：
+社区运动场周六上午同时出现儿童训练队和成人羽毛球队。两位负责人都拿着预约截图，现场却只有一块场地。紫微斗数读这类问题，先分清子女宫里的带领责任，再看交友宫的人际协调；哪一宫有星曜，都不能代替场馆的预约记录。
+
+### 子女宫先问孩子由谁带领
+
+子女宫可用于观察养育、带队和需要持续投入的活动，不是用来断孩子能否获胜。这里先核教练人数、到场儿童年龄、家长接送与临时变更通知。若本宫有天同，容易从照顾参与感切入；见武曲则可能更重训练安排。两种读法都要回到真实分工，不能凭星曜推定哪一队有优先权。
+
+例如，六名小学生已由家长送到场边，教练却被临时调去另一场地。即使找到了空场，也要确认新地点的接送路线和监护安排。另一种情况是孩子队仍有教练，但原计划分组练习需要两块半场；缩为一块场地时，应调整活动内容，不能只说“照常开课”。
+
+### 交友宫核组织者的交接
+
+交友宫在此对应队伍、志愿者和场馆联系人之间的协作。先对比预约编号、付款时间、场馆确认短信与取消记录，再找有权改期的人。若交友宫见巨门化忌，可以把口头说法不一致当成核查线索；这并不证明任何一方说谎。若见天同化权，也要确认现实中谁握有场馆后台权限，不能把化权当成管理授权。
+
+例如，成人队拿到的是每周自动续约截图，儿童队拿到的是当天临时确认短信。两者都可能真实，但后台可能在续约失败后释放了场地。又如两位志愿者各自收到不同时间的群消息，应统一在一个群里发最终时段和负责人，避免现场再出现两个版本。
+
+### 叠盘后确定处理顺序
+
+本命子女宫提示长期带领习惯，大限看这几年能否持续投入，流年只帮助定位这一次协调的触发点。读盘时先标子女、交友两宫的主星与四化，再看三方四正是否牵到官禄的教学责任或财帛的场租费用。实际处理则先保儿童安全、核原始预约、确认替代时段，最后通知所有参与者。命盘帮助整理问题，场地归属仍以场馆记录为准。
+
+英文标题：Double-Booked Community Court: Children and Friends Palaces in Zi Wei Dou Shu
+英文描述：Use the Children and Friends Palaces to organize supervision, booking evidence, and group coordination when a community court is double-booked.
+英文正文：
+A children's training group and an adult badminton team arrive for the same Saturday court slot. Both organizers have screenshots. In Zi Wei Dou Shu, the Children Palace can frame the responsibility of leading the young players, while the Friends Palace frames coordination between groups. Neither palace can establish who owns the reservation.
+
+### Keep supervision separate from the booking dispute
+
+The Children Palace can describe care, teaching, and a project that needs steady attention. It does not predict whether the children will win. Check how many coaches are present, who is collecting each child, and whether parents know about a changed venue. Tian Tong may draw attention to participation and comfort; Wu Qu may emphasize a structured training plan. These are reading prompts, not proof of booking priority.
+
+Suppose six children have already been dropped off and their coach is sent to another court. A replacement slot still needs a safe pickup arrangement. In another case, the coach remains but two planned practice groups must share one half court. The session plan must change, even if the clock time does not.
+
+### Trace the handoff between organizers
+
+The Friends Palace frames the two teams, volunteers, and venue staff. Compare reservation numbers, payment times, confirmation messages, and cancellation records. Ju Men Hua Ji in a relevant palace can prompt a closer look at conflicting accounts; it does not mean someone lied. Tian Tong Hua Quan likewise does not grant a person access to the venue's scheduling system.
+
+For example, the adult group may show an automatic renewal notice while the children's group shows a same-day confirmation. The venue log can reveal whether the renewal failed and released the slot. If volunteers received different chat messages, send one final schedule with the responsible contact to both groups.
+
+### Read the chart, then settle the real schedule
+
+The natal Children Palace frames a longer pattern of mentoring. The ten-year cycle describes the current capacity to sustain it, while the annual layer may mark this particular coordination problem. Read the Children and Friends Palaces with their connected palaces, then protect supervision, verify the original booking, agree on a replacement, and notify everyone. The venue's record settles the reservation.
+
+---
 
 ## 09 家政钥匙由谁保管，田宅与夫妻怎样定交接？
 slug：`ziwei-tianzhai-fuqi-jiazheng-yaoshi`
