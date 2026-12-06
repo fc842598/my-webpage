@@ -30,3 +30,39 @@ Suppose one person's natal Tai Yin sits in the Wealth Palace. For a 2027 questio
 
 ### Reading order
 Confirm the date and the software's year boundary. Keep the natal chart fixed. Record the natal star, annual transformation, annual star, and separate nine star label in different columns, with each calculation rule beside it. Combine only layers that belong to the same chart method. Then read the natal, ten year, and annual palace context and compare it with the real issue you are investigating. The chart can organize questions; it cannot replace records or decisions.
+---
+
+## 02. 紫微盘同一个地支为何有三个宫名？本命大限流年怎样叠看
+slug：`ziwei-tongdizhi-benming-daxian-liunian-sangongming`
+研究参考：2026-12-06 https://www.ai-tianji.com/en/ziwei/liunian
+搜索意图：同一个格子被标为三个不同宫位，读者担心排盘有误。
+与旧文区别：已有文章讲地支格固定、流年另叠一层；本篇针对同格三宫名，示范如何写成可核对的事件问题，不复述宫位安法。
+正文草稿：
+排盘页同一格同时写“本命田宅”“大限官禄”“流年财帛”，不代表盘坏了，也不代表三件事必同时发生。地支格是固定坐标；本命、大限、流年各有自己的命宫起点，所以同一坐标会取得不同宫名。读盘要问的是：这一格的星曜与四化，在三个时间尺度里各回答什么问题。
+
+### 先固定坐标和星曜
+先确认出生资料及排盘设置，标出十二个地支格与本命星曜。假设某格本命叫田宅，主星与辅曜留在这个格里；进入某十年时，它在大限层可能被称为官禄，到了某一年又可能是流年财帛。宫名是各层的职能标签，不是把原来的房屋、工作或钱直接改成另一件事。不要把三层同宫当成三倍力量，也不要把本命宫名从画面上擦掉。
+
+### 用一个问题分清三层
+例如经营者准备租新工作室，本命田宅可用来问空间与长期持有方式；大限官禄提示这十年的工作角色与经营方向；流年财帛则让人核当年的租金、押金和回款。若此格同时受流年化忌牵动，先找是哪颗星、哪一层的化忌，以及它与对宫、三方的关系。现实里要核租约、预算和可动用现金，不能看到三个宫名便断言扩店必亏。
+
+再如某人本命此格是夫妻，大限层成为迁移，流年层成为官禄。一个异地工作机会可能牵动伴侣协商和岗位调整，但这只说明问题横跨三个层次；是否接受工作仍要比较薪酬、居住安排与双方意愿。宫名相叠是整理问题的线索，不是事件清单。
+
+### 排盘时按什么顺序核
+在同一地支格旁写三列：本命宫名、当前大限宫名、查询年份的流年宫名。再单列星曜与生年、大限、流年四化，避免把同一标记重复计算。先用本命确定长期结构，拿大限界定十年背景，最后用流年确定当年需要追问的事务；再看对宫和三方四正。这样同格多宫名就能变成可复核的读盘步骤。
+
+英文标题：Why One Zi Wei Dou Shu Chart Cell Has Three Palace Names
+英文描述：Read natal, ten year, and annual palace labels on the same earthly branch without treating them as three separate events.
+英文正文：
+A single cell in a Zi Wei Dou Shu chart can carry three palace names. The earthly branch is a fixed coordinate, while the natal chart, the ten year cycle, and the annual chart each start their palace labels from a different point. The screen is showing three time layers on one chart cell.
+
+### Keep the coordinate fixed
+First confirm the birth details and chart settings. Mark the twelve earthly branches and the natal stars. A cell may be natal Property, ten year Career, and annual Wealth. The stars have not been moved three times. The names describe what that coordinate does in each time frame. Seeing three labels is not three times the strength of a prediction.
+
+### Turn the overlap into a question
+Imagine a small business owner considering a new studio. Natal Property frames the person's longer pattern around space and stability. Ten year Career frames the current direction of work. Annual Wealth frames this year's rent, deposit, and incoming payments. If an annual Hua Ji touches the cell, identify the star and its time layer before reading the opposite and supporting palaces. The lease and cash budget still determine whether the studio is affordable.
+
+In another chart, a cell may be natal Spouse, ten year Travel, and annual Career. An out of town job could raise questions about a partner's agreement and a change of role. The labels identify topics to discuss; they do not prove the job will happen or that the relationship will fail.
+
+### A repeatable reading order
+Write the three palace names in separate columns beside the same branch. List natal, ten year, and annual transformations separately so one marker is not counted twice. Read the natal structure first, the ten year setting second, and the annual trigger last. Then inspect the opposite palace and the wider triad. This makes a crowded chart useful for a concrete decision.
