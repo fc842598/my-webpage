@@ -100,19 +100,89 @@ To read the chart, locate the natal Career and Wealth Palaces, compare the ten-y
 
 ---
 
-## 05 公益活动捐款与收据不齐，交友与财帛如何对账？
+## 05. 公益活动捐款与收据不齐，交友与财帛如何对账？
 slug：`ziwei-jiaoyou-caibo-gongyi-juan-kuan-duizhang`
-研究参考：2026-12-05 https://www.etuvi.vn/kien-thuc/so-lieu-tu-vi/
-差异：已有团购退款谈商家到团长的退款链，本题谈多渠道捐款与收据归集。
-中文短稿：活动现场有现金箱、二维码和转账，志愿者汇总时少了几张收据。交友宫先看谁收款、谁见证，财帛宫再核每个渠道的实际入账。无论盘里见禄还是忌，先做编号、对账和两人复核，不能用盘面推断有人私吞。
-English draft: A charity event takes cash, QR payments, and transfers, but some receipts are missing. Friends frames who handled each channel; Wealth frames the money trail. Number the receipts and use two-person reconciliation before treating any chart marker as a question to investigate.
+研究参考：2026-12-06 https://www.tuvithientuong.vn/kien-thuc/cung-tai-bach-nam-2027-co-gi-dang-chu-y
+差异：已有团购退款文追踪商家到团长的返款；本题追踪公益现场现金、二维码和转账三种入口与收据编号，不将盘面当作财务证据。
+正文草稿：
+公益活动收了现金、二维码付款和转账，散场时少了三张收据。看到交友宫、财帛宫的组合，不能急着推断谁拿走了钱。先把经手人和资金入口分开，查清究竟是漏开、重开还是尚未入账。
 
-## 06 翻译字幕已交却被反复修改，官禄与巨门如何核验收？
+### 交友宫问谁经手，不给人定性
+
+交友宫可用来整理合作关系：谁收现金，谁管理二维码，谁把收据交给财务。先看本宫星曜和三方四正，再看年度四化有没有把合作中的沟通或权限问题带出来。巨门化忌若落在相关宫位，提示口头交接可能需要复核，并不证明某位志愿者有问题。
+
+例子一：A 组在入口收现金，B 组在出口开收据。如果两组使用同一编号本，缺号可能只是填错位置；要看原本和作废联。例子二：临时志愿者用个人手机展示机构二维码，先核收款主体和后台记录，再讨论交接权限。
+
+### 财帛宫核资金流，而非只看总额
+
+财帛宫在这里对应实际进账、未到账和退款。把现金清点表、二维码后台、银行转账和收据存根逐项配对。太阴化禄即使落财帛，也不能把认捐金额当成已到账金额；收入机会和可核实余额是两回事。
+
+例子三：捐赠者出示成功截图，但银行批量结算延后一天。先列成待核款项，不能为了凑平当天报表倒填收据。若金额重复，保留原始流水再确认是否应退回。
+
+### 按盘面层次安排复核顺序
+
+本命盘看经常采用的协作方式，大限看组织规模变化，流年只提示这次哪类交接更容易被看见。排盘时先定位交友、财帛及对宫，再标相关四化；实际处理依次核编号、流水、经手签名和复核人。盘面能帮助提出问题，账目结论必须来自原始记录。
+
+英文标题：Missing Donation Receipts: Friends and Wealth Palaces in Zi Wei Dou Shu
+英文描述：Separate volunteers' handoffs from cash, QR, and bank records before interpreting a missing-receipt problem.
+英文正文：
+A community fundraiser takes cash, QR payments, and bank transfers. At closing time, three receipt numbers seem to be missing. A Zi Wei Dou Shu chart cannot identify a thief or reconcile an account. The Friends and Wealth Palaces can help organize two separate lines of inquiry.
+
+### Trace the handoff between people
+
+The Friends Palace frames the working relationship. Identify who took cash, who managed the payment code, and who handed receipt books to the treasurer. Read the natal palace and its connected palaces before placing annual transformations. Ju Men Hua Ji may draw attention to unclear verbal instructions; it is not evidence against a volunteer.
+
+If one team collects at the entrance while another issues receipts at the exit, a missing number could be a filing error. Check canceled copies and the original book. If a temporary helper displayed a QR code from a personal phone, verify the named payee and the payment dashboard before drawing conclusions.
+
+### Match each amount to its source
+
+The Wealth Palace frames received money, pending settlement, and refunds. Reconcile the cash count, QR ledger, bank statement, and receipt stubs by transaction. A donor may show a successful transfer screen before the bank settles it. Record that payment as pending instead of backfilling the ledger. Tai Yin Hua Lu in an annual reading cannot turn a pledge into available funds.
+
+Finally, compare the natal cooperation pattern, the ten-year organizational context, and the annual trigger. The usable order is receipt numbers, source records, handoff signatures, and independent review. The chart suggests what to ask; the records establish what happened.
+
+---
+
+## 06. 翻译字幕已交却被反复修改，官禄与巨门如何核验收？
 slug：`ziwei-guanlu-jumen-zimu-yanshou`
-研究参考：2026-12-05 https://fusang-vision.com/zh-hant/blogs/ziwei-knowledge/zi-wei-dou-shu-2027-forecast
-差异：既有视频二次剪辑谈授权，本题谈字幕术语表和修改轮次。
-中文短稿：译者按已确认的术语表交稿，客户换了审片人又要求全部重改。官禄宫看交付物和验收人，巨门化忌提示核对争议发生在哪一版用词。先锁定术语表版本、修改次数和新要求的计价，再回到本命与流年官禄宫，不把沟通压力说成必然失约。
-English draft: A subtitle translator delivers against an approved glossary, but a new reviewer requests a full rewrite. Career frames acceptance and Ju Men Hua Ji can point to wording disputes. Identify the glossary version, included revision rounds, and new fee before interpreting the annual Career Palace.
+研究参考：2026-12-06 https://wiki.openfate.ai/zh-hans/insights/ziwei-four-transformations-2027
+差异：已有视频二次剪辑文聚焦授权；本题聚焦字幕术语表版本、验收人更换与修改轮次，将巨门化忌作为沟通核查点。
+正文草稿：
+译者按客户确认的术语表交了字幕，新的审片人却要求全部重改。官禄宫可以帮助梳理交付职责，巨门化忌可以提醒查语言争议，但盘面不能决定谁必须免费返工。先找出是哪一版要求变了。
+
+### 官禄宫先定位交付物和验收人
+
+官禄宫看工作如何完成，不是只看职位高低。字幕项目至少有视频版本、术语表、字幕文件和验收名单。看本命官禄宫的主星与三方四正，再看流年是否把责任推到合作或财帛。若天机化科落在相关宫位，适合把版本和修改理由整理清楚，不等于流程自然顺畅。
+
+例子一：译者交的是 V3 视频的字幕，客户后来换成 V4 画面。时间轴需要重做，与原字幕的错别字修订是两种工作。例子二：原审片人已在邮件里确认术语，接手者偏好另一种译法。先找原邮件和确认权限，再讨论是否需要更新术语表。
+
+### 巨门化忌问争议出在哪一句
+
+巨门涉及表达和辨析。丁年巨门化忌若落在官禄或其关联宫位，可提醒把“修改很多”拆成可数项目：事实错误、风格调整、画面重切，还是新增语种。化忌是读盘线索，不是客户必然挑剔或译者必然失误的判词。
+
+例子三：客户要求把十处产品名称改成新商标，这是新增信息；若译者把原术语拼错，则属于质量修正。两类问题分别标注，避免用一个“返工”覆盖不同责任。
+
+### 把费用和时间接回财帛宫
+
+财帛宫要问包含几轮修改、额外工时如何计价。先按文件版本列出修改单，标明原范围、提出人、批准人和截止时间。再用本命、大限、流年三层盘看长期工作习惯与当次触发。排盘顺序是官禄定交付、巨门核表达、财帛算新增成本；具体结算仍以合同和书面确认作准。
+
+英文标题：Subtitle Revisions and Acceptance: Career Palace and Ju Men in Zi Wei Dou Shu
+英文描述：Separate errors, new footage, changed terminology, and extra revision rounds before using chart indicators to frame the dispute.
+英文正文：
+A subtitle translator delivers against an approved glossary. A new reviewer then asks for a complete rewrite. The Career Palace in Zi Wei Dou Shu can frame delivery and approval; Ju Men Hua Ji can prompt a closer look at language disputes. Neither decides who owes free work.
+
+### Establish what was delivered
+
+List the video version, glossary, subtitle file, and named reviewer. Start with the natal Career Palace and its connected palaces, then consider the annual layer. Tian Ji Hua Ke, when relevant, can favor a traceable method for sorting versions. It does not make the approval process self-correcting.
+
+If the client switches from video V3 to V4, retiming subtitles may be new work rather than a spelling correction. If a replacement reviewer prefers different wording, compare the confirmed glossary and the reviewer's authority before changing every line.
+
+### Classify the disputed edits
+
+Ju Men concerns expression and distinctions. Ju Men Hua Ji in a relevant palace is a reason to list specific points of friction, not a verdict against either party. Mark each request as a factual error, style preference, changed footage, or added language. Ten product names changed to a new brand are different from ten misspellings in the original delivery.
+
+The Wealth Palace then frames included revision rounds and the price of extra hours. Keep a change list with the requester, approval, version, and deadline. Read the natal work pattern, ten-year context, and annual trigger after those facts are clear. The practical reading order is Career for delivery, Ju Men for wording, and Wealth for added cost; the agreement governs payment.
+
+---
 
 ## 07 相机外借押金何时退，财帛与迁移怎么核交还？
 slug：`ziwei-caibo-qianyi-xiangji-zujie-yajin`
