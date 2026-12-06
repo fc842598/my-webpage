@@ -1,10 +1,10 @@
 # 2026-12-06 紫微文章候选队列
 
-基于 2026-12-05 已交接的同行研究准备。以下 20 题均为**待次日研究复核，未发布**；不是 12 月 6 日的研究成果或正式发布队列。12 月 6 日先完成当天同行检索，再逐题核对研究映射、站内标题/开头/例子/搜索意图，扩写并编辑中英文；重题换题。不得提前生成公开页面或计入配额。
+原有候选基于 2026-12-05 研究准备。第 01 题已按 2026-12-06 同行研究重写、审核并发布；其余 19 题仍待当日研究重映射、查重及中英文扩写，未发布，不计配额。
 
 | 顺序 | 状态 | slug | 候选搜索问题 |
 |---|---|---|---|
-| 01 | 待次日研究复核，未发布 | ziwei-guanlu-qianyi-bowuguan-daolan-gengban | 博物馆导览临时换班，官禄与迁移先看哪项责任？ |
+| 01 | 已发布 2026-12-06 09:00 https://yuetianai.com/articles/ziwei-2027-liuyao-jiuyao-taiyin-qubie.html / https://yuetianai.com/articles/en/ziwei-2027-liuyao-jiuyao-taiyin-qubie.html | ziwei-2027-liuyao-jiuyao-taiyin-qubie | 2027紫微流曜太阴与九曜太阴是同一颗星吗？ |
 | 02 | 待次日研究复核，未发布 | ziwei-tianzhai-jiaoyou-gongxiang-bangong-menjin | 共享办公室门禁卡外借，田宅与交友怎么划权限？ |
 | 03 | 待次日研究复核，未发布 | ziwei-tianzhai-caibo-minsu-weixiu-yusuan | 民宿水管维修超预算，田宅与财帛怎样核支出？ |
 | 04 | 待次日研究复核，未发布 | ziwei-guanlu-caibo-tupian-shouquan-fanwei | 图片授权被扩大使用，官禄与财帛怎么核范围？ |

@@ -44,13 +44,13 @@
   </url>
   <url>
     <loc>https://yuetianai.com/articles/</loc>
-    <lastmod>2026-12-05T16:04:00+08:00</lastmod>
+    <lastmod>2026-12-06T09:00:00+08:00</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://yuetianai.com/articles/ziwei-learning-path.html</loc>
-    <lastmod>2026-11-26T21:05:00+08:00</lastmod>
+    <lastmod>2026-12-06T09:00:00+08:00</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
@@ -25398,4 +25398,6 @@
   <url><loc>https://yuetianai.com/articles/en/ziwei-guanlu-fude-nianmo-zhilibiao.html</loc><lastmod>2026-12-05T16:04:00+08:00</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://yuetianai.com/articles/ziwei-guanlu-caibo-kehu-yanqi-yanshou.html</loc><lastmod>2026-12-05T16:04:00+08:00</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://yuetianai.com/articles/en/ziwei-guanlu-caibo-kehu-yanqi-yanshou.html</loc><lastmod>2026-12-05T16:04:00+08:00</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://yuetianai.com/articles/ziwei-2027-liuyao-jiuyao-taiyin-qubie.html</loc><lastmod>2026-12-06T09:00:00+08:00</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://yuetianai.com/articles/en/ziwei-2027-liuyao-jiuyao-taiyin-qubie.html</loc><lastmod>2026-12-06T09:00:00+08:00</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 </urlset>
