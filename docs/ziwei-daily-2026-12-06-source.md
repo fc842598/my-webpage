@@ -390,12 +390,46 @@ Record which children were affected, the temporary activity, the date for a comp
 
 ---
 
-## 12 农贸市集共用摊位，交友与财帛如何分电费？
+## 12. 农贸市集共用摊位，交友与财帛如何分电费？
 slug：`ziwei-jiaoyou-caibo-nongmao-shiji-tanwei`
-研究参考：2026-12-05 https://www.etuvi.vn/kien-thuc/so-lieu-tu-vi/
-差异：既有社区书展摊位谈场地费与分账，本题聚焦冷藏用电与计量。
-中文短稿：两户摊主共用一个电表，一户只点灯，另一户全天开冷柜。交友宫问合作约定，财帛宫问实际用量与分摊。先查摊位合同、设备功率与营业时段，避免把“各付一半”当成自然规则；宫位关系帮助发现账目和关系在哪一步交叉。
-English draft: Two market sellers share one meter, but only one runs a refrigerator all day. Friends frames their agreement; Wealth frames measured or estimated electricity use. Check appliance load, opening hours, and market terms before choosing a split; a palace link does not set a 50/50 bill.
+研究参考：2026-12-06 https://www.tuvithientuong.vn/kien-thuc/cung-tai-bach-nam-2027-co-gi-dang-chu-y
+差异：社区书展摊位文章处理租金和营业分账，本题仅处理一块电表下冷柜与照明用量不同造成的电费争议。
+正文草稿：
+两户摊主合租农贸市集的摊位，共用一块电表。一户只有照明，另一户的冷柜整天运转；月底账单来了，平均分摊便引起争执。紫微斗数里的交友宫可用来问合作约定怎样形成，财帛宫则问实际支出怎样核算。两宫要连起来看，但不能把“关系好”当成计量方法。
+
+### 交友宫核合作约定
+
+先看本命交友宫的主星、辅曜和三方四正，再叠大限、流年，看近期合作是否有新的设备或新伙伴加入。这里关注的是约定有没有跟着变化，而不是给某位摊主贴“爱占便宜”的标签。若巨门化忌关联交友，尤其应回看口头说法与合同文字是否不同。
+
+例如起初两户都只卖常温食品，约定电费平摊并无明显争议；后来一户添了冷柜，原约定就需要重新谈。另一个例子是摊位临时转给第三人，电费由谁结到转让日，应以交接时间和读表记录写清楚。
+
+### 财帛宫核用量与账期
+
+财帛宫不直接给出谁应付百分之几，而是提醒分开总账单、各自设备与使用时间。能装分表时先按分表读数；不能装时列出照明与冷柜的额定功率、每天运行时数、营业天数，再明确估算误差及双方接受的分摊办法。太阴化禄若落财帛，也不能把营业收入当成可随意支配的电费余额。
+
+例如冷柜夜间仍在运行，按开摊时数估计就会低估它的用量；若市集另收公共照明费，则不该再混入两户的私用电。发票、市场方账单和设备记录应能相互对上。
+
+### 用盘面安排协商顺序
+
+先读本命交友与财帛的合作、用钱习惯，再看大限背景和流年触发。现实协商先确认账期和总金额，再确认设备清单、运行时间与估算方式，最后把新规则写在合作记录里，并约定设备变化时重算。盘面提示交叉点，比例由计量和双方协议决定。
+
+英文标题：Two Market Sellers Share One Meter: Friends and Wealth Palaces in Zi Wei Dou Shu
+英文描述：Use Friends and Wealth Palace questions to review a shared market stall's electricity agreement, appliance use, and billing period.
+英文正文：
+Two sellers share a market stall and one electricity meter. One uses lights; the other keeps a refrigerator running through the night. An equal split becomes disputed when the bill arrives. In Zi Wei Dou Shu, the Friends Palace frames the working agreement, while the Wealth Palace frames the expense and its measurement. A friendly partnership does not establish a fair percentage by itself.
+
+### Check what the partners agreed to
+
+The original split may have been reasonable when both sellers used only lights. Adding a refrigerator changes the facts behind the agreement. If a third seller takes over midmonth, record the transfer date and meter reading. Read the natal Friends Palace, supporting stars and surrounding palaces before adding the ten-year and annual layers. Ju Men Hua Ji may prompt a comparison of spoken and written terms, not a judgment about anyone's character.
+
+### Build a bill from actual use
+
+Use a submeter when possible. Otherwise list each appliance, its rated power, daily running hours, and number of operating days, then disclose the uncertainty in the estimate. A refrigerator running overnight should not be counted only during selling hours. Keep any market-wide lighting charge separate from the partners' private use. The Wealth Palace asks where money enters and leaves; Tai Yin Hua Lu does not turn revenue into an automatic electricity allowance.
+
+Agree on the billing period, the total from the market operator, the calculation method, and a trigger for recalculation when equipment changes. Read Friends and Wealth across natal, decade, and annual layers to organize the discussion. Meter records and the partners' written decision set the split.
+
+---
+
 
 ## 13 直播字幕出错后谁改，官禄与巨门怎样核版本？
 slug：`ziwei-guanlu-jumen-zhibo-zimu-jiaodui`

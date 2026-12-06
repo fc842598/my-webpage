@@ -15,7 +15,7 @@
 | 09 | 已发布 2026-12-06 21:08 https://yuetianai.com/articles/ziwei-tianzhai-fuqi-jiazheng-yaoshi.html / https://yuetianai.com/articles/en/ziwei-tianzhai-fuqi-jiazheng-yaoshi.html | ziwei-tianzhai-fuqi-jiazheng-yaoshi | 家政钥匙由谁保管，田宅与夫妻怎样定交接？ |
 | 10 | 已发布 2026-12-06 22:07 https://yuetianai.com/articles/ziwei-tianzhai-caibo-duanzu-qingjie-yajin.html / https://yuetianai.com/articles/en/ziwei-tianzhai-caibo-duanzu-qingjie-yajin.html | ziwei-tianzhai-caibo-duanzu-qingjie-yajin | 短租退房清洁费从押金扣，田宅与财帛怎么核？ |
 | 11 | 已发布 2026-12-06 22:08 https://yuetianai.com/articles/ziwei-guanlu-zinu-shougong-cailiaobao.html / https://yuetianai.com/articles/en/ziwei-guanlu-zinu-shougong-cailiaobao.html | ziwei-guanlu-zinu-shougong-cailiaobao | 手作课材料包不足，官禄与子女怎么补课？ |
-| 12 | 待次日研究复核，未发布 | ziwei-jiaoyou-caibo-nongmao-shiji-tanwei | 农贸市集共用摊位，交友与财帛如何分电费？ |
+| 12 | 已发布 2026-12-06 22:10 https://yuetianai.com/articles/ziwei-jiaoyou-caibo-nongmao-shiji-tanwei.html / https://yuetianai.com/articles/en/ziwei-jiaoyou-caibo-nongmao-shiji-tanwei.html | ziwei-jiaoyou-caibo-nongmao-shiji-tanwei | 农贸市集共用摊位，交友与财帛如何分电费？ |
 | 13 | 待次日研究复核，未发布 | ziwei-guanlu-jumen-zhibo-zimu-jiaodui | 直播字幕出错后谁改，官禄与巨门怎样核版本？ |
 | 14 | 待次日研究复核，未发布 | ziwei-tianzhai-fude-jiushu-xiufu | 旧书修复占用客厅，田宅与福德怎样留工作边界？ |
 | 15 | 待次日研究复核，未发布 | ziwei-tianzhai-caibo-cangchu-gui-xufei | 临时储物柜自动续费，田宅与财帛先核哪条款？ |
