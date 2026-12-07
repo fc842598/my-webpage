@@ -387,3 +387,36 @@ The Parents Palace can frame communication with an elder and an institution; the
 
 ### Record approval and execution separately
 List patient consent, clinic confirmation, appointment time, transport, leave, and medical records. For each, name who confirms, who acts, and who must hear about changes. If the driver cannot attend, ask the parent and clinic about options before proposing a new time to the partner. Read the natal chart, decade, annual relationship layer, and actual transformation placements; use patient preferences and medical guidance for the real decision.
+
+---
+
+## 12. 2027太阴化禄牵动迁移，出差住房补贴算收入吗？
+slug：`ziwei-2027-taiyin-hualu-qianyi-chuchai-zhusu-butie`
+研究参考：2026-12-07 https://www.etuvi.vn/tu-vi-2027/
+搜索意图：因工作外派取得临时住房补贴，想区分资源支持、实际支出和可支配收入。
+与旧文区别：既有迁移稿多谈岗位环境或通勤，财帛稿多谈工资回款；本文聚焦短期外派的住房补贴、报销条件与返程后的现金结算。
+正文草稿：
+公司安排员工到外地驻点三个月，每月给一笔住房补贴。员工看到2027年太阴化禄牵动迁移，就把补贴当成“外出有财”，准备提前签下更贵的长租房。可通知写的是凭票报销，上限固定，退房违约费也由本人承担。盘上的禄可以提示资源从何处来，却不会把有条件的报销变成自由支配的工资。
+
+### 先在本人盘上找太阴与迁移
+丁年常用四化表把太阴列为化禄；太阴实际在哪一宫，仍需按本命盘确认。若它与个人迁移宫发生关联，可以问外部工作环境是否提供住宿、照护或后勤支持；若不在这条线，不能套用标题。再看迁移对宫命宫、官禄宫的岗位要求，以及当前大限是否支持这次调动。例如外派到分公司做两周培训，与长期驻点签新租约，承担的风险完全不同，不能由同一颗化禄作决定。
+
+### 财帛宫核到账，田宅宫核住处
+住房补贴有三种常见写法：直接随工资发放、凭发票报销，或公司统一订房。第一种仍须核税和发放月份；第二种要先自己垫付，并保存合规凭证；第三种可能根本不经过个人账户。财帛宫提醒把现金进出列清，田宅宫提醒看住处的安全、期限和押金。若月租超过报销上限，差额是个人支出；若提前退租要付违约费，也不能因为“化禄”就忽略合同条款。
+
+### 把返程与结算写进选择
+假设甲只驻点八周，却签了半年租约，前两个月虽在补贴上限内，返程后的空置月租仍可能超过所得支持。乙选短租，单月价格稍高，却可按项目结束日结清。比较时列出预计驻点日、租金、押金、报销周期、退租费用与替代住宿；再让财务确认哪些款项可报、何时到账。排盘先核出生资料、太阴所在宫，再叠大限、流年迁移与财帛、田宅；真正签约前以公司制度和房屋合同算净成本。
+
+英文标题：2027 Zi Wei Dou Shu Tai Yin Hua Lu and Travel: Is a Housing Allowance Income?
+英文描述：Separate a temporary work housing allowance from take-home income by checking reimbursement rules, lease costs, and the actual chart placement of Tai Yin Hua Lu.
+英文正文：
+An employee is sent to another city for three months and offered a monthly housing allowance. Seeing Tai Yin Hua Lu associated with travel in a 2027 Zi Wei Dou Shu reading, the employee considers a more expensive lease. The company's policy, however, reimburses receipts up to a cap, while early-exit fees stay with the employee. A supportive chart symbol does not turn conditional reimbursement into spendable salary.
+
+### Locate Tai Yin on the personal chart
+A common Ding-year table gives Tai Yin Hua Lu. Its palace must still be located in the person's natal chart. If it connects with the Travel Palace, ask what support the outside assignment actually provides. Compare the Life Palace opposite Travel, the Career Palace for duties, and the current ten-year cycle. A two-week training visit and a long assignment involve different commitments.
+
+### Separate cash flow from housing costs
+An allowance may arrive with payroll, be reimbursed against receipts, or take the form of a company-booked room. These arrangements affect cash flow differently. Use the Wealth Palace to ask when money enters and leaves the account, and the Property Palace to check lease length, deposit, and living conditions. Rent above the allowance cap is the worker's cost. A penalty for ending a lease early also remains real regardless of a favorable transformation.
+
+### Compare the return date with settlement
+One worker stays eight weeks but signs a six-month lease; another chooses a slightly dearer short stay that ends with the assignment. Record expected work dates, rent, deposit, reimbursement cycle, exit fees, and alternatives. Confirm eligible expenses and payment timing with the employer. Read the natal Tai Yin placement, decade, annual Travel and Wealth layers, and housing conditions; calculate the real net cost from company policy and the lease before signing.

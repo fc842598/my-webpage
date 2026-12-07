@@ -13,4 +13,5 @@
 | 09 | 已发布 2026-12-07 11:07 https://yuetianai.com/articles/ziwei-2027-tianji-huake-caibo-baojia-duizhang.html / https://yuetianai.com/articles/en/ziwei-2027-tianji-huake-caibo-baojia-duizhang.html | ziwei-2027-tianji-huake-caibo-baojia-duizhang | 2027天机化科落财帛，服务报价为何要把修改次数写清？ | 宫位组合 |
 | 10 | 已发布 2026-12-07 12:06 https://yuetianai.com/articles/ziwei-2027-liunian-ming-jiaoyou-dushuhui-zhuchi.html / https://yuetianai.com/articles/en/ziwei-2027-liunian-ming-jiaoyou-dushuhui-zhuchi.html | ziwei-2027-liunian-ming-jiaoyou-dushuhui-zhuchi | 2027流年命宫叠本命交友，读书会换主持人要怎样看？ | 大限流年 |
 | 11 | 已发布 2026-12-07 12:07 https://yuetianai.com/articles/ziwei-2027-tong-huaquan-fuqi-zhangbei-peizhen.html / https://yuetianai.com/articles/en/ziwei-2027-tong-huaquan-fuqi-zhangbei-peizhen.html | ziwei-2027-tong-huaquan-fuqi-zhangbei-peizhen | 2027天同化权牵动夫妻，长辈陪诊谁有权改约？ | 宫位组合 |
+| 12 | 已发布 2026-12-07 12:09 https://yuetianai.com/articles/ziwei-2027-taiyin-hualu-qianyi-chuchai-zhusu-butie.html / https://yuetianai.com/articles/en/ziwei-2027-taiyin-hualu-qianyi-chuchai-zhusu-butie.html | ziwei-2027-taiyin-hualu-qianyi-chuchai-zhusu-butie | 2027太阴化禄牵动迁移，出差住房补贴算收入吗？ | 大限流年 |
 
