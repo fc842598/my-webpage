@@ -651,3 +651,36 @@ One designer owes three revision rounds and is paid fifteen days after acceptanc
 
 ### Keep a project ledger
 List expected hours, client checkpoints, written acceptance, payment date, taxes, and a contact for overdue bills. Read natal Career and Wealth, the decade, annual overlay, and small limit in that order. If payment is delayed, inspect the contract and proof of delivery. Decide whether to take the work from capacity, risk, and net earnings.
+
+---
+
+## 20. 2027流年命宫叠本命子女，儿童作品展家长该代做吗？
+slug：`ziwei-2027-liunian-ming-zinu-ertong-zuopin-zhan`
+研究参考：2026-12-07 https://www.meetziwei.com/2027/diegong
+搜索意图：孩子参加作品展时家长想帮忙，但担心越界代做；想分清子女宫议题与实际教育目标。
+与旧文区别：既有子女宫文章多谈托管费用、教育选择或亲子性格；本文聚焦孩子作品署名、家长帮助边界和展览规则。
+正文草稿：
+社区组织儿童作品展，要求每个孩子独立完成一件作品。家长甲担心孩子画得简单，想替他修线、上色；家长乙只负责准备纸笔和拍照。若家长的2027流年命宫叠到本命子女宫，亲子参与可能成为这一年值得注意的问题，但不能由此认定“该帮孩子得奖”。子女宫的提醒应落到孩子的自主性，而不是替孩子决定作品长什么样。
+
+### 先确认叠宫发生在谁的盘上
+2027流年命宫在未宫，但未宫叠本命哪一宫由个人出生盘决定。只有家长本人未宫确为本命子女宫，才适用这层读法；孩子有自己的盘，不能拿家长盘当孩子的能力测评。再核本命子女宫星曜、对宫田宅、三方及大限，以区分家庭支持、空间条件与孩子的创造过程。若只是看到年度子女宫有吉星就推断孩子一定获奖，是把宫位提示当成结果预告。
+
+### 分开支持与代做
+甲可帮孩子把画纸固定、找合适光线，不能在截止前替孩子重画主体；乙可问孩子想用什么颜色，不宜把自己的审美当作评委标准。另一个家庭里孩子想做纸模型，但材料需要剪刀和热胶，家长应负责危险步骤并说明哪些由成人完成。展览若要求全过程独立，就应选孩子能安全完成的材料，而非偷偷代做。孩子说“我还没画完”时，先给时间，不用成人效率把作品抢过来。
+
+### 按规则留下真实署名
+提交前看清年龄组、材料限制、家长协助披露、图片格式和截止时间。若允许亲子合作，就如实标注各自部分；若只收独立作品，保留孩子自己的版本。排盘先核家长本命子女宫与2027未宫叠位，再看大限、流年及四化；现实决定由活动规则、孩子意愿与安全需要来定。作品不够精致，也可以是孩子真实的表达。
+
+英文标题：2027 Annual Life on the Children Palace: Helping Without Making a Child's Art
+英文描述：A 2027 Zi Wei Dou Shu Children Palace overlay can prompt questions about parental support, but an art show entry should reflect the child's own work.
+英文正文：
+A community art show asks children to make their own entries. One parent wants to fix the drawing and repaint it; another provides paper and takes a photo. If the parent's 2027 annual Life Palace overlays their natal Children Palace, the family project may be worth examining. The chart does not tell a parent to make the entry or promise an award.
+
+### Confirm whose chart has the overlay
+The annual Life Palace occupies Wei in the selected 2027 system, but Wei overlays a different natal palace for each person. Confirm that it is the parent's natal Children Palace before using this reading. The child has a separate chart; a parent's chart cannot grade the child's talent. Compare the natal palace, its opposite and connected palaces, and the current decade to distinguish family support from the child's creative process.
+
+### Support the process without replacing it
+A parent can secure the paper and arrange safe lighting without redrawing the central image. Another can ask what colors the child wants rather than choosing for the judges. If a model requires sharp tools or hot glue, an adult should handle unsafe steps and disclose the help where required. If the rules require independent work, choose materials the child can safely use. Give the child time to finish.
+
+### Submit an honest entry
+Check age group, materials, adult-assistance rules, file format, and deadline. If collaboration is permitted, label each person's contribution. If the show is for independent work, keep the child's own version. Read the parent's natal Children Palace, the annual overlay, decade, and actual transformations; let the event rules, the child's wishes, and safety determine the real action.
