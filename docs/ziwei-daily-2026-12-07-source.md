@@ -618,3 +618,36 @@ The first person may receive a repair concession but still owe a deposit and a l
 
 ### Read the chart alongside documents
 Record birth data, natal Tai Yin, the current decade, annual overlays, and the actual Hua Lu connection. Then compare the lease, quote, deposit, and payment deadlines. If the chart placement is uncertain, leave it uncertain. The tenant decides from net housing costs; the consultant decides from the scope and ability to deliver.
+
+---
+
+## 19. 2027小限落财帛、流年命叠官禄，兼职结算先看哪层？
+slug：`ziwei-2027-xiaoxian-caibo-liunian-guanlu-jianzhi-jiesuan`
+研究参考：2026-12-07 https://lodestardestiny.com/en/ziwei/daxian-liunian
+搜索意图：同一兼职项目同时涉及岗位职责与回款，想分清小限财帛和流年官禄的作用。
+与旧文区别：既有同生肖小限文章讲落宫为何不同；本文以兼职结算的工作验收和到账时间说明小限只能辅助、不能压过流年与现实合同。
+正文草稿：
+一位设计师下班后接了三个月的兼职项目。2027年小限恰好落财帛，流年命宫又叠本命官禄。他想知道是否应先看小限财帛来判断奖金，还是先看流年官禄决定是否接单。这个问题不该用两宫“谁更吉”来回答：岗位交付和实际收款是同一个项目的两个环节，却各有证据。
+
+### 先分清三种时间尺度
+本命盘给出长久的工作与财务结构；当前大限描述较长阶段的资源与责任；2027流年命叠本命官禄，提示年度注意力可能落在职业角色。小限按个人年龄、出生资料和采用的排法移动，可作辅助观察，不能与流年命宫混成一个位置。先核本人出生资料、所用流派及小限起点，再确认未宫在本命盘确实是官禄。若任一条件不成立，题目里的落宫组合就不适用。
+
+### 官禄问交付，财帛问净到账
+甲接一套海报设计，合同写明三轮修改、验收后十五日付款；乙接的是按小时计费的现场协助，月底按签到表结算。甲先要看能否腾出时间完成修改，乙先要核签到记录由谁确认。小限财帛可提醒关注收入和支出，却不能凭落宫断言款项准时到账。财帛还要区分报价、已完成工作、已开票金额和实际到账；官禄则核工作范围、验收人、返工条件与本职岗位是否冲突。
+
+### 用一张表避免读盘替代收款
+接单前列时间投入、客户确认点、书面验收、付款日期、税费与催收联系人；再看本命官禄财帛、大限、流年命宫及小限位置。若某笔款项拖延，先查交付证据和合同付款条件，按约定沟通；不能解释成“小限财帛不够旺”而放弃追踪。盘提供提问顺序，是否接单看精力、风险和净收益。
+
+英文标题：2027 Small Limit in Wealth, Annual Life on Career: Reading a Side Job
+英文描述：Separate career duties from payment timing when a 2027 Zi Wei Dou Shu small limit and annual palace point to different parts of a side project.
+英文正文：
+A designer accepts a three-month side project. The 2027 small limit falls in the Wealth Palace, while the annual Life Palace overlays natal Career. Should the designer use one palace to predict the fee? Delivery and payment are two different steps with different evidence. Neither palace guarantees a bonus.
+
+### Separate the time scales
+The natal chart shows a continuing work and money pattern. The current decade describes a longer phase. An annual Life overlay on natal Career can bring this year's work role into focus. A small limit moves by an age-based rule and is an auxiliary layer. Verify the birth information, the system's small-limit starting point, and whether natal Career is actually at the annual position. Do not merge the two moving palaces.
+
+### Ask Career about delivery and Wealth about cash
+One designer owes three revision rounds and is paid fifteen days after acceptance. Another worker is paid monthly from confirmed attendance records. The first needs time for revisions; the second needs an approved timesheet. Distinguish the quoted fee, accepted work, invoiced amount, and cash received. Check scope and approval authority through the Career question rather than treating a Wealth placement as a payment receipt.
+
+### Keep a project ledger
+List expected hours, client checkpoints, written acceptance, payment date, taxes, and a contact for overdue bills. Read natal Career and Wealth, the decade, annual overlay, and small limit in that order. If payment is delayed, inspect the contract and proof of delivery. Decide whether to take the work from capacity, risk, and net earnings.

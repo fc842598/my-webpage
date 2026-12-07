@@ -20,4 +20,5 @@
 | 16 | 已发布 2026-12-07 16:13 https://yuetianai.com/articles/ziwei-2027-daxian-lu-liunian-ji-fuqi-chongwu.html / https://yuetianai.com/articles/en/ziwei-2027-daxian-lu-liunian-ji-fuqi-chongwu.html | ziwei-2027-daxian-lu-liunian-ji-fuqi-chongwu | 大限夫妻宫见禄、2027流年见忌，夫妻领养宠物怎么分工？ | 大限流年 |
 | 17 | 已发布 2026-12-07 16:14 https://yuetianai.com/articles/ziwei-2027-tianji-huake-fumu-xueji-gengzheng.html / https://yuetianai.com/articles/en/ziwei-2027-tianji-huake-fumu-xueji-gengzheng.html | ziwei-2027-tianji-huake-fumu-xueji-gengzheng | 2027天机化科牵动父母宫，学籍资料更正先补什么？ | 宫位组合 |
 | 18 | 已发布 2026-12-07 16:16 https://yuetianai.com/articles/ziwei-2027-tong-shengxiao-taiyin-lu-luogong.html / https://yuetianai.com/articles/en/ziwei-2027-tong-shengxiao-taiyin-lu-luogong.html | ziwei-2027-tong-shengxiao-taiyin-lu-luogong | 同生肖都有2027太阴化禄，为何一人看住房、一人看客户？ | 看盘方法 |
+| 19 | 已发布 2026-12-07 16:17 https://yuetianai.com/articles/ziwei-2027-xiaoxian-caibo-liunian-guanlu-jianzhi-jiesuan.html / https://yuetianai.com/articles/en/ziwei-2027-xiaoxian-caibo-liunian-guanlu-jianzhi-jiesuan.html | ziwei-2027-xiaoxian-caibo-liunian-guanlu-jianzhi-jiesuan | 2027小限落财帛、流年命叠官禄，兼职结算先看哪层？ | 大限流年 |
 
