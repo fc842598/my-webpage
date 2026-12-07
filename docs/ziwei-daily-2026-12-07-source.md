@@ -102,3 +102,38 @@ The Career Palace can frame changes in duties and team roles. The Spouse Palace 
 
 ### Keep the time layers distinct
 The ten-year cycle, annual palaces, and 2027 transformations add context. They cannot be inferred from a zodiac label alone. Confirm birth data, map the natal palaces, locate the minor cycle branch, then compare its natal palace name with the current decade and annual chart. If two apps disagree, resolve the calculation settings before drawing a conclusion.
+
+---
+
+## 04. 2027流年官禄叠本命父母宫，资质续期该怎么看？
+slug：`ziwei-2027-liunian-guanlu-fumu-zizhi-xuqi`
+研究参考：2026-12-07 https://www.meetziwei.com/2027/diegong
+搜索意图：已有执业资格需要续期，分清工作能力、审查文件与年度时间压力。
+与旧文区别：站内考证笔试口试、流年官禄转岗稿分别处理入门和岗位转换；本篇只谈持证者续期审核。
+正文草稿：
+已经在岗的人碰到职业资质续期，常把“工作做得不错”和“材料能否通过”当成一回事。若个人2027流年官禄宫叠到本命父母宫，可以把职业角色与制度、证明文件放在同一个问题里核对；这不表示审核一定受阻，也不能用盘面代替主管机构的规则。
+
+### 先确认两层宫位没有读反
+流年官禄宫是当年的工作议题，本命父母宫除了亲长，也可用于观察制度、上级、文书与认可关系。先在个人排盘上标出2027流年官禄的地支，再看该地支对应本命哪一宫。只有确实叠到父母宫，才使用这个问题框架。不要看到本命父母宫有化科，就直接宣布资质能续；还需看该宫主星、对宫和三方四正，以及大限是否正在支持同类职业路径。
+
+### 把岗位实绩和审核证据分开
+例如护理人员需要续期，工作日志能证明在岗，继续教育学分却可能另有平台记录；两类证据要分别补齐。另一位建筑从业者有项目经验，但协会要求的签字、培训时数和截止日期不能靠口头说明。官禄宫帮助梳理承担了什么职责，父母宫提醒谁认可、凭什么文件认可。不能把工作经验多解释成一定拿到行政许可，也不能把一次补件解释成职业能力差。
+
+### 四化提示先查哪里
+若巨门化忌碰到相关宫位，先核文件解释与通知传达：申请表的职务名称是否与证明一致，补件信息是否发到本人。若天机化科参与，则可把材料按审核项目整理成可复查的索引，例如每一项对应编号、日期和凭证位置。两颗星曜的实际落点都必须以个人命盘为准。若官禄宫看似顺畅，父母宫却显示文件往返，也可能只是流程与实绩不同步，不能单点断成“续期失败”。
+
+盘上即使有利于表达和整理的星曜，也不会改变官方提交期限。先到发证机构核准最新清单、电子系统和补件方式，保留提交回执；遇到要求含糊时，用书面方式确认条款。排盘则按本命职业基础、当前大限、2027流年官禄与本命父母宫叠位，再看四化和三方四正。这样能把注意力放在职业责任与文书证据的连接处，实际结果仍以机构审核为准。
+
+英文标题：2027 Annual Career Palace on the Natal Parents Palace: Professional License Renewal
+英文描述：Read work duties and approval documents separately when a 2027 Career Palace overlaps the natal Parents Palace in Zi Wei Dou Shu.
+英文正文：
+An experienced professional may perform well at work and still struggle to assemble evidence for a license renewal. If the 2027 annual Career Palace overlaps the natal Parents Palace in a personal Zi Wei Dou Shu chart, use that overlap to ask two questions: what work was done, and what documents will the reviewing body accept? The chart does not decide the application.
+
+### Confirm the overlap first
+Locate the annual Career Palace in the 2027 chart, then identify the natal palace at that branch. The natal Parents Palace can frame institutions, supervisors, and formal records as well as family. Only use this interpretation if the two layers really meet. Read the main stars, opposite palace, supporting palaces, and current ten-year cycle before weighing a transformation.
+
+### Separate performance from proof
+A nurse may have a complete work log but missing continuing education credits. An architect may have project experience but still need signed records and documented training hours. Career questions concern actual duties; approval questions concern who verifies them and in what form. A request for another document does not erase the work already done, but experience alone does not satisfy a formal requirement.
+
+### Follow the real deadline
+If Ju Men Hua Ji is relevant, check ambiguous instructions and who received a notice. If Tian Ji Hua Ke is relevant, build a clear index for submitted evidence. Confirm their actual placements on the personal chart. Read the issuing body's current checklist, portal, and correction process. Save receipts and ask for written clarification when a rule is unclear. In the chart, move from natal career pattern to the decade cycle, annual Career Palace, natal Parents Palace, and transformation placements. The authority's decision determines renewal.
