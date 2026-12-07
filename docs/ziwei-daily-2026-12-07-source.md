@@ -585,3 +585,36 @@ If the identity document is correct but a registration form has a typo, ask whic
 
 ### Keep the submission traceable
 Have the applicant and any required guardian check names, dates, and numbers before filing. Save the submission ID, document version, and written reply. If the deadline is close, ask the office about a pending correction and evidence deadline. Read the chart's natal Tian Ji, Parents Palace, decade, and annual layer; follow the school's published process for the actual result.
+
+---
+
+## 18. 同生肖都有2027太阴化禄，为何一人看住房、一人看客户？
+slug：`ziwei-2027-tong-shengxiao-taiyin-lu-luogong`
+研究参考：2026-12-07 https://www.etuvi.vn/tu-vi-2027/
+搜索意图：看到同生肖年运都写太阴化禄，想确认四化相同是否意味着生活领域相同。
+与旧文区别：第03篇解释同生肖的小限起点与落宫；本文专门分辨同一年干四化相同、个人太阴落宫不同及现实问题不同。
+正文草稿：
+两个同生肖朋友都读到“2027太阴化禄”。甲正考虑租房续约，乙在处理老客户续单，便问是不是两人都会因太阴得到相同机会。2027丁年常用四化表可写出同一组年干四化，但星曜进入各人的哪一宫、与哪些宫发生关系，要由个人命盘决定。同生肖只能提供出生年类别，不能替代出生月、日、时和地点。
+
+### 同一化禄先找各自太阴位置
+先在甲乙本命盘分别定位太阴，再看2027流年四化覆盖后的宫位。若甲的太阴与田宅、财帛有关系，可讨论房租、押金与居住资源；若乙的太阴牵动迁移、交友或官禄，可能更适合检查外部合作与客户关系。这里的“可讨论”不是预测一定拿到房源或订单。还需核主星强弱、辅星、对宫和三方四正，避免只看化禄两个字。若二人出生时辰不明，先标记宫位可能变动，不要硬给结论。
+
+### 相同星名不等于相同账本
+甲收到房东减免一部分维修费用，但续租时押金和租期仍要重新核；乙获得客户介绍，却需要先投入试做成本和服务时间。两件事都可能被称作“有资源”，现金流和责任却完全不同。甚至同一人今年租房与接案并行，也要按问题分别看田宅、财帛、迁移和官禄。不要把生肖年运的总括句复制到每个具体选择上。
+
+### 用个人盘和实际条件双重核对
+记录出生资料、太阴本命宫位、当前大限、2027流年叠宫和化禄关联，再对照合同、报价、押金与付款期限。若位置不确定，可暂只谈一般读法，不据此签约。甲用租约算净居住成本，乙用客户要求和交付能力评估合作。同生肖的人可以有相同年干四化名称，却不会因此拥有同一张个人生活清单。
+
+英文标题：Same Zodiac Sign, Different Tai Yin Hua Lu Palaces in 2027 Zi Wei Dou Shu
+英文描述：Two people may share a 2027 zodiac label and annual transformation but face different housing and client questions because their personal palaces differ.
+英文正文：
+Two friends with the same zodiac sign read that Tai Yin becomes Hua Lu in 2027. One is renewing a lease; the other is negotiating with an established client. The annual stem may supply the same transformation name, but each person's natal chart places Tai Yin in a different context. A zodiac label cannot replace birth month, day, hour, and location.
+
+### Locate Tai Yin separately
+Find Tai Yin in each natal chart and see how the 2027 transformation connects to the palaces. A Property and Wealth connection may raise housing-cost questions; a Travel, Friends, or Career connection may raise client-work questions. Neither promises a lease discount or a contract. Compare main and supporting stars, the opposite palace, and connected palaces. If the birth hour is unknown, label any uncertain placement.
+
+### Keep the real accounts separate
+The first person may receive a repair concession but still owe a deposit and a longer lease. The second may receive a referral but need unpaid preparation time. Both are called resources, yet cash flow and duties differ. Even one person handling a lease and a client project should examine each issue through its relevant palaces rather than pasting a zodiac forecast onto both.
+
+### Read the chart alongside documents
+Record birth data, natal Tai Yin, the current decade, annual overlays, and the actual Hua Lu connection. Then compare the lease, quote, deposit, and payment deadlines. If the chart placement is uncertain, leave it uncertain. The tenant decides from net housing costs; the consultant decides from the scope and ability to deliver.
