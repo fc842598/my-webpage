@@ -420,3 +420,36 @@ An allowance may arrive with payroll, be reimbursed against receipts, or take th
 
 ### Compare the return date with settlement
 One worker stays eight weeks but signs a six-month lease; another chooses a slightly dearer short stay that ends with the assignment. Record expected work dates, rent, deposit, reimbursement cycle, exit fees, and alternatives. Confirm eligible expenses and payment timing with the employer. Read the natal Tai Yin placement, decade, annual Travel and Wealth layers, and housing conditions; calculate the real net cost from company policy and the lease before signing.
+
+---
+
+## 13. 2027巨门化忌牵动官禄，合同补充条款口头说好能签吗？
+slug：`ziwei-2027-jumen-huaji-guanlu-hetong-buchong`
+研究参考：2026-12-07 https://thichchiase.vn/kien-thuc/2027-dinh-mui-cu-mon-gap-hoa-hoa-ky-ct8mepz
+搜索意图：项目合同临签前出现口头补充承诺，想知道如何区分沟通风险与实际签约责任。
+与旧文区别：既有巨门忌文章多讲争论和表达；本文只处理职业项目合同的补充条款、版本记录及签字权限。
+正文草稿：
+设计团队准备签一份年度服务合同。客户在电话里说，验收后可以多给一个月修改期，邮件附件却仍是旧版。负责人看到2027巨门化忌与官禄有关，就想把电话当成已有约定。盘能提醒沟通与责任的接缝，不能替代合同文本，也不能证明对方确曾承诺。
+
+### 先核巨门忌是否进入工作议题
+丁年常用四化表列巨门化忌，但巨门在个人本命的落宫须先确认。若它与官禄、财帛及对宫迁移形成关联，可检查工作承诺由谁提出、谁交付、谁承担延期成本。若巨门根本不在这条线上，不该把所有合同疑问归给巨门忌。也要把当前大限和2027流年官禄叠宫分开看：前者是持续的职业环境，后者是这一年被触发的具体任务。若客户只在电话里说“原则上可以”，这与书面约定修改轮次相差很远。
+
+### 把每一版附件与审批人对齐
+补充条款至少写清可修改的内容、轮次、截止日、验收标准和超出范围的收费。甲团队把“免费修改”写在聊天记录，合同却规定验收后七日即结项；后来客户要求重做整套方案，双方对范围理解不同。乙团队在签前发一页变更表，逐项列出旧条款、拟改文字和批准人，拿到盖章版才开工。两种结果的差别不是谁的星更好，而是承诺能否被同一版本的文件核对。
+
+### 签署前用现实证据收口
+先问负责合同的人确认谁有签字权、附件是否构成合同的一部分，以及邮件里的最后版本是哪一份。若交付已经开始，也应记录已完成工作和未确认的新增范围，不用盘面推定对方必然违约。排盘按出生资料、本命巨门落宫、大限、流年官禄与财帛、丁年四化逐层核对；实际签字仍以可执行的条款和授权为准。
+
+英文标题：2027 Zi Wei Dou Shu Ju Men Hua Ji at Work: Can a Verbal Contract Change Be Signed?
+英文描述：Use a 2027 Zi Wei Dou Shu career reading to separate a verbal promise from a signed contract amendment, version history, and approval authority.
+英文正文：
+A design team is about to sign a yearly service contract. The client says on a call that an extra month of revisions will be allowed, but the attached agreement still contains the old deadline. If Ju Men Hua Ji connects with the Career Palace in a 2027 Zi Wei Dou Shu chart, it can prompt a review of communication and responsibility. It cannot prove that a verbal promise has become a contract term.
+
+### Check the actual chart connection
+In a common Ding-year transformation table, Ju Men becomes Hua Ji. Its location in the personal chart still has to be found. Compare the natal Career and Wealth Palaces, the opposite Travel Palace, the current decade, and the annual career layer. A broad yearly label cannot settle who promised what. “Possible in principle” on a call differs from an agreed number of revision rounds.
+
+### Match the amendment to one document version
+Write down the revision scope, number of rounds, deadline, acceptance test, and price for work beyond the scope. One team relies on chat messages about free revisions while its signed contract closes the project seven days after acceptance. Another circulates a change sheet showing old wording, proposed wording, and the authorized approver. Only the approved copy guides work. The practical difference lies in a traceable agreement, not a favorable star.
+
+### Make the signing decision from evidence
+Ask the contract owner who may sign, whether the attachment is incorporated, and which email carries the final version. If work has begun, record completed tasks and unapproved requests separately. Read the natal placement, decade, annual Career and Wealth layers, then the year's transformations; sign only after the actual terms and authority are clear.
