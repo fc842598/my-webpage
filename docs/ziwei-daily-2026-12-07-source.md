@@ -519,3 +519,36 @@ One person can say, “Please confirm Saturday by Friday at eight.” A shift wo
 
 ### Judge by conduct
 Try one or two clear rules for two weeks. Notice whether plans are confirmed, changes explained, and refusals respected. Repeated boundary violations are observable behavior. Read the natal relationship pattern, decade, annual palace, and transformation placement in order; make dating choices from consent and how the other person actually acts.
+
+---
+
+## 16. 大限夫妻宫见禄、2027流年见忌，夫妻领养宠物怎么分工？
+slug：`ziwei-2027-daxian-lu-liunian-ji-fuqi-chongwu`
+研究参考：2026-12-07 https://wene.app/en/ziwei/guide/decade-and-year
+搜索意图：长期关系稳定却在领养宠物的当年起争执，想分清十年关系资源和当年沟通问题。
+与旧文区别：既有夫妻宫稿涉及预算、探亲和陪诊；本文以宠物领养的长期照护责任展示大限禄与流年忌可同时成立。
+正文草稿：
+夫妻准备领养一只狗。一方愿意出购买用品的钱，另一方担心出差时没人遛狗。两人关系并不差，却在“你不是答应了吗”这句话上争起来。如果大限夫妻宫有禄，2027流年夫妻宫又见巨门化忌，不能简单判成一吉一凶相互抵消。十年的关系支持与这一年的表达摩擦本来就可能同时存在。
+
+### 先给每个夫妻宫标明盘层
+本命夫妻宫描述长期互动倾向，大限夫妻宫反映当前十年关系阶段，流年夫妻宫则定位2027的具体关注点。三层宫名会随排盘转动，不能把流年宫内的巨门当成本命夫妻宫原有主星。先核出生资料、本命主辅星和四化，再找当前大限夫妻宫的禄从何而来，最后看2027流年夫妻宫及巨门化忌实际落点。若忌不牵动夫妻线，不能为一场现实争论硬配星。
+
+### 把支持与分歧分别记账
+甲可承担领养费和固定粮食费，这是资源；乙每周有三天夜班，日常遛狗和看病需要替补，这是责任。大限见禄可提示双方有可用资源，但不会自动生成照护时间。另一对夫妻都说“可以养”，一个理解为试养一个月，一个理解为马上领养十年。巨门忌若确实进入关系线，可提醒把词义说清：领养渠道、试养条件、医疗费用和不能继续照护时的安置方案，都要逐项确认。
+
+### 现实决定先照顾动物
+列每日喂食、遛狗、清洁、兽医就诊、旅行托管和预算六栏，写出主责与替补；再确认居住规定、过敏情况和动物的长期福利。若两人目前无法填满时间表，就推迟领养，而不是用“有禄”压过实际缺口。排盘按本命、大限、流年及四化读；行动按可持续的照护安排走，争执本身不代表感情必坏。
+
+英文标题：Decade Luck and Annual Friction in the Spouse Palace: A 2027 Pet Adoption Decision
+英文描述：Use natal, decade, and 2027 annual Spouse Palace layers to separate relationship support from a practical disagreement over pet care.
+英文正文：
+A couple wants to adopt a dog. One can pay for supplies; the other worries about walks during work travel. If the decade Spouse Palace carries a favorable Lu while the 2027 annual layer connects with Ju Men Hua Ji, support and communication friction may coexist. A chart cannot supply the missing care hours.
+
+### Label each time layer
+The natal Spouse Palace concerns a continuing interaction pattern. A decade palace describes the current longer phase, while the annual palace points to this year's topic. Verify the birth chart, the source of decade Lu, the 2027 annual placement, and Ju Men's actual connection. Do not move an annual star into the natal palace by accident or assign every disagreement to Hua Ji.
+
+### Separate resources from responsibilities
+One partner can cover adoption fees and food. The other works three night shifts each week. Money does not walk the dog. Another couple uses “we can adopt” differently: one imagines a short trial, the other a permanent commitment. Write down the adoption channel, trial terms, vet costs, and what happens if care becomes impossible.
+
+### Decide from the care plan
+Make a roster for feeding, walks, cleaning, appointments, travel cover, and costs. Name a primary and backup person for each. Check housing rules, allergies, and the animal's welfare. If the roster has gaps, delay adoption. Read natal, decade, annual, and transformation layers in order; make the decision from a sustainable care arrangement.
