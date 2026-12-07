@@ -211,3 +211,40 @@ Some apps adjust clock time for the birth location. A recorded time just after 1
 Suppose one natal chart calls the Wei branch Career and the other calls it Spouse. The first prompts work questions; the second prompts relationship questions. Do not combine those interpretations. Match the birth date, location, time zone, date boundary, and solar-time option, then compare the natal Life Palace and twelve palace names. Only after the base chart agrees should you add the 2027 Ding Wei annual Life Palace and annual transformations.
 
 Keep a two-column record of source documents and software settings. If the birth minute remains uncertain, label each candidate chart clearly instead of choosing the one that seems to fit a remembered event. Read the natal pattern, ten-year cycle, annual overlap, and transformations in that order once the birth input has a sound basis.
+
+---
+
+## 07. 2027异地探亲安排起争执，本命、大限、流年夫妻宫怎样分层看？
+slug：`ziwei-2027-fuqi-san-ceng-yidi-tanqin`
+研究参考：2026-12-07 https://wene.app/en/ziwei/guide/decade-and-year
+搜索意图：长期关系总体稳定，却为一年的异地探亲时间争执，想分清夫妻宫的长期、阶段与年度信息。
+与旧文区别：旧文多谈单层夫妻宫或共同预算；本文以两地探亲日程为一条问题线，明确区分本命、大限与流年三层，并落实到请假与照护排期。
+正文草稿：
+两人结婚多年，平时能商量家事；到了2027年，一方想春节回老家照顾父母，另一方的工作只允许错峰请假。看到流年夫妻宫有巨门化忌，就说关系要出问题，忽略了原本的相处习惯和这十年的工作、照护安排。紫微盘应把三层夫妻宫各归其位，再讨论这一次日程为什么难谈。
+
+### 本命夫妻宫看一贯的协商方式
+本命夫妻宫不负责宣布某一年是否争吵。它与命宫、福德等宫位合看，可帮助观察两人面对分歧时惯用的表达方式。若本命夫妻宫有天同，一方可能偏好维持和气，但实际仍须核主辅星、对宫及四化，不能把天同等同于“永远会让步”。例如过去遇到探亲冲突，两人惯常先各自问父母再订车票；这是一种可观察的协商习惯，不等于今年的时间自动排得开。
+
+### 大限夫妻宫看十年阶段的资源
+大限夫妻宫指向目前这十年关系议题的背景。假设盘上显示天府化禄参与相关宫位，可先问家庭是否有更稳定的储蓄、住房或亲属支援；这只是条件线索，不能由一颗禄推断双方已无压力。若这十年一方频繁出差、另一方承担老人陪诊，真正的瓶颈可能是可用假期而非感情基础。把大限命宫、官禄和田宅宫一同核对，才知道照护与工作资源从哪来。
+
+### 流年夫妻宫只处理这一年的触发
+2027丁年巨门化忌若确实牵动个人流年夫妻宫，可以把口头约定当作核查对象：说“春节前回去”究竟是除夕前一天还是放假第一天？谁负责接送，谁能在线处理工作？注意四化的实际落点依个人盘而定，不能从年份直接断定每个人的夫妻宫都有巨门忌。流年宫位与本命、大限的宫名也可能不重合，要在同一张盘上标清盘层。
+
+一种可行安排是先把两人的请假批准日期、父母就诊时间、交通班次列在同一张日历，再决定是否分段探亲；另一种是保留共同到场的一天，其余由各自轮流照护。盘面若同时显示长期支持和年度表达摩擦，两者并不矛盾。排盘顺序应是核出生资料和本命夫妻宫，定位当前大限及其夫妻宫，最后叠2027流年夫妻宫和丁年四化；现实决定则以日历、当事人意愿和照护需求为准。
+
+英文标题：2027 Zi Wei Dou Shu Spouse Palace: A Family Visit Across Three Time Layers
+英文描述：Use natal, decade, and annual Spouse Palaces to discuss a 2027 family visit without turning one annual transformation into a relationship verdict.
+英文正文：
+A couple who usually negotiates well disagrees over a 2027 family visit. One wants to care for a parent during the holiday; the other can only take leave later. Annual Ju Men Hua Ji may invite a closer look at their wording if it reaches the relevant palace in their personal chart. It does not erase years of cooperation or predict a breakup.
+
+### Read the natal pattern as a habit
+The natal Spouse Palace helps frame a long-standing way of handling disagreement. Tian Tong there might invite a question about preserving harmony, but its meaning depends on the other stars, opposite palace, and transformations. The couple's usual practice may be to ask each family before booking tickets. That habit is real; it still cannot create extra leave days this year.
+
+### Read the decade as a resource setting
+The current ten-year Spouse Palace gives a wider context. If Tian Fu Hua Lu connects with it, ask whether savings, housing, or family support actually provide room to plan. Do not assume one favorable symbol removes pressure. A demanding travel schedule or elder-care duties may be the immediate constraint. Compare the decade's Career and Property Palaces with the relationship layer to see which resources matter.
+
+### Read the annual layer as this year's trigger
+If 2027 Ju Men Hua Ji truly touches the annual Spouse Palace, clarify what “before the holiday” means, who will handle transport, and whether either partner must work remotely. The annual palace and natal palace are separate layers. Mark both on the chart before interpreting them. One option is a shared calendar of approved leave, medical visits, and train times. Another is one day together followed by alternating care. Long-term support and a difficult conversation can coexist.
+
+Check birth data and the natal Spouse Palace first, then the current decade, annual overlap, and actual transformation placements. Make the travel decision using leave approvals, the parents' needs, and both partners' agreement.
