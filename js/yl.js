@@ -1309,7 +1309,7 @@
     if (freeQuotaNote) {
       freeQuotaNote.textContent = isMember
         ? "深度解读已全部解锁"
-        : "基础排盘免费看，深度解读需开通月卡";
+        : (isRegisteredFreeCampaign() ? "本月推广体验：注册登录后免费解锁深度解读" : "基础排盘免费看，深度解读需开通月卡");
     }
     if (freeQuotaBar) {
       freeQuotaBar.dataset.plan = isMember ? "member" : (isGuest ? "guest" : "free");

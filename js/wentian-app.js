@@ -13228,7 +13228,9 @@ function openWentianDeepReadingAccess() {
   const account = getWentianAuthDisplay();
   if (!account.loggedIn) {
     wentianAuthState.mode = "login";
-    wentianAuthState.error = "基础排盘可免费查看；登录并开通深度解读月卡后，可解锁全部深度批命。";
+    wentianAuthState.error = wentianMemberState.campaign?.active
+      ? "本月网站推广：注册并登录后即可免费体验全部深度解读，AI对话每账号每天100次。"
+      : "基础排盘可免费查看；登录并开通深度解读月卡后，可解锁全部深度批命。";
     navigate("screen-40");
     return false;
   }
@@ -14153,7 +14155,7 @@ function sourceMembershipScreen() {
     ${figText("wt33-card-quota", campaignActive ? (isEn ? "Unlimited profiles · 100/day" : "不限命主人数 · 每天100次追问") : `${escapeHtml(currentQuota)} · ${escapeHtml(currentLimit)}`, 46, 174, 250, 11, "#cfc1a9", 700)}
     ${figText("wt33-card-chart", isEn ? `${member.chartUsed}/${member.chartLimit == null ? "∞" : member.chartLimit}` : escapeHtml(member.chartText), 258, 136, 82, 13, "#f4d293", 900, "right")}
 
-    ${figText("wt33-plan-title", isEn ? "Deep Reading Pass" : "开通深度解读", 24, 226, 160, 16, "#25211d", 900)}
+    ${figText("wt33-plan-title", campaignActive ? (isEn ? "Free member features" : "本月免费会员权益") : (isEn ? "Deep Reading Pass" : "开通深度解读"), 24, 226, 220, 16, "#25211d", 900)}
     ${figBox("wt33-plan", 24, 258, 342, 168, "", "border:1px solid #c8a65f;border-radius:16px;background:#fffaf0;box-shadow:0 8px 20px rgba(130,91,31,.08);")}
     ${figText("wt33-plan-name", isEn ? "Yuetian Deep Reading Pass" : "阅天AI深度解读月卡", 44, 278, 250, 17, "#8f3d30", 900)}
     ${figText("wt33-plan-price", isEn ? "$4.99 / 31 days" : "¥19.90 / 31天", isEn ? 44 : 178, isEn ? 304 : 297, isEn ? 180 : 168, 18, "#8f3d30", 900, isEn ? "left" : "right", campaignActive ? "text-decoration:line-through;text-decoration-thickness:2px;" : "")}
@@ -14161,8 +14163,8 @@ function sourceMembershipScreen() {
     ${figText("wt33-plan-desc", isEn ? "Basic chart free · All deep readings unlocked" : "基础排盘免费看 · 深度解读全解锁", 44, 328, 302, 12, "#756d63", 800)}
     ${(() => {
       const items = isEn
-        ? ["Unlimited chart profiles", "100 follow-ups per day", "Valid for 31 days after activation"]
-        : ["不限命主人数", "每天 100 次追问", "开通起 31 天有效"];
+        ? ["Unlimited chart profiles", "100 follow-ups per day", campaignActive ? "Free member access this month" : "Valid for 31 days after activation"]
+        : ["不限命主人数", "每天 100 次追问", campaignActive ? "本月免费体验，登录自动生效" : "开通起 31 天有效"];
       return items.map((text, i) => {
         const y = 358 + i * 22;
         return `
