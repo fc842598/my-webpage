@@ -248,3 +248,40 @@ The current ten-year Spouse Palace gives a wider context. If Tian Fu Hua Lu conn
 If 2027 Ju Men Hua Ji truly touches the annual Spouse Palace, clarify what “before the holiday” means, who will handle transport, and whether either partner must work remotely. The annual palace and natal palace are separate layers. Mark both on the chart before interpreting them. One option is a shared calendar of approved leave, medical visits, and train times. Another is one day together followed by alternating care. Long-term support and a difficult conversation can coexist.
 
 Check birth data and the natal Spouse Palace first, then the current decade, annual overlap, and actual transformation placements. Make the travel decision using leave approvals, the parents' needs, and both partners' agreement.
+
+---
+
+## 08. 紫微坐命的人看2027四化，为何要先分清独坐与同宫伴星？
+slug：`ziwei-2027-ziweizuoming-banxing-si-hua`
+研究参考：2026-12-07 https://wiki.openfate.ai/en/insights/ziwei-life-palace-ziwei-2027
+搜索意图：同样被称为紫微坐命，两个人看到2027禄权科忌落到不同宫位，怀疑排盘错误。
+与旧文区别：旧文解释紫微星性格或2027四化通则；本文只说明“紫微坐命”是粗分类，同宫伴星和十二宫排布不同，不能共用一张落宫表。
+正文草稿：
+朋友说自己“紫微坐命”，网上的2027年运表却写太阴化禄在交友宫；你打开个人盘，太阴化禄标在另一宫。先别把差异归结为软件错误。“紫微坐命”只说明紫微在本命命宫，不等于两人其余星曜、地支和十二宫都相同；同宫伴星也可能不同。年干给出哪颗星化禄权科忌，个人盘才回答这些星在哪儿。
+
+### 先拆开星名与落宫
+按使用的丁年四化体系，2027常标太阴化禄、天同化权、天机化科、巨门化忌。这是星曜名单，不是四个人人相同的本命宫位。先核软件采用的四化表，再分别在个人本命盘找太阴、天同、天机、巨门的地支和宫名。举例说，甲盘太阴在交友宫，就先问合作资源如何确认；乙盘太阴在财帛宫，则先问收入与现金流。两人都可以紫微坐命，不能把甲的交友宫直接贴到乙盘。
+
+### 独坐与同宫影响怎么读
+紫微独坐命宫时，要看对宫和三方四正提供什么支持；若紫微与天府或其他主星同宫，命宫的处理方式与资源线索可能不同。这里的“不同”并非独坐必弱、同宫必强。比如甲习惯自己定工作优先级，乙在稳定团队里分配职责；这种现实差异只能作为提问场景，不能反向证明盘型。应先以出生资料排出主星配置，再看命宫伴星、亮度、四化和大限，而不是看到“紫微坐命”就套用朋友的事业或感情结论。
+
+### 流年命宫再补年度焦点
+2027丁未年的流年命宫在未，未宫在每个人本命盘上可能对应不同宫位。假设甲的未宫是官禄，他这一年可先核工作角色；乙的未宫是田宅，可能先核居住或家庭安排。但年度焦点也不等于四化全落在该宫。要把流年命宫叠宫、各化星实际落宫和当前大限分别标色。若巨门化忌在官禄，核对工作沟通的责任；若在夫妻宫，则核对共同决定的表述。不能因为同为紫微坐命就推定两人同一事件。
+
+实际核盘先固定出生时辰及排盘口径，确认紫微是否真在命宫、是独坐还是与哪颗星同宫；再找四颗化星本命位置，最后叠2027未宫和大限。比较两张盘时列出星名、地支、本命宫、流年宫四列，差异自然可见。年运表只能提供词汇，个人命盘与真实处境才决定该问什么。
+
+英文标题：Zi Wei in the Life Palace: Why 2027 Transformations Differ Between Charts
+英文描述：Two people with Zi Wei in the Life Palace can place 2027 Hua Lu, Hua Quan, Hua Ke, and Hua Ji in different natal palaces.
+英文正文：
+Two friends both say they have Zi Wei in the Life Palace. A 2027 guide places Tai Yin Hua Lu in the Friends Palace, but one friend's chart shows it elsewhere. “Zi Wei in the Life Palace” is a broad label. It does not specify the other stars, branch positions, or all twelve natal palaces. The year's transformation list names stars; a personal chart locates them.
+
+### Separate the transforming star from its palace
+Under a common Ding-year table, 2027 assigns Hua Lu to Tai Yin, Hua Quan to Tian Tong, Hua Ke to Tian Ji, and Hua Ji to Ju Men. Verify the table used by the chart software. Then find each of those stars in the natal chart. Tai Yin in the Friends Palace can invite questions about collaborative resources. Tai Yin in the Wealth Palace invites questions about income and cash flow. Both people may still have Zi Wei in the Life Palace.
+
+### Check Zi Wei's companions
+Zi Wei alone in the Life Palace and Zi Wei sharing it with Tian Fu or another main star require different contextual readings. Neither pattern is automatically better. Read the opposite palace, supporting palaces, star condition, and current ten-year cycle. A person who sets priorities alone and another who coordinates a stable team are useful practical examples, but their behavior cannot be used to reverse-engineer a chart configuration.
+
+### Add the annual focus separately
+The 2027 annual Life Palace uses the Wei branch. One natal chart may label Wei the Career Palace, another the Property Palace. That annual overlap marks a question area; it does not place all four transforming stars there. Write down each transformation's actual natal palace, then compare the annual overlap and decade background. Ju Men Hua Ji touching Career invites a check of work promises; touching Spouse invites a check of shared decisions. Neither placement follows from the label “Zi Wei in the Life Palace” alone.
+
+Verify birth data, confirm Zi Wei's companion stars, locate the four transforming stars, and only then add the 2027 annual layer. A four-column table of star, branch, natal palace, and annual palace makes a chart comparison more useful than a generic forecast.

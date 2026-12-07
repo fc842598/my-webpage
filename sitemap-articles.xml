@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://yuetianai.com/articles/</loc>
-    <lastmod>2026-12-07T11:04:00+08:00</lastmod>
+    <lastmod>2026-12-07T11:06:00+08:00</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
@@ -14,7 +14,7 @@
   </url>
   <url>
     <loc>https://yuetianai.com/articles/ziwei-palaces.html</loc>
-    <lastmod>2026-12-07T11:04:00+08:00</lastmod>
+    <lastmod>2026-12-07T11:06:00+08:00</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
@@ -25042,4 +25042,5 @@
   <url><loc>https://yuetianai.com/articles/ziwei-2027-tianji-huake-guanlu-kuabumen-tian.html</loc><lastmod>2026-12-07T11:01:00+08:00</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://yuetianai.com/articles/ziwei-2027-liunian-23dian-chusheng-zhongpan.html</loc><lastmod>2026-12-07T11:03:00+08:00</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://yuetianai.com/articles/ziwei-2027-fuqi-san-ceng-yidi-tanqin.html</loc><lastmod>2026-12-07T11:04:00+08:00</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://yuetianai.com/articles/ziwei-2027-ziweizuoming-banxing-si-hua.html</loc><lastmod>2026-12-07T11:06:00+08:00</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 </urlset>
