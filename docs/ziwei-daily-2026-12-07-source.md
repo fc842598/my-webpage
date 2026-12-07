@@ -285,3 +285,40 @@ Zi Wei alone in the Life Palace and Zi Wei sharing it with Tian Fu or another ma
 The 2027 annual Life Palace uses the Wei branch. One natal chart may label Wei the Career Palace, another the Property Palace. That annual overlap marks a question area; it does not place all four transforming stars there. Write down each transformation's actual natal palace, then compare the annual overlap and decade background. Ju Men Hua Ji touching Career invites a check of work promises; touching Spouse invites a check of shared decisions. Neither placement follows from the label “Zi Wei in the Life Palace” alone.
 
 Verify birth data, confirm Zi Wei's companion stars, locate the four transforming stars, and only then add the 2027 annual layer. A four-column table of star, branch, natal palace, and annual palace makes a chart comparison more useful than a generic forecast.
+
+---
+
+## 09. 2027天机化科落财帛，服务报价为何要把修改次数写清？
+slug：`ziwei-2027-tianji-huake-caibo-baojia-duizhang`
+研究参考：2026-12-07 https://vocus.cc/article/6b0d160efd89780001caaa81
+搜索意图：提供设计或咨询服务时客户不断加需求，想用财帛宫与天机化科梳理报价说明。
+与旧文区别：站内已有财帛宫现金流和天机化科职业提案，本文专看一份服务报价中修改范围、交付物、付款节点的可核查性，不再谈跨部门审批。
+正文草稿：
+设计师报了一个网站首页的价，客户以为还包含手机端和三轮改稿；设计师只算了电脑端初稿。2027年若天机化科实际牵动个人财帛宫，这种情形可以提示把推理写成客户能核对的报价，而不能解释成“今年靠写方案必发财”。财帛宫谈收入方式和收支边界，签约内容仍要由双方明确。
+
+### 先确认财帛宫是否真被牵动
+丁年天机化科并不自动落入所有人的财帛宫。要先在本命盘找天机所在宫，再看流年财帛宫叠到哪处，当前大限是否与这项收入有关。天机在官禄，可能先问服务方案怎么执行；在财帛，才更直接追问报价与回款怎样对应。还应看对宫与三方四正，尤其官禄宫的交付能力和田宅宫的固定成本。不能抽出一颗化科就给出收入增减结论。
+
+### 把价格拆成可验收的项目
+一份可读的报价不只写总价。以前述网页设计为例，项目可拆成电脑端首页、手机端适配、图片素材、两轮文字调整和上线协助，每项列交付格式与日期。若第三轮修改按小时另计，要写清什么算“修改”：改按钮颜色与重新规划全部信息架构，工作量不同。客户看到清单才能判断自己买到了什么，设计师也能据此安排时间。这里天机化科的实际用法是让方法有清晰步骤，不能用术语替代服务范围。
+
+### 将回款节点与变更记录接起来
+假设总额分签约、初稿确认、上线三次支付；如果客户在初稿后新增手机端，双方先确认新费用和顺延日期，再继续施工。另一种情况是客户按原范围支付，却迟迟不给图片素材；延期原因应记录在项目日志，不把所有拖延归咎于“财帛化忌”。若巨门化忌同时牵动合作或沟通宫位，尤其要确认口头补充是否进入合同附件。盘面可提醒哪一处容易说不清，但付款仍以真实合同和履约为据。
+
+排盘时先核出生资料与本命天机、财帛宫，再叠大限和2027流年财帛及丁年四化；现实操作则先给客户一页范围表，标出交付物、修改次数、排除项、付款节点与变更确认人。每次需求变化都留版本号。这样即使没看盘，双方也有相同的验收标准；看盘只是帮助发现需要问清的边界。
+
+英文标题：Tian Ji Hua Ke and the Wealth Palace in 2027: Define a Service Quote
+英文描述：Use the Wealth Palace as a prompt to clarify deliverables, revision rounds, change requests, and payment milestones in a 2027 service quote.
+英文正文：
+A designer quotes one price for a desktop home page. The client expects a mobile version and three revision rounds; the designer budgeted for a desktop draft only. If Tian Ji Hua Ke actually connects with the person's Wealth Palace in 2027, use that chart clue to examine how the price is explained. It is no promise of higher income.
+
+### Confirm the palace connection
+The Ding-year transformation does not place Tian Ji in everyone's Wealth Palace. Locate Tian Ji in the natal chart, then compare the annual Wealth Palace and current ten-year cycle. A Career Palace link can make delivery methods more relevant; a Wealth Palace link can raise questions about price and payment. Read the opposite and supporting palaces, including Career for capacity and Property for fixed costs, before drawing a conclusion.
+
+### Make the quote testable
+Break the example into desktop page, mobile adaptation, image assets, two text revisions, and launch help. Name the file formats and dates. Define a revision round: changing a button color is different from redesigning the whole page structure. If a third round costs extra, give the rate and approval process. Clear steps matter more than impressive language.
+
+### Match payments to change records
+Payments might be due at signing, draft approval, and launch. If the client adds mobile work after the draft, confirm the new fee and date before proceeding. If required images arrive late, record the delay instead of turning every schedule problem into a chart prediction. Where communication is a concern, make oral additions part of a written change note. Contracts and actual delivery govern the payment.
+
+Read the natal Tian Ji and Wealth Palace, then the decade and 2027 annual layers. In the quote, list deliverables, included revisions, exclusions, payment dates, and the person who approves changes. Keep each version. The chart helps locate a question; the written scope gives both parties a shared answer.

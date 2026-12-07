@@ -10,4 +10,5 @@
 | 06 | 已发布 2026-12-07 11:03 https://yuetianai.com/articles/ziwei-2027-liunian-23dian-chusheng-zhongpan.html / https://yuetianai.com/articles/en/ziwei-2027-liunian-23dian-chusheng-zhongpan.html | ziwei-2027-liunian-23dian-chusheng-zhongpan | 23点前后出生，2027流年命宫为何要先核换日设置？ | 看盘方法 |
 | 07 | 已发布 2026-12-07 11:04 https://yuetianai.com/articles/ziwei-2027-fuqi-san-ceng-yidi-tanqin.html / https://yuetianai.com/articles/en/ziwei-2027-fuqi-san-ceng-yidi-tanqin.html | ziwei-2027-fuqi-san-ceng-yidi-tanqin | 2027异地探亲安排起争执，本命、大限、流年夫妻宫怎样分层看？ | 宫位组合 |
 | 08 | 已发布 2026-12-07 11:06 https://yuetianai.com/articles/ziwei-2027-ziweizuoming-banxing-si-hua.html / https://yuetianai.com/articles/en/ziwei-2027-ziweizuoming-banxing-si-hua.html | ziwei-2027-ziweizuoming-banxing-si-hua | 紫微坐命的人看2027四化，为何要先分清独坐与同宫伴星？ | 宫位组合 |
+| 09 | 已发布 2026-12-07 11:07 https://yuetianai.com/articles/ziwei-2027-tianji-huake-caibo-baojia-duizhang.html / https://yuetianai.com/articles/en/ziwei-2027-tianji-huake-caibo-baojia-duizhang.html | ziwei-2027-tianji-huake-caibo-baojia-duizhang | 2027天机化科落财帛，服务报价为何要把修改次数写清？ | 宫位组合 |
 
