@@ -486,3 +486,36 @@ One person may need a closed door every morning for confidential calls, while th
 
 ### Test a schedule before buying equipment
 List fixed meetings, recording sessions, care duties, and study hours. Mark which require privacy and which can move. Try the timetable for two weeks before paying for soundproofing, a coworking desk, or a lease change. Read the natal Property placement, decade, annual Life overlay, and Career connections; make the practical decision from privacy needs, time, and budget.
+
+---
+
+## 15. 2027巨门化忌牵动夫妻宫，刚认识的人约会边界怎么说？
+slug：`ziwei-2027-jumenji-fuqi-xinren-yuehui-bianjie`
+研究参考：2026-12-07 https://tuvidaiviet.com/learn/tinh-duyen-2027-cung-phu-the
+搜索意图：刚开始约会时对联系频率、见面安排和个人边界有误解，想知道怎样沟通。
+与旧文区别：站内已有已婚预算、异地探亲等关系决策；本文只谈新认识阶段的边界表达与同意，不作婚期或分手预测。
+正文草稿：
+两人认识三周，一方习惯每天发消息，另一方下班后会静音。周末约会前者以为“随时回”代表有兴趣，后者却觉得被催促。若2027巨门化忌与个人夫妻宫有关，可以把误解当作值得核实的议题；不能凭一个化忌就断言关系不合，更不能替对方解释沉默。
+
+### 先确认盘上关联，而非套用年度词
+丁年常用四化表列巨门化忌，但巨门实际落在哪一宫，要按出生资料排盘。如果它牵动夫妻宫或三方四正，可问表达方式、回应期待和理解偏差；若不相连，就不宜把所有短信都当作巨门忌事件。还须看本命夫妻宫星曜、大限与流年夫妻落点。初识阶段的核心不是“能否结婚”，而是双方是否愿意继续了解及能否接受不同节奏。比如同一句“有空再约”，有人听成婉拒，有人听成需要确认日程，先问清才有意义。
+
+### 把模糊期待变成可回答的句子
+甲希望约会前一天确认时间，可以直接说“周五晚上八点前确认周六是否见面”；乙忙于轮班，可答“周五下午才能排班，确认后告诉你”。双方都能据此决定，而不必通过已读时间推测诚意。另一个例子是见面后想单独回家，一方提出送到门口，另一方只愿意在地铁站告别。尊重明确拒绝比从盘里猜“对方其实想要什么”更重要。联系频率、地点、费用与身体边界，都应由当事人明确同意。
+
+### 用行为核对沟通是否改善
+约定一两个可操作的小规则，观察两周：是否按时确认见面，临时变动是否说明原因，拒绝是否被尊重。若有人反复越界，就按现实行为做决定，不需要等盘给理由。排盘顺序是本命夫妻宫与巨门位置、大限、2027流年夫妻及四化；生活里的顺序则是提出需求、听对方回答、尊重界限，再判断是否继续交往。
+
+英文标题：2027 Zi Wei Dou Shu Ju Men Hua Ji in Dating: How to State Boundaries Early
+英文描述：Read Ju Men Hua Ji and the Spouse Palace as prompts for clearer dating communication, with consent and actual behavior guiding decisions.
+英文正文：
+Two people have dated for three weeks. One sends messages daily; the other turns off notifications after work. Before a weekend date, one takes delayed replies as rejection, while the other feels pressured. If 2027 Ju Men Hua Ji connects with a person's Spouse Palace, the chart can prompt a communication check. It cannot explain another person's silence or predict a breakup.
+
+### Confirm the personal placement
+A common Ding-year transformation table assigns Hua Ji to Ju Men. Locate Ju Men in the individual chart before linking it to the Spouse Palace. Compare the natal palace, its related palaces, the current decade, and the annual relationship layer. A new dating situation asks whether two people wish to keep learning about each other and can respect different schedules. “Let's meet when free” may mean different things; ask for a date instead of guessing.
+
+### Make an expectation answerable
+One person can say, “Please confirm Saturday by Friday at eight.” A shift worker can reply that the schedule arrives Friday afternoon. Both can then choose freely. If one wants to walk the other home but the other prefers to part at the station, the stated boundary controls. Contact frequency, meeting places, expenses, and physical closeness require the people's agreement, not a chart interpretation.
+
+### Judge by conduct
+Try one or two clear rules for two weeks. Notice whether plans are confirmed, changes explained, and refusals respected. Repeated boundary violations are observable behavior. Read the natal relationship pattern, decade, annual palace, and transformation placement in order; make dating choices from consent and how the other person actually acts.
