@@ -322,3 +322,68 @@ Break the example into desktop page, mobile adaptation, image assets, two text r
 Payments might be due at signing, draft approval, and launch. If the client adds mobile work after the draft, confirm the new fee and date before proceeding. If required images arrive late, record the delay instead of turning every schedule problem into a chart prediction. Where communication is a concern, make oral additions part of a written change note. Contracts and actual delivery govern the payment.
 
 Read the natal Tian Ji and Wealth Palace, then the decade and 2027 annual layers. In the quote, list deliverables, included revisions, exclusions, payment dates, and the person who approves changes. Keep each version. The chart helps locate a question; the written scope gives both parties a shared answer.
+---
+
+## 10. 2027流年命宫叠本命交友，读书会换主持人要怎样看？
+slug：`ziwei-2027-liunian-ming-jiaoyou-dushuhui-zhuchi`
+研究参考：2026-12-07 https://www.meetziwei.com/2027/diegong
+搜索意图：志愿读书会换主持人，想区分流年个人焦点与同伴关系、实际职责。
+与旧文区别：旧文多讨论职场交友与合作收益；本文只讨论无薪读书会的主持轮换、对外联络及资料权限。
+正文草稿：
+社区读书会原本由三个人轮流带讨论，到了2027年，其中一人退出，剩下两人都以为对方会接手报名、场地和活动记录。如果个人的流年命宫叠到本命交友宫，盘上可以提示今年与同伴协作有关，却不能把它读成“朋友必定帮忙”或“必须当负责人”。先分清活动参与、主持和对外承诺是三件事。
+
+### 叠宫先定位问题，不替人分配工作
+2027丁未年的流年命宫位于未宫；未宫在每个人的本命盘上对应的宫名不同。只有本人未宫确实是交友宫，才谈流年命宫叠本命交友。这个叠合说的是年度注意力可能放到同伴网络，不是所有交友事项都有相同结果。还要看交友宫主辅星、对宫与当前大限。比如一人愿意推荐新成员，另一人愿意每周主持，但两者都没有答应保存报名者联系方式，不能只凭交友宫有禄就把资料管理交给任何一人。
+
+### 用官禄和迁移核职责与外部接口
+读书会没有工资，也存在实际职责。官禄宫可帮助追问谁排议程、谁决定临时取消，迁移宫则提醒核外部场地、来宾和公开通知。若丁年巨门化忌实际牵动交友或迁移，重点可以放在消息转述是否失真；若天机化科牵动官禄，可问主持手册是否足够清楚。这些四化必须按个人盘找落点，不能从活动发生在2027年就断定每位成员都会遇到同一组合。一次场地变动，应由指定联络人给全体成员发同一版本通知。
+
+### 把主持轮换写成可执行安排
+假设甲负责带讨论、乙负责场地，甲临时出差时，乙只需通知取消或改期，不自动接管甲的讲稿。另一种情况是志愿者丙愿意临时代班，但报名名单含有电话，分享前须先确认保管与使用范围。实际操作可用一页值班表写清日期、主持人、替补人、场地联络人、名单保管人和取消截止时间。排盘时先核出生资料与未宫的本命宫名，再看大限和流年交友、官禄、迁移及四化；现实上仍以志愿者同意和书面交接决定谁做什么。
+
+英文标题：2027 Zi Wei Dou Shu Annual Life Palace in Friends: A Reading Group Handoff
+英文描述：When the 2027 annual Life Palace overlaps natal Friends, separate volunteer roles, external notices, and member data before changing a group host.
+英文正文：
+A community reading group rotates discussion leaders. One volunteer leaves in 2027, and the two remaining members each assume the other will handle signups, venue messages, and session notes. If the annual Life Palace overlaps the natal Friends Palace in a person's chart, that can focus questions on peer coordination. It does not assign anyone a job or guarantee help from friends.
+
+### Locate the overlap first
+The 2027 annual Life Palace uses the Wei branch. Check which natal palace the person's chart places there. Only a natal Friends Palace at Wei creates this particular overlap. Read its stars, opposite palace, and current ten-year cycle before forming a question. Recommending a new member, leading a discussion, and storing participant phone numbers are different responsibilities.
+
+### Check duties and outside contacts
+Use the Career Palace to ask who sets the agenda and approves a cancellation. Use the Travel Palace to ask who contacts the venue and visiting speakers. Ju Men Hua Ji touching a relevant palace can make message accuracy worth checking; Tian Ji Hua Ke can prompt a clearer host guide. Locate each transformation on the actual chart. A single designated contact should send the same venue update to all participants.
+
+### Make the rotation workable
+If the host travels, the venue contact can announce a change without automatically taking over the presentation. A substitute may agree to lead while still declining access to the private signup list. Put the host, substitute, venue contact, data keeper, and cancellation deadline on one schedule. Read the natal palace, decade, annual overlap, and transformations in order; use volunteers' consent and a written handoff to decide the work.
+
+---
+
+## 11. 2027天同化权牵动夫妻，长辈陪诊谁有权改约？
+slug：`ziwei-2027-tong-huaquan-fuqi-zhangbei-peizhen`
+研究参考：2026-12-07 https://tuvidaiviet.com/learn/tinh-duyen-2027-cung-phu-the
+搜索意图：伴侣轮流陪长辈复诊，一方擅自改预约引发分歧，想区分关系协商与实际授权。
+与旧文区别：已发布异地探亲讨论请假与三层夫妻宫；本文聚焦单次就诊预约的决定权限、信息交接与长辈本人意愿。
+正文草稿：
+两人约好轮流陪母亲复诊。负责这周接送的一方发现自己要加班，便把医院预约改到下周；另一方已经请好假，长辈也准备了病历。若2027年天同化权牵动个人夫妻宫，可以借此检查“谁负责执行”与“谁有权改变共同安排”是否混在一起。化权不是一方天然可以替其他人拍板，更不能代替患者本人的决定。
+
+### 先核四化是否真的进入关系线
+丁年常用四化表把天同列为化权，但天同在个人盘的位置要由出生资料确定。天同若在本命夫妻宫，可能让双方的分工方式更值得细看；若在其他宫位，不能硬套“夫妻宫天同权”。还须核本命夫妻宫主辅星、对宫及当前大限。比如一方平时负责预约，另一方负责交通；承担预约操作不等于可在未经确认时改变所有人的请假和治疗安排。
+
+### 父母宫与疾厄宫不等于医学结论
+父母宫可帮助整理与长辈沟通、资料和制度的关系；疾厄宫可提醒注意身体相关议题，却不能预测病情或决定复诊日期。若预约改期涉及检查结果、处方或治疗间隔，应由患者与医疗机构核实。另一例是医生要求空腹检查，接送人只看到了时间，没把准备事项转给家人。此时真正要补的是同一份医院通知，而不是从盘上推断谁“克”谁。伴侣的争论可能是资料分散，也可能是对责任的理解不同，要分开核。
+
+### 把决定人和执行人写在同一张表
+安排可列患者同意、医院确认、预约日期、交通、请假和病历携带六项，每项标明谁确认、谁执行、改动前通知谁。若原陪诊人突然加班，先联系长辈和医院确认是否可改，再与另一方商量替代接送；不能在群聊里只发一张新预约截图就视作达成共识。排盘先核天同与夫妻宫的实际位置，再看大限和流年夫妻、父母及丁年四化。现实上以患者意愿、医疗建议和可执行的家庭分工为准。
+
+英文标题：Tian Tong Hua Quan and the Spouse Palace in 2027: Who Can Change a Parent's Visit?
+英文描述：Use a 2027 Zi Wei Dou Shu relationship reading to clarify scheduling authority for an elder's medical appointment, while following the patient's wishes and medical advice.
+英文正文：
+Two partners take turns accompanying a parent to follow-up visits. The person assigned to drive this week gets an extra work shift and moves the appointment. The other partner has already taken leave, and the parent has prepared the records. If Tian Tong Hua Quan connects with the person's Spouse Palace, the chart can prompt a question about role boundaries. Handling a booking does not grant authority to decide for everyone, especially the patient.
+
+### Confirm the chart connection
+A common Ding-year transformation table gives Tian Tong Hua Quan, but Tian Tong's palace depends on the personal chart. Find its natal placement and compare the Spouse Palace, opposite palace, and current decade. One partner may usually make bookings while the other handles transport. Neither role alone authorizes a change to the parent's care plan.
+
+### Keep medical decisions with the right people
+The Parents Palace can frame communication with an elder and an institution; the Health Palace does not diagnose illness. If moving the visit affects test results, prescriptions, or treatment intervals, check with the patient and clinic. A driver who forwards the time but omits fasting instructions has an information problem to fix, not a fate to interpret.
+
+### Record approval and execution separately
+List patient consent, clinic confirmation, appointment time, transport, leave, and medical records. For each, name who confirms, who acts, and who must hear about changes. If the driver cannot attend, ask the parent and clinic about options before proposing a new time to the partner. Read the natal chart, decade, annual relationship layer, and actual transformation placements; use patient preferences and medical guidance for the real decision.
