@@ -67,3 +67,38 @@ The Wealth Palace helps frame cash flow, while the Travel Palace adds route chan
 
 ### Put the next decision in writing
 Confirm where Ju Men sits in the natal chart, then compare the ten-year context and the 2027 transformation. Make a shared sheet with item, limit, payer, advance, and settlement date. Replace “half” with a number and a list of included costs. The chart helps frame the discussion; the receipts and agreement settle the account.
+
+---
+
+## 03. 同生肖的人为什么2027小限落宫不同？
+slug：`ziwei-2027-tong-shengxiao-xiaoxian-gongwei-butong`
+研究参考：2026-12-07 https://www.etuvi.vn/tu-vi-2027/
+搜索意图：同生肖朋友的小限宫名不同，判断排盘有无出错。
+与旧文区别：现有生肖年运和小限入门稿解释各自概念，本篇专查小限地支与本命宫名的映射差异。
+正文草稿：
+两个同生肖的人对照2027年的排盘，一人看到小限落官禄宫，另一人看到夫妻宫，未必是哪张盘算错了。小限先确定年度走到哪个地支，再把地支放回各自的本命十二宫。地支相同，宫位名称仍可能不同；把这两步混为一谈，才会误以为同生肖必有同一份年运。
+
+### 先辨小限地支与本命宫名
+小限是逐年移动的辅助时间线。某一生肖组按同一规则推到同一地支，只说明这一层坐标相同；本命命宫的位置还受出生月、时辰及排盘口径影响。假设甲乙的小限都走到未，甲盘的未宫标为官禄，乙盘的未宫却标为夫妻，这就是两张盘讨论不同问题的起点。实际排盘还要核出生年阴阳、性别及所用软件的小限起法，不能只凭生肖网页的通用结果套给所有人。
+
+### 同一地支为何问出两类问题
+若小限叠本命官禄，甲可以先问今年的工作职责、团队分工是否变化；若叠本命夫妻，乙则先问关系中的协商与共同安排。两人即使遇到同一场行业调整，甲可能需要盘点岗位技能，乙可能更在意换工作后谁承担照护时间。宫名只是提问方向，不能预测甲会升职或乙会争吵。还要看落宫主辅星、对宫与三方四正，确认资源与压力怎样组合。
+
+### 小限不替代大限和流年
+2027年的流年命宫、丁年四化与十年大限各有坐标。比如甲的小限提示工作，流年巨门化忌若牵动合作关系，处理岗位变化时就要把口头分工写明；乙的小限提示关系，天同化权若落到实际承担家务的宫位，则可先划清谁做决定、谁执行。这里的星曜落点必须以个人盘为准，不能从生肖反推。小限的一条提示若与大限方向不一致，先看十年的职业与关系背景，再讨论这一年是否有短期调整。
+
+拿到命盘后，先核出生资料、换年方式及小限起法，找出本命命宫与十二宫；再标小限所在的地支和本命宫名，依次看大限、2027流年四化和相关三方四正。若两个软件给出不同宫位，先比较计算设置与时辰，确认它们算的是同一层盘，再谈吉凶。
+
+英文标题：Why the Same Zodiac Sign Can Show Different Minor Cycle Palaces in 2027 Zi Wei Dou Shu
+英文描述：A shared Chinese zodiac sign can point to one branch while each natal chart maps it to a different palace.
+英文正文：
+Two people born under the same Chinese zodiac sign compare their 2027 Zi Wei Dou Shu charts. One sees the minor cycle in the Career Palace; the other sees it in the Spouse Palace. That can be valid. The cycle first points to a branch, and each natal chart assigns its own palace name to that branch.
+
+### Separate the branch from the palace name
+The minor cycle is a yearly reference line. People in a zodiac group may reach the same branch under a given calculation rule. Their natal Life Palaces, however, depend on more birth details, including month and hour. If both charts point to the Wei branch but one chart calls Wei the Career Palace and the other calls it the Spouse Palace, the readings begin with different questions. Check the software's starting rule, birth hour, and year boundary before comparing charts.
+
+### Ask a different question for each chart
+The Career Palace can frame changes in duties and team roles. The Spouse Palace can frame how partners negotiate shared time or responsibilities. Imagine both people face the same employer restructuring: one may need to document new duties, while the other may need to agree on childcare during a new schedule. Neither palace predicts a promotion or a fight. Read the stars there with the opposite palace and the wider palace pattern.
+
+### Keep the time layers distinct
+The ten-year cycle, annual palaces, and 2027 transformations add context. They cannot be inferred from a zodiac label alone. Confirm birth data, map the natal palaces, locate the minor cycle branch, then compare its natal palace name with the current decade and annual chart. If two apps disagree, resolve the calculation settings before drawing a conclusion.

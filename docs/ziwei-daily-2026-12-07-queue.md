@@ -4,3 +4,4 @@
 |---|---|---|---|---|
 | 01 | 已发布 2026-12-07 09:00 https://yuetianai.com/articles/ziwei-2027-kaozheng-bishi-koushi-changqu.html / https://yuetianai.com/articles/en/ziwei-2027-kaozheng-bishi-koushi-changqu.html | ziwei-2027-kaozheng-bishi-koushi-changqu | 2027考证同时有笔试和口试，天机化科与文昌文曲怎样分开看？ | 看盘方法 |
 | 02 | 已发布 2026-12-07 09:02 https://yuetianai.com/articles/ziwei-2027-fuqi-gongtong-yusuan-jumenji.html / https://yuetianai.com/articles/en/ziwei-2027-fuqi-gongtong-yusuan-jumenji.html | ziwei-2027-fuqi-gongtong-yusuan-jumenji | 2027夫妻宫见巨门化忌，共同预算说好了却对不上怎么办？ | 宫位组合 |
+| 03 | 已发布 2026-12-07 10:01 https://yuetianai.com/articles/ziwei-2027-tong-shengxiao-xiaoxian-gongwei-butong.html / https://yuetianai.com/articles/en/ziwei-2027-tong-shengxiao-xiaoxian-gongwei-butong.html | ziwei-2027-tong-shengxiao-xiaoxian-gongwei-butong | 同生肖的人为什么2027小限落宫不同？ | 大限流年 |
