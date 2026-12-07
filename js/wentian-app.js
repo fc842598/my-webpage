@@ -14158,8 +14158,8 @@ function sourceMembershipScreen() {
     ${figText("wt33-plan-title", campaignActive ? (isEn ? "Free member features" : "本月免费会员权益") : (isEn ? "Deep Reading Pass" : "开通深度解读"), 24, 226, 220, 16, "#25211d", 900)}
     ${figBox("wt33-plan", 24, 258, 342, 168, "", "border:1px solid #c8a65f;border-radius:16px;background:#fffaf0;box-shadow:0 8px 20px rgba(130,91,31,.08);")}
     ${figText("wt33-plan-name", isEn ? "Yuetian Deep Reading Pass" : "阅天AI深度解读月卡", 44, 278, 250, 17, "#8f3d30", 900)}
-    ${figText("wt33-plan-price", isEn ? "$4.99 / 31 days" : "¥19.90 / 31天", isEn ? 44 : 178, isEn ? 304 : 297, isEn ? 180 : 168, 18, "#8f3d30", 900, isEn ? "left" : "right", campaignActive ? "text-decoration:line-through;text-decoration-thickness:2px;" : "")}
-    ${campaignActive ? figText("wt33-plan-free", isEn ? "FREE NOW" : "限时免费", 246, 298, 94, 12, "#9d3325", 900, "right") : ""}
+    ${figText("wt33-plan-price", isEn ? "$4.99 / 31 days" : "¥19.90 / 31天", isEn || campaignActive ? 44 : 178, isEn || campaignActive ? 304 : 297, isEn || campaignActive ? 180 : 168, 18, "#8f3d30", 900, isEn || campaignActive ? "left" : "right", campaignActive ? "text-decoration:line-through;text-decoration-thickness:2px;" : "")}
+    ${campaignActive ? figText("wt33-plan-free", isEn ? "FREE NOW" : "限时免费", 246, 308, 94, 12, "#9d3325", 900, "right") : ""}
     ${figText("wt33-plan-desc", isEn ? "Basic chart free · All deep readings unlocked" : "基础排盘免费看 · 深度解读全解锁", 44, 328, 302, 12, "#756d63", 800)}
     ${(() => {
       const items = isEn
