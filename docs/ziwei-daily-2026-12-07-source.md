@@ -453,3 +453,36 @@ Write down the revision scope, number of rounds, deadline, acceptance test, and 
 
 ### Make the signing decision from evidence
 Ask the contract owner who may sign, whether the attachment is incorporated, and which email carries the final version. If work has begun, record completed tasks and unapproved requests separately. Read the natal placement, decade, annual Career and Wealth layers, then the year's transformations; sign only after the actual terms and authority are clear.
+
+---
+
+## 14. 2027流年命宫叠本命田宅，远程办公工位怎么安排？
+slug：`ziwei-2027-liunian-ming-tianzhai-yuancheng-gongwei`
+研究参考：2026-12-07 https://www.meetziwei.com/2027/diegong
+搜索意图：长期居家办公时想分清年度生活重心和实际可用的工作空间。
+与旧文区别：既有田宅或远程办公稿谈搬家、设备和工作交接；本文聚焦流年命宫叠田宅后的家庭共用工位、隐私与时间分配。
+正文草稿：
+夫妻二人都在家远程办公，唯一能关门的小房间原本是储物间。2027年一方要频繁开客户会议，另一方要录课程，两人都想独占房间。若其流年命宫叠到本命田宅宫，田宅议题可能成为年度注意点，但不能据此断定必须搬家或谁该让步。先看盘上是哪一个人的叠宫，再谈一家人的具体排班。
+
+### 先算清未宫叠到本命哪宫
+2027丁未年的流年命宫取未宫，但各人的本命十二宫在未宫的宫名不同。只有未宫在本人盘上确为田宅，才可说“流年命叠本命田宅”。核出生时辰、命宫地支和软件的换年设置；同住伴侣不能共用一张盘的结论。再看本命田宅的主辅星与对宫子女、三方官禄和交友，确认工作任务是否真的需要安静、保密或固定设备。叠宫提供问题位置，不提供房间面积。
+
+### 把宫位关注点换成空间条件
+甲每天上午有保密客户会，乙只在周二和周四录课；按会议信息敏感度和录音时间排房，比“谁今年田宅旺”有用。另一家里老人下午休息，小孩放学后也用桌面写作业，工作区还要考虑噪声和通道。若太阴化禄实际牵到迁移，可能讨论外部场地支持；若天机化科进入官禄，可考虑改进会议流程。四化仍须按本人盘核落宫，不能因年度表写了星名就认定有现成资源。
+
+### 先试排班再决定买设备
+列出每周不可移动的会议、录课、照护、孩子学习时段，标上房间需求和备用位置。先试两周，再决定是否添隔音门、借共享办公室或调整桌椅；涉及租房改造要看合同限制。排盘先定本人本命未宫的宫名，再叠大限、流年命宫、田宅和官禄三方；现实上用时间表、保密要求和预算决定如何安排工位。
+
+英文标题：2027 Annual Life Palace on the Property Palace: Sharing a Home Office in Zi Wei Dou Shu
+英文描述：When the 2027 annual Life Palace overlays the natal Property Palace, use the chart to frame a home office question and plan shared space with real schedules.
+英文正文：
+Two partners work from home, and only one small room has a door. One has private client calls; the other records lessons. If the 2027 annual Life Palace overlays a person's natal Property Palace, the shared space may become a useful question to examine. The chart does not decide who owns the room or whether the family must move.
+
+### Verify the overlay for each person
+The 2027 annual Life Palace is placed at Wei in the chosen system, but Wei has a different natal palace name from chart to chart. Confirm the birth hour, natal palace positions, and year-boundary setting. Only a person whose natal Property Palace is at Wei has this particular overlay. Compare Property with its opposite and the Career links. Partners sharing an address still have separate charts.
+
+### Translate the question into room needs
+One person may need a closed door every morning for confidential calls, while the other records only twice a week. A room calendar can honor both. A family with a resting elder or a child using the desk after school also needs quiet hours and a backup location. Check any annual transformations at their actual personal placements before treating outside workspace support or workflow changes as available resources.
+
+### Test a schedule before buying equipment
+List fixed meetings, recording sessions, care duties, and study hours. Mark which require privacy and which can move. Try the timetable for two weeks before paying for soundproofing, a coworking desk, or a lease change. Read the natal Property placement, decade, annual Life overlay, and Career connections; make the practical decision from privacy needs, time, and budget.

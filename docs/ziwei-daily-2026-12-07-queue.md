@@ -15,4 +15,5 @@
 | 11 | 已发布 2026-12-07 12:07 https://yuetianai.com/articles/ziwei-2027-tong-huaquan-fuqi-zhangbei-peizhen.html / https://yuetianai.com/articles/en/ziwei-2027-tong-huaquan-fuqi-zhangbei-peizhen.html | ziwei-2027-tong-huaquan-fuqi-zhangbei-peizhen | 2027天同化权牵动夫妻，长辈陪诊谁有权改约？ | 宫位组合 |
 | 12 | 已发布 2026-12-07 12:09 https://yuetianai.com/articles/ziwei-2027-taiyin-hualu-qianyi-chuchai-zhusu-butie.html / https://yuetianai.com/articles/en/ziwei-2027-taiyin-hualu-qianyi-chuchai-zhusu-butie.html | ziwei-2027-taiyin-hualu-qianyi-chuchai-zhusu-butie | 2027太阴化禄牵动迁移，出差住房补贴算收入吗？ | 大限流年 |
 | 13 | 已发布 2026-12-07 16:07 https://yuetianai.com/articles/ziwei-2027-jumen-huaji-guanlu-hetong-buchong.html / https://yuetianai.com/articles/en/ziwei-2027-jumen-huaji-guanlu-hetong-buchong.html | ziwei-2027-jumen-huaji-guanlu-hetong-buchong | 2027巨门化忌牵动官禄，合同补充条款口头说好能签吗？ | 宫位组合 |
+| 14 | 已发布 2026-12-07 16:09 https://yuetianai.com/articles/ziwei-2027-liunian-ming-tianzhai-yuancheng-gongwei.html / https://yuetianai.com/articles/en/ziwei-2027-liunian-ming-tianzhai-yuancheng-gongwei.html | ziwei-2027-liunian-ming-tianzhai-yuancheng-gongwei | 2027流年命宫叠本命田宅，远程办公工位怎么安排？ | 大限流年 |
 
