@@ -137,3 +137,77 @@ A nurse may have a complete work log but missing continuing education credits. A
 
 ### Follow the real deadline
 If Ju Men Hua Ji is relevant, check ambiguous instructions and who received a notice. If Tian Ji Hua Ke is relevant, build a clear index for submitted evidence. Confirm their actual placements on the personal chart. Read the issuing body's current checklist, portal, and correction process. Save receipts and ask for written clarification when a rule is unclear. In the chart, move from natal career pattern to the decade cycle, annual Career Palace, natal Parents Palace, and transformation placements. The authority's decision determines renewal.
+
+---
+
+## 05. 2027天机化科牵动官禄，跨部门提案怎样让人看懂并采用？
+slug：`ziwei-2027-tianji-huake-guanlu-kuabumen-tian`
+研究参考：2026-12-07 https://vocus.cc/article/6b0d160efd89780001caaa81
+搜索意图：有专业方案却卡在跨部门审批，想知道天机化科与官禄宫该怎样结合实际沟通。
+与旧文区别：已有天机化科和事业泛论，本文只处理一个跨部门提案从写作、转述到签批的链条；不谈考试或泛化的名声。
+正文草稿：
+你做出一套减少客户投诉的流程，部门主管觉得合理，交给财务和客服后却没人愿意签字。2027年若天机化科牵动官禄宫，重点不是“今年方案必定获批”，而是把专业推理改成不同部门都能核对的决定。盘面只能提示提问方向，提案是否被采用仍取决于成本、权限和执行条件。
+
+### 先核天机实际落宫
+丁年天机化科是流年四化之一，但本命天机在哪一宫须由个人命盘决定。若它牵动本命官禄宫，先查工作职责与提案是否在自己权限内；若落财帛宫，预算口径和投入产出可能更关键；若落父母宫，还要辨认制度和审批文件。再对照2027流年官禄叠到哪个本命宫，不能把“天机化科”四个字直接当成职业结果。大限、对宫与三方四正决定这条线索在当前阶段有没有足够支撑。
+
+### 同一方案给不同读者不同证据
+客服主管要看投诉由谁接手、多久回访；财务要看新增人力和退款金额；技术团队要看工单字段能否写进系统。若提案只有一页“提升体验”的口号，各方都无法确认自己需要做什么。可以用同一份底稿做三张附件：流程图标出交接人，成本表列明试行四周的预算，工单样例显示新增字段。此处天机化科适合被理解为把推演留下可复核的文字，而不是把术语写得越复杂越好。
+
+### 把采用与执行分开
+例如客服同意试行、财务只批准一个月费用，技术排期却在两个月后。会议说“原则上通过”并不等于流程已上线；若巨门化忌也触及协作宫位，尤其要把这句话的范围和未决事项写明。另一种情形是技术可立即上线，客服却没有培训时间；这时提案要补培训责任和回退条件。官禄宫问谁承担工作成果，交友宫可辅助看跨团队协作，父母宫则问谁有最终签批权。不能凭单宫断定哪一方会反对。
+
+拿到盘后先确认出生时辰、丁年四化与本命天机落宫，再核当前大限、2027流年官禄及相关三方四正。回到现实，把提案压成目标、成本、责任人、试行期限和验收标准五项；请每个部门指出自己需要的证据，并保存最终签批版本。星曜帮助找到沟通缺口，实际采用要看书面决议和执行反馈。
+
+英文标题：2027 Tian Ji Hua Ke in Zi Wei Dou Shu: Making a Cross-Team Proposal Usable
+英文描述：Read Tian Ji Hua Ke with the Career Palace while turning a cross-team proposal into evidence, ownership, and an approval path.
+英文正文：
+A customer support specialist proposes a new complaint process. The manager agrees in principle, yet finance and engineering cannot sign off. If annual Tian Ji Hua Ke connects with the Career Palace in a personal Zi Wei Dou Shu chart, use it to ask how a sound idea becomes a decision other teams can check. It does not guarantee approval.
+
+### Locate the actual chart connection
+Tian Ji receives Hua Ke in the Ding year, but its natal palace varies by chart. A Career Palace connection can bring duties and professional reasoning into focus. A Wealth Palace connection makes the budget more relevant; a Parents Palace connection may point toward formal approval and policy. Check the current ten-year cycle, annual Career Palace, opposite palace, and supporting palaces before drawing a conclusion from one transformation.
+
+### Give each team usable evidence
+Support needs the handoff owner and response time. Finance needs the four-week trial cost. Engineering needs an example of the ticket fields. One slogan about better service answers none of these questions. Keep one underlying proposal, then attach a workflow, cost table, and sample ticket. Here Hua Ke is a prompt to make reasoning legible and reviewable, not to make the document sound impressive.
+
+### Separate agreement from delivery
+Suppose finance funds one month while engineering can start in two. A meeting's general approval does not put the process into production. Another team may be ready to ship while support lacks training time. Name the owner, trial period, rollback condition, and final approver in writing. Read the Career Palace for work responsibility, the Friends Palace for collaboration, and the Parents Palace for authorization only where the personal chart supports those links. The written decision and trial results determine what happens next.
+
+Verify birth details and palace placements, then review the decade and annual layers. Finish with a proposal listing goal, cost, owner, trial dates, and acceptance measures. Ask each team which evidence it needs and keep the approved version. The chart helps identify questions; the organization makes the decision.
+
+---
+
+## 06. 23点前后出生，2027流年命宫为何要先核换日设置？
+slug：`ziwei-2027-liunian-23dian-chusheng-zhongpan`
+研究参考：2026-12-07 https://horos.vn/blog/post/lap-la-so-tu-vi-2027
+搜索意图：出生记录在23点附近，两个软件显示2027流年叠宫不同，想知道该先核哪一步。
+与旧文区别：旧文解释2027未宫定位与一般流年叠盘，本文只排查出生记录跨23点、真太阳时及换日设置造成的本命底图差异，不重复年度宫位定义。
+正文草稿：
+出生证明写着22:55，家人记得“差不多十一点”。把两种时间填进不同排盘软件，2027流年命宫都标在未宫，可未宫在本命盘上的宫名却变了。此时先别争哪张年运更准：年度未宫是共同坐标，真正变动的可能是出生日期、时辰与本命命宫的计算结果。
+
+### 23点是输入边界，不是吉凶界线
+子时跨越一天的边界，各排盘工具可能分别采用23点换日、零点换日，或子初子正分法。先记录软件名称、版本、换日选项、出生地、时区及输入的公历时间。若某软件把23:05当次日，另一软件仍算当日，农历日期可能先不同，再影响本命宫位与星曜。出生记录若只精确到小时，22:55与23:05这两个例子不应被当作已确认的两个事实。先找病历、出生证明等时间证据，无法确认就保留两张候选盘。
+
+### 真太阳时也要看是否跨界
+有些工具会按出生地点换算真太阳时。比如登记时间23:03，调整后显示22点多，时辰归类可能随之改变；但不能据此断定所有地方都往前调，也不能把手机所在地代替出生地。核对工具是否启用真太阳时、采用何种时间标准，再把转换后的日期和时辰逐项抄出。不同软件若一个启用、一个关闭，即使都显示2027未宫，本命未宫名称仍可能不一致。若换算后仍在同一时辰，就不应把宫名差异硬归因于这几分钟。
+
+### 先让本命盘一致，再叠流年
+假设甲软件的本命未宫是官禄，乙软件标为夫妻；看到2027流年命宫叠未宫时，甲会先问工作角色，乙会先问关系协商。两种解读不能简单混合。先固定公历日期、出生地、时区、换日规则和真太阳时设置，再比较本命命宫地支、十二宫名称及主星；这些都一致后，才检查2027丁未流年命宫和太阴禄、天同权、天机科、巨门忌。若本命底图不一致，四化解释越细，偏差可能越大。
+
+实际排盘可做一张两列核对表：左列是出生证据，右列是软件参数；逐项比日期、时辰、农历闰月、命宫地支和未宫宫名。仍无法确定出生分钟时，把两种候选盘分别标明，不用某一年发生的事倒推到自己喜欢的设置。等底图有可信依据，再按本命、大限、流年叠宫、四化的顺序阅读；年度页面只能帮助提出问题，不能替代出生资料核实。
+
+英文标题：Born Near 11 PM? Check the Date Boundary Before Reading a 2027 Zi Wei Dou Shu Chart
+英文描述：If two 2027 charts map the annual Life Palace to different natal palaces, compare birth time, date boundary, and true solar time settings first.
+英文正文：
+A birth record says 10:55 PM, while a family member remembers “around eleven.” Two Zi Wei Dou Shu apps both place the 2027 annual Life Palace on the Wei branch, yet one labels the natal Wei branch Career and the other Spouse. The annual location may be the same. The natal chart underneath it may have changed because the apps interpreted the birth input differently.
+
+### Treat 11 PM as a calculation boundary
+Some chart systems start a new day at 11 PM, while others use midnight or distinguish two parts of the Zi hour. Record the app, version, birth location, time zone, calendar date, and date-boundary setting. If one app treats 11:05 PM as the next day, the lunar date and later palace mapping may differ. A family memory is not an exact birth minute. Keep both candidate charts until the time evidence is checked.
+
+### Compare true solar time settings
+Some apps adjust clock time for the birth location. A recorded time just after 11 PM might move across the hour boundary under one setting, but the direction and size depend on the actual place and method. Compare the converted date and hour shown by each app. If both remain in the same birth hour, do not blame a different palace label on a few minutes without checking other settings.
+
+### Stabilize the natal chart before adding 2027
+Suppose one natal chart calls the Wei branch Career and the other calls it Spouse. The first prompts work questions; the second prompts relationship questions. Do not combine those interpretations. Match the birth date, location, time zone, date boundary, and solar-time option, then compare the natal Life Palace and twelve palace names. Only after the base chart agrees should you add the 2027 Ding Wei annual Life Palace and annual transformations.
+
+Keep a two-column record of source documents and software settings. If the birth minute remains uncertain, label each candidate chart clearly instead of choosing the one that seems to fit a remembered event. Read the natal pattern, ten-year cycle, annual overlap, and transformations in that order once the birth input has a sound basis.
