@@ -18,4 +18,5 @@
 | 14 | 已发布 2026-12-07 16:09 https://yuetianai.com/articles/ziwei-2027-liunian-ming-tianzhai-yuancheng-gongwei.html / https://yuetianai.com/articles/en/ziwei-2027-liunian-ming-tianzhai-yuancheng-gongwei.html | ziwei-2027-liunian-ming-tianzhai-yuancheng-gongwei | 2027流年命宫叠本命田宅，远程办公工位怎么安排？ | 大限流年 |
 | 15 | 已发布 2026-12-07 16:11 https://yuetianai.com/articles/ziwei-2027-jumenji-fuqi-xinren-yuehui-bianjie.html / https://yuetianai.com/articles/en/ziwei-2027-jumenji-fuqi-xinren-yuehui-bianjie.html | ziwei-2027-jumenji-fuqi-xinren-yuehui-bianjie | 2027巨门化忌牵动夫妻宫，刚认识的人约会边界怎么说？ | 宫位组合 |
 | 16 | 已发布 2026-12-07 16:13 https://yuetianai.com/articles/ziwei-2027-daxian-lu-liunian-ji-fuqi-chongwu.html / https://yuetianai.com/articles/en/ziwei-2027-daxian-lu-liunian-ji-fuqi-chongwu.html | ziwei-2027-daxian-lu-liunian-ji-fuqi-chongwu | 大限夫妻宫见禄、2027流年见忌，夫妻领养宠物怎么分工？ | 大限流年 |
+| 17 | 已发布 2026-12-07 16:14 https://yuetianai.com/articles/ziwei-2027-tianji-huake-fumu-xueji-gengzheng.html / https://yuetianai.com/articles/en/ziwei-2027-tianji-huake-fumu-xueji-gengzheng.html | ziwei-2027-tianji-huake-fumu-xueji-gengzheng | 2027天机化科牵动父母宫，学籍资料更正先补什么？ | 宫位组合 |
 

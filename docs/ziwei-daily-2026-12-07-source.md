@@ -552,3 +552,36 @@ One partner can cover adoption fees and food. The other works three night shifts
 
 ### Decide from the care plan
 Make a roster for feeding, walks, cleaning, appointments, travel cover, and costs. Name a primary and backup person for each. Check housing rules, allergies, and the animal's welfare. If the roster has gaps, delay adoption. Read natal, decade, annual, and transformation layers in order; make the decision from a sustainable care arrangement.
+
+---
+
+## 17. 2027天机化科牵动父母宫，学籍资料更正先补什么？
+slug：`ziwei-2027-tianji-huake-fumu-xueji-gengzheng`
+研究参考：2026-12-07 https://vocus.cc/article/6b0d160efd89780001caaa81
+搜索意图：学校档案里的出生地或姓名拼写不一致，想知道怎样整理证明而非只听口头解释。
+与旧文区别：既有父母宫稿多谈长辈、资质审核；本文聚焦学生学籍信息更正的证据顺序和授权人。
+正文草稿：
+学生准备报名跨校项目，系统里的姓名拼写与证件不一致。家长在电话里解释过，窗口工作人员却要求正式更正申请。若2027天机化科牵动本人父母宫，可以借此检查“怎么把信息整理成机构能核对的材料”。化科不能保证审批通过，父母宫也不能替学校的书面规则作决定。
+
+### 先核天机与父母宫的实际关系
+丁年常用四化表列天机化科，但天机在哪个宫位取决于个人本命盘。只有它与父母宫或三方四正发生关联，才有理由用这一条线索讨论证明、制度和沟通。父母宫在此可以作为与监护人及机构往来的观察点，不等于“父母替本人签一切文件”。还须核命宫、大限与流年父母宫叠到哪里。比如成年人申请成绩单更正，通常由本人提出；未成年人则可能需要监护人，具体以学校规定为准。
+
+### 先找到错误发生的环节
+甲的证件拼写正确，校内报名表抄错一个字母，应核学校主数据和本次报名表谁可修改。乙的旧证件与新证件姓名不同，则要先准备变更证明，再问学校是否接受。两种情况都叫“信息不一致”，所需材料却不同。把证件、户籍或身份资料、旧学籍记录、申请表和截止日列成清单，每项写明原件、复印件、上传格式与经办窗口。若只发一段长消息解释“其实是同一个人”，审核者仍难逐项复核。
+
+### 用可追踪的版本交接
+提交前让本人和必要的监护人核对姓名、出生日期、编号；上传后保留受理号、文件版本和窗口答复。若截止日前无法改完，询问是否可以先登记异常及补件期限，不要自行猜测资格保留。排盘先核本命天机、父母宫、大限与流年，现实上以学校公开流程和书面受理结果推进。盘面只帮助明确问题，不能替代审批。
+
+英文标题：2027 Tian Ji Hua Ke and the Parents Palace: Correcting School Records
+英文描述：Use a 2027 Zi Wei Dou Shu chart to frame a school-record correction, then verify identity documents, authorized applicants, and written procedures.
+英文正文：
+A student applies for a cross-school program, but the spelling in the school system differs from the identity document. A parent explains by phone; the office requests a formal correction. If Tian Ji Hua Ke connects with the student's Parents Palace, it may prompt better organization of documents. It does not guarantee approval.
+
+### Confirm the chart connection
+A common Ding-year table assigns Hua Ke to Tian Ji. Find Tian Ji in the individual's natal chart before linking it to Parents or the relevant connected palaces. Compare the natal pattern, decade, and annual layer. Here the Parents Palace can frame contact with guardians and institutions; it does not decide who has legal authority to sign. A student of full age and a minor may face different school procedures.
+
+### Identify where the error began
+If the identity document is correct but a registration form has a typo, ask which school record can be edited. If an old and new document carry different names, gather the change record first. List the identity record, earlier school record, application, deadline, upload format, and receiving office. A long explanatory message is less useful than a document set that an administrator can compare line by line.
+
+### Keep the submission traceable
+Have the applicant and any required guardian check names, dates, and numbers before filing. Save the submission ID, document version, and written reply. If the deadline is close, ask the office about a pending correction and evidence deadline. Read the chart's natal Tian Ji, Parents Palace, decade, and annual layer; follow the school's published process for the actual result.
