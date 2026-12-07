@@ -12938,7 +12938,7 @@ function getWentianMemberSnapshot() {
     campaignActive,
     title: planName,
     subtitle: campaignActive
-      ? `${wentianMemberState.campaign?.monthLabel || "本月"}大促 · 注册账号限时免费`
+      ? `${wentianMemberState.campaign?.monthLabel || "本月"}推广月 · 注册免费体验会员`
       : isMember
       ? `有效期至 ${formatWentianMemberDate(quota.memberExpiresAt) || "当前周期"}`
       : `${isGuest ? "未登录" : "已登录"} · 共${limit}次追问`,
@@ -14148,8 +14148,8 @@ function sourceMembershipScreen() {
     ${wentianBackPill("wt33", 18, 42, 'data-action="wentian-return-previous" data-fallback-route="screen-31" aria-label="返回"')}
     ${figText("wt33-title", campaignActive ? (isEn ? "Free access" : "限时免费体验") : (isEn ? "Monthly Passes" : "月卡与权益"), isEn ? 116 : 0, 52, isEn ? 250 : 390, 17, "#25211d", 800, "center")}
     ${figBox("wt33-card", 24, 96, 342, 104, "", "border-radius:18px;background:linear-gradient(135deg,#2b2722,#14110d);box-shadow:0 14px 26px rgba(28,20,12,.14);")}
-    ${figText("wt33-card-label", campaignActive ? (isEn ? "Monthly offer" : `${campaignMonth}大促`) : (isEn ? "Current access" : escapeHtml(member.title)), 46, 116, 210, 18, "#fff", 900)}
-    ${figText("wt33-card-sub", campaignActive ? (isEn ? "Register and sign in to activate" : "注册并登录后自动获得") : escapeHtml(member.subtitle), 46, 148, 220, 12, "#cfc1a9", 700)}
+    ${figText("wt33-card-label", campaignActive ? (isEn ? "Promotion month" : `${campaignMonth}网站推广月`) : (isEn ? "Current access" : escapeHtml(member.title)), 46, 116, 210, 18, "#fff", 900)}
+    ${figText("wt33-card-sub", campaignActive ? (isEn ? "Free member features this month" : "注册登录，本月免费体验会员") : escapeHtml(member.subtitle), 46, 148, 250, 12, "#cfc1a9", 700)}
     ${figText("wt33-card-quota", campaignActive ? (isEn ? "Unlimited profiles · 100/day" : "不限命主人数 · 每天100次追问") : `${escapeHtml(currentQuota)} · ${escapeHtml(currentLimit)}`, 46, 174, 250, 11, "#cfc1a9", 700)}
     ${figText("wt33-card-chart", isEn ? `${member.chartUsed}/${member.chartLimit == null ? "∞" : member.chartLimit}` : escapeHtml(member.chartText), 258, 136, 82, 13, "#f4d293", 900, "right")}
 
@@ -14179,7 +14179,7 @@ function sourceMembershipScreen() {
     ${figBox("wt33-submit", 42, 536, 306, 48, "", "border-radius:24px;background:linear-gradient(180deg,#b74e39,#983323);box-shadow:0 12px 24px rgba(158,61,43,.18);")}
     ${figButton("wt33-submit-hit", 42, 536, 306, 48, `data-action="wentian-member-pay" aria-label="${escapeHtml(buttonText)}"`)}
     ${figText("wt33-submit-text", buttonText, 42, 551, 306, 13, "#fffaf3", 900, "center")}
-    ${figText("wt33-submit-note", campaignActive ? (isEn ? "No payment is required during the campaign." : "活动期无需付款，直接免费使用") : (isEn ? "Choose WeChat Pay or Alipay on the next page." : "支持微信支付 / 支付宝，进入下一步选择"), 0, 600, 390, 11, "#9e968d", 700, "center")}
+    ${figText("wt33-submit-note", campaignActive ? (isEn ? "100 chats/account/day · resets at 00:00 Beijing" : "每账号每天100次对话 · 北京时间零点重置") : (isEn ? "Choose WeChat Pay or Alipay on the next page." : "支持微信支付 / 支付宝，进入下一步选择"), 0, 600, 390, 11, "#9e968d", 700, "center")}
   `;
 }
 

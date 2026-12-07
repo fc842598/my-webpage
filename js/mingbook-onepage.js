@@ -766,7 +766,7 @@
 
   function getDesktopMemberExpiresText(quota = desktopAuthState.quota) {
     if (!quota?.isMember) return '';
-    if (quota?.campaignActive) return '本月限时免费';
+    if (quota?.campaignActive) return `${quota.campaign?.monthLabel || '本月'}推广月免费体验会员`;
     const dateText = formatDesktopMemberDate(getDesktopMemberExpiresAt(quota));
     return dateText ? `有效期至 ${dateText}` : '';
   }

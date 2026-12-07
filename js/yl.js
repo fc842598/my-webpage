@@ -1114,11 +1114,11 @@
     var eyebrow = $("#ylCampaignEyebrow");
     var title = $("#ylCampaignTitle");
     var description = $("#ylCampaignDescription");
-    if (eyebrow) eyebrow.textContent = IS_ENGLISH_CHECKOUT ? "Limited-time campaign" : monthLabel + "大促";
-    if (title) title.textContent = IS_ENGLISH_CHECKOUT ? "Create an account and use it free for a limited time" : "注册账号，限时免费使用";
+    if (eyebrow) eyebrow.textContent = IS_ENGLISH_CHECKOUT ? new Intl.DateTimeFormat("en", { month: "long", timeZone: "Asia/Shanghai" }).format(new Date()) + " website promotion month" : monthLabel + "网站推广月";
+    if (title) title.textContent = IS_ENGLISH_CHECKOUT ? "Registered accounts: free membership this month" : "注册账号，本月免费体验会员";
     if (description) description.textContent = IS_ENGLISH_CHECKOUT
-      ? "Sign in to use full charts, in-depth readings and up to 100 follow-up questions per day during the campaign."
-      : "注册并登录后，可免费使用不限命主人数的完整排盘、深度解读与每天100次追问。";
+      ? "Sign in for free member features this month. Unlimited profiles; AI chat is capped at 100 questions per account per day, resetting at midnight Beijing time. No payment required."
+      : "本月注册并登录即可免费体验会员功能，不限命主人数；AI对话每账号每天最多100次，北京时间零点重置，无需付款。";
 
     var paidArea = $("#ylPaidCheckoutArea");
     if (paidArea) paidArea.hidden = active;
