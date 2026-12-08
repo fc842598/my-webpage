@@ -1,13 +1,43 @@
-# 2026-12-08 中英文候选短稿
+# 2026-12-08 中英文原创稿与候选短稿
 
-以下20题依据2026-12-07已就绪的10篇同行研究提出；研究来源数仍为10，并非20。全部为待次日研究复核、查重、扩写和审校的短稿，未发布，不计入任何日期的上线配额。次日必须先完成2026-12-08的同行交接，再逐篇核对星曜落宫、搜索意图与站内重复。正文只借用看盘问题，不采用同行句子或结构。
+今天的同行研究已就绪：10篇、10个独立域名，来源数不等于本站原创篇数。第01篇已用2026-12-08研究复核并扩写；其余19题仍是基于2026-12-07研究的候选短稿，须逐篇重新映射、查重和审校。正文只借用看盘问题，不采用同行句子或结构。
 
-## 01 流年命宫叠本命兄弟，合用工具的维修费该谁记？
+## 01. 流年命宫叠本命兄弟，合用工具的维修费该谁记？
 slug：`ziwei-liunian-ming-xiongdi-gongju-weixiu`
-研究参考：2026-12-07 https://horos.vn/blog/post/lap-la-so-tu-vi-2027
-差异：已发文章谈流年命宫叠交友的读书会轮值；本题谈本命兄弟宫与家庭合用工具的维修账。
-中文短稿：兄妹共用一台割草机，坏了以后都记得自己上次做过保养。先用出生时辰确认本命命宫，再看2027流年未宫是否叠兄弟宫；宫名不能代替维修记录。把购买人、借用日期、故障照片和保修条款分开登记，才能讨论谁负责送修、费用如何分担。
-English draft: Siblings share a lawn mower and disagree about its last service. In Zi Wei Dou Shu, first verify the birth chart, then check whether the 2027 annual Life Palace overlaps the natal Siblings Palace. That overlap frames a shared-responsibility question; it does not identify who caused a fault. Use the warranty and usage log to assign the next task.
+研究参考：2026-12-08 https://www.getkincode.com/zh-tw/blog/ziwei-2027-liunian-minggong
+采用角度：流年与本命双宫名分开读，聚焦兄妹合用工具的责任分配。
+与旧文区别：已发文章谈流年命宫叠交友的读书会轮值；本题谈本命兄弟宫与家庭合用工具的维修账。
+正文草稿：
+兄妹合用一台割草机，机器突然停转，两人都说上次交还时还能用。有人看到2027流年命宫叠本命兄弟宫，便想从盘上找出“谁弄坏了”。这种读法把宫位议题误当成事故证据。紫微斗数能帮助整理关系与责任的观察顺序，具体故障仍要靠维修记录判断。
+
+### 先核两层宫名，别把兄弟宫当判责结果
+排盘时先核出生时间和换年口径，再找到2027流年命宫所落的格位。只有个人本命盘的同一格确实是兄弟宫，才谈“流年命叠本命兄弟”。流年命宫提示这一年自己要处理的重心；本命兄弟宫提示手足或同辈协作的长期关系。两层宫名相叠，可能使共用与分工更值得留意，却不会指明损坏发生在哪次借用。若同一格其实是交友宫，问题就变成朋友或团队的借还规则，不应硬套兄妹争执。
+
+### 看星曜和四化时，把费用与控制权分开
+接着看该格主星、三方四正与财帛、官禄之间的联系，再核丁年四化实际飞到哪里。若太阴化禄牵动田宅，可问工具是否长期存放在共同空间、谁享有使用便利；若巨门化忌牵动兄弟，留意说法和凭据是否对不上，而非断定有人撒谎。假设机器由姐姐购买、弟弟负责保养，购买权和维护责任本来就是两件事。即使盘里财帛线索显眼，也不能把修理费自动算给财帛宫对应的人。
+
+### 用实际清单处理送修和分摊
+先保存购买发票、保修条款、借用日期和故障照片，再让维修点区分正常磨损与误操作。例如刀片钝化属于定期耗材，可按事先约定的使用比例分摊；电机进水若有可核实的使用记录，再讨论当次借用人的责任。没有记录时，不妨先约定共同垫付检测费、拿到报价后再定分摊，避免凭记忆互相指责。以后在工具箱里贴借还表，写明清洁、充电和异常上报的人。
+
+排盘时按本命宫位、当前大限、2027流年命宫及四化的顺序核对，再把盘上的关系问题翻译为可执行的借还规则。最终谁送修、谁付款，以约定和可验证的事实为准。
+
+英文标题：Zi Wei Dou Shu Annual Life Palace and Siblings: Who Pays for Shared Tool Repairs?
+英文描述：Read an annual Life Palace overlapping the natal Siblings Palace without treating a chart as proof of who damaged a shared tool.
+英文正文：
+Two siblings share a lawn mower. It stops working, and each remembers returning it in good condition. If the 2027 annual Life Palace overlaps the natal Siblings Palace, a Zi Wei Dou Shu chart can frame a question about shared responsibility. It cannot show who caused the fault.
+
+### Check the two palace labels first
+Confirm the birth time and the calendar boundary used by the chart. Find the annual Life Palace, then check the natal label on that same grid cell. The annual label describes a current focus. The natal Siblings Palace describes a long-term relationship area. Their overlap makes cooperation worth reviewing; it is not an incident report. If the natal label is actually the Friends Palace, the relevant people and rules may be different.
+
+### Separate money from authority
+Read the stars in that cell, its connected palaces, and the annual transformations only after the placement is confirmed. A Wealth Palace connection may bring the cost into focus. A communication marker may suggest checking whether both people remember the agreement the same way. Neither assigns blame. For example, one sibling may own the mower while the other maintains it. Ownership, maintenance, and permission to lend it are separate responsibilities.
+
+### Make a repair decision from records
+Gather the receipt, warranty, borrowing dates, fault photos, and a repair estimate. Ask the technician whether the problem is ordinary wear or linked to a specific use. A worn blade could be a shared maintenance expense. Water damage needs evidence before one borrower is charged. If the record is incomplete, agree who will pay for diagnosis first and decide the final split after the estimate arrives. A simple sign-out sheet can prevent the same dispute next season.
+
+When reading the chart, move from the natal pattern to the current decade cycle, annual palace, and transformations. Then turn the relationship question into a written borrowing rule. The payment decision belongs to the people and the evidence, not to a palace label.
+
+---
 
 ## 02 流年命宫叠本命疾厄，轮班后怎样核作息负担？
 slug：`ziwei-liunian-ming-jiee-lunban-zuoxi`

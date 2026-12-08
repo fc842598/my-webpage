@@ -1,10 +1,10 @@
-# 2026-12-08 紫微文章待复核队列
+# 2026-12-08 紫微文章发布队列
 
-以下20篇仅为基于2026-12-07研究的中英文候选短稿。必须先完成2026-12-08研究交接，再逐篇查重、扩写、编辑审核和正式发布；当前未发布，不计入配额。
+2026-12-08同行研究已交接，合格来源10篇、10独立域名。第01篇按当日研究复核、扩写和查重后发布；其余19篇仍为待复核候选短稿，不计入已发布配额。
 
 | 顺序 | 状态 | slug | 搜索问题 |
 |---|---|---|---|
-| 01 | 待次日研究复核，未发布 | ziwei-liunian-ming-xiongdi-gongju-weixiu | 流年命宫叠本命兄弟，合用工具的维修费该谁记？ |
+| 01 | 已发布 2026-12-08 09:20 https://yuetianai.com/articles/ziwei-liunian-ming-xiongdi-gongju-weixiu.html / https://yuetianai.com/articles/en/ziwei-liunian-ming-xiongdi-gongju-weixiu.html | ziwei-liunian-ming-xiongdi-gongju-weixiu | 流年命宫叠本命兄弟，合用工具的维修费该谁记？ |
 | 02 | 待次日研究复核，未发布 | ziwei-liunian-ming-jiee-lunban-zuoxi | 流年命宫叠本命疾厄，轮班后怎样核作息负担？ |
 | 03 | 待次日研究复核，未发布 | ziwei-tianfu-tonggong-hezuo-kuogui | 紫微与天府同宫，合作店铺扩柜先看哪些权限？ |
 | 04 | 待次日研究复核，未发布 | ziwei-pojun-tonggong-tuandui-shebei-jiaojie | 紫微与破军同宫，团队换设备怎样留交接清单？ |
