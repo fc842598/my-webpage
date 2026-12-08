@@ -21,6 +21,6 @@
 | 15 | 已发布 2026-12-08 10:05 https://yuetianai.com/articles/ziwei-daxian-lu-liunian-ji-kecheng-yushou.html / https://yuetianai.com/articles/en/ziwei-daxian-lu-liunian-ji-kecheng-yushou.html | ziwei-daxian-lu-liunian-ji-kecheng-yushou | 大限见禄、流年见忌，课程预售款怎样分期使用？ |
 | 16 | 已发布 2026-12-08 10:11 https://yuetianai.com/articles/ziwei-benming-caibo-liunian-qianyi-xunzhan-yunshu.html / https://yuetianai.com/articles/en/ziwei-benming-caibo-liunian-qianyi-xunzhan-yunshu.html | ziwei-benming-caibo-liunian-qianyi-xunzhan-yunshu | 本命财帛稳定、流年迁移有变，巡展售卖如何核运输成本？ |
 | 17 | 已发布 2026-12-08 10:29 https://yuetianai.com/articles/ziwei-jumen-huaji-fumu-zhengshu-yiming.html / https://yuetianai.com/articles/en/ziwei-jumen-huaji-fumu-zhengshu-yiming.html | ziwei-jumen-huaji-fumu-zhengshu-yiming | 巨门化忌牵动父母宫，证书译名不一致先问谁？ |
-| 18 | 待发布 | ziwei-jumen-huaji-xiongdi-yanpiao-tuipiao | 巨门化忌牵动兄弟宫，合买演出门票退票谁确认？ |
+| 18 | 已发布 2026-12-08 11:09 https://yuetianai.com/articles/ziwei-jumen-huaji-xiongdi-yanpiao-tuipiao.html / https://yuetianai.com/articles/en/ziwei-jumen-huaji-xiongdi-yanpiao-tuipiao.html | ziwei-jumen-huaji-xiongdi-yanpiao-tuipiao | 巨门化忌牵动兄弟宫，合买演出门票退票谁确认？ |
 | 19 | 待发布 | ziwei-tianji-huake-tianzhai-jiufang-zhaoming | 天机化科牵动田宅，旧房照明改造先试哪一间？ |
 | 20 | 待发布 | ziwei-tianji-huake-zinu-ertong-jiqiren-guishu | 天机化科牵动子女宫，儿童机器人赛作品归属怎样写？ |
