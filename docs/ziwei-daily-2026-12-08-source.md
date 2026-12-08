@@ -214,12 +214,48 @@ Read Wen Qu's location, the Career Palace connection, the natal pattern, the dec
 
 ---
 
-## 07 2027夫妻宫议题落在单身阶段，介绍人如何划边界？
+## 07. 2027夫妻宫议题落在单身阶段，介绍人如何划边界？
 slug：`ziwei-2027-fuqi-danshen-jieshaoren-bianjie`
-研究参考：2026-12-07 https://tuvidaiviet.com/learn/tinh-duyen-2027-cung-phu-the
-差异：已发刚认识的人约会边界稿；本题处理共同朋友介绍时的隐私和转述权限。
-中文短稿：朋友介绍两人认识，之后不断代传私下评价。夫妻宫可以帮助梳理亲密关系的互动预期，交友宫则问介绍人的介入范围；巨门化忌不能作为谁不诚实的证据。先约定哪些信息可转述、是否愿意继续联系，让当事人直接确认而非靠朋友猜测。
-English draft: A mutual friend introduces two people and then relays private impressions. Read the Spouse Palace for relationship expectations and the Friends Palace for the intermediary's role. Ju Men Hua Ji does not prove anyone lied. Let the two people decide what may be shared and whether they want direct contact.
+研究参考：2026-12-08 https://zhizhou.app/method/ziwei-liunian-fuqi
+采用角度：区分流年夫妻议题与实际婚恋进展，聚焦共同朋友介绍后的转述边界。
+与旧文区别：既有初次约会边界文章谈两人接触，本题讨论介绍人如何退出传话角色。
+正文草稿：
+共同朋友把两位单身者介绍认识。见面之后，介绍人又把甲的私下评价传给乙，还替乙解释为什么没有马上回消息。两位当事人都觉得别扭，却有人拿2027流年夫妻宫的变化来猜“这段关系是不是注定不顺”。紫微斗数可以帮助整理关系问题，不能证明一条转述是真话，也不能代替当事人的同意。
+
+### 流年夫妻宫说的是议题，不是婚期
+先用个人出生资料排本命盘，核对所用软件的换年口径，再找2027流年夫妻宫及它与本命宫名的叠合位置。同一年流年夫妻宫的固定地支，对不同人可能叠到不同本命宫；不要把流年宫名直接当成本命夫妻宫。再看当前大限与本命夫妻宫，问这一阶段是否更常处理亲密关系的选择。即使宫内有红鸾、天喜，也不能单靠一颗星断定介绍会成功或何时结婚。
+
+### 交友宫用来问中间人的角色
+介绍人属于社交网络，先看交友宫及与夫妻宫的联系，再看主星、三方四正与四化落点。若巨门化忌牵到交友或夫妻，合适的提问是“哪句话需要本人确认”，不是“谁在撒谎”。例如甲说“我想慢一点了解”，介绍人转述成“甲对你没兴趣”，两句话意思不同。核对原话时也应让甲决定是否愿意直接解释，而非要求朋友继续传递私聊截图。
+
+### 列清三种可分享的信息
+介绍前可分享基本的公开资料和双方同意的联系方式；见面后的私下印象只由本人决定是否表达；健康、收入、家庭争议等敏感内容不由介绍人替双方转述。若乙不想继续联系，直接礼貌说明即可，不必让共同朋友代编理由。若双方愿意继续见面，就约定之后直接联系，介绍人的工作在完成引荐后结束。这样既保留朋友关系，也减少猜测和截图外传。
+
+### 再看实际互动是否对等
+可用三个事实检验：双方是否知道对方有意继续、重要话语是否亲自确认、拒绝是否被尊重。盘里的夫妻宫提示观察互动，交友宫提示观察第三方介入；最终边界由明确同意决定。即使四化显示沟通压力，也不应把沉默强行解释成某种命盘结果。
+
+排盘先分本命、大限、流年夫妻宫，再核交友宫和四化。现实里则先征得分享许可，让两位当事人直接决定联系与停止联系的方式。
+
+英文标题：Zi Wei Dou Shu Annual Spouse Palace While Single: Set Boundaries for a Mutual Friend
+英文描述：Read the annual Spouse Palace without treating it as a marriage forecast, and decide what a mutual friend may share after an introduction.
+英文正文：
+A mutual friend introduces two single people. After their first meeting, the friend starts relaying private impressions and explaining why one person has not replied. Both feel uncomfortable. Someone then points to the 2027 annual Spouse Palace in a Zi Wei Dou Shu chart and calls the awkwardness a sign about the relationship. A chart can organize questions about interaction. It cannot verify a secondhand message or give consent on anyone's behalf.
+
+### Treat the annual palace as a topic, not a wedding date
+Start with the personal birth chart and confirm the year boundary used by the software. Find the annual Spouse Palace and the natal palace label beneath it. The annual position may overlap a different natal palace for each person. Compare the natal relationship pattern and current decade cycle before reading annual stars. Even a romantic marker cannot prove that this introduction will succeed or predict a marriage date.
+
+### Ask what role the friend is playing
+The Friends Palace can frame a question about the intermediary, while the Spouse Palace concerns the two people's relationship expectations. Check their actual connections and transformations in the personal chart. If a communication difficulty marker appears, ask which statement needs direct confirmation. For example, “I want to get to know them slowly” is not the same as “I am not interested.” The friend should not circulate private screenshots to settle that difference.
+
+### Agree on what may be shared
+Before an introduction, share only basic information and contact details that both people approve. After a meeting, each person owns their private impressions. Sensitive details about health, finances or family disputes should not be relayed by the mutual friend. If either person does not want another meeting, they can say so politely and directly. If they do want to continue, they can contact each other without a messenger.
+
+### Check the real interaction
+Ask whether both people understand each other's intentions, whether important statements were confirmed firsthand, and whether a refusal was respected. A chart may prompt these questions. Clear permission and actual behavior establish the boundary. Silence should not be forced into a prediction from an annual marker.
+
+Read the natal chart, decade cycle, annual Spouse Palace, Friends Palace and transformations in order. Then let the two people decide how to communicate and when the introduction is finished.
+
+---
 
 ## 08 夫妻宫与田宅宫同看，婚后书房使用时间怎么排？
 slug：`ziwei-fuqi-tianzhai-hunhou-shufang-shiduan`
