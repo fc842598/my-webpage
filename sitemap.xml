@@ -44,7 +44,7 @@
   </url>
   <url>
     <loc>https://yuetianai.com/articles/</loc>
-    <lastmod>2026-12-08T09:20:00+08:00</lastmod>
+    <lastmod>2026-12-08T09:25:00+08:00</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
@@ -86,7 +86,7 @@
   </url>
   <url>
     <loc>https://yuetianai.com/articles/ziwei-cycles.html</loc>
-    <lastmod>2026-12-08T09:20:00+08:00</lastmod>
+    <lastmod>2026-12-08T09:25:00+08:00</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
@@ -25464,4 +25464,6 @@
   <url><loc>https://yuetianai.com/articles/en/ziwei-2027-liunian-ming-zinu-ertong-zuopin-zhan.html</loc><lastmod>2026-12-07T16:19:00+08:00</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://yuetianai.com/articles/ziwei-liunian-ming-xiongdi-gongju-weixiu.html</loc><lastmod>2026-12-08T09:20:00+08:00</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://yuetianai.com/articles/en/ziwei-liunian-ming-xiongdi-gongju-weixiu.html</loc><lastmod>2026-12-08T09:20:00+08:00</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://yuetianai.com/articles/ziwei-liunian-ming-jiee-lunban-zuoxi.html</loc><lastmod>2026-12-08T09:25:00+08:00</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://yuetianai.com/articles/en/ziwei-liunian-ming-jiee-lunban-zuoxi.html</loc><lastmod>2026-12-08T09:25:00+08:00</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 </urlset>

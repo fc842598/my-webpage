@@ -1,6 +1,6 @@
 # 2026-12-08 中英文原创稿与候选短稿
 
-今天的同行研究已就绪：10篇、10个独立域名，来源数不等于本站原创篇数。第01篇已用2026-12-08研究复核并扩写；其余19题仍是基于2026-12-07研究的候选短稿，须逐篇重新映射、查重和审校。正文只借用看盘问题，不采用同行句子或结构。
+今天的同行研究已就绪：10篇、10个独立域名，来源数不等于本站原创篇数。第01—02篇已用2026-12-08研究复核并扩写；其余18题仍是基于2026-12-07研究的候选短稿，须逐篇重新映射、查重和审校。正文只借用看盘问题，不采用同行句子或结构。
 
 ## 01. 流年命宫叠本命兄弟，合用工具的维修费该谁记？
 slug：`ziwei-liunian-ming-xiongdi-gongju-weixiu`
@@ -39,12 +39,42 @@ When reading the chart, move from the natal pattern to the current decade cycle,
 
 ---
 
-## 02 流年命宫叠本命疾厄，轮班后怎样核作息负担？
+## 02. 流年命宫叠本命疾厄，轮班后怎样核作息负担？
 slug：`ziwei-liunian-ming-jiee-lunban-zuoxi`
-研究参考：2026-12-07 https://horos.vn/blog/post/lap-la-so-tu-vi-2027
-差异：既有23点出生文章处理换日口径；本题关注排班改变后睡眠时间的记录方法。
-中文短稿：新排班把早班和晚班交替压进同一周。若流年命宫叠到本命疾厄宫，可把精力与恢复时间列为年度观察问题，不能据此诊断健康。先核大限与本命疾厄的关联，再把实际班表、通勤和睡眠时段列出来；需要医疗判断时仍以专业检查为准。
-English draft: A rotating schedule puts early and late shifts in the same week. If the annual Life Palace overlaps the natal Health Palace, use it to ask how recovery time is affected, not to diagnose a condition. Compare the natal chart and decade cycle, then check the actual roster, commute, and sleep log.
+研究参考：2026-12-08 https://www.getkincode.com/zh-tw/blog/ziwei-2027-liunian-minggong
+采用角度：分清固定流年宫位和本命叠宫，以轮班后的作息安排检验实际负担。
+与旧文区别：既有23点出生文章处理换日口径；本题关注排班改变后睡眠与通勤时间的记录方法。
+正文草稿：
+一名便利店员工原先固定上早班，后来一周内交替上早班和晚班。看到流年命宫叠本命疾厄宫，就担心2027年一定会生病。宫位不能作健康诊断；更有用的读法是先确认盘上确有这种叠宫，再把恢复时间是否被排班挤压变成可核对的问题。
+
+### 先确认叠宫，不要把流年宫名当本命位置
+先用准确出生时间排本命盘，确认所用软件的2027换年口径，再找流年命宫所在格。只有该格在出生盘上标为疾厄宫，才成立“流年命叠本命疾厄”。同一流年格位对不同人可能叠到不同本命宫，不能看到固定的流年宫位就把健康主题套给每个人。接着看当前大限是否也牵动疾厄、官禄或迁移：班次来自工作，通勤却可能比工作本身更消耗时间。
+
+### 星曜与四化提示观察方向，不给出病名
+在叠宫确立后，才看主星、三方四正和丁年四化的实际落点。若官禄宫线索集中，可以问排班是否留出稳定的交接时间；若迁移宫被牵动，则核对末班车、夜间交通和到家时间。即使某格见化忌，也不能据此说会患某种疾病。例如夜班结束后还有九十分钟通勤，白天需要照顾家人，真正值得调整的是连续可休息的时段；单看星曜强弱无法计算这段时间。
+
+### 用两周记录区分班表问题与个人感受
+把十四天的上班、下班、通勤、入睡与起床时间排成一张表，并标出换班前后间隔。若周一晚班到二十三点，周二七点又要早班，实际可睡时间需要扣掉回家、吃饭和准备出门，不能只看班次间的八小时。另一个例子是晚班固定，但每周末调一次早班；可先与主管讨论换班间隔和提前通知，再看是否能稳定调整。出现持续不适时，应由合格医务人员评估，而非凭命盘自行判断。
+
+排盘可依本命、当前大限、流年叠宫、星曜与四化的顺序阅读，最后拿实际班表核对。盘上看到的是值得留意的议题；能否改善作息，要靠可执行的排班和休息安排。
+
+英文标题：Zi Wei Dou Shu Annual Life Palace on the Health Palace: Reading a Rotating Shift Schedule
+英文描述：Use the annual Life Palace and natal Health Palace overlap to organize shift and recovery questions without treating a chart as a medical diagnosis.
+英文正文：
+A store worker moves from a steady morning schedule to alternating early and late shifts. They notice that the 2027 annual Life Palace overlaps the natal Health Palace and worry that the chart predicts illness. Zi Wei Dou Shu does not diagnose a condition. The useful question is whether the new roster leaves enough time for recovery.
+
+### Confirm the overlap in the personal chart
+Check the birth time and the chart software's year boundary. Locate the annual Life Palace, then read the natal label on that same cell. Only a natal Health Palace there creates the stated overlap. People share an annual year but do not all have the same natal palace beneath that cell. Review the current decade cycle as well: a Career Palace link may point to work demands, while a Travel Palace link may make the commute part of the schedule problem.
+
+### Keep chart markers separate from medical facts
+Read the stars and annual transformations after the palace placement is confirmed. They can help organize questions about workload, travel, and support. They cannot name a disease or measure lost sleep. For example, a worker may finish at 11 p.m. and spend 90 minutes getting home. The next morning's start time matters more than a vague claim that one star is strong or weak.
+
+### Measure the actual rest window
+Log two weeks of start times, finish times, travel, sleep, and wake times. Mark every change from a late shift to an early one. Eight hours between shifts may leave far less time to sleep after travel and meals. Ask whether the roster can provide more notice or a longer interval between such shifts. If symptoms persist, seek a qualified health professional rather than using the chart to self-diagnose.
+
+Read the natal pattern, decade cycle, annual overlap, stars, and transformations in that order. Then compare the questions they raise with the real roster. Changes to the schedule and rest plan are decisions based on actual time and health needs.
+
+---
 
 ## 03 紫微与天府同宫，合作店铺扩柜先看哪些权限？
 slug：`ziwei-tianfu-tonggong-hezuo-kuogui`
