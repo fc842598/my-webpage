@@ -76,12 +76,46 @@ Read the natal pattern, decade cycle, annual overlap, stars, and transformations
 
 ---
 
-## 03 紫微与天府同宫，合作店铺扩柜先看哪些权限？
+## 03. 紫微与天府同宫，合作店铺扩柜先看哪些权限？
 slug：`ziwei-tianfu-tonggong-hezuo-kuogui`
-研究参考：2026-12-07 https://wiki.openfate.ai/en/insights/ziwei-life-palace-ziwei-2027
-差异：已发紫微坐命伴星文章解释盘型差异；本题缩到合伙门店扩柜的决策权限。
-中文短稿：两位店主想增加展示柜，一人负责选货，一人管租约。紫微与天府同宫也不能推断两人自然会达成一致；先确认星曜实际落宫及官禄、财帛、田宅的联系。柜位租金、货品所有权与撤柜条件写成三栏，才看得出争议落在经营、资金还是空间。
-English draft: Two shop owners want another display cabinet, but only one controls the lease. Even a Zi Wei and Tian Fu combination cannot settle their authority. Verify the actual palace placement, then separate operating decisions, cash commitments, and space rights. Record rent, inventory ownership, and exit terms before interpreting annual markers.
+研究参考：2026-12-08 https://divinationhub.tw/blog/ziwei/applications/partnership-analysis.html
+采用角度：将合伙的经营权、付款权和场地权拆开，讨论展示柜扩张。
+与旧文区别：已有紫微天府同宫文章谈主导和库藏，本篇只回答两位店主扩柜时谁能签约、付款和撤柜。
+正文草稿：
+两位合伙店主准备在商场增加一个展示柜。甲负责选货和销售，乙掌握租约与店铺账户。两人看见命盘里紫微与天府同宫，便把“能管事、会守财”当作扩柜顺利的保证。星曜组合可以提示管理和资源配置的议题，却不能替两人决定谁有签字权。扩柜前应先把三种权限分开。
+
+### 同宫先核落宫，不能直接当合伙结论
+先确认紫微、天府是否真的同坐一宫，再看这一宫属于谁的本命盘、落在哪个宫位。若在官禄宫，讨论重点是经营角色与工作流程；若在财帛宫，先核资金如何进出；若落田宅宫，则更要问柜位和场地使用权。即便同样是紫府同宫，落宫不同，问题也不同。还要看三方四正、辅曜与四化有没有把经营、资金、空间连起来。只摘出两颗主星，不足以断定这次合作必成。
+
+### 选货、付款、签租约是三种决定
+假设甲从供应商挑选新货，乙用店铺账户付柜位押金。选货权限不自动包含付款权限；能付款也不等于可以独自修改租约。先把预算上限、需要双人同意的金额、订单批准人与租约签署人写成表。若两人都能订货，却只有乙能签场地合同，甲应在下单前确认柜位尺寸和退租条件。盘上若见官禄线索强，可以把它当作检查工作分工的提醒；具体权限仍以书面协议和实际授权为准。
+
+### 从财帛与田宅线索追到撤柜成本
+扩柜并非只有首月租金。货架制作、押金、搬运、库存占用和撤柜费用都要列出。比如每月多卖十件货看似覆盖租金，却还没扣掉运费与滞销折价；另一种情况是柜位由商场临时提供，但不得留货过夜，仓储和交接成本反而提高。若财帛宫与田宅宫同时被流年四化牵动，可据此分别问现金流和空间条件，而不是把化禄当成利润保证，或把化忌当成必然亏损。
+
+### 扩柜前做一次可撤回的试算
+双方先签一页试行约定：试用多久、谁保管钥匙、货品归谁、每日收入怎么入账、达到什么亏损线就撤柜。把已有店铺与新柜的流水分账，试行一个月后再决定是否续租。若中途一方退出，押金、剩余库存和定制柜体如何处理也应事先写清。信任来自可核对的账和承诺，不来自某个星曜名称。
+
+排盘时先核同宫与落宫，再看官禄、财帛、田宅的连接和当前大限、流年四化。最后回到合同、预算与撤柜条款。这样读盘能帮助提出问题，扩柜决定则由两位合伙人的真实权利和现金数据支持。
+
+英文标题：Zi Wei Dou Shu Zi Wei and Tian Fu Together: Who Can Approve a New Store Display?
+英文描述：Use a Zi Wei and Tian Fu combination to frame management questions when partners add a retail display, then check signing, spending and exit rights.
+英文正文：
+Two partners want another display cabinet at a shopping mall. One chooses the products and handles sales; the other holds the lease and controls the store account. They see Zi Wei and Tian Fu together in a Zi Wei Dou Shu chart and assume that good management and resource keeping will make the expansion work. The stars can frame questions about authority. They cannot grant either person the right to sign a contract.
+
+### Confirm the placement before reading the partnership
+Check whether the two stars actually share a palace and whose chart is being read. A Career Palace placement raises questions about operating roles. A Wealth Palace placement directs attention to cash and inventory. A Property Palace placement may make the display space and lease central. Read connected palaces, supporting stars and transformations before reaching for a conclusion. The same pair of stars does not answer every business question in the same way.
+
+### Split three kinds of approval
+Choosing products, paying for the cabinet, and signing a lease are different decisions. Suppose one partner can order stock while the other must sign the mall agreement. The first partner should know the cabinet dimensions and cancellation terms before placing an order. Record the spending ceiling, the person who approves purchases, and the person authorized to change the lease. A chart may suggest asking about divided responsibility; the written agreement determines it.
+
+### Calculate the cost of leaving
+A new cabinet brings more than monthly rent. Add fabrication, deposit, delivery, unsold stock and removal costs. Ten extra sales may cover the rent but fail to cover discounted leftovers. A temporary free space may still require daily stock removal. If the annual chart draws attention to wealth and property, use those as separate prompts for cash flow and space rights. An auspicious marker is no guarantee of profit, and a difficult marker is no proof of loss.
+
+### Run a reversible trial
+Agree on a trial period, key custody, inventory ownership, daily accounting, a loss threshold and an exit date. Keep sales from the new cabinet separate from the existing shop. Decide in advance what happens to the deposit and the custom cabinet if one partner leaves. Review the figures after the trial before renewing the lease.
+
+Read the star placement, connected palaces, decade cycle and annual transformations in that order. Then use the chart questions to check the actual contract and cash records. The expansion decision belongs to the partners and their evidence.
 
 ## 04 紫微与破军同宫，团队换设备怎样留交接清单？
 slug：`ziwei-pojun-tonggong-tuandui-shebei-jiaojie`
