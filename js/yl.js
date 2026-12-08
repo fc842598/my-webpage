@@ -2015,9 +2015,16 @@
       if (checkoutLabel) checkoutLabel.textContent = IS_ENGLISH_CHECKOUT ? "Payment account confirmed" : "付款账号已安全确认";
       if (checkoutMeta) checkoutMeta.textContent = IS_ENGLISH_CHECKOUT ? "Choose a payment method to continue" : "可以继续选择支付方式";
     } else {
-      if (checkoutLabel) checkoutLabel.textContent = IS_ENGLISH_CHECKOUT ? "Sign in first" : "请先登录账号";
-      if (checkoutMeta) checkoutMeta.textContent = IS_ENGLISH_CHECKOUT ? "Your membership stays with this account" : "登录后，会员权益会绑定到该账号";
-      if (checkoutButton) checkoutButton.textContent = IS_ENGLISH_CHECKOUT ? "Sign In" : "登录 / 注册";
+      var campaignRegistration = isRegisteredFreeCampaign();
+      if (checkoutLabel) checkoutLabel.textContent = campaignRegistration
+        ? (IS_ENGLISH_CHECKOUT ? "Free member access" : "免费会员权益")
+        : (IS_ENGLISH_CHECKOUT ? "Sign in first" : "请先登录账号");
+      if (checkoutMeta) checkoutMeta.textContent = campaignRegistration
+        ? (IS_ENGLISH_CHECKOUT ? "Register with a phone number and password · No payment" : "只需手机号和密码注册，无需付款")
+        : (IS_ENGLISH_CHECKOUT ? "Your membership stays with this account" : "登录后，会员权益会绑定到该账号");
+      if (checkoutButton) checkoutButton.textContent = campaignRegistration
+        ? (IS_ENGLISH_CHECKOUT ? "Register for free access" : "注册即享免费权益")
+        : (IS_ENGLISH_CHECKOUT ? "Sign In" : "登录 / 注册");
     }
 
     var registering = healthAuthState.mode === "register";
@@ -2198,7 +2205,9 @@
     accountDialogReturnFocus = trigger || document.activeElement;
     healthAuthState.panelOpen = true;
     healthAuthState.reauth = false;
-    healthAuthState.mode = "login";
+    healthAuthState.mode = !readAuthSession() && pageFromHash() === "member" && isRegisteredFreeCampaign()
+      ? "register"
+      : "login";
     healthAuthState.message = "";
     healthAuthState.tone = "";
     renderHealthAuthPanel();
