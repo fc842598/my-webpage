@@ -822,8 +822,9 @@
     const label = $('#mbpMemberPayLabel');
     const meta = $('#mbpMemberPayMeta');
     const trigger = $('#mbpMemberPayTrigger');
-    if (label) label.textContent = campaignActive ? '限时免费' : '月卡';
-    if (meta) meta.textContent = campaignActive ? '注册账号已生效' : (isMember ? (expiresText ? expiresText.replace('有效期', '') : '月卡有效') : '¥19.90起');
+    const guestCampaign = desktopAuthState.campaign?.active && !hasDesktopAccount();
+    if (label) label.textContent = guestCampaign ? '注册体验' : (campaignActive ? '限时免费' : '月卡');
+    if (meta) meta.textContent = guestCampaign ? '注册后解锁会员权益' : campaignActive ? '注册账号已生效' : (isMember ? (expiresText ? expiresText.replace('有效期', '') : '月卡有效') : '¥19.90起');
     if (trigger) {
       trigger.classList.toggle('is-member', isMember);
       trigger.disabled = desktopPaymentState.loading;
@@ -9028,7 +9029,10 @@
     $('#mbpAuthTrigger')?.addEventListener('click', () => {
       openDesktopAuth(desktopAuthState.session?.user ? desktopAuthState.mode : 'login');
     });
-    $('#mbpMemberPayTrigger')?.addEventListener('click', () => openDesktopMemberPayment());
+    $('#mbpMemberPayTrigger')?.addEventListener('click', () => {
+      if (desktopAuthState.campaign?.active && !hasDesktopAccount()) openDesktopAuth('register');
+      else openDesktopMemberPayment();
+    });
     $('#mbpYijingUnlockBtn')?.addEventListener('click', () => {
       if (desktopAuthState.campaign?.active && !hasDesktopAccount()) openDesktopAuth('register');
       else openDesktopMemberPayment();

@@ -10798,6 +10798,7 @@ function getWentianChartAuthReturnRoute(returnState) {
   // Also recover customers already sent to login by the previous chart-slot gate.
   if (returnState?.source === "chart_person_limit") return "screen-26";
   if (returnState?.source === "campaign_chat") return "screen-4";
+  if (returnState?.source === "campaign_membership") return "screen-33";
   if (returnState?.source !== "chart_reading") return "";
   return ["screen-26", "screen-27"].includes(returnState.returnRoute) ? returnState.returnRoute : "";
 }
@@ -24615,6 +24616,7 @@ document.addEventListener("click", (event) => {
   }
   if (action === "wentian-member-pay") {
     if (state.route === "screen-33" && wentianMemberState.campaign?.active && !wentianAuthSession?.user) {
+      setWentianAuthReturnState({ source: "campaign_membership" });
       wentianAuthState.mode = "register";
       wentianAuthState.error = "";
       navigate("screen-40");

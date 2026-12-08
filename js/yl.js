@@ -1092,6 +1092,8 @@
     }
     var pickerTitle = $("#ylPlanPickerTitle");
     var pickerNote = $(".yl-plan-picker-head > span");
+    var accountSummary = $("#ylCheckoutAccountSummary");
+    if (accountSummary) accountSummary.hidden = active;
     var accountTitle = $("#ylCheckoutAccountSummary > div > span");
     if (pickerTitle) pickerTitle.textContent = active
       ? (IS_ENGLISH_CHECKOUT ? "Regular plans" : "原套餐价格")
