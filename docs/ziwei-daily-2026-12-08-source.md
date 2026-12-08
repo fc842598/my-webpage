@@ -264,6 +264,8 @@ slug：`ziwei-fuqi-tianzhai-hunhou-shufang-shiduan`
 中文短稿：一方晚间上课，一方同一时间线上开会。夫妻宫问协商方式，田宅宫问空间条件；天同化权可提示谁负责作决定，但不能让一方自动拥有书房。把固定时段、噪声要求和临时改约写在同一日历，先解决实际占用，再读大限与流年触发点。
 English draft: One partner studies at night while the other takes video calls in the same room. The Spouse Palace frames negotiation and the Property Palace frames the space. Tian Tong Hua Quan does not grant one person the room. Share a calendar with time blocks, noise needs, and a rule for changes.
 
+---
+
 ## 09 大限偏官禄、流年偏迁移，短期外派要核哪层？
 slug：`ziwei-daxian-guanlu-liunian-qianyi-waipai`
 研究参考：2026-12-07 https://lodestardestiny.com/en/ziwei/daxian-liunian
@@ -271,19 +273,77 @@ slug：`ziwei-daxian-guanlu-liunian-qianyi-waipai`
 中文短稿：公司安排三个月外派，员工担心回来后岗位是否保留。大限官禄问这十年的职业安排，流年迁移问今年地点变动；小限只作辅助，不代替两层。先核派驻协议、原岗位、交通和返岗时间，再看四化如何落到本人盘，不能凭流年迁移断言必须跳槽。
 English draft: A three-month assignment raises a question about the job after return. In Zi Wei Dou Shu, the decade Career Palace frames the longer role; the annual Travel Palace frames the move. Use the minor cycle as supporting context. Check the assignment agreement, return date, and role before reading transformations.
 
-## 10 小限落交友、流年命叠田宅，临时合租先看什么？
-slug：`ziwei-xiaoxian-jiaoyou-liunian-tianzhai-hezhu`
-研究参考：2026-12-07 https://lodestardestiny.com/en/ziwei/daxian-liunian
-差异：已发同生肖小限比较稿谈算法；本题处理具体合租的时间层和空间责任。
-中文短稿：两位朋友临时合租四个月，押金由一人垫付。小限交友提示留意合作关系，流年命叠田宅提示空间议题；前者不能盖过本命、大限与实际租约。列清租期、押金返还、访客和退租交接，再看本人盘的财帛与田宅是否也被牵动。
-English draft: Friends share an apartment for four months and one pays the deposit. A minor-cycle Friends placement can raise a cooperation question; annual overlap with Property raises a space question. Confirm the natal and decade context, then put the lease dates, deposit return, visitors, and exit duties in writing.
+---
 
-## 11 流年官禄叠本命交友，社区活动临时换策划怎么交接？
+## 10. 小限落交友、流年命叠田宅，临时合租先看什么？
+slug：`ziwei-xiaoxian-jiaoyou-liunian-tianzhai-hezhu`
+研究参考：2026-12-08 https://www.getkincode.com/zh-tw/blog/ziwei-2027-liunian-minggong
+采用角度：区分流年命宫与本命田宅，补充小限交友的短时协作线索。
+与旧文区别：已发同生肖小限比较稿谈算法；本题处理四个月合租的押金、访客和退租责任。
+正文草稿：
+两位朋友临时合租四个月，押金由一人垫付。看到小限交友、流年命宫叠本命田宅，就急着问谁会先搬走。紫微斗数不能给出退租日期；这组宫位更适合提醒双方把合作和居住规则拆开。
+
+### 先确认叠宫，再看小限
+用出生时间核本命盘与换年口径，找到流年命宫所在格，确认同一格的本命宫名确为田宅。若本命标签不是田宅，题目的前提便不成立。小限交友只增加短期人际协作的观察角度，不能盖过本命、当前大限和流年的主线。合租人是朋友，既要看彼此如何商量，也要看空间与账目如何安排。
+
+### 押金、使用权与责任分开
+假如甲垫付押金，乙负责联系房东，谁出钱与谁能决定退租不是一回事。若财帛宫或田宅宫同时被四化牵动，可提醒核付款与居住权；不能据此认定甲必然吃亏。另一种情形是乙常有访客、甲需要安静办公，争点是使用时段，不是押金。先把这些不同问题写在同一张清单里。
+
+### 用租约核实际后果
+核对租期、押金收据、房东批准的入住人数、访客规则及提前退租费用。列明公共物品的购买人与归属，拍照记录入住时的损耗；退租前共同检查水电和钥匙。任何一方想提前搬离，先按租约和双方书面约定算费用，再决定是否找替租人。
+
+排盘时依本命、大限、流年叠宫、小限与四化的顺序读，最后把盘上的合作问题落到租约、账本和交接记录。
+
+英文标题：Zi Wei Dou Shu Minor Cycle and Annual Life Palace: A Shared Rental Checklist
+英文描述：Use Friends and Property palace questions to organize a short shared rental without treating a chart as a lease decision.
+英文正文：
+Two friends rent an apartment for four months, and one pays the deposit. A minor-cycle Friends placement and an annual Life Palace overlapping natal Property can raise questions about cooperation and space. Neither predicts who will move out first.
+
+### Confirm the palace labels
+Check the birth time and year boundary. Find the annual Life Palace, then confirm that the natal label in that cell is Property. Read the natal chart and decade cycle before using the minor cycle as short-term context. If the natal label differs, do not apply this overlap.
+
+### Separate money and authority
+One roommate may pay the deposit while the other speaks with the landlord. Payment does not automatically grant the right to end the lease. A Wealth or Property connection may prompt a review of these roles, but it cannot decide a dispute. Visitors and quiet work hours may create a separate issue even when both roommates paid equally.
+
+### Put the arrangement in writing
+Check lease dates, deposit receipt, approved occupants, visitor rules, early-exit costs and utility payments. Photograph the condition of the rooms at move-in. Record who owns shared items and how keys will be returned. Read the chart from natal pattern through decade and annual context, then use the real contract and records to settle practical decisions.
+
+---
+
+## 11. 流年官禄叠本命交友，社区活动临时换策划怎么交接？
 slug：`ziwei-liunian-guanlu-jiaoyou-shequ-cehua-jiaojie`
-研究参考：2026-12-07 https://www.meetziwei.com/2027/diegong
-差异：已发读书会换主持稿谈流年命宫；本题谈官禄叠交友时活动方案的签核。
-中文短稿：社区活动策划请假，新负责人拿到的只有海报草图。流年官禄叠本命交友若确实成立，可先问合作网络如何承接工作，不能断言谁更可靠。核主办方、预算审批、报名名单和安全联系人；把交接清单交给实际负责人，而非凭口头说“都安排好了”。
-English draft: A community event planner leaves behind only a poster draft. If annual Career overlaps natal Friends, ask how the network transfers responsibility. Confirm the organizer, budget approver, registration list, and safety contact. The overlap does not identify a reliable replacement by itself.
+研究参考：2026-12-08 https://divinationhub.tw/blog/ziwei/applications/partnership-analysis.html
+采用角度：用官禄和交友的不同职能拆分临时接任的执行与协作。
+与旧文区别：已发读书会换主持稿谈流年命宫；本题谈活动方案、预算和安全联系人的签核。
+正文草稿：
+社区活动策划突然请假，接任者只收到海报草图，报名却已开放。有人看到流年官禄叠本命交友，便认为朋友会自然补位。这种叠宫可以提示工作与协作同时重要，不能证明任何人已经接下责任。
+
+### 核对双层宫名
+先确认个人本命交友宫的格位与流年官禄宫确实重合，再看两宫的主星、三方四正和四化。流年官禄指向当年的任务与执行，本命交友指向长期的人际协作。若实际叠到父母宫，讨论重点可能转向主办单位的制度；不能把所有团队问题都写成交友宫。
+
+### 分清帮忙与批准
+一位志愿者能改海报，不表示能批准费用；场地方能开放钥匙，也不一定能查看报名名单。若交友宫有合作线索，先问人员能否接上；若官禄受化权牵动，进一步问最终谁有签核权。举例说，临时负责人可安排志愿者，但超过预算的印刷费仍须主办方批准。盘面不能替代授权记录。
+
+### 留下一份可执行的交接
+把活动日期、场地、供应商、预算余额、报名人数、个人资料访问权限和紧急联系人列成清单。每项写原负责人、接任人、审批人和最后确认时间；未确认的海报先停发。活动当天再核签到、突发情况上报路径和结束后的退款或结算。
+
+读盘按本命合作关系、当前大限、流年官禄叠宫、星曜四化的顺序进行，行动则以主办方授权和交接清单为准。
+
+英文标题：Zi Wei Dou Shu Annual Career Palace and Friends: Handing Over a Community Event
+英文描述：Read a Career and Friends palace overlap while assigning real approvals and contacts for an event handover.
+英文正文：
+A community event planner takes leave with only a poster draft handed over, even though registration has opened. An annual Career Palace overlapping natal Friends can frame questions about work and cooperation. It cannot show that a friend has accepted responsibility.
+
+### Check the overlap
+Confirm both labels in the personal chart before reading the stars and transformations. Annual Career concerns this year's duties; natal Friends concerns a longer cooperation pattern. If the natal cell is Parents instead, institutional rules may be the better question.
+
+### Separate help from approval
+A volunteer can edit a poster without authority to approve printing costs. A venue manager may hold keys without access to registrations. Name the person who can assign shifts, the person who approves spending, and the person who handles personal data. A chart marker cannot create those permissions.
+
+### Transfer the actual work
+List the date, venue, suppliers, remaining budget, registration count, access permissions, and emergency contact. Give each item an owner, approver and confirmation time. Hold any unapproved announcement. Read the natal pattern, decade cycle, annual overlap and transformations in order; use the organizer's records for the final handover.
+
+---
 
 ## 12 流年财帛叠本命父母，培训报销为何先看制度？
 slug：`ziwei-liunian-caibo-fumu-peixun-baoxiao`
@@ -292,12 +352,16 @@ slug：`ziwei-liunian-caibo-fumu-peixun-baoxiao`
 中文短稿：员工先付了外部课程费用，回公司才发现报销有预批条件。流年财帛叠本命父母宫，可把资金与制度放在同一问题里检查，不能据此认定必能拿回钱。先找审批单、发票抬头、课程目录和报销期限，最后再看大限是否把学习与工作资源连起来。
 English draft: An employee pays for training before learning that reimbursement required preapproval. Annual Wealth over natal Parents can frame money against institutional rules, but it cannot guarantee repayment. Check the approval form, invoice details, course eligibility, and deadline before reading the decade context.
 
+---
+
 ## 13 太阴化禄落田宅，社区共享储物间怎样算可用空间？
 slug：`ziwei-taiyin-hualu-tianzhai-shequ-chuwujian`
 研究参考：2026-12-07 https://www.etuvi.vn/tu-vi-2027/
 差异：已发太阴禄出差住宿稿谈补贴；本题谈空间使用权与容量。
 中文短稿：社区开放一间共享储物间，居民把“有空间”理解成人人可长期放置。若太阴化禄落本人田宅宫，可提示关注空间资源，但不代表自动取得使用权。先核预约期限、容量、物品清单和取件规则，再比较本命田宅及流年相关宫位。
 English draft: A shared storage room opens, and residents assume space is guaranteed. Tai Yin Hua Lu in Property can prompt a resource question, but access depends on the actual rules. Check booking length, capacity, allowed items, and retrieval before comparing natal and annual placements.
+
+---
 
 ## 14 天同化权落交友，志愿者排班谁能批准调班？
 slug：`ziwei-tiantong-huaquan-jiaoyou-zhiyuanzhe-diaoban`
@@ -306,12 +370,16 @@ slug：`ziwei-tiantong-huaquan-jiaoyou-zhiyuanzhe-diaoban`
 中文短稿：志愿者在群里互换值班，场馆经理却没有收到变更。天同化权若落交友宫，可问谁有权协调合作，不代表群内同意即获场馆批准。把申请人、替班人、所需资格和最终批准人放进同一张表，再核官禄宫的执行责任。
 English draft: Volunteers swap shifts in a group chat without informing the venue manager. Tian Tong Hua Quan in Friends may highlight coordination, but a chat agreement is not formal approval. Record the requester, replacement, required qualification, and final approver; then check Career for delivery duties.
 
+---
+
 ## 15 大限见禄、流年见忌，课程预售款怎样分期使用？
 slug：`ziwei-daxian-lu-liunian-ji-kecheng-yushou`
 研究参考：2026-12-07 https://wene.app/en/ziwei/guide/decade-and-year
 差异：已发夫妻领养宠物稿谈分工；本题处理长期收入趋势与年度履约支出。
 中文短稿：小型工作室先收了半年课程费，却还要逐月支付场地和讲师。大限见禄可讨论长期资源，流年见忌提示核短期阻力，二者不能直接相加算利润。把已收款、未上课次数、退款规则和每月成本分开，盘面只帮助定位需要复核的环节。
 English draft: A studio receives six months of class fees before delivering the classes. Decade Hua Lu can frame a longer resource pattern, while annual Hua Ji raises a shorter-term constraint. Neither calculates profit. Separate cash received, sessions owed, refunds, and monthly venue and instructor costs.
+
+---
 
 ## 16 本命财帛稳定、流年迁移有变，巡展售卖如何核运输成本？
 slug：`ziwei-benming-caibo-liunian-qianyi-xunzhan-yunshu`
@@ -320,6 +388,8 @@ slug：`ziwei-benming-caibo-liunian-qianyi-xunzhan-yunshu`
 中文短稿：手作团队到外地巡展，售出不少作品，回程物流与破损赔付却没预留。先看本命财帛的长期收支习惯，再看流年迁移是否让外出成本成为本年问题；不能凭“卖得好”判断净收入。记录售出价、包装、运输、场地抽成与赔付，核完账再谈四化。
 English draft: A craft team sells at a traveling exhibition but forgets return shipping and damage costs. Natal Wealth frames the usual money pattern; annual Travel frames movement this year. Sales are not net earnings. Record prices, packing, transport, venue share, and claims before drawing a chart conclusion.
 
+---
+
 ## 17 巨门化忌牵动父母宫，证书译名不一致先问谁？
 slug：`ziwei-jumen-huaji-fumu-zhengshu-yiming`
 研究参考：2026-12-07 https://thichchiase.vn/kien-thuc/2027-dinh-mui-cu-mon-gap-hoa-hoa-ky-ct8mepz
@@ -327,23 +397,107 @@ slug：`ziwei-jumen-huaji-fumu-zhengshu-yiming`
 中文短稿：英文证书译名与报名系统旧记录差一个词，申请人担心审核被退回。巨门化忌牵动父母宫，可提醒核对文字、规则和受理窗口，不能断言审核会失败。先对原证、官方译名、系统字段和更正截止日，再用书面问询留下回复记录。
 English draft: An English certificate title differs from an older application record by one word. Ju Men Hua Ji involving Parents can prompt a check of wording and institutional rules, not a prediction of rejection. Compare the original document, official translation, form field, and correction deadline; ask the office in writing.
 
-## 18 巨门化忌牵动兄弟宫，合买演出门票退票谁确认？
+---
+
+## 18. 巨门化忌牵动兄弟宫，合买演出门票退票谁确认？
 slug：`ziwei-jumen-huaji-xiongdi-yanpiao-tuipiao`
-研究参考：2026-12-07 https://thichchiase.vn/kien-thuc/2027-dinh-mui-cu-mon-gap-hoa-hoa-ky-ct8mepz
-差异：已发夫妻共同预算稿谈分账；本题处理亲属合买票券的退票授权与截止时间。
-中文短稿：兄妹合买三张演出门票，其中一人临时不能去，群里都说“先退吧”，却没人核是否整单一起退。巨门化忌若牵动兄弟宫，先核指令表达和实际票务规则，而不是判断谁不守约。列出订单持有人、可退范围、手续费和截止时间，由持票人按大家确认的方案操作。
-English draft: Siblings buy three concert tickets, and one person cannot attend. A group message says to refund, but nobody checks whether the whole order would be canceled. Ju Men Hua Ji touching Siblings can prompt clearer instructions, not a judgment about honesty. Confirm the ticket holder, eligible seats, fee, and deadline before acting.
+研究参考：2026-12-08 https://www.alwaysask.com.tw/knowledge_sort1/2027fortune
+采用角度：把巨门化忌视作核对说法的提醒，聚焦兄妹合买票券。
+与旧文区别：已发夫妻共同预算稿谈分账；本题处理单张和整单退票的授权与期限。
+正文草稿：
+兄妹合买三张演出门票，一人临时不能去。群里有人说“先退吧”，却没人确认要退哪一张。若巨门化忌牵动兄弟宫，重点不是推断谁会反悔，而是把含糊的指令变成可核的决定。
 
-## 19 天机化科牵动田宅，旧房照明改造先试哪一间？
+### 先看四化落点
+排出本人命盘，核所用年份的四化与巨门所在宫；再看该宫是否确为兄弟，以及三方四正、财帛与交友的联系。若巨门不在兄弟宫，就不要借这篇解释自己的订单。化忌可作为沟通卡点的观察线索，不能证明谁不诚实，也不代表一定退票失败。
+
+### 把三种决定分开
+第一是退票范围：平台可否只退一张，还是整单取消。第二是操作权限：订单在姐姐账号，弟弟的群聊同意不能代替账号操作。第三是费用分担：手续费由不能出席的人付，还是按原约定共同承担。若票可转让，又多了实名变更和截止时间；不要在没有规则的情况下先收下转让款。
+
+### 用书面确认收口
+截取平台规则、订单号、座位、退款金额和最后申请时间，在群里写清“退第几张、预计退回多少、由谁点击申请”。所有付款人确认后由持票人操作，保存平台回执。若有人不同意，就先停止操作并联系平台问清部分退款与改名条件。
+
+读盘时先核本命宫位、星曜、四化，再看流年是否放大这类同辈沟通议题；实际退票以平台规则和共识为准。
+
+英文标题：Zi Wei Dou Shu Ju Men Hua Ji in Siblings: Who Confirms a Ticket Refund?
+英文描述：Use a Siblings Palace communication question to clarify refund scope, authority and timing for shared tickets.
+英文正文：
+Siblings buy three concert tickets, but one cannot attend. A group message says, "Refund it," without saying which seat. Ju Men Hua Ji involving the Siblings Palace may prompt a closer look at instructions. It does not identify a dishonest person or predict a failed refund.
+
+### Verify the chart placement
+Check the personal chart, annual transformation rule and Ju Men's actual palace. Read connected palaces only after the placement is confirmed. If Ju Men does not involve Siblings, do not apply this example to the order.
+
+### Split the decision into parts
+Ask whether the platform permits one-seat refunds or only cancellation of the full order. Identify the account holder who can submit the request. Agree who pays the fee. A transfer option adds name-change rules and a deadline. A chat message does not replace the platform's terms or the account holder's action.
+
+### Confirm before clicking
+Share the order number, affected seat, expected refund, fee and last request time. Ask every payer to confirm the exact plan, then keep the platform receipt. If anyone disagrees, pause and ask the platform about partial refunds or transfer. The chart offers a communication prompt; the real transaction follows the rules and the group's agreement.
+
+---
+
+## 19. 天机化科牵动田宅，旧房照明改造先试哪一间？
 slug：`ziwei-tianji-huake-tianzhai-jiufang-zhaoming`
-研究参考：2026-12-07 https://vocus.cc/article/6b0d160efd89780001caaa81
-差异：已发远程工位稿谈工作位置；本题聚焦旧房照明改造的试点顺序。
-中文短稿：家人想一次换掉全屋灯具，却不知道客厅和走廊需要的亮度是否相同。天机化科牵动田宅可引出“先试再改”的方法，但不能替代电工检查。先记录使用时段、开关位置、预算和试装反馈，再确认电路安全与实际施工方案。
-English draft: A family plans to replace every light at once without testing the rooms separately. Tian Ji Hua Ke involving Property can frame a trial-and-review method, but it cannot inspect wiring. Record use times, switches, budget, and feedback from one test room; leave electrical safety to qualified inspection.
+研究参考：2026-12-08 https://www.alwaysask.com.tw/knowledge_sort1/2027fortune
+采用角度：从天机化科的方案核对，落到田宅宫的居住空间试装。
+与旧文区别：已发远程工位稿谈工作位置；本题聚焦旧房照明的试点房间、反馈和施工边界。
+正文草稿：
+旧房准备换灯，家人想一次买齐，却不知道走廊和书桌是否需要同样的灯。若本人盘里天机化科牵动田宅，可以把它读成“先整理方案、再核效果”的提醒；命盘既看不见线路，也不能替人选灯具。
 
-## 20 天机化科牵动子女宫，儿童机器人赛作品归属怎样写？
+### 核星曜与宫位的关系
+先查天机所在格、化科来源和田宅宫的实际关系，是同宫、对宫还是四化飞入；不同路径不能笼统称为“落田宅”。再看三方四正、本命与流年层次。若只有官禄被牵动，可能讨论的是工作台照明，不能扩大为全屋改造。
+
+### 先选最能发现问题的一间
+例如老人常在走廊夜行，先核开关位置和眩光；另一家是孩子书桌太暗，就先测试桌面照度和阴影。两种问题的试点房间不同。把现有灯的使用时段、费用上限、灯色偏好和试用反馈记下来，避免只凭商家图片购买全屋同款。
+
+### 施工前核安全与退出成本
+先请合格电工查看旧线、负载和开关回路，再确定能否安装。试装一间后让实际使用者在白天与夜间分别体验，记录不适和维修需要。核退换货、旧灯处理和追加施工费用，确认有效再扩到其他房间。
+
+排盘按本命田宅、天机所在格、化科路径和流年影响的顺序看；实际施工仍由现场检查和使用反馈决定。
+
+英文标题：Zi Wei Dou Shu Tian Ji Hua Ke and Property: Testing an Old Home's Lighting
+英文描述：Read a Tian Ji Hua Ke and Property Palace question while planning a safe, reversible lighting trial.
+英文正文：
+A family wants to replace every light in an old home at once. They have not tested whether the hallway and desk need the same setup. Tian Ji Hua Ke involving the Property Palace can frame a plan-and-review question. A chart cannot inspect wiring or choose a fixture.
+
+### Check how the palace is involved
+Find Tian Ji, the source of Hua Ke and its actual link to Property. A star in the palace, an opposite-palace connection and a transformation entering it are different readings. Check natal and annual layers before drawing a practical analogy.
+
+### Choose a useful test room
+If the hallway is used at night, test switch position and glare there. If the desk is too dim, test shadows and working light instead. Record use times, budget and feedback from the people who use the space. One fixture does not suit every room simply because it looks good online.
+
+### Verify the site before expanding
+Have a qualified electrician inspect old wiring, load and switches. Test one room in daylight and after dark. Record return terms, disposal and added labor costs before buying the rest. Read the chart from natal Property through the transformation path; use inspection and real feedback to approve the work.
+
+---
+
+## 20. 天机化科牵动子女宫，儿童机器人赛作品归属怎样写？
 slug：`ziwei-tianji-huake-zinu-ertong-jiqiren-guishu`
-研究参考：2026-12-07 https://vocus.cc/article/6b0d160efd89780001caaa81
-差异：已发儿童作品展稿谈家长代做；本题处理团队机器人赛的设计与提交署名。
-中文短稿：三名孩子共同搭机器人，家长帮忙打印零件，报名表却只允许填一位作者。子女宫可问创作与照料边界，天机化科可问设计过程如何记录，不能凭盘面决定署名。留存草图、分工、比赛规则和家长辅助范围，让团队先协商谁提交、怎样列贡献。
-English draft: Three children build a robot, and a parent prints a replacement part, but the form has one author field. The Children Palace can frame creative responsibility; Tian Ji Hua Ke can prompt a process record. Check the contest rules, sketches, task split, and permitted adult help before choosing how to credit the team.
+研究参考：2026-12-08 https://www.alwaysask.com.tw/knowledge_sort1/2027fortune
+采用角度：以天机化科提示记录设计过程，用子女宫讨论儿童团队与照料边界。
+与旧文区别：已发儿童作品展稿谈家长代做；本题处理机器人团队的设计贡献、家长辅助及报名署名。
+正文草稿：
+三个孩子合做机器人，家长帮忙打印了一块零件，比赛报名表却只留一个作者栏。若天机化科牵动子女宫，盘面可提醒关注学习和作品表达，却不能决定署名或替比赛解释规则。
+
+### 先分清宫位与四化
+查本人盘的子女宫、天机所在格和化科路径，再看三方四正。天机化科在子女宫，与化科从别宫飞入子女宫，读法不同；若并无牵连，就不要用这组星曜解释作品。子女宫讨论孩子与创造的关系，不是版权登记机关。
+
+### 把贡献记录成过程
+甲画机械结构，乙写控制程序，丙负责反复测试，家长只按孩子图纸打印替换件。另一种情形是家长直接改了程序，可能触及比赛的成人协助限制。两者不能混为一谈。保留草图、代码版本、测试日志和每次修改者，团队内部先确认各人的实际贡献。
+
+### 按规则处理单一作者栏
+读报名细则是否允许团队名、附页或备注。若只能写一位提交人，先问主办方此栏代表联系人还是唯一作者，并保留书面答复。向孩子和家长解释决定，记录其他成员如何在展示材料中列名；不要让掌握报名账号的人自行定归属。
+
+读盘时先核本命子女、天机化科路径与流年，再把观察问题交给作品记录和比赛规则处理，尊重每位孩子的真实劳动。
+
+英文标题：Zi Wei Dou Shu Tian Ji Hua Ke and Children: Crediting a Robotics Team
+英文描述：Use a Children Palace question to organize design records and contest credit without deciding authorship from a chart.
+英文正文：
+Three children build a robot, and a parent prints a replacement part. The contest form has one author field. Tian Ji Hua Ke involving the Children Palace can prompt a question about learning and creative records. It cannot assign authorship or interpret contest rules.
+
+### Confirm the chart relationship
+Find the Children Palace, Tian Ji and the path of Hua Ke in the personal chart. A star in the palace differs from a transformation entering it. Do not apply this example if the stated relationship is absent. The palace is a reading topic, not a registration authority.
+
+### Record actual contributions
+One child sketches the frame, another writes control code, and a third tests revisions. A parent prints a part from the children's design. If an adult instead rewrites the program, the contest may treat that assistance differently. Keep sketches, code versions, test notes and the name of each contributor.
+
+### Ask what the form means
+Check whether the rules allow a team name or attachment. If one name is required, ask the organizer whether that field means contact person or sole author. Keep the reply and explain the decision to every child. Read the natal pattern and transformation path first; use documented work and contest rules for credit.
