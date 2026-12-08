@@ -7,7 +7,7 @@
 | 01 | 已发布 2026-12-08 09:20 https://yuetianai.com/articles/ziwei-liunian-ming-xiongdi-gongju-weixiu.html / https://yuetianai.com/articles/en/ziwei-liunian-ming-xiongdi-gongju-weixiu.html | ziwei-liunian-ming-xiongdi-gongju-weixiu | 流年命宫叠本命兄弟，合用工具的维修费该谁记？ |
 | 02 | 已发布 2026-12-08 09:25 https://yuetianai.com/articles/ziwei-liunian-ming-jiee-lunban-zuoxi.html / https://yuetianai.com/articles/en/ziwei-liunian-ming-jiee-lunban-zuoxi.html | ziwei-liunian-ming-jiee-lunban-zuoxi | 流年命宫叠本命疾厄，轮班后怎样核作息负担？ |
 | 03 | 已发布 2026-12-08 09:59 https://yuetianai.com/articles/ziwei-tianfu-tonggong-hezuo-kuogui.html / https://yuetianai.com/articles/en/ziwei-tianfu-tonggong-hezuo-kuogui.html | ziwei-tianfu-tonggong-hezuo-kuogui | 紫微与天府同宫，合作店铺扩柜先看哪些权限？ |
-| 04 | 待当日研究复核，未发布 | ziwei-pojun-tonggong-tuandui-shebei-jiaojie | 紫微与破军同宫，团队换设备怎样留交接清单？ |
+| 04 | 已发布 2026-12-08 10:01 https://yuetianai.com/articles/ziwei-pojun-tonggong-tuandui-shebei-jiaojie.html / https://yuetianai.com/articles/en/ziwei-pojun-tonggong-tuandui-shebei-jiaojie.html | ziwei-pojun-tonggong-tuandui-shebei-jiaojie | 紫微与破军同宫，团队换设备怎样留交接清单？ |
 | 05 | 待当日研究复核，未发布 | ziwei-tianji-huake-fumu-kaoshi-baoming-gaiban | 天机化科牵动父母宫，考试报名资料改版先核什么？ |
 | 06 | 待当日研究复核，未发布 | ziwei-wenqu-guanlu-duoyuyan-mianshi-shuyu | 文曲牵动官禄，多语言面试怎样准备术语核对？ |
 | 07 | 待当日研究复核，未发布 | ziwei-2027-fuqi-danshen-jieshaoren-bianjie | 2027夫妻宫议题落在单身阶段，介绍人如何划边界？ |

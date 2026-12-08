@@ -117,12 +117,50 @@ Agree on a trial period, key custody, inventory ownership, daily accounting, a l
 
 Read the star placement, connected palaces, decade cycle and annual transformations in that order. Then use the chart questions to check the actual contract and cash records. The expansion decision belongs to the partners and their evidence.
 
-## 04 紫微与破军同宫，团队换设备怎样留交接清单？
+---
+
+## 04. 紫微与破军同宫，团队换设备怎样留交接清单？
 slug：`ziwei-pojun-tonggong-tuandui-shebei-jiaojie`
-研究参考：2026-12-07 https://wiki.openfate.ai/en/insights/ziwei-life-palace-ziwei-2027
-差异：既有紫微伴星稿偏落宫比较；本题看旧设备下线、新设备上线之间的责任交接。
-中文短稿：摄制团队换相机，旧卡里的素材还没归档。紫微、破军的组合可引出管理与调整的提问，但不能把设备损失归因于星曜。核本命官禄、交友和流年相关四化，再列序列号、素材备份、领用人和旧机退库时间，避免新旧流程同时无人负责。
-English draft: A production team replaces its cameras while footage remains on old cards. Zi Wei with Po Jun can frame management during a change, but it cannot prove where data went. Check the chart placements, then document serial numbers, backups, custodians, and the old equipment return date.
+研究参考：2026-12-08 https://www.alwaysask.com.tw/knowledge_sort1/2027fortune
+采用角度：由紫微破军组合提出变更管理问题，具体讨论摄制设备和素材交接。
+与旧文区别：已有紫微破军坐命文章讨论个人改组倾向，本题处理团队新旧相机并行时的物品与文件责任。
+正文草稿：
+一个小型摄制团队换了两台相机。旧机器仍在拍补镜头，旧卡上的素材却未全部归档。负责人看到盘里紫微与破军同宫，认为“破旧立新”正是换设备的时机。紫微可引出统筹责任，破军可引出流程更替；但星曜不能证明文件已经备份，也不能指定谁弄丢了存储卡。换设备最先需要的是可核验的交接。
+
+### 先看同宫落点，再看这是谁的职责
+核对紫微、破军是否确实同宫，及其落在个人盘的哪个宫位。若在官禄宫，可问负责人如何安排新流程；若在交友宫，可问团队成员怎样互相确认；若在迁移宫，外拍运输和现场领用更值得记录。再看三方四正、辅曜及四化是否把工作、伙伴和移动连起来。不能只凭组合名称推断今年必须买设备，更不能把一位成员的命盘当团队资产台账。
+
+### 给旧机和新机各设一条完整记录
+每台机身、镜头与存储卡先拍序列号，写领用人、借出时间和归还地点。旧机下线前，核对卡中项目、最后一次拍摄时间、备份位置与能否打开文件。例如旧卡有周二采访的补镜头，剪辑盘只有周一素材，就不能因为新机已到货而格式化旧卡。新机也要做测试片，记录色彩设置、音频接口和电池兼容情况，避免正式拍摄当天才发现配置不同。
+
+### 把批准权和执行权分开
+采购由谁批准、谁付款、谁验收，与现场谁持机并不是一回事。假设制片人批准采购，摄影师测试新机，剪辑师核对素材，三个人都应在交接表留下时间和结果。若流年官禄宫的化权提示责任集中，可提醒团队检查是否只有一人能放行设备；若交友宫见化忌，可核对口头约定是否漏记。四化是提问线索，不是人员失误的证据。
+
+### 设一个明确的切换点
+规定“旧机最后使用日”和“新机正式领用日”，中间保留一段并行测试。退出旧机前随机抽查几个项目文件能否从备份恢复，再确认旧机退库、租赁归还或二手转让的凭据。若外拍尚未结束，旧机可保留为备用，但责任人和存放地点必须明确。每次变更只由一张最新清单作准，避免两份表各写一半。
+
+排盘按本命落宫、三方四正、大限、流年四化的次序读，再把“谁统筹变化”转成具体的验收和备份步骤。设备是否安全交接，要以序列号、可恢复文件与双方签收为准。
+
+英文标题：Zi Wei Dou Shu Zi Wei and Po Jun Together: A Camera Handover Checklist
+英文描述：Read Zi Wei and Po Jun as questions about managing change, then document cameras, memory cards, backups and sign-offs during a team equipment switch.
+英文正文：
+A small video team replaces two cameras. The old models are still filming pickups, while footage on their memory cards has not been fully archived. A manager sees Zi Wei and Po Jun together in a Zi Wei Dou Shu chart and calls it a sign to replace the gear. The combination can prompt questions about leadership and change. It cannot confirm that files are backed up or identify who lost a card.
+
+### Locate the combination and the responsible person
+First verify that Zi Wei and Po Jun occupy the same palace in the person's chart. In a Career Palace, ask who controls the new workflow. In a Friends Palace, ask how team members confirm each handoff. In a Travel Palace, pay more attention to transport and location records. Review connected palaces and transformations before interpreting timing. One person's chart is not an inventory system for the whole team.
+
+### Keep separate records for old and new gear
+Photograph serial numbers for each body, lens and card. Record who took an item, when, and where it should return. Before retiring an old camera, list the projects on its cards and verify that copied files actually open. A Tuesday interview pickup missing from the edit drive must be recovered before anyone formats the card. Test the new camera's color profile, audio inputs and batteries before a paid shoot.
+
+### Separate approval from execution
+The person approving a purchase may differ from the operator testing the camera and the editor checking footage. Each should sign for their own step. An annual authority marker can prompt a question about who may release equipment. A communication difficulty marker can prompt a check for missing written instructions. Neither proves that a teammate made an error.
+
+### Set a clear switch date
+Write down the last day of old-camera use and the first official day for the new equipment. Keep a short overlap for testing. Restore a sample of archived footage before returning, selling or storing the old gear. If it remains as a backup, assign a custodian and location. Use one current handover sheet so that the team does not rely on conflicting lists.
+
+Read the natal placement, connected palaces, decade cycle and annual transformations, then turn the management question into a practical check. Serial numbers, recoverable files and signed receipts establish whether the handover worked.
+
+---
 
 ## 05 天机化科牵动父母宫，考试报名资料改版先核什么？
 slug：`ziwei-tianji-huake-fumu-kaoshi-baoming-gaiban`
