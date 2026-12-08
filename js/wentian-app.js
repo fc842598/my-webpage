@@ -6789,8 +6789,11 @@ function ensureWentianChartDecodeAccess() {
   // 解盘不收费：只要求登录，会员身份不再是前置条件。许大师讲解与追问才走月卡。
   const account = getWentianAuthDisplay();
   if (account.loggedIn) return true;
-  wentianAuthState.mode = "login";
-  wentianAuthState.error = "登录后即可生成解读；许大师讲解与追问为月卡权益。";
+  const campaignActive = !!wentianMemberState.campaign?.active;
+  wentianAuthState.mode = campaignActive ? "register" : "login";
+  wentianAuthState.error = campaignActive
+    ? getWentianCompactText("本月活动期间，注册并登录即可体验完整解读与许大师追问。", "Register during this campaign for full readings and Master Xu follow-ups.")
+    : "登录后即可生成解读；许大师讲解与追问为月卡权益。";
   navigate("screen-40");
   return false;
 }
@@ -10389,18 +10392,21 @@ function finalizeWentianLanguageText(root = view, code = getWentianLanguageCode(
   }
   const inviteCode = account.loggedIn && isWentianInviteCode(invite.inviteCode) ? invite.inviteCode : "";
   const memberLine = member.campaignActive
-    ? "Free after sign-in"
+    ? "Free access active"
     : member.isMember ? `Valid until ${formatWentianMemberDate(wentianMemberState?.quota?.memberExpiresAt) || "the current cycle"}`
     : (account.loggedIn ? "Free plan, upgrade anytime" : "Not signed in yet");
   setWentianFinalText(root, '[data-node-id="wt34-copy-invite"]', inviteCode ? `Invite code: ${inviteCode}` : "Sign in to generate your invite code");
   setWentianFinalText(root, '[data-node-id="source-31-vip"]', memberLine);
   setWentianFinalText(root, '[data-node-id="source-31-vip-v2"]', memberLine);
   if (account.loggedIn) setWentianFinalText(root, '[data-node-id="source-31-email-v2"]', getWentianLinkedEmail() ? "Email linked for sign-in" : "Signed in · No email linked");
-  setWentianFinalText(root, '[data-node-id="source-31-login-badge-text"]', member.isMember ? "Member" : (account.loggedIn ? "Account" : "Sign In"));
-  setWentianFinalText(root, '[data-node-id="source-31-login-badge-text-v2"]', member.isMember ? "Member" : (account.loggedIn ? "Account" : "Sign In"));
-  setWentianFinalText(root, '[data-node-id="source-31-plan-banner-title-v2"]', "Yuetian Plan");
-  setWentianFinalText(root, '[data-node-id="source-31-plan-banner-sub-v2"]', wentianMemberState.campaign?.active ? "Sign in for free access" : "Quotas and upgrades");
-  setWentianFinalText(root, '[data-node-id="source-31-plan-banner-cta-text-v2"]', member.isMember ? "View Benefits" : "View Plan");
+  const hasMemberAccess = member.isMember || member.campaignActive;
+  setWentianFinalText(root, '[data-node-id="source-31-login-badge-text"]', member.campaignActive ? "Free" : (member.isMember ? "Member" : (account.loggedIn ? "Account" : "Sign In")));
+  setWentianFinalText(root, '[data-node-id="source-31-login-badge-text-v2"]', member.campaignActive ? "Free" : (member.isMember ? "Member" : (account.loggedIn ? "Account" : "Sign In")));
+  setWentianFinalText(root, '[data-node-id="source-31-plan-banner-title-v2"]', member.campaignActive ? "Free Access" : "Yuetian Plan");
+  setWentianFinalText(root, '[data-node-id="source-31-plan-banner-sub-v2"]', wentianMemberState.campaign?.active
+    ? (account.loggedIn ? "Free access active" : "Register for free access")
+    : "Quotas and upgrades");
+  setWentianFinalText(root, '[data-node-id="source-31-plan-banner-cta-text-v2"]', hasMemberAccess ? "View Benefits" : "View Plan");
   setWentianFinalText(root, '[data-node-id="wt33-plan-title"]', "Plan Benefits");
   setWentianFinalText(root, '[data-node-id="wt33-member-title"]', "Computer / Mobile");
   setWentianFinalText(root, '[data-node-id="wt33-member-quota"]', "Same account");
@@ -10414,14 +10420,14 @@ function finalizeWentianLanguageText(root = view, code = getWentianLanguageCode(
     setWentianFinalText(root, '[data-node-id="source-settings-note-text"]', "Sign in to sync membership, payments, and invites.");
     setWentianFinalText(root, '[data-node-id="source-login-note"]', "Phone sign-in uses a password, not SMS codes.");
   }
-  setWentianFinalText(root, '[data-node-id="source-login-member-text"]', member.isMember ? "Paid Plan" : "Free Account");
+  setWentianFinalText(root, '[data-node-id="source-login-member-text"]', member.campaignActive ? "Free Access" : (member.isMember ? "Paid Plan" : "Free Account"));
   setWentianFinalText(root, '[data-node-id="source-login-method-desc-0"]', phone || "Not linked yet");
   setWentianFinalText(root, '[data-node-id="source-login-method-desc-1"]', provider === "google" ? "Current sign-in method" : "Available anytime");
   setWentianFinalText(root, '[data-node-id="source-login-method-desc-2"]', "Used for phone or email sign-in");
   setWentianFinalText(root, '[data-node-id="source-login-method-badge-text-0"]', phone ? "Enabled" : "Available");
   setWentianFinalText(root, '[data-node-id="source-login-method-badge-text-1"]', provider === "google" ? "Enabled" : "Available");
   setWentianFinalText(root, '[data-node-id="source-login-method-badge-text-2"]', "Editable");
-  setWentianFinalText(root, '[data-node-id="source-login-action-label-1"]', member.isMember ? "Renew Membership" : "Upgrade Plan");
+  setWentianFinalText(root, '[data-node-id="source-login-action-label-1"]', member.campaignActive ? "View Benefits" : (member.isMember ? "Renew Membership" : "Upgrade Plan"));
   setWentianFinalText(root, '[data-node-id="source-login-note-title"]', "Account Notes");
   setWentianFinalText(root, '[data-node-id="source-login-note-text"]', getWentianAccountBindingNote(true));
   setWentianFinalText(root, '[data-node-id="source-password-tip-text"]', "1. Use 6+ characters with letters and numbers.\n2. Google, email, and phone sign-in still work.\n3. Existing charts and reports stay unchanged.");
@@ -14140,7 +14146,7 @@ function sourceMembershipScreen() {
     ${figText("wt33-loading", isEn ? "If loading takes too long, try again." : "请稍候；若长时间未显示，可重新加载。", 24, 218, 342, 15, "#756d63", 500, "center")}
     <a href="./wentian-app.html#screen-33" style="position:absolute;left:120px;top:280px;width:150px;text-align:center;font-size:17px;color:#8f3d30">${isEn ? "Reload" : "重新加载"}</a>
   `;
-  if (member.isMember) return sourceActiveMembershipScreen(member, isEn);
+  if (member.isMember || member.campaignActive) return sourceActiveMembershipScreen(member, isEn);
   const campaignActive = !!wentianMemberState.campaign?.active;
   const campaignMonth = wentianMemberState.campaign?.monthLabel || "本月";
   const buttonText = campaignActive
@@ -14472,14 +14478,15 @@ function sourceMineScreenV2(screen) {
   const account = getWentianAuthDisplay();
   const isEn = isWentianEnglishUi();
   const generationLimited = !!getWentianGenerationSafety();
+  const hasMemberAccess = member.isMember || member.campaignActive;
   const memberDailyText = generationLimited ? (isEn ? "Paused" : "今日暂停") : formatWentianQuotaTextForUi(member.daily, isEn);
   const memberDailyLimitText = formatWentianQuotaTextForUi(member.dailyLimit, isEn);
   const accountTitle = account.loggedIn ? getWentianCompactAccountTitle(account) : "\u767B\u5F55 / \u6CE8\u518C";
   const statusText = member.campaignActive
-    ? (isEn ? "Free after sign-in" : "注册账号限时免费")
+    ? (isEn ? "Free access active" : "本月免费权益已生效")
     : member.isMember ? member.subtitle
     : (account.loggedIn ? "\u514D\u8D39\u7528\u6237" : "\u672A\u767B\u5F55");
-  const loginBadgeText = member.isMember ? "月卡" : (account.loggedIn ? "\u8D26\u53F7" : "\u767B\u5F55");
+  const loginBadgeText = member.campaignActive ? (isEn ? "FREE" : "限免") : (member.isMember ? "月卡" : (account.loggedIn ? "\u8D26\u53F7" : "\u767B\u5F55"));
   const accountDetailText = !account.loggedIn
     ? "\u767B\u5F55\u540E\u540C\u6B65\u4F1A\u5458\u548C\u8BA2\u5355"
     : (getWentianLinkedEmail()
@@ -14499,7 +14506,7 @@ function sourceMineScreenV2(screen) {
     ["\u260E", "\u8054\u7CFB\u6211\u4EEC", "", 645, "screen-35"],
     ["\u6587", "\u5B66\u4E60\u7D2B\u5FAE", "", 694, "articles"]
   ];
-  const planBannerText = member.isMember ? "\u67E5\u770B\u6743\u76CA" : "\u7ACB\u5373\u67E5\u770B";
+  const planBannerText = hasMemberAccess ? "\u67E5\u770B\u6743\u76CA" : "\u7ACB\u5373\u67E5\u770B";
   return `
     ${figText("source-31-title-v2", "\u6211\u7684", 18, 58, 150, 30, "#26211c", 800)}
     ${figText("source-31-sub-v2", escapeHtml(getWentianQuotaScopeText()), 18, 101, 354, 12, "#756d63", 500, "left", "line-height:1.3;white-space:normal;overflow:visible;")}
@@ -14510,10 +14517,10 @@ function sourceMineScreenV2(screen) {
     ${figBox("source-31-avatar-v2", 34, 144, 60, 60, "", "border-radius:30px;background:#b88c33;")}
     ${figText("source-31-avatar-icon-v2", !account.loggedIn && isEn ? "Me" : escapeHtml(account.initial), 34, 157, 60, 28, "#fff", 700, "center")}
     ${figText("source-31-name-v2", escapeHtml(accountTitle), 116, 148, 164, 18, "#26211c", 800, "left", "white-space:nowrap;overflow:hidden;text-overflow:ellipsis;")}
-    ${figText("source-31-vip-v2", escapeHtml(statusText), 116, 174, 148, 13, member.isMember ? "#7a9a4b" : "#8f857a", 700, "left", "white-space:nowrap;overflow:hidden;text-overflow:ellipsis;")}
+    ${figText("source-31-vip-v2", escapeHtml(statusText), 116, 174, 148, 13, hasMemberAccess ? "#7a9a4b" : "#8f857a", 700, "left", "white-space:nowrap;overflow:hidden;text-overflow:ellipsis;")}
     ${figText("source-31-email-v2", escapeHtml(accountDetailText), 116, 195, 174, 12, "#8f857a", 700, "left", "white-space:nowrap;overflow:hidden;text-overflow:ellipsis;")}
-    ${figBox("source-31-login-badge-v2", 292, 146, 58, 24, "", `border-radius:12px;background:${member.isMember ? "#fff0d6" : "#f6f2e9"};`)}
-    ${figText("source-31-login-badge-text-v2", loginBadgeText, 292, 152, 58, 11, member.isMember ? "#9f3d2e" : "#9b742e", 800, "center", "white-space:nowrap;overflow:hidden;text-overflow:ellipsis;")}
+    ${figBox("source-31-login-badge-v2", 292, 146, 58, 24, "", `border-radius:12px;background:${hasMemberAccess ? "#fff0d6" : "#f6f2e9"};`)}
+    ${figText("source-31-login-badge-text-v2", loginBadgeText, 292, 152, 58, 11, hasMemberAccess ? "#9f3d2e" : "#9b742e", 800, "center", "white-space:nowrap;overflow:hidden;text-overflow:ellipsis;")}
     ${figButton("source-31-login-hit-v2", 16, 126, 358, 96, 'data-route="screen-40" aria-label="登录 / 注册"', "", "z-index:35;")}
     ${statCards.map(([label, count, x, route], index) => `
       ${figBox(`source-31-stat-v2-${index}`, x, 240, 111, 75, "converted-card", "border-radius:12px;box-shadow:0 5px 14px rgba(74,55,32,.08);")}
@@ -14523,8 +14530,10 @@ function sourceMineScreenV2(screen) {
     `).join("")}
     ${figBox("source-31-plan-banner-v2", 16, 330, 358, 66, "", "border-radius:22px;background:linear-gradient(135deg,#2e2937 0%,#1b1824 100%);box-shadow:0 12px 24px rgba(36,25,18,.15);")}
     ${figText("source-31-plan-banner-icon-v2", "\u265B", 34, 349, 24, 16, "#f4d59a", 700, "center")}
-    ${figText("source-31-plan-banner-title-v2", member.isMember ? escapeHtml(member.title) : "月卡与权益", 68, 346, 150, 18, "#fff8ef", 800)}
-    ${figText("source-31-plan-banner-sub-v2", wentianMemberState.campaign?.active ? "注册登录，限时免费体验" : (member.isMember ? escapeHtml(member.subtitle) : "¥19.90 开通深度解读"), 68, 369, 172, 12, "#d7cab8", 700)}
+    ${figText("source-31-plan-banner-title-v2", member.campaignActive ? (isEn ? "Free Access" : "免费会员权益") : (member.isMember ? escapeHtml(member.title) : "月卡与权益"), 68, 346, 150, 18, "#fff8ef", 800)}
+    ${figText("source-31-plan-banner-sub-v2", wentianMemberState.campaign?.active
+      ? (account.loggedIn ? (isEn ? "Free access active" : "本月免费权益已生效") : (isEn ? "Register for free access" : "注册登录，限时免费体验"))
+      : (member.isMember ? escapeHtml(member.subtitle) : "¥19.90 开通深度解读"), 68, 369, 172, 12, "#d7cab8", 700)}
     ${figBox("source-31-plan-banner-cta-v2", 262, 344, 92, 38, "", "border-radius:19px;background:linear-gradient(180deg,#f6d8a3,#efc681);")}
     ${figText("source-31-plan-banner-cta-text-v2", planBannerText, 262, 355, 92, 13, "#2c211b", 800, "center")}
     ${figButton("source-31-plan-banner-hit-v2", 16, 330, 358, 66, 'data-route="screen-33" aria-label="月卡与权益"', "", "z-index:37;")}
@@ -14645,8 +14654,8 @@ function sourceLoginMethodsScreen() {
       ${figText("source-login-avatar-text", escapeHtml(account.initial), 46, 153, 54, 24, "#fff", 900, "center")}
       ${figText("source-login-name", escapeHtml(compactName), 118, 141, 188, 18, "#201812", 900, "left", "white-space:nowrap;overflow:hidden;text-overflow:ellipsis;")}
       ${figText("source-login-email", escapeHtml(account.email), 118, 167, 196, 12, "#8f857a", 700, "left", "white-space:nowrap;overflow:hidden;text-overflow:ellipsis;")}
-      ${figBox("source-login-member", 118, 188, 78, 22, "", `border-radius:11px;background:${member.isMember ? "#fff0d6" : "#f6f2e9"};`)}
-      ${figText("source-login-member-text", member.isMember ? "月卡已开通" : "免费账号", 118, 193, 78, 11, member.isMember ? "#9f3d2e" : "#9b742e", 800, "center")}
+      ${figBox("source-login-member", 118, 188, 78, 22, "", `border-radius:11px;background:${member.isMember || member.campaignActive ? "#fff0d6" : "#f6f2e9"};`)}
+      ${figText("source-login-member-text", member.campaignActive ? "免费权益" : (member.isMember ? "月卡已开通" : "免费账号"), 118, 193, 78, 11, member.isMember || member.campaignActive ? "#9f3d2e" : "#9b742e", 800, "center")}
 
       ${figBox("source-login-method-card", 24, 244, 342, 180, "", "border-radius:18px;background:#fff;box-shadow:0 6px 16px rgba(74,55,32,.06);border:1px solid #eadfce;")}
       ${[["手机号密码", phone || "未绑定手机号", provider === "email" || phone ? "已启用" : "可用", "#5f8745"], ["Google 登录", provider === "google" ? "当前账号来源" : "可继续使用", provider === "google" ? "已启用" : "可用", "#9b742e"], ["账号密码", "用于邮箱或手机号登录", "可修改", "#9b742e"]].map(([title, desc, badge, color], index) => {
@@ -14663,7 +14672,7 @@ function sourceLoginMethodsScreen() {
       }).join("")}
 
       ${figBox("source-login-actions", 24, 442, 342, 120, "", "border-radius:18px;background:#fff;box-shadow:0 6px 16px rgba(74,55,32,.06);border:1px solid #eadfce;")}
-      ${[["设置密码", "screen-41"], [member.isMember ? "续费或更换月卡" : "选择月卡", "screen-33"], ["支付记录", "screen-48"]].map(([label, route], index) => {
+      ${[["设置密码", "screen-41"], [member.campaignActive ? "查看免费权益" : (member.isMember ? "续费或更换月卡" : "选择月卡"), "screen-33"], ["支付记录", "screen-48"]].map(([label, route], index) => {
         const y = 442 + index * 40;
         return `
           ${index ? figLine(`source-login-action-line-${index}`, 46, y, 298, "#eee8df") : ""}
@@ -14685,7 +14694,7 @@ function sourceLoginMethodsScreen() {
     ${figBox("source-login-bg", 0, 0, 390, 844, "", "background:#fbf7ef;")}
     ${wentianBackPill("source-login", 18, 42, 'data-action="wentian-return-previous" data-fallback-route="screen-38" aria-label="返回"')}
     ${figText("source-login-title", "登录 / 注册", 0, 54, 390, 22, "#1f1d1a", 800, "center")}
-    ${figText("source-login-sub", isRegister && wentianMemberState.campaign?.active ? getWentianCompactText("填手机号和密码，注册后解锁会员功能", "Register to unlock member features") : getWentianChartAuthReturnRoute(returnState) ? getWentianCompactText("登录后回到刚才的页面，资料会保留", "Sign in to pick up where you left off") : isRegister ? getWentianCompactText("填手机号和密码即可注册", "Register with a phone number and password") : getWentianCompactText("使用已有账号登录", "Sign in to your account"), 0, 92, 390, 13, "#8f857a", 700, "center")}
+    ${figText("source-login-sub", isRegister && wentianMemberState.campaign?.active ? getWentianCompactText("只填手机号和密码，注册后立即免费体验会员权益", "Just enter a phone number and password for free member access") : getWentianChartAuthReturnRoute(returnState) ? getWentianCompactText("登录后回到刚才的页面，资料会保留", "Sign in to pick up where you left off") : isRegister ? getWentianCompactText("填手机号和密码即可注册", "Register with a phone number and password") : getWentianCompactText("使用已有账号登录", "Sign in to your account"), 0, 92, 390, 13, "#8f857a", 700, "center")}
     ${figBox("source-login-card", 24, 128, 342, 390, "", "border:1px solid #e2d8c8;border-radius:18px;background:#fff;box-shadow:0 8px 20px rgba(74,55,32,.08);")}
     <button class="wentian-auth-tab ${!isRegister ? "is-active" : ""}" type="button" data-action="wentian-auth-mode" data-auth-mode="login" style="left:50px;top:154px;width:136px">登录</button>
     <button class="wentian-auth-tab ${isRegister ? "is-active" : ""}" type="button" data-action="wentian-auth-mode" data-auth-mode="register" style="left:204px;top:154px;width:136px">注册</button>
