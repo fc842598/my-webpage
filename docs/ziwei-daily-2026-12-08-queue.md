@@ -9,7 +9,7 @@
 | 03 | 已发布 2026-12-08 09:59 https://yuetianai.com/articles/ziwei-tianfu-tonggong-hezuo-kuogui.html / https://yuetianai.com/articles/en/ziwei-tianfu-tonggong-hezuo-kuogui.html | ziwei-tianfu-tonggong-hezuo-kuogui | 紫微与天府同宫，合作店铺扩柜先看哪些权限？ |
 | 04 | 已发布 2026-12-08 10:01 https://yuetianai.com/articles/ziwei-pojun-tonggong-tuandui-shebei-jiaojie.html / https://yuetianai.com/articles/en/ziwei-pojun-tonggong-tuandui-shebei-jiaojie.html | ziwei-pojun-tonggong-tuandui-shebei-jiaojie | 紫微与破军同宫，团队换设备怎样留交接清单？ |
 | 05 | 待当日研究复核，未发布 | ziwei-tianji-huake-fumu-kaoshi-baoming-gaiban | 天机化科牵动父母宫，考试报名资料改版先核什么？ |
-| 06 | 待当日研究复核，未发布 | ziwei-wenqu-guanlu-duoyuyan-mianshi-shuyu | 文曲牵动官禄，多语言面试怎样准备术语核对？ |
+| 06 | 已发布 2026-12-08 10:03 https://yuetianai.com/articles/ziwei-wenqu-guanlu-duoyuyan-mianshi-shuyu.html / https://yuetianai.com/articles/en/ziwei-wenqu-guanlu-duoyuyan-mianshi-shuyu.html | ziwei-wenqu-guanlu-duoyuyan-mianshi-shuyu | 文曲牵动官禄，多语言面试怎样准备术语核对？ |
 | 07 | 待当日研究复核，未发布 | ziwei-2027-fuqi-danshen-jieshaoren-bianjie | 2027夫妻宫议题落在单身阶段，介绍人如何划边界？ |
 | 08 | 待当日研究复核，未发布 | ziwei-fuqi-tianzhai-hunhou-shufang-shiduan | 夫妻宫与田宅宫同看，婚后书房使用时间怎么排？ |
 | 09 | 待当日研究复核，未发布 | ziwei-daxian-guanlu-liunian-qianyi-waipai | 大限偏官禄、流年偏迁移，短期外派要核哪层？ |

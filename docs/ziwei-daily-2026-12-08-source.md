@@ -169,12 +169,50 @@ slug：`ziwei-tianji-huake-fumu-kaoshi-baoming-gaiban`
 中文短稿：考试机构更新报名表后，旧版材料仍在网盘流传。若天机化科牵动父母宫，先问制度和文件如何确认，而不是预测分数。逐项核官网版本号、学历证明、截止时间和提交回执；文昌文曲落宫可作表达线索，不能替代主办方的资格要求。
 English draft: An exam board updates its application form, but the old version still circulates. If Tian Ji Hua Ke connects to the Parents Palace, focus on rules and documentation rather than predicting a score. Verify the official version, credentials, deadline, and receipt. Communication stars do not replace admission requirements.
 
-## 06 文曲牵动官禄，多语言面试怎样准备术语核对？
+---
+
+## 06. 文曲牵动官禄，多语言面试怎样准备术语核对？
 slug：`ziwei-wenqu-guanlu-duoyuyan-mianshi-shuyu`
-研究参考：2026-12-07 https://xingge.tw/en/notes/2027-kaoyun
-差异：已发考试文章谈书面与口试评分；本题聚焦多语言岗位的术语准确性。
-中文短稿：翻译岗位面试要现场解释同一个术语在两种场景中的含义。先核文曲是否真的牵动官禄及父母宫，再看天机化科是否涉及方法整理；不能凭一颗星断言口才。把常见术语、定义、反例和资料出处做成卡片，现场没听清题目先确认再回答。
-English draft: A bilingual job interview tests whether a term keeps the same meaning across contexts. Check whether Wen Qu actually connects with the Career and Parents Palaces, then read Tian Ji Hua Ke as a method question. Prepare definitions, counterexamples, and source notes; a chart indicator does not replace accurate terminology.
+研究参考：2026-12-08 https://woman.tvbs.com.tw/constellation/68751?from=readmore_article_68841
+采用角度：把四化与职业变化的泛话题收窄到多语言岗位面试中可验证的术语表达。
+与旧文区别：既有文昌文曲文章谈写作星曜位置，本题处理面试前的双语术语准备及现场澄清。
+正文草稿：
+一名申请跨境客服岗位的求职者要用中英文解释“退款完成”和“退款申请已受理”的区别。她看到文曲牵动官禄，便以为面试口才自然够用。紫微斗数里的文曲可提示表达与修饰的观察方向，但岗位要求的是概念准确、流程清楚和听懂追问。把命盘提示转为准备清单，比依赖一句“善于表达”更有用。
+
+### 先核文曲怎样牵动官禄
+文曲坐官禄、从三方会照官禄，或经四化牵到官禄，关系并不相同。先在本命盘标出文曲和官禄宫，再看主星、三方四正与辅煞曜；当前大限和流年只说明这个阶段是否更需要处理职业表达。若2027年天机化科落在相关宫位，可以问知识整理和方法呈现是否需要加强，却不能据此保证面试通过。没有确认落宫，就不该把通用年度四化套到个人岗位。
+
+### 同一个词要准备定义与边界
+把职位说明里的高频词列成两栏：中文术语、英文常用说法，第三栏写系统里对应的动作。比如“refund initiated”只是退款流程发起，“refund completed”才表示交易状态已完成；两者不能向客户说成同一件事。再准备一个反例：客户收到受理邮件但资金尚未到账，应解释预计处理时段和查询路径，不说“钱已经退了”。这种例子能检验理解，也能避免现场翻译得流利却答错业务。
+
+### 用短演练检查回答是否可追问
+请同伴随机抽五个术语，用中英文各问一次，并要求说明信息从哪份操作手册或岗位材料核对。每题先给一句定义，再讲一个实际场景，最后说明例外条件。若听不清面试官的问题，先复述确认，再回答；若英文译法依公司系统而异，也应说明自己会核实内部词表。例如面试官问“chargeback”，不要把它直接当普通退款，先区分发卡机构争议流程与商家自行退款。
+
+### 把盘面提示留在准备阶段
+若官禄宫主星显示岗位更看重协调，练习交接与升级处理；若父母宫线索牵动规范文件，练习查证与引用版本号。星曜强弱不能代替工作经历、语言能力和岗位测试成绩。面试结束后记下被追问的三个术语，逐一补来源与例句，比反复猜测流年结果更能改进下一次回答。
+
+排盘先核文曲位置与官禄联系，再看本命、当前大限和流年四化；备考则按职位说明、词表、反例和模拟追问逐项核对。面试表现由实际准备与现场沟通决定。
+
+英文标题：Zi Wei Dou Shu Wen Qu and the Career Palace: Preparing Terms for a Bilingual Interview
+英文描述：Use Wen Qu and the Career Palace as prompts for interview preparation, then test the meaning, limits and source of each bilingual work term.
+英文正文：
+A candidate for a cross-border customer support role must explain the difference between a refund request being accepted and a refund being completed. She sees Wen Qu connected with the Career Palace in her Zi Wei Dou Shu chart and assumes that speaking well will be enough. Wen Qu can prompt a question about communication. The job requires accurate terms, clear process steps and careful listening.
+
+### Check the actual Career Palace connection
+Wen Qu sitting in the Career Palace, meeting it through connected palaces, and being linked by a transformation are different placements. Locate the star and palace in the natal chart first. Then read the main stars, related palaces and current cycle. An annual Tian Ji Hua Ke marker may suggest organizing knowledge more clearly if it reaches the relevant part of the chart. It does not predict a successful interview.
+
+### Give every term a definition and a boundary
+Take frequent phrases from the job description and build a bilingual list. Add the system action that each phrase represents. “Refund initiated” means the process has started; “refund completed” describes a later state. A customer who receives an acceptance email may still be waiting for the funds. Explain the expected processing time and where to check status instead of saying the money is already back. A counterexample reveals whether a fluent translation is also correct.
+
+### Practice answers that survive follow-up questions
+Ask someone to choose five terms at random and question you in both languages. Give a short definition, a real work example and an exception. Note which manual or role document supports the answer. If you miss a question, repeat it to confirm your understanding before answering. “Chargeback,” for example, should not be treated as an ordinary merchant refund; it involves a payment dispute process with different actors.
+
+### Use the chart to choose a practice focus
+If the Career Palace points toward coordination, rehearse handovers and escalation. If documentation is central, practice checking version numbers and approved wording. No star replaces language ability, work experience or a practical test. After the interview, record the terms you were asked to clarify and improve your examples before the next one.
+
+Read Wen Qu's location, the Career Palace connection, the natal pattern, the decade cycle and annual transformations. Prepare from the actual role description, term list and mock questions. The interview result depends on the work you can explain and perform.
+
+---
 
 ## 07 2027夫妻宫议题落在单身阶段，介绍人如何划边界？
 slug：`ziwei-2027-fuqi-danshen-jieshaoren-bianjie`
