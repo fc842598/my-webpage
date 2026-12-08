@@ -1163,7 +1163,7 @@
       campaignButton.classList.toggle("is-active", hasAccess);
       campaignButton.textContent = hasAccess
         ? (IS_ENGLISH_CHECKOUT ? "Free access active · Start using" : "限时免费权益已生效 · 开始使用")
-        : (IS_ENGLISH_CHECKOUT ? "Sign in or register for free access" : "注册 / 登录后免费使用");
+        : (IS_ENGLISH_CHECKOUT ? "Register for free access" : "注册即享会员权益");
     }
   }
 
@@ -2042,10 +2042,10 @@
     if (description) description.textContent = IS_ENGLISH_CHECKOUT
       ? (healthAuthState.reauth
         ? "Enter your password to protect membership ownership."
-        : (registering ? "Creating an account does not start payment." : "Sign in to view your plan and remaining quota."))
+        : (registering ? (isRegisteredFreeCampaign() ? "Enter your phone number and password to unlock member features." : "Create an account with your phone number and password.") : "Sign in to view your plan and remaining quota."))
       : (healthAuthState.reauth
         ? "为保护会员归属，请输入当前账号密码后继续付款"
-        : (registering ? "注册只创建账号，不会立即创建支付订单" : "登录后可在个人中心查看会员和剩余额度"));
+        : (registering ? (isRegisteredFreeCampaign() ? "填写手机号和密码，注册后自动解锁会员功能。" : "填写手机号和密码即可注册。") : "登录后可在个人中心查看会员和剩余额度"));
     var modeGroup = $(".yl-health-auth-mode");
     if (modeGroup) modeGroup.hidden = healthAuthState.reauth;
     var loginModeButton = $("#ylHealthLoginModeBtn");
@@ -2069,7 +2069,7 @@
     var passwordInput = $("#ylHealthAuthPassword");
     if (passwordInput) passwordInput.setAttribute("autocomplete", registering ? "new-password" : "current-password");
     var confirmField = $("#ylHealthConfirmPasswordField");
-    if (confirmField) confirmField.hidden = !registering;
+    if (confirmField) confirmField.hidden = !registering || (isRegisteredFreeCampaign() && !healthAuthState.reauth);
     var recoveryButton = $("#ylHealthRecoveryBtn");
     if (recoveryButton) {
       recoveryButton.hidden = registering || healthAuthState.reauth;
@@ -2234,7 +2234,7 @@
       || (activeElement && activeElement !== document.body ? activeElement : null);
     healthAuthState.panelOpen = true;
     healthAuthState.reauth = !!(opts.reauth && readAuthSession());
-    healthAuthState.mode = "login";
+    healthAuthState.mode = opts.mode === "register" ? "register" : "login";
     healthAuthState.message = loginMessage;
     healthAuthState.tone = "";
     paymentState.status = "login";
@@ -2290,7 +2290,8 @@
       setHealthAuthStatus("密码至少 6 位", "error");
       return;
     }
-    if (registering && password !== confirmPassword) {
+    var freeAccess = isRegisteredFreeCampaign() && !healthAuthState.reauth;
+    if (registering && !freeAccess && password !== confirmPassword) {
       setHealthAuthStatus("两次输入的密码不一致", "error");
       return;
     }
@@ -2322,7 +2323,7 @@
         });
       }
       if (!saveHealthAuthSession(data?.session)) throw new Error("登录状态保存失败");
-      if (!setPaymentConfirmationToken(data?.paymentHandoffToken)) {
+      if (!setPaymentConfirmationToken(data?.paymentHandoffToken) && !freeAccess) {
         throw new Error("本次付款账号确认失败，请重新登录");
       }
       window.yuetianTrack?.(registered ? "sign_up" : "login", { method: "password", surface: "unified_member" });
@@ -2334,12 +2335,16 @@
       paymentState.status = "";
       paymentState.message = "";
       paymentState.panelDismissed = true;
-      setPayHint("账号已确认，请选择支付方式后再点击付款。");
+      setPayHint(freeAccess ? "" : "账号已确认，请选择支付方式后再点击付款。");
       var confirmInput = $("#ylHealthAuthConfirmPassword");
       var passwordInput = $("#ylHealthAuthPassword");
       if (confirmInput) confirmInput.value = "";
       if (passwordInput) passwordInput.value = "";
       await hydratePaymentProduct();
+      if (freeAccess && hasRegisteredFreeCampaignAccess() && memberCheckoutContext?.returnPath) {
+        window.location.href = memberCheckoutContext.returnPath;
+        return;
+      }
       var focusTarget = accountDialogReturnFocus;
       accountDialogReturnFocus = null;
       window.setTimeout(function () {
@@ -3175,8 +3180,8 @@
     $("#ylCampaignAccessBtn").addEventListener("click", function () {
       if (!readAuthSession()) {
         openHealthAuthPanel(IS_ENGLISH_CHECKOUT
-          ? "Sign in or create an account to activate limited-time free access."
-          : "请注册或登录，登录后自动获得限时免费权益。", { reauth: false });
+          ? "Create an account to unlock member features during the campaign."
+          : "填写手机号和密码，注册后自动解锁会员功能。", { reauth: false, mode: "register" });
         return;
       }
       if (memberCheckoutContext?.returnPath) window.location.href = memberCheckoutContext.returnPath;

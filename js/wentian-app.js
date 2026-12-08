@@ -8731,7 +8731,8 @@ const WENTIAN_I18N_EN_EXTRA = {
   "审题通过，可以起卦。": "Question approved. You may cast.",
   "审题服务暂时没接上，请稍后再试。": "Remote question check is unavailable. Please try again later.",
   "请稍后再试。": "Try again shortly.",
-  "改好后点提交占问，重新审题。": "Revise it, then submit again for a fresh review.",
+  "请输入正确的邀请码": "Enter a valid invite code.",
+  "本月网站推广：注册并登录后即可免费体验全部深度解读，AI对话每账号每天100次。": "Register for free access to deep readings and up to 100 AI questions a day this month.",
   "今日已满": "Limit Reached",
   "已通过": "Passed",
   "重新提交": "Resubmit",
@@ -10406,7 +10407,6 @@ function finalizeWentianLanguageText(root = view, code = getWentianLanguageCode(
   setWentianFinalText(root, '[data-node-id="wt33-member-desc"]', "One account across devices.");
   setWentianFinalText(root, '[data-node-id="wt33-benefit-title"]', "Auto Refresh");
   setWentianFinalText(root, '[data-node-id="wt33-pay-method-title"]', "Payment Method");
-  setWentianFinalText(root, '[data-node-id="source-login-sub"]', "Payments and membership stay on this account.");
   if (!account.loggedIn) {
     setWentianFinalText(root, '[data-node-id="source-39-avatar-text"]', "Me");
     setWentianFinalText(root, '[data-node-id="source-39-account-sub"]', "Guest mode, local save only.");
@@ -10797,6 +10797,7 @@ function completeWentianExternalAuthReturn(returnState) {
 function getWentianChartAuthReturnRoute(returnState) {
   // Also recover customers already sent to login by the previous chart-slot gate.
   if (returnState?.source === "chart_person_limit") return "screen-26";
+  if (returnState?.source === "campaign_chat") return "screen-4";
   if (returnState?.source !== "chart_reading") return "";
   return ["screen-26", "screen-27"].includes(returnState.returnRoute) ? returnState.returnRoute : "";
 }
@@ -10941,7 +10942,7 @@ function getWentianAuthStatusTone() {
 function syncWentianAuthUi() {
   const status = document.getElementById("wentian-auth-status");
   if (status) {
-    status.textContent = getWentianAuthStatusText();
+    status.textContent = translateWentianText(getWentianAuthStatusText());
     status.dataset.tone = getWentianAuthStatusTone();
   }
   const submitText = document.getElementById("source-login-submit-text");
@@ -11871,7 +11872,7 @@ function setWentianInviteStatus(text, tone = "") {
   ["wentian-invite-status", "wentian-share-status"].forEach((id) => {
     const el = document.getElementById(id);
     if (!el) return;
-    el.textContent = wentianInviteState.status;
+    el.textContent = translateWentianText(wentianInviteState.status);
     el.dataset.tone = tone;
   });
 }
@@ -13227,8 +13228,10 @@ function openWentianDeepReadingAccess() {
   if (canWentianOpenDeepReading()) return true;
   const account = getWentianAuthDisplay();
   if (!account.loggedIn) {
-    wentianAuthState.mode = "login";
-    wentianAuthState.error = wentianMemberState.campaign?.active
+    const campaignActive = wentianMemberState.campaign?.active;
+    wentianAuthState.mode = campaignActive ? "register" : "login";
+    if (campaignActive && state.route === "screen-4") setWentianAuthReturnState({ source: "campaign_chat" });
+    wentianAuthState.error = campaignActive
       ? "本月网站推广：注册并登录后即可免费体验全部深度解读，AI对话每账号每天100次。"
       : "基础排盘可免费查看；登录并开通深度解读月卡后，可解锁全部深度批命。";
     navigate("screen-40");
@@ -14140,7 +14143,7 @@ function sourceMembershipScreen() {
   const campaignActive = !!wentianMemberState.campaign?.active;
   const campaignMonth = wentianMemberState.campaign?.monthLabel || "本月";
   const buttonText = campaignActive
-    ? (isEn ? "Sign in for free access" : "注册 / 登录后免费使用")
+    ? (isEn ? "Register for free access" : "注册即享会员权益")
     : (isEn ? "Unlock deep readings · $4.99" : "开通深度解读 · ¥19.90");
   const currentQuota = formatWentianQuotaTextForUi(member.daily, isEn);
   const currentLimit = formatWentianQuotaTextForUi(member.dailyLimit, isEn);
@@ -14681,15 +14684,15 @@ function sourceLoginMethodsScreen() {
     ${figBox("source-login-bg", 0, 0, 390, 844, "", "background:#fbf7ef;")}
     ${wentianBackPill("source-login", 18, 42, 'data-action="wentian-return-previous" data-fallback-route="screen-38" aria-label="返回"')}
     ${figText("source-login-title", "登录 / 注册", 0, 54, 390, 22, "#1f1d1a", 800, "center")}
-    ${figText("source-login-sub", getWentianChartAuthReturnRoute(returnState) ? getWentianCompactText("登录后回到刚才的排盘，资料会保留", "Sign in to return to your chart") : (isHealthReturn ? "登录后继续开通会员" : "登录后自动同步会员与订单"), 0, 92, 390, 13, "#8f857a", 700, "center")}
+    ${figText("source-login-sub", isRegister && wentianMemberState.campaign?.active ? getWentianCompactText("填手机号和密码，注册后解锁会员功能", "Register to unlock member features") : getWentianChartAuthReturnRoute(returnState) ? getWentianCompactText("登录后回到刚才的页面，资料会保留", "Sign in to pick up where you left off") : isRegister ? getWentianCompactText("填手机号和密码即可注册", "Register with a phone number and password") : getWentianCompactText("使用已有账号登录", "Sign in to your account"), 0, 92, 390, 13, "#8f857a", 700, "center")}
     ${figBox("source-login-card", 24, 128, 342, 390, "", "border:1px solid #e2d8c8;border-radius:18px;background:#fff;box-shadow:0 8px 20px rgba(74,55,32,.08);")}
     <button class="wentian-auth-tab ${!isRegister ? "is-active" : ""}" type="button" data-action="wentian-auth-mode" data-auth-mode="login" style="left:50px;top:154px;width:136px">登录</button>
     <button class="wentian-auth-tab ${isRegister ? "is-active" : ""}" type="button" data-action="wentian-auth-mode" data-auth-mode="register" style="left:204px;top:154px;width:136px">注册</button>
     ${figText("source-login-phone-label", isRegister ? "手机号" : "手机号 / 邮箱", 50, 224, 110, 14, "#6e6254", 800)}
     <input id="wentian-auth-phone" class="wentian-auth-input" aria-label="${isRegister ? "手机号" : "手机号或邮箱"}" inputmode="${isRegister ? "tel" : "email"}" autocomplete="${isRegister ? "tel" : "username"}" style="left:50px;top:248px;width:290px" placeholder="${isRegister ? "海外号码请带国家区号" : "请输入手机号或邮箱"}" value="${escapeHtml(wentianAuthState.account || "")}">
     ${figText("source-login-password-label", "密码", 50, 318, 88, 14, "#6e6254", 800)}
-    <input id="wentian-auth-password" class="wentian-auth-input" type="password" autocomplete="${isRegister ? "new-password" : "current-password"}" style="left:50px;top:342px;width:290px" placeholder="至少 6 位" value="${escapeHtml(wentianAuthState.password || "")}">
-    <div id="wentian-auth-status" class="wentian-profile-status" data-tone="${escapeHtml(getWentianAuthStatusTone())}" style="top:404px">${escapeHtml(getWentianAuthStatusText())}</div>
+    <input id="wentian-auth-password" class="wentian-auth-input" aria-label="密码" type="password" autocomplete="${isRegister ? "new-password" : "current-password"}" style="left:50px;top:342px;width:290px" placeholder="至少 6 位" value="${escapeHtml(wentianAuthState.password || "")}">
+    <div id="wentian-auth-status" class="wentian-profile-status" data-tone="${escapeHtml(getWentianAuthStatusTone())}" style="top:404px">${escapeHtml(translateWentianText(getWentianAuthStatusText()))}</div>
     ${figBox("source-login-submit", 50, 442, 290, 46, "", `border-radius:23px;background:${wentianAuthState.loading ? "#d8c7aa" : "linear-gradient(180deg,#b74e39,#983323)"};box-shadow:0 12px 24px rgba(158,61,43,.16);`)}
     ${figButton("source-login-submit-hit", 50, 442, 290, 46, `data-action="wentian-auth-submit" aria-label="${isRegister ? "注册并登录" : "登录并继续"}"`)}
     ${figText("source-login-submit-text", wentianAuthState.loading ? "处理中..." : (isRegister ? "注册并登录" : "登录并继续"), 50, 456, 290, 14, "#fffaf3", 900, "center")}
@@ -15708,8 +15711,9 @@ function saveLiuyaoQuestionFromDom() {
     }
     const status = document.getElementById("liuyao-question-status");
     if (status) {
-      status.textContent = translateWentianText("改好后点提交占问，重新审题。");
-      status.dataset.tone = "hint";
+      const message = getLiuyaoQuestionGateMessage(state);
+      status.textContent = translateWentianText(message.text);
+      status.dataset.tone = message.tone;
     }
   }
   saveLiuyaoState();
@@ -20547,7 +20551,7 @@ function renderWentianPolishedScreen(screen) {
       ${figBox("wt22-bind-btn-clean", 256, 370, 84, 38, "", "border-radius:19px;background:#b74e39;")}
       ${figButton("wt22-bind-hit-clean", 256, 370, 84, 38, 'data-action="wentian-invite-bind"')}
       ${figText("wt22-bind-text-clean", guestBindButton, 256, 382, 84, 12, "#fff", 900, "center")}
-      <div id="wentian-invite-status" class="wentian-invite-status" style="left:34px;top:418px;width:306px" data-tone="${wentianInviteState.error ? "error" : ""}">${escapeHtml(status)}</div>
+      <div id="wentian-invite-status" class="wentian-invite-status" style="left:34px;top:418px;width:306px" role="status" data-tone="${wentianInviteState.error ? "error" : ""}">${escapeHtml(translateWentianText(status))}</div>
 
       ${figBox("wt22-tip-clean", 16, 468, 358, 78, "", "border-radius:18px;background:#fff9ef;border:1px solid #efdfc3;")}
       ${figText("wt22-tip-title-clean", guestRuleTitle, 34, 488, 110, 13, "#9b742e", 900)}
@@ -20588,7 +20592,7 @@ function renderWentianPolishedScreen(screen) {
       ${figBox("wt22-bind-btn-clean", 256, 456, 84, 38, "", "border-radius:19px;background:#b74e39;")}
       ${figButton("wt22-bind-hit-clean", 256, 456, 84, 38, 'data-action="wentian-invite-bind"')}
       ${figText("wt22-bind-text-clean", "绑定", 256, 468, 84, 12, "#fff", 900, "center")}
-      <div id="wentian-invite-status" class="wentian-invite-status" style="left:34px;top:506px;width:306px" data-tone="${wentianInviteState.error ? "error" : ""}">${escapeHtml(status)}</div>
+      <div id="wentian-invite-status" class="wentian-invite-status" style="left:34px;top:506px;width:306px" role="status" data-tone="${wentianInviteState.error ? "error" : ""}">${escapeHtml(translateWentianText(status))}</div>
 
       ${figBox("wt22-tip-clean", 16, 558, 358, 62, "", "border-radius:18px;background:#fff9ef;border:1px solid #efdfc3;")}
       ${figText("wt22-tip-title-clean", "奖励规则", 34, 576, 80, 13, "#9b742e", 900)}
@@ -20612,7 +20616,7 @@ function renderWentianPolishedScreen(screen) {
       ${figBox("wt22-bind-btn", 252, 406, 88, 38, "", "border-radius:19px;background:#b74e39;")}
       ${figButton("wt22-bind-hit", 252, 406, 88, 38, 'data-action="wentian-invite-bind"')}
       ${figText("wt22-bind-text", "绑定", 252, 418, 88, 12, "#fff", 900, "center")}
-      <div id="wentian-invite-status" class="wentian-invite-status" style="left:38px;top:456px;width:314px" data-tone="${wentianInviteState.error ? "error" : ""}">${escapeHtml(status)}</div>
+      <div id="wentian-invite-status" class="wentian-invite-status" style="left:38px;top:456px;width:314px" role="status" data-tone="${wentianInviteState.error ? "error" : ""}">${escapeHtml(translateWentianText(status))}</div>
 
       ${figBox("wt22-rule", 16, 506, 358, 134, "", "border-radius:18px;background:#fff;box-shadow:0 8px 20px rgba(70,45,25,.07);")}
       ${figText("wt22-rule-title", "奖励规则", 42, 532, 110, 16, "#25211d", 900)}
@@ -20649,7 +20653,7 @@ function renderWentianPolishedScreen(screen) {
       ${figBox("wt22-bind-btn", 252, 506, 88, 38, "", "border-radius:19px;background:#b74e39;")}
       ${figButton("wt22-bind-hit", 252, 506, 88, 38, 'data-action="wentian-invite-bind"')}
       ${figText("wt22-bind-text", "绑定", 252, 518, 88, 12, "#fff", 900, "center")}
-      <div id="wentian-invite-status" class="wentian-invite-status" style="left:38px;top:574px;width:314px" data-tone="${wentianInviteState.error ? "error" : ""}">${escapeHtml(status)}</div>
+      <div id="wentian-invite-status" class="wentian-invite-status" style="left:38px;top:574px;width:314px" role="status" data-tone="${wentianInviteState.error ? "error" : ""}">${escapeHtml(translateWentianText(status))}</div>
 
       ${figBox("wt22-rule", 16, 618, 358, 134, "", "border-radius:18px;background:#fff;box-shadow:0 8px 20px rgba(70,45,25,.07);")}
       ${figText("wt22-rule-title", "奖励规则", 42, 644, 110, 16, "#25211d", 900)}
@@ -24030,6 +24034,18 @@ document.addEventListener("pointerup", handleLiuyaoSwipePointerUp);
 document.addEventListener("pointercancel", cancelLiuyaoSwipePointer);
 
 document.addEventListener("keydown", (event) => {
+  if (event.key === "Enter" && !event.isComposing && state.route === "screen-40") {
+    if (event.target?.id === "wentian-auth-phone") {
+      event.preventDefault();
+      document.getElementById("wentian-auth-password")?.focus();
+      return;
+    }
+    if (event.target?.id === "wentian-auth-password") {
+      event.preventDefault();
+      submitWentianAuth();
+      return;
+    }
+  }
   if (event.key === "Escape" && state.route === "screen-37") {
     event.preventDefault();
     cancelWentianLanguage();
@@ -24598,7 +24614,13 @@ document.addEventListener("click", (event) => {
     return;
   }
   if (action === "wentian-member-pay") {
-    startWentianMemberPayment();
+    if (state.route === "screen-33" && wentianMemberState.campaign?.active && !wentianAuthSession?.user) {
+      wentianAuthState.mode = "register";
+      wentianAuthState.error = "";
+      navigate("screen-40");
+    } else {
+      startWentianMemberPayment();
+    }
     return;
   }
   if (action === "wentian-chat-open-member") {
@@ -24983,10 +25005,13 @@ async function submitWentianAuth(mode = wentianAuthState.mode) {
     window.yuetianTrack?.(registered ? "sign_up" : "login", { method: "password", surface: "wentian_mobile" });
     clearWentianAuthDraft();
     wentianAuthState.error = "";
-    await bindWentianPendingInvite();
-    await hydrateWentianInvite({ force: true });
+    const memberStatus = hydrateWentianMemberStatus({ force: true });
+    bindWentianPendingInvite().finally(() => hydrateWentianInvite({ force: true })).catch(() => {});
     const returnState = getWentianAuthReturnState();
-    if (completeWentianChartAuthReturn(returnState)) return;
+    if (getWentianChartAuthReturnRoute(returnState)) {
+      await memberStatus;
+      if (completeWentianChartAuthReturn(returnState)) return;
+    }
     if (completeWentianExternalAuthReturn(returnState)) return;
     if (wentianPendingPaymentAfterLogin) {
       wentianPendingPaymentAfterLogin = false;

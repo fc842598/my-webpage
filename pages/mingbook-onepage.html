@@ -162,7 +162,7 @@
     ]
   }
   </script>
-  <link rel="stylesheet" href="../css/mingbook-onepage.css?v=20261023-xu-entry-v1">
+  <link rel="stylesheet" href="../css/mingbook-onepage.css?v=20261208-registration">
   <script src="../js/config.js?v=20260710-api-origin-lock-v1"></script>
   <script defer src="../js/cities.js"></script>
   <script defer src="../js/lunarCalendar.js"></script>
@@ -179,7 +179,7 @@
   <script defer src="../src/ziping/runtime.js"></script>
   <script defer src="../js/ai-piming.js?v=20260814-membership-v1"></script>
   <script defer src="../js/ai-chat.js?v=20260710-api-origin-lock-v1"></script>
-  <script defer src="../js/mingbook-onepage.js?v=20261207-promotion"></script>
+  <script defer src="../js/mingbook-onepage.js?v=20261208-registration"></script>
   <link rel="stylesheet" href="../css/reading-star-guide.css?v=20260909-star-v3">
   <script defer src="../js/reading-star-guide.js?v=20260909-star-v3"></script>
 </head>
@@ -243,7 +243,7 @@
             <small>输入出生资料，生成命盘并继续做 AI 命盘分析。</small>
           </div>
 
-          <form class="mbp-birth-form" id="mbpBirthForm">
+          <form class="mbp-birth-form" id="mbpBirthForm" tabindex="-1">
           <div class="mbp-form-card">
             <div class="nf-row">
               <div class="nf-row-left">
@@ -286,6 +286,7 @@
                 </label>
               </div>
 
+              <div id="mbpLunarLeapHint" class="nf-muted-line" hidden></div>
               <div id="mbpDatePreview" class="nf-muted-line"></div>
 
               <div id="mbpAiInlineWrap" class="mbp-ai-inline" style="display:none">
@@ -539,7 +540,7 @@
       </div>
 
       <section class="mbp-yijing-assist" id="mbpYijingAssist" aria-label="易经辅助解读">
-        <div class="mbp-yijing-left">
+        <div class="mbp-yijing-left" inert>
           <div class="mbp-yijing-title-row">
             <span class="mbp-yijing-kicker">易经辅助解读</span>
             <span class="mbp-title-seal" aria-label="辅助模块">辅</span>
@@ -560,7 +561,7 @@
             <div class="mbp-yijing-lines mbp-yijing-art-mini-lines" id="mbpYijingLines" aria-hidden="true"></div>
           </figure>
         </div>
-        <div class="mbp-yijing-right">
+        <div class="mbp-yijing-right" inert>
           <div class="mbp-yijing-mode-head" aria-label="易经解读模式">
             <span>命盘卦</span>
             <strong>先天 · 后天 · 流年</strong>
@@ -632,6 +633,10 @@
               </div>
             </div>
           </div>
+        </div>
+        <div id="mbpXuNextStep">
+          <p id="mbpXuNextStepText">先生成命盘，许大师才能根据你的命盘回答。</p>
+          <button class="mbp-xu-chart-entry" type="button" id="mbpXuGoChart">去排盘</button>
         </div>
         <div class="mbp-xb-shell">
           <div class="aip-panel" id="aip-panel-chat">

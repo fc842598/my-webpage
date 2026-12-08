@@ -34,6 +34,9 @@
   cursor: pointer;
 }
 
+#mbpXuNextStep { margin: 0 0 16px; color: var(--ivory); }
+#mbpXuNextStep p { margin: 0; }
+#mbpXuNextStep .mbp-xu-chart-entry { width: auto; }
 .mbp-xu-chart-entry:hover { background: var(--ivory); }
 .mbp-xu-chart-entry:focus-visible { outline: 3px solid var(--ivory); outline-offset: 3px; }
 
@@ -2018,6 +2021,8 @@ body.mbp-ticket-open {
   color: #a29482;
   white-space: nowrap;
 }
+
+.nf-lunar-leap[hidden] { display: none; }
 
 .nf-lunar-leap span {
   font-size: 12px;

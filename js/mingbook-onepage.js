@@ -139,6 +139,7 @@
     error: '',
     session: null,
     quota: null,
+    campaign: null,
   };
   const desktopMemberProductKey = 'monthly_member';
   const desktopUnifiedMemberUrl = '/yl.html';
@@ -969,6 +970,7 @@
       if (accountInput) {
         accountInput.placeholder = isRegister ? '请输入手机号' : '请输入手机号或邮箱';
         accountInput.autocomplete = isRegister ? 'tel' : 'username';
+      accountInput.inputMode = isRegister ? 'tel' : 'text';
       }
       const passwordInput = $('#mbpAuthPassword');
       if (passwordInput) passwordInput.autocomplete = isRegister ? 'new-password' : 'current-password';
@@ -984,7 +986,7 @@
       }
       const note = $('#mbpAuthNote');
       if (note) note.textContent = isRegister
-        ? '注册后会直接登录，同一账号可在电脑端和手机端共用。'
+        ? (desktopAuthState.campaign?.active ? '填写手机号和密码即可注册。活动期间，注册后自动解锁会员功能。' : '填写手机号和密码即可注册，注册成功后自动登录。')
         : '电脑端登录后，账号状态会和手机端保持连通。';
     }
 
@@ -1079,6 +1081,7 @@
     try {
       const query = state.chartRecordId ? `?chartRecordId=${encodeURIComponent(state.chartRecordId)}` : '';
       const data = await desktopFetchJson(`/api/payments/member-status${query}`);
+      desktopAuthState.campaign = data.campaign || null;
       updateDesktopQuotaDisplay(data.quota ? { ...data.quota, chartUsage: data.chartUsage || null } : null);
       if (data.product) desktopPaymentState.product = data.product;
       setDesktopPaymentProviders(data.providers);
@@ -1548,6 +1551,7 @@
   }
 
   async function submitDesktopAuth() {
+    if (desktopAuthState.loading) return;
     const account = String($('#mbpAuthAccount')?.value || '').trim();
     const password = String($('#mbpAuthPassword')?.value || '');
     const email = inputToDesktopAuthEmail(account);
@@ -1711,7 +1715,14 @@
   async function bootDesktopAuth() {
     if (!isDesktopAuthCallbackUrl()) {
       await initDesktopAuth();
-      if (desktopAuthState.session?.user) hydrateDesktopMemberStatus({ force: true });
+      if (!desktopAuthState.session?.user) {
+        desktopFetchJson('/api/payments/member-status', { noAuth: true }).then((data) => {
+          desktopAuthState.campaign = data.campaign || null;
+          renderYijingAssistLock();
+          renderDesktopAuth();
+          renderBasicReadingAccess();
+        }).catch(() => {});
+      }
       await handleDesktopEntryIntent();
       return;
     }
@@ -1778,7 +1789,12 @@
 
   function syncChatPanelState() {
     if (!document.getElementById('aip-panel-chat')) return;
-    if (!state.chartReady || !state.chart || !state.norm) {
+    const ready = !!(state.chartReady && state.chart && state.norm);
+    $('#mbpXuGoChart').hidden = ready;
+    $('#mbpXuNextStepText').textContent = ready
+      ? '点一个常见问题，或在输入框提问，开始解读这张命盘。'
+      : '先生成命盘，许大师才能根据你的命盘回答。';
+    if (!ready) {
       window._chart = null;
       window._chartInputs = null;
       window._chartRecordId = null;
@@ -2553,7 +2569,7 @@
     updateTrueSolarPreview();
   }
 
-  function setCalMode(mode, options = {}) {
+  function setCalMode(mode) {
     formCalMode = mode;
     document.querySelectorAll('.nf-cal-btn').forEach((btn) => btn.classList.toggle('active', btn.dataset.cal === mode));
     const isLunar = mode === 'lunar';
@@ -2561,8 +2577,7 @@
     $('#mbpSolarInputs').style.display = isLunar ? 'none' : '';
     $('#mbpLunarInputs').style.display = isLunar ? '' : 'none';
     $('#mbpAiInlineWrap').style.display = isAi ? 'block' : 'none';
-    if (isLunar) updateLunarLeapState({ autoDefault: !!options.autoDefaultLeap });
-    else updateLunarLeapState();
+    updateLunarLeapState();
     updateDatePreview();
   }
 
@@ -2672,21 +2687,27 @@
     const year = Number($('#mbpLunarYear')?.value);
     const month = Number($('#mbpLunarMonth')?.value);
     const leapMonth = getLunarLeapMonth(year);
+    const hint = $('#mbpLunarLeapHint');
     const wrap = $('#mbpLunarLeapWrap');
     const note = $('#mbpLunarLeapNote');
     const checkbox = $('#mbpLunarLeap');
     const enabled = !!(formCalMode === 'lunar' && leapMonth && month === leapMonth);
-    const wasEnabled = wrap?.dataset.leapEnabled === '1';
+    if (hint) {
+      hint.hidden = formCalMode !== 'lunar' || !leapMonth || enabled;
+      if (!hint.hidden) {
+        const label = $('#mbpLunarMonth')?.options[leapMonth]?.textContent || (leapMonth + '月');
+        hint.textContent = '这一年有闰' + label + '，选择' + label + '后可勾选闰月。';
+      }
+    }
+    const leapKey = enabled ? `${year}-${month}` : '';
     if (wrap) {
       wrap.hidden = !enabled;
-      wrap.dataset.leapEnabled = enabled ? '1' : '0';
+      if (checkbox && (!enabled || (options.resetSelection && wrap.dataset.leapKey !== leapKey))) checkbox.checked = false;
+      wrap.dataset.leapKey = leapKey;
     }
-    if (checkbox && enabled && (options.autoDefault || !wasEnabled)) checkbox.checked = true;
-    if (checkbox && !enabled) checkbox.checked = false;
     if (note) {
       if (!enabled) note.textContent = '';
-      else if (checkbox?.checked) note.textContent = `闰${leapMonth}月 · 按下个月排盘`;
-      else note.textContent = `闰${leapMonth}月 · 勾选后按下个月排盘`;
+      else note.textContent = '出生于闰月（勾选后按下个月排盘）';
     }
   }
 
@@ -4405,9 +4426,16 @@
     const root = $('#mbpYijingAssist');
     const lock = $('#mbpYijingLock');
     if (!root || !lock) return;
-    const isMember = !!desktopAuthState.quota?.isMember;
-    root.classList.toggle('is-locked', !isMember);
-    lock.hidden = isMember;
+    const hasAccess = !!(desktopAuthState.quota?.isMember || desktopAuthState.quota?.campaignActive);
+    root.classList.toggle('is-locked', !hasAccess);
+    root.querySelectorAll('.mbp-yijing-left, .mbp-yijing-right').forEach((panel) => {
+      panel.inert = !hasAccess;
+    });
+    lock.hidden = hasAccess;
+    const register = desktopAuthState.campaign?.active && !hasDesktopAccount();
+    lock.querySelector('.mbp-yijing-lock-title').textContent = register ? '注册后即可查看易经解读' : '易经辅助解读为月卡权益';
+    lock.querySelector('.mbp-yijing-lock-desc').textContent = register ? '活动期间，注册后自动解锁先天卦、后天卦与流年卦的名师解读。' : '开通深度解读月卡后，即可查看先天卦、后天卦与流年卦的名师解读。';
+    $('#mbpYijingUnlockBtn').textContent = register ? '注册并解锁' : '开通月卡 ¥19.90';
   }
 
   function pillarText(stem, branch) {
@@ -4802,7 +4830,7 @@
     document.querySelectorAll('[data-basic-access]').forEach((button) => {
       button.addEventListener('click', () => {
         if (hasDesktopAccount()) return;
-        openDesktopAuth('login');
+        openDesktopAuth(desktopAuthState.campaign?.active ? 'register' : 'login');
       });
     });
   }
@@ -4812,6 +4840,7 @@
     const report = buildReports();
     if (!report) return;
     const loggedIn = hasDesktopAccount();
+    const accessLabel = desktopAuthState.campaign?.active ? '注册后继续查看' : '登录后继续查看';
     const specialEntries = Object.entries(report.specials || {});
     specialEntries.forEach(([key, item], index) => {
       const card = document.querySelector(`[data-report="${key}"]`);
@@ -4824,7 +4853,7 @@
       if (title) title.textContent = item.title;
       if (body) body.innerHTML = visible
         ? escapeHtml(item.body)
-        : '<span>登录后查看这部分基础解读。</span><button type="button" data-basic-access="login">登录查看</button>';
+        : `<button type="button" data-basic-access="login">${accessLabel}</button>`;
       if (status) status.textContent = visible ? '基础解读' : '登录后查看';
     });
 
@@ -4849,7 +4878,7 @@
           <div class="mbp-report-title"><h3>完整基础解读</h3></div>
           <div class="mbp-report-content">
             <p>登录后可继续查看专题、大限、流年、曲线与行动建议的基础解读。</p>
-            <button type="button" data-basic-access="login">登录后继续查看</button>
+            <button type="button" data-basic-access="login">${accessLabel}</button>
           </div>
         </article>
       `);
@@ -7386,8 +7415,8 @@
   async function decodeSingleModule(moduleKey, options = {}) {
     if (!ensureChartReady()) return false;
     if (!desktopAuthState.session?.user) {
-      setDecodeStatus('登录后可生成解读；许大师讲解与追问为月卡权益。');
-      openDesktopAuth('login');
+      setDecodeStatus('注册或登录后即可继续生成解读。');
+      openDesktopAuth(desktopAuthState.campaign?.active ? 'register' : 'login');
       return false;
     }
     const bundle = getChartBundle();
@@ -7481,8 +7510,8 @@
   async function decodeReports() {
     if (!ensureChartReady()) return false;
     if (!desktopAuthState.session?.user) {
-      setDecodeStatus('登录后可生成解读；许大师讲解与追问为月卡权益。');
-      openDesktopAuth('login');
+      setDecodeStatus('注册或登录后即可继续生成解读。');
+      openDesktopAuth(desktopAuthState.campaign?.active ? 'register' : 'login');
       return false;
     }
     const bundle = getChartBundle();
@@ -8310,7 +8339,7 @@
     document.querySelectorAll('.nf-cal-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         const nextMode = btn.dataset.cal || 'solar';
-        setCalMode(nextMode, { autoDefaultLeap: nextMode === 'lunar' });
+        setCalMode(nextMode);
         invalidateChartFromFormEdit();
       });
     });
@@ -8328,11 +8357,11 @@
     $('#mbpDay')?.addEventListener('change', updateDatePreview);
     ['#mbpLunarYear', '#mbpLunarMonth'].forEach((selector) => {
       $(selector)?.addEventListener('change', () => {
-        updateLunarLeapState({ autoDefault: true });
+        updateLunarLeapState({ resetSelection: true });
         updateDatePreview();
       });
       $(selector)?.addEventListener('input', () => {
-        updateLunarLeapState({ autoDefault: true });
+        updateLunarLeapState({ resetSelection: true });
         updateDatePreview();
       });
     });
@@ -8873,6 +8902,11 @@
     });
 
     $('#mbpDecodeBtn')?.addEventListener('click', decodeReports);
+    $('#mbpXuGoChart')?.addEventListener('click', () => {
+      const form = $('#mbpBirthForm');
+      form?.scrollIntoView({ block: 'center' });
+      form?.focus({ preventScroll: true });
+    });
     $('#mbpXuChartEntry')?.addEventListener('click', () => {
       window.yuetianTrackXuClick?.('desktop_chart');
       $('#mbpXuChatSection')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -8995,7 +9029,10 @@
       openDesktopAuth(desktopAuthState.session?.user ? desktopAuthState.mode : 'login');
     });
     $('#mbpMemberPayTrigger')?.addEventListener('click', () => openDesktopMemberPayment());
-    $('#mbpYijingUnlockBtn')?.addEventListener('click', () => openDesktopMemberPayment());
+    $('#mbpYijingUnlockBtn')?.addEventListener('click', () => {
+      if (desktopAuthState.campaign?.active && !hasDesktopAccount()) openDesktopAuth('register');
+      else openDesktopMemberPayment();
+    });
     $('#mbpAuthClose')?.addEventListener('click', closeDesktopAuth);
     $('#mbpAuthOverlay')?.addEventListener('click', (event) => {
       if (event.target === $('#mbpAuthOverlay') && !desktopAuthState.loading) closeDesktopAuth();
