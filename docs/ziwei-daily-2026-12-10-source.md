@@ -1,0 +1,184 @@
+# 2026-12-10 中英文候选短稿
+
+状态：待次日研究复核，未发布。以下20题仅据2026-12-09已就绪的10篇同行研究准备；12月10日须重新检索、逐题映射、查重、核盘并扩写。研究来源数为10，候选原创问题数为20。不得直接用本稿生成公开页面。
+
+## 01. 财福线见化忌，培训预付款该怎样核预算？
+slug：`ziwei-caifu-huaji-peixun-yufukuan-yusuan`
+研究参考：2026-12-09 https://xingge.tw/zh-hant/notes/touzi-shiji
+采用角度：财福线提示付款焦虑时，区分课程价值与退款条款。与旧文区别：具体讨论培训预付费，不重复设备押金周转。
+正文草稿：财帛宫看支付能力，福德宫看对长期投入的感受；化忌不能直接判定课程无效。报名三个月课程时，先把可退金额、开课日期和家庭固定支出列出，再看这笔钱是否挤占应急预算。排盘要连看本命财福线、大限和流年，最后仍以合同为准。
+英文标题：Zi Wei Dou Shu: Check a Training Deposit Through the Wealth and Wellbeing Palaces
+英文描述：Use palace placement to frame a training budget question, then verify refund terms and cash reserves.
+英文正文：The Wealth Palace can frame what you can pay; the Wellbeing Palace can frame how comfortable you feel with a long commitment. A Ji marker does not prove a course is a bad purchase. Before paying three months up front, write down the refund policy, start date, fixed expenses, and emergency reserve. Read the natal pattern, decade cycle, and annual marker in that order, then decide from the actual contract.
+
+## 02. 财福线见化科，软件年费值得一次付清吗？
+slug：`ziwei-caifu-huake-ruanjian-nianfei-xufei`
+研究参考：2026-12-09 https://xingge.tw/zh-hant/notes/touzi-shiji
+采用角度：把专业投入与现金安排分开。与旧文区别：讨论软件年费的使用率和退出成本，而非投资时点。
+正文草稿：化科可引出专业学习和记录的问题，但不能保证年费有回报。工作室续订设计软件时，先核实际使用人数、可转让席位和按月付款差价；再看财帛宫的现金压力与福德宫的长期目标。没有使用计划，单凭盘上化科不宜预付一年。
+英文标题：Zi Wei Dou Shu and an Annual Software Subscription
+英文描述：Compare skill value, seat use, and cash flow before choosing an annual plan.
+英文正文：A Ke marker may prompt a question about professional skills and documented work, but it cannot guarantee a return. A design studio should check seat usage, cancellation rules, and the monthly price difference before paying for a year. Read the Wealth and Wellbeing Palaces as prompts for budget and purpose, then use the subscription terms to decide.
+
+## 03. 2027天机化科落兄弟宫，共同审稿谁负责定版？
+slug：`ziwei-2027-tianji-huake-xiongdi-shengao-dingban`
+研究参考：2026-12-09 https://wiki.openfate.ai/zh-hant/insights/ziwei-life-palace-ziwei-2027
+采用角度：同辈协作中的专业核对。与旧文区别：聚焦定版责任，不重复合写报告署名。
+正文草稿：先确认个人盘中天机所在宫位，不能把所有人的2027化科都写成兄弟宫。同宫条件成立时，团队审稿可分资料核实、文字修改和最终签发三步；化科提示留下依据，兄弟宫提示同辈沟通。最终版本仍由实际授权人确认。
+英文标题：Zi Wei Dou Shu 2027: Tian Ji Ke in the Siblings Palace During Peer Review
+英文描述：A chart specific reading for evidence checks and final approval in team editing.
+英文正文：First confirm that Tian Ji actually sits in the Siblings Palace on the reader's chart. If it does, a team review can separate fact checking, wording changes, and final approval. Ke suggests documenting the basis for edits; the palace points to peer coordination. The real editor with approval authority still signs off on the final version.
+
+## 04. 2027巨门化忌落交友宫，客服转单怎样统一说法？
+slug：`ziwei-2027-jumen-huaji-jiaoyou-kefu-zhuandan`
+研究参考：2026-12-09 https://www.huidinglaoshi.com/article-3031
+采用角度：区分年度沟通标记与长期团队关系。与旧文区别：讨论客服转单，不重复跨城面试通知。
+正文草稿：只有巨门确实落交友宫的盘才能用此例。化忌不等于同事一定说错；若客户被转给两位客服，先核工单时间、承诺内容和退款权限。生年、大限、流年标记分栏记录，避免把一时口径问题写成永久人际结论。
+英文标题：Zi Wei Dou Shu 2027: Ju Men Ji and a Customer Handoff
+英文描述：Keep annual communication signals separate from actual ticket records and authority.
+英文正文：This example applies only if Ju Men falls in the Friends Palace on the chart. Ji does not prove a colleague made a mistake. When two agents hand off one customer, compare ticket times, promised terms, and refund authority. Record natal, decade, and annual markers separately so one disputed message does not become a permanent judgement about a team.
+
+## 05. 2027夫妻宫叠本命田宅，合租退租押金怎么分？
+slug：`ziwei-2027-fuqi-tianzhai-hezu-tuilin-yajin`
+研究参考：2026-12-09 https://vocus.cc/article/6af489e4fd89780001362dc6
+采用角度：关系承诺与居住合同交叉。与旧文区别：讨论合租退租押金，不重复共同账户账单。
+正文草稿：先核流年夫妻宫是否叠本命田宅，不满足就不能套用。两人合租退租时，夫妻宫提示谈承诺，田宅宫提示谈房屋责任；陀罗或四化也不能代替合同。逐项核入住前照片、维修记录和押金付款人，再协商分摊。
+英文标题：Zi Wei Dou Shu 2027: When the Relationship Palace Meets Housing
+英文描述：Use the palace overlap to organize a shared rental deposit discussion.
+英文正文：Confirm the annual Relationship Palace overlaps the natal Property Palace before using this example. In a shared rental, one palace frames the agreement between people and the other frames responsibility for the home. Neither a star nor a marker settles the deposit. Compare move in photos, repair records, and who paid before dividing the balance.
+
+## 06. 2027夫妻宫叠本命官禄，合伙接单怎么写分工？
+slug：`ziwei-2027-fuqi-guanlu-hehuo-jiedan-fengong`
+研究参考：2026-12-09 https://vocus.cc/article/6af489e4fd89780001362dc6
+采用角度：把关系合作和工作交付拆开。与旧文区别：聚焦接单交付，不重复婚礼改期。
+正文草稿：若流年夫妻宫叠本命官禄，合伙接单时可先问双方承诺与岗位权限是否一致。比如一人谈客户、一人制作，报价修改权与返工费用应写进订单；星曜只提示检查顺序，不能证明合作必成或必败。
+英文标题：Zi Wei Dou Shu 2027: Partnership Terms for a Shared Client Project
+英文描述：Separate relationship promises from delivery roles when two people take one job.
+英文正文：If the annual Relationship Palace overlaps the natal Career Palace, a shared client job raises two questions: what partners promised each other and who owns delivery. One partner may sell while another produces. Put price changes, revisions, and approval rights in the order. The chart can guide questions, not predict whether the partnership succeeds.
+
+## 07. 官禄大限遇换岗，试用期结束前该核哪三项？
+slug：`ziwei-guanlu-daxian-shiyongqi-jieshu-sanxiang`
+研究参考：2026-12-09 https://tuvidaiviet.com/learn/doi-viec-hay-o-lai-cung-quan-loc
+采用角度：十年背景与一次试用期决定分开。与旧文区别：聚焦试用期评估，不写换岗总论。
+正文草稿：官禄宫看工作方式，大限看较长阶段，流年只能补充当下压力。试用期将满时，先核岗位目标是否书面确定、绩效反馈是谁给的、转正工资何时生效。即使盘上见天同化权，也不能替代人事制度。
+英文标题：Zi Wei Dou Shu: Three Checks Before a Probation Period Ends
+英文描述：Read career timing at the right scale and verify written job terms.
+英文正文：The Career Palace frames work style, the decade cycle gives a longer backdrop, and the annual layer adds current pressure. Before probation ends, confirm written targets, who gives performance feedback, and when the confirmed salary starts. A Quan marker cannot replace an employer's policy or offer letter.
+
+## 08. 官禄宫见天同化权，内部竞聘的授权谁说了算？
+slug：`ziwei-tiantong-huaquan-guanlu-neibu-jingpin-shouquan`
+研究参考：2026-12-09 https://tuvidaiviet.com/learn/doi-viec-hay-o-lai-cung-quan-loc
+采用角度：职位名与实际决策权分开。与旧文区别：内部竞聘，不重复奖金池分配。
+正文草稿：在适用的盘里，天同化权进入官禄可引出责任边界，却不能保证升职。部门内部竞聘时，先核岗位说明、签字权限和考核周期；头衔变了但预算仍由原主管审批，工作负担和决定权就未必同步。
+英文标题：Zi Wei Dou Shu: Tian Tong Quan and Internal Job Authority
+英文描述：Check approval rights and workload before accepting an internal promotion.
+英文正文：When Tian Tong with Quan is in the Career Palace, responsibility is a useful question, but promotion is not guaranteed. An internal applicant should read the job description, signing authority, and review period. A new title can bring extra work while budget approval stays with the old manager.
+
+## 09. 紫微天府同宫，共享仓库盘点要分哪两种责任？
+slug：`ziwei-tianfu-tonggong-gongxiang-cangku-pandian`
+研究参考：2026-12-09 https://wiki.openfate.ai/zh-hant/insights/ziwei-life-palace-ziwei-2027
+采用角度：限定同宫盘型，再区分保管与核账。与旧文区别：仓库盘点，不重复合作店铺扩柜。
+正文草稿：紫微与天府同宫也要先确认落在哪个本命宫，不能直接推出个人管理能力。两家公司共用仓库时，实物保管和库存账目须分别指定负责人；盘上组合可提示制度问题，实际差异要靠出入库记录核实。
+英文标题：Zi Wei Dou Shu: Zi Wei and Tian Fu in a Shared Warehouse Scenario
+英文描述：Separate custody from inventory accounting in a chart specific example.
+英文正文：Confirm where Zi Wei and Tian Fu share a palace before applying this pattern. A shared warehouse needs one person responsible for custody and another clear process for inventory records. The star pair may prompt a discussion of structure; only entry and exit logs can explain a stock difference.
+
+## 10. 紫微七杀同宫，新岗位试岗怎样划出退出线？
+slug：`ziwei-qisha-tonggong-xingangwei-shigang-tuichuxian`
+研究参考：2026-12-09 https://wiki.openfate.ai/zh-hant/insights/ziwei-life-palace-ziwei-2027
+采用角度：限定星曜组合后谈新职责边界。与旧文区别：试岗退出条件，不写主星性格。
+正文草稿：紫微七杀同宫只是一种盘型，不能把岗位变动写成命定。接受新团队试岗前，写清试岗期限、资源、可否回原岗和评估者；再看官禄、迁移与大限是否指向不同问题。若口头承诺与合同冲突，以书面条款为准。
+英文标题：Zi Wei Dou Shu: Zi Wei and Qi Sha Before a Trial Role
+英文描述：Define the trial period, resources, and exit terms for a new position.
+英文正文：A Zi Wei and Qi Sha pairing identifies a chart pattern, not a destined career move. Before a trial role, write down its duration, resources, evaluator, and whether a return is possible. Read the Career Palace, Travel Palace, and decade cycle as separate questions. Written terms settle any conflict with a verbal promise.
+
+## 11. 天相流年命宫叠财帛，订单对账先分证据与审批吗？
+slug：`ziwei-2027-tianxiang-ming-caibo-dingdan-duizhang`
+研究参考：2026-12-09 https://www.meetziwei.com/2027/minggong-tianxiang
+年度命宫口径补充参考：2026-12-09 https://www.fatestar.top/ziwei-doushu/learn/annual/2027
+采用角度：权忌夹只在指定盘型成立，财帛叠宫另加收款问题。与旧文区别：订单对账，不重复同事与主管争议。
+正文草稿：先核未宫确为流年天相命宫，且叠本命财帛。若客户说已付、财务说未到，巨门忌提示核沟通记录，天同权提示核谁可确认入账；真正结论来自银行流水和发票，不来自两侧星曜。
+英文标题：Zi Wei Dou Shu 2027: Tian Xiang and an Invoice Dispute
+英文描述：Use a specific annual chart pattern to separate payment evidence from approval.
+英文正文：Confirm that the Wei cell holds the annual Tian Xiang Life Palace and overlaps the natal Wealth Palace. If a customer says an invoice was paid but accounting disagrees, check messages and bank records separately from approval authority. The neighboring markers suggest questions; the payment trail supplies the answer.
+
+## 12. 天相命宫遇权忌夹，学校活动退款谁能拍板？
+slug：`ziwei-2027-tianxiang-quanji-xuexiao-huodong-tuikuan`
+研究参考：2026-12-09 https://www.meetziwei.com/2027/minggong-tianxiang
+采用角度：沿用限定盘型，换成活动退款的事实与授权。与旧文区别：学校活动退款，不重复工作会议。
+正文草稿：只适用于紫微在丑、未宫天相等条件确实成立的盘。家长群对活动取消理由说法不同，先找学校通知和付款凭证；再问班委是否有退款决定权。巨门忌与天同权可帮助分清沟通和权限，却不能判断谁的说法必然真实。
+英文标题：Zi Wei Dou Shu 2027: Tian Xiang and a School Event Refund
+英文描述：A specific annual chart example separates conflicting messages from refund authority.
+英文正文：Use this example only if the stated Zi Wei in Chou and Tian Xiang in Wei pattern matches the chart. When parents hear different reasons for a cancelled event, read the school notice and payment receipt first. Then identify who can approve refunds. Ju Men Ji and Tian Tong Quan organize two questions; neither proves which message is true.
+
+## 13. 2027命迁线叠本命田宅，异地工作住宿费怎么算？
+slug：`ziwei-2027-mingqian-tianzhai-yidi-zhusu-fei`
+研究参考：2026-12-09 https://www.lnka.tw/html/topic/41834.html
+采用角度：未丑命迁线与本命田宅叠宫。与旧文区别：住宿费用分担，不重复外派资格。
+正文草稿：先核2027未丑流年命迁线在个人本命盘分别是什么宫。若迁移一侧叠田宅，异地工作时把公司补贴、短租押金和原住处固定费用分开算。流年四化可提示今年重点，不能代替实际报销政策。
+英文标题：Zi Wei Dou Shu 2027: Travel and Property Palaces in a Relocation Budget
+英文描述：Map the annual Life and Travel axis to natal housing before estimating costs.
+英文正文：Map the 2027 annual Life and Travel axis to the reader's natal palace labels first. If the Travel side overlaps Property, separate employer support, short term rental deposits, and costs that continue at home. Annual transformations can frame a question, but reimbursement policy and the lease determine the budget.
+
+## 14. 2027迁移宫借对宫，换城市前怎样核岗位和住房？
+slug：`ziwei-2027-qianyi-jie-duigong-huanchengshi-zhufang`
+研究参考：2026-12-09 https://www.lnka.tw/html/topic/41834.html
+采用角度：流年迁移无主星时借对宫须同时看现实条件。与旧文区别：岗位与住房联动，不写一般迁移宫定义。
+正文草稿：迁移宫空宫时先借对宫星曜，再看本命迁移和当前大限，不能把“空”说成不能外出。比较两个城市的岗位时，分别核到手工资、通勤、住房押金和家人安排；看盘只负责提醒核哪些条件。
+英文标题：Zi Wei Dou Shu 2027: An Empty Travel Palace and a City Move
+英文描述：Read the opposite palace, then compare job and housing facts.
+英文正文：When the Travel Palace has no major star, consult its opposite palace and then the natal Travel Palace and current decade cycle. Empty does not mean travel is impossible. For two city offers, compare net pay, commute, housing deposit, and family arrangements. The chart helps set questions; the offers supply the facts.
+
+## 15. 同一颗星有生年禄与流年忌，业务回款怎么分层读？
+slug：`ziwei-shengnian-lu-liunian-ji-yewu-huikuan`
+研究参考：2026-12-09 https://www.huidinglaoshi.com/article-3031
+采用角度：同星双层四化并列记录。与旧文区别：业务回款场景，不重复单层化忌的收款文章。
+正文草稿：先确认两层标记确实落在同一颗星，分别写“长期资源”和“当年阻滞”，不能相加得出吉凶。业务回款变慢时，核合同账期、验收节点和实际流水；再看该星落财帛、官禄或交友的哪一宫。别把流年问题说成一生都不顺。
+英文标题：Zi Wei Dou Shu: Natal Lu and Annual Ji on One Star
+英文描述：Keep two time scales separate while checking a delayed business payment.
+英文正文：First confirm that both markers belong to the same star. Record natal Lu as a long term layer and annual Ji as a current layer without adding them into one verdict. For delayed payment, inspect the contract schedule, acceptance milestone, and bank record, then identify whether the star falls in Wealth, Career, or Friends.
+
+## 16. 大限权与流年科同星，岗位考核看职责还是资质？
+slug：`ziwei-daxian-quan-liunian-ke-gangwei-kaohe`
+研究参考：2026-12-09 https://www.huidinglaoshi.com/article-3031
+采用角度：十年责任与当年专业证明分层。与旧文区别：同星双层标记及岗位考核，不重复单独天机化科。
+正文草稿：若盘上同一颗星同时有大限权和流年科，先记录大限要求的长期责任，再核流年考核需要的证明材料。竞聘主管岗位时，管理范围与资格证书是两张清单；任何四化都不能替代招聘条件。
+英文标题：Zi Wei Dou Shu: Decade Quan and Annual Ke in a Job Review
+英文描述：Separate ongoing responsibility from this year's evidence of skill.
+英文正文：If one star has decade Quan and annual Ke, keep the time layers in separate notes. A management application may require both an ongoing scope of responsibility and current proof of skill. Write two checklists for team authority and credentials. Neither transformation replaces the employer's stated requirements.
+
+## 17. 2027田宅紫微天相，老人房改造先定动线还是预算？
+slug：`ziwei-2027-tianzhai-ziwei-tianxiang-laorenfang-gaizao`
+研究参考：2026-12-09 https://www.fateclick.com.tw/blog/2027-liunian-tianzhai-ziwei-tianxiang
+采用角度：限定戌宫紫微天相盘型，讨论家庭成员的空间需求。与旧文区别：老人房无障碍改造，不重复续租换房。
+正文草稿：先核流年田宅戌宫确有紫微天相，才谈该组合。老人房改造应先记录夜间起身路线、门宽和家人照护分工，再比施工报价；对宫破军可提醒动线变化，却不能证明改造一定顺利。专业安全意见优先于命盘。
+英文标题：Zi Wei Dou Shu 2027: Zi Wei and Tian Xiang in a Home Renovation
+英文描述：Use a chart specific Property Palace reading to plan an elder's room.
+英文正文：Confirm that Zi Wei and Tian Xiang occupy the stated annual Property Palace before using this pattern. For an elder's room, document the nighttime route, doorway width, and caregiving roles before comparing quotes. The opposite palace may prompt a layout question, but safety advice and the actual floor plan decide what to build.
+
+## 18. 流年田宅叠福德，居家办公空间如何划边界？
+slug：`ziwei-liunian-tianzhai-fude-jujia-bangong-kongjian`
+研究参考：2026-12-09 https://www.fateclick.com.tw/blog/2027-liunian-tianzhai-ziwei-tianxiang
+采用角度：居住秩序和休息需求分开。与旧文区别：居家办公空间，不重复远程值班轮休。
+正文草稿：如果流年田宅叠本命福德，房间布置可同时问工作便利与休息边界。两人共用客厅办公时，先谈会议时段、收纳和噪声，再看预算；叠宫只说明需要联读，不保证搬桌子就改善关系。
+英文标题：Zi Wei Dou Shu: Property and Wellbeing Palaces for a Home Office
+英文描述：Set work and rest boundaries when the annual home palace overlaps wellbeing.
+英文正文：If the annual Property Palace overlaps natal Wellbeing, a home office raises questions about both space and rest. Two people sharing a living room should agree on meeting hours, storage, and noise before buying furniture. The palace overlap calls for a joint reading; it does not promise that moving a desk fixes a relationship.
+
+## 19. 2027年初换岗，口头录用和书面offer冲突先看什么？
+slug：`ziwei-2027-huangang-koutou-shumian-offer-chongtu`
+研究参考：2026-12-09 https://tuvitre.com/bai-viet/co-nen-doi-viec-dau-nam-2027
+采用角度：换岗流程中的合同节点。与旧文区别：口头与书面录用冲突，不重复合同附件版本。
+正文草稿：官禄看岗位、迁移看环境、财帛看现金压力；巨门忌可提示留意表达，却不能证明雇主违约。若电话说有奖金而offer未写，先索取书面说明，核试用期和入职日期，再决定是否提交离职信。月份表不能替个人做决定。
+英文标题：Zi Wei Dou Shu 2027: A Verbal Job Promise Versus a Written Offer
+英文描述：Check pay, start date, and probation terms before resigning.
+英文正文：Career, Travel, and Wealth Palaces frame role, environment, and cash pressure. Ju Men Ji can raise a communication question but does not prove a broken promise. If a phone call mentions a bonus missing from the offer, request written clarification, check probation and start dates, and only then decide about resignation. A generic monthly calendar cannot decide for a person.
+
+## 20. 换岗前财帛宫见化忌，三个月生活费如何单列？
+slug：`ziwei-huangang-caibo-huaji-sangeyue-shenghuofei`
+研究参考：2026-12-09 https://tuvitre.com/bai-viet/co-nen-doi-viec-dau-nam-2027
+采用角度：现金储备与星曜提示分开。与旧文区别：换岗缓冲金，不重复合作回款分期。
+正文草稿：只有化忌实际落财帛宫时才用此例，不能把它说成一定失业。换岗前列三个月房租、食品、保险和贷款的最低支出，减去确定可用现金；再看新工作的首薪日期和旧岗位离职结算。宫位帮助发现预算问题，数字来自账单。
+英文标题：Zi Wei Dou Shu: A Three Month Cash Buffer Before Changing Jobs
+英文描述：Use a Wealth Palace question to calculate actual expenses and first pay timing.
+英文正文：Apply this example only if Ji actually falls in the Wealth Palace. It does not predict unemployment. Before changing jobs, total three months of rent, food, insurance, and debt payments, then compare that with available cash. Check the first pay date and final settlement from the old job. The palace prompts the budget question; bills supply the numbers.

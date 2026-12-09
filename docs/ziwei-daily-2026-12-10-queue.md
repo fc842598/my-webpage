@@ -1,0 +1,26 @@
+# 2026-12-10 紫微文章待复核队列
+
+状态：待次日研究复核，未发布。依据2026-12-09已就绪的10篇同行来源形成20个候选问题；须在2026-12-10完成新研究交接、来源重映射、站内查重、核盘与逐篇编辑后方可正式发布。研究来源10篇，候选问题20个，公开页面0篇。
+
+| 顺序 | 状态 | slug | 搜索问题 | 旧研究参考 |
+|---|---|---|---|---|
+| 01 | 待次日研究复核，未发布 | ziwei-caifu-huaji-peixun-yufukuan-yusuan | 财福线见化忌，培训预付款该怎样核预算？ | https://xingge.tw/zh-hant/notes/touzi-shiji |
+| 02 | 待次日研究复核，未发布 | ziwei-caifu-huake-ruanjian-nianfei-xufei | 财福线见化科，软件年费值得一次付清吗？ | https://xingge.tw/zh-hant/notes/touzi-shiji |
+| 03 | 待次日研究复核，未发布 | ziwei-2027-tianji-huake-xiongdi-shengao-dingban | 2027天机化科落兄弟宫，共同审稿谁负责定版？ | https://wiki.openfate.ai/zh-hant/insights/ziwei-life-palace-ziwei-2027 |
+| 04 | 待次日研究复核，未发布 | ziwei-2027-jumen-huaji-jiaoyou-kefu-zhuandan | 2027巨门化忌落交友宫，客服转单怎样统一说法？ | https://www.huidinglaoshi.com/article-3031 |
+| 05 | 待次日研究复核，未发布 | ziwei-2027-fuqi-tianzhai-hezu-tuilin-yajin | 2027夫妻宫叠本命田宅，合租退租押金怎么分？ | https://vocus.cc/article/6af489e4fd89780001362dc6 |
+| 06 | 待次日研究复核，未发布 | ziwei-2027-fuqi-guanlu-hehuo-jiedan-fengong | 2027夫妻宫叠本命官禄，合伙接单怎么写分工？ | https://vocus.cc/article/6af489e4fd89780001362dc6 |
+| 07 | 待次日研究复核，未发布 | ziwei-guanlu-daxian-shiyongqi-jieshu-sanxiang | 官禄大限遇换岗，试用期结束前该核哪三项？ | https://tuvidaiviet.com/learn/doi-viec-hay-o-lai-cung-quan-loc |
+| 08 | 待次日研究复核，未发布 | ziwei-tiantong-huaquan-guanlu-neibu-jingpin-shouquan | 官禄宫见天同化权，内部竞聘的授权谁说了算？ | https://tuvidaiviet.com/learn/doi-viec-hay-o-lai-cung-quan-loc |
+| 09 | 待次日研究复核，未发布 | ziwei-tianfu-tonggong-gongxiang-cangku-pandian | 紫微天府同宫，共享仓库盘点要分哪两种责任？ | https://wiki.openfate.ai/zh-hant/insights/ziwei-life-palace-ziwei-2027 |
+| 10 | 待次日研究复核，未发布 | ziwei-qisha-tonggong-xingangwei-shigang-tuichuxian | 紫微七杀同宫，新岗位试岗怎样划出退出线？ | https://wiki.openfate.ai/zh-hant/insights/ziwei-life-palace-ziwei-2027 |
+| 11 | 待次日研究复核，未发布 | ziwei-2027-tianxiang-ming-caibo-dingdan-duizhang | 天相流年命宫叠财帛，订单对账先分证据与审批吗？ | https://www.meetziwei.com/2027/minggong-tianxiang |
+| 12 | 待次日研究复核，未发布 | ziwei-2027-tianxiang-quanji-xuexiao-huodong-tuikuan | 天相命宫遇权忌夹，学校活动退款谁能拍板？ | https://www.meetziwei.com/2027/minggong-tianxiang |
+| 13 | 待次日研究复核，未发布 | ziwei-2027-mingqian-tianzhai-yidi-zhusu-fei | 2027命迁线叠本命田宅，异地工作住宿费怎么算？ | https://www.lnka.tw/html/topic/41834.html |
+| 14 | 待次日研究复核，未发布 | ziwei-2027-qianyi-jie-duigong-huanchengshi-zhufang | 2027迁移宫借对宫，换城市前怎样核岗位和住房？ | https://www.lnka.tw/html/topic/41834.html |
+| 15 | 待次日研究复核，未发布 | ziwei-shengnian-lu-liunian-ji-yewu-huikuan | 同一颗星有生年禄与流年忌，业务回款怎么分层读？ | https://www.huidinglaoshi.com/article-3031 |
+| 16 | 待次日研究复核，未发布 | ziwei-daxian-quan-liunian-ke-gangwei-kaohe | 大限权与流年科同星，岗位考核看职责还是资质？ | https://www.huidinglaoshi.com/article-3031 |
+| 17 | 待次日研究复核，未发布 | ziwei-2027-tianzhai-ziwei-tianxiang-laorenfang-gaizao | 2027田宅紫微天相，老人房改造先定动线还是预算？ | https://www.fateclick.com.tw/blog/2027-liunian-tianzhai-ziwei-tianxiang |
+| 18 | 待次日研究复核，未发布 | ziwei-liunian-tianzhai-fude-jujia-bangong-kongjian | 流年田宅叠福德，居家办公空间如何划边界？ | https://www.fateclick.com.tw/blog/2027-liunian-tianzhai-ziwei-tianxiang |
+| 19 | 待次日研究复核，未发布 | ziwei-2027-huangang-koutou-shumian-offer-chongtu | 2027年初换岗，口头录用和书面offer冲突先看什么？ | https://tuvitre.com/bai-viet/co-nen-doi-viec-dau-nam-2027 |
+| 20 | 待次日研究复核，未发布 | ziwei-huangang-caibo-huaji-sangeyue-shenghuofei | 换岗前财帛宫见化忌，三个月生活费如何单列？ | https://tuvitre.com/bai-viet/co-nen-doi-viec-dau-nam-2027 |
