@@ -1090,6 +1090,10 @@
       memberCard.classList.toggle("is-campaign", active);
       memberCard.classList.toggle("is-status-loading", !paymentState.membershipLoaded);
     }
+    var planPicker = $(".yl-plan-picker");
+    var orderSummary = $(".yl-order-summary");
+    if (planPicker) planPicker.hidden = active;
+    if (orderSummary) orderSummary.hidden = active;
     var pickerTitle = $("#ylPlanPickerTitle");
     var pickerNote = $(".yl-plan-picker-head > span");
     var accountSummary = $("#ylCheckoutAccountSummary");
