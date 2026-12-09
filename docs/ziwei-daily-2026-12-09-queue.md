@@ -13,7 +13,7 @@
 | 07 | 已发布 2026-12-09 10:14 https://yuetianai.com/articles/ziwei-liunian-fuqi-di-benming-caibo-gongtong-zhanghu.html / https://yuetianai.com/articles/en/ziwei-liunian-fuqi-di-benming-caibo-gongtong-zhanghu.html | ziwei-liunian-fuqi-di-benming-caibo-gongtong-zhanghu | 流年夫妻宫叠本命财帛，共同账户账单怎么分 | 宫位组合 |
 | 08 | 已发布 2026-12-09 10:16 https://yuetianai.com/articles/ziwei-tianzhai-huaji-weituo-chuzu-gaiyue.html / https://yuetianai.com/articles/en/ziwei-tianzhai-huaji-weituo-chuzu-gaiyue.html | ziwei-tianzhai-huaji-weituo-chuzu-gaiyue | 田宅宫见化忌，委托出租临时改约先核书面 | 四化 |
 | 09 | 已发布 2026-12-09 10:18 https://yuetianai.com/articles/ziwei-jiee-caibo-tijian-baoxiao-yinsi.html / https://yuetianai.com/articles/en/ziwei-jiee-caibo-tijian-baoxiao-yinsi.html | ziwei-jiee-caibo-tijian-baoxiao-yinsi | 疾厄宫叠财帛宫，体检套餐报销如何兼顾隐私 | 宫位组合 |
-| 10 | 待发布 | ziwei-xiongdi-guanlu-hexie-baogao-shuming | 兄弟宫叠官禄宫，合写报告署名顺序怎么定 | 宫位组合 |
+| 10 | 已发布 2026-12-09 10:22 https://yuetianai.com/articles/ziwei-xiongdi-guanlu-hexie-baogao-shuming.html / https://yuetianai.com/articles/en/ziwei-xiongdi-guanlu-hexie-baogao-shuming.html | ziwei-xiongdi-guanlu-hexie-baogao-shuming | 兄弟宫叠官禄宫，合写报告署名顺序怎么定 | 宫位组合 |
 | 11 | 待发布 | ziwei-daxian-qianyi-liunian-guanlu-lungang | 大限迁移流年官禄，异地轮岗申请先谈哪一层 | 大限流年 |
 | 12 | 待发布 | ziwei-wuqu-huaquan-jiaoyou-shoukuan-quanxian | 武曲化权落交友宫，合伙群收款权限怎样交接 | 四化 |
 | 13 | 待发布 | ziwei-wenchang-huaji-guanlu-hetong-fujian | 文昌化忌牵动官禄宫，合同附件版本不一致先问谁 | 四化 |
