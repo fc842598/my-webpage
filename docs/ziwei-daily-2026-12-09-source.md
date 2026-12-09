@@ -34,3 +34,38 @@ In the stated configuration, Ju Men with the annual Ji marker in Wu raises a que
 
 ### Read the longer cycle and act on records
 Check the current decade cycle and the connected Career, Travel, and Wealth palaces. An ongoing role change and a single disputed meeting operate on different time scales. If the annual Life Palace overlaps the natal Career Palace, job duties may be the useful focus; if it overlaps another natal area, the practical question may change. Write down the disputed version and its evidence in one column, and the new request, owner, and approver in another. Read the natal pattern, decade cycle, annual palace, and transformations in order, then settle the task through actual documents and conversation.
+
+---
+
+## 02. 2027流年田宅宫紫微天相，租约到期先续约还是换小户型？
+slug：`ziwei-2027-tianzhai-ziwei-tianxiang-zuyue-xuyue`
+研究参考：2026-12-09 https://www.fateclick.com.tw/blog/2027-liunian-tianzhai-ziwei-tianxiang
+采用角度：限定流年田宅宫确有紫微天相的盘型，讨论租约续签与缩小户型的证据顺序。
+与旧文区别：站内已有搬家与装修泛题，本篇将星组条件、田宅对宫的变化线索和两年续租条款对应，不讨论买房吉凶。
+正文草稿：
+一家三口租的两居室明春到期。孩子平日住校，夫妻想换一套近地铁的小户型；房东愿意续约，却要求一次签两年。看到2027流年田宅宫有紫微天相，有人便说“家运稳，原地不动最好”。紫微天相可以提示家庭需要协调规则，却不能告诉你租金是否划算，更不能代替看合同。
+
+### 先核个人盘里是否真有这组星
+不是每个人2027年的田宅宫都有紫微天相。先核出生时间和换年口径，找流年田宅宫，再对照本命星曜、该格的本命宫名和当前大限。若它叠到本命官禄，通勤与工作安排可能格外重要；若叠到父母，家人偶尔来住就要算进空间需求。宫位相叠只是确定讨论方向，不能据此直接判定搬家。盘型不符时，也不能套用这组星的解释。
+
+### 把要稳定的东西和能调整的东西列开
+紫微天相常用于讨论谁协调、谁定规则。田宅对宫若有破军，传统上会想到空间或生活安排的变化，但不能凭这颗星就说必须换房。夫妻先列必须保留的条件：通勤时长、孩子回家时的床位、收纳和书桌；再列可以让步的条件：客厅面积、楼层或家具。新房近地铁却放不下书桌，月租少五百也未必合适。原房面积够用，但涨租之后储蓄被挤掉，所谓“稳定”同样需要重新计算。
+
+### 用合同和全年成本做决定
+把续约租金、押金、提前退租违约金、维修责任写成一张表；新房则加上中介费、搬家费、交通费与不合尺寸的家具成本。若新租约要求一次付六个月，还要留下日常开支，不要只比较月租。分别算续住两年和搬走一年两种方案，注明计划改变时的退出成本。现场看房用真实步行时间和家具尺寸核实条件，家庭成员在签约前共同确认。
+
+排盘顺序是本命盘型、当前大限、流年田宅与对宫、最后看四化。命盘能帮助把家庭协商的问题摆出来；续约或搬家仍要由房屋状况、书面合同和实际财务决定。
+
+英文标题：Zi Wei Dou Shu 2027 Property Palace: Renew the Lease or Move to a Smaller Home?
+英文描述：For a chart with Zi Wei and Tian Xiang in the annual Property Palace, compare lease terms and real space needs before moving.
+英文正文：
+A family's two-bedroom lease ends next spring. Their child lives at school on most weekdays, so the parents consider a smaller home near the train. The landlord offers a renewal but wants a two-year commitment. Zi Wei and Tian Xiang in the 2027 annual Property Palace may frame a discussion about household coordination. They cannot price a lease.
+
+### Verify the chart before applying the example
+This reading applies only if those stars are actually in the person's annual Property Palace. Check birth data, the chart's year boundary, the natal palace in the same cell, and the current decade cycle. A natal Career Palace overlap could make commuting central; a Parents Palace overlap may raise the need for a guest bed. An overlap points to a question, not an instruction to move.
+
+### Separate needs from preferences
+List the maximum commute, a place for the child to sleep, storage, and desk space. Then list features the family can trade away. A smaller apartment might be close to transit but have no space for a desk. The current home may fit everyone yet leave little monthly savings after a rent increase. A change marker across the palace may invite another look at the layout; it cannot measure a room.
+
+### Compare the full written costs
+Request renewal terms in writing: rent, deposit, early termination fee, and repair duties. For a new home, add broker fees, moving costs, transport, and furniture that will not fit. Compare a two-year renewal with a one-year move, including the cost of changing plans early. Visit the property with measurements. Read the natal chart, decade cycle, annual Property Palace, opposite palace, and transformations in order; let the contract and actual finances decide.
