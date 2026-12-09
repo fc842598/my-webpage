@@ -608,3 +608,188 @@ Write amount, due date, and trigger condition for all three payments, with accep
 The Wealth Palace is about the entrance of resources; Lu Cun is about holding them. Read natal chart, decade cycle, annual Wealth Palace, opposite palace, and transformations in order, then return to contracts and receipts. The chart says to watch the money; the ledger says whether it arrived.
 
 ---
+
+## 16. 财福线见化禄，设备押金垫付前周转金怎么留
+
+slug：`ziwei-caifu-hualu-shebei-yafujin-zhouzhuanjin`
+
+写作说明：参考2026-12-09同行研究 https://xingge.tw/zh-hant/notes/touzi-shiji ，只取“流年顺时仍要核大限资金约束”的问题。站内已有泛论财帛与现金流，本文限定共享设备押金和可退条件，与第15篇分期回款不同。
+
+正文草稿：
+工作室接到一场短期展览，主办方要求先垫一笔可退的设备押金。合伙人看见流年财帛宫化禄，就说今年资源会进来，先付不碍事。另一个人却发现押金要在撤展验收后才退，期间还得付运输与人员费用。财帛宫可提示资源入口，福德宫可看个人愿意承受的压力；两宫连起来读，也不能把未到账的退款当成手头现金。
+
+### 先确认盘里是哪一种“禄”
+
+核对出生信息、换年口径和本命、大限、流年的宫位，再看化禄到底落在财帛、福德还是其他宫。财帛见禄，讨论的是收入与资源机会；福德见禄，可能更容易觉得投入值得。两者不是同一笔钱，更不等于对方一定按时退押金。若大限财帛同时见化忌，先留意较长时间的支付压力，不宜只拿流年一处好看来决定。
+
+### 两个数字比一句吉话更有用
+
+例如押金六千元、撤展后十四天可申请退还，工作室每周固定支出四千元；即使合同写着“可退”，两周内仍可能缺八千元周转。另一种情况是押金由客户预付，工作室只承担运输费，风险就小得多。两张盘看起来都可见化禄，现金流安排却完全不同。先把最晚退款日、可能扣款项和实际余额列清，再决定谁垫付、垫多久。
+
+### 把验收与退回写成动作
+
+付款前保存设备清单、押金收据、损耗标准和退回账户。撤展时拍照并让双方签收，逾期未退就按约定渠道核问。看盘顺序是本命财帛与福德、当前大限、流年四化，最后回到合同和每周现金表。星曜帮助你发现想投入的时点，是否撑得过退款间隔，要由账本回答。
+
+英文标题：Zi Wei Dou Shu Wealth Palace: A Refundable Equipment Deposit
+英文描述：An annual Lu marker can suggest opportunity, but a refundable deposit still needs a cash buffer and written return terms.
+英文正文：
+A small studio is asked to advance a refundable equipment deposit for a short exhibition. One partner sees an annual Lu marker in the Wealth Palace and expects resources to arrive. Yet the deposit will be returned only after equipment inspection, while transport and staff must be paid first. The chart can frame the question; the bank balance decides whether the studio can bridge the gap.
+
+### Locate the marker before making a budget
+Check birth details and the year boundary, then read the natal chart, decade cycle, and annual chart. Lu in the Wealth Palace points to a resource theme. Lu in the Wellbeing Palace may describe a willingness to spend for a valued project. Neither placement makes a refund immediate. If the longer cycle also carries financial pressure, give that constraint weight.
+
+### Compare two payment arrangements
+Suppose the deposit is 6,000 and may take fourteen days to return, while weekly fixed costs are 4,000. A “refundable” label still leaves a real cash gap. If the client pays the deposit directly and the studio pays only transport, the same project has a different risk. Record the latest refund date, possible deductions, available cash, and who advances each item.
+
+### Close with documents
+Keep the equipment list, receipt, damage rules, handover photos, and refund account together. Read Wealth and Wellbeing Palaces, the decade cycle, and annual transformations in that order. Then make the payment decision from the contract and cash schedule.
+
+---
+
+## 17. 天机化科入迁移宫，外地讲师简历怎样核对
+
+slug：`ziwei-tianji-huake-qianyi-waidi-jiangshi-jianli`
+
+写作说明：参考2026-12-09同行研究 https://www.huidinglaoshi.com/article-3031 ，采用“四化要回到具体落宫”的角度。站内有考试报名与培训报销文章，本文聚焦活动主办方核验外地讲师经历、课程承诺与对外资料。
+
+正文草稿：
+一家社区图书馆请外地讲师办周末公开课。宣传页写了三个头衔，简历附件却只有两项经历，工作人员担心临时改海报会影响报名。排盘者看到天机化科入迁移宫，便说“外来专业人士有名气，照着印就好”。天机重方法与变动，化科偏向可被展示的专业记录，迁移宫指向外部合作；这组组合更适合提醒核对信息，不能代替事实查验。
+
+### 先限定盘型与问题
+
+先确认这是主办方负责人的盘，还是讲师自己的盘；两人的落宫不可混用。再核出生资料、流年口径和天机化科是否确实落迁移。若化科实际落官禄，重点可能是本人岗位上的文书呈现；落迁移时，才更直接涉及对外邀约和跨城沟通。所谓“名声”只是解读方向，不证明某段资历是真的。
+
+### 三类信息逐项对
+
+第一类是讲师身份：姓名、所属单位和对外称谓，请对方确认可公开版本。第二类是课程内容：目标读者、时长和是否有实际演示，避免海报承诺超出课程。第三类是经历证明：链接、证书或单位介绍有缺口就标为待核，不替讲师补写。比如附件只写“参与项目”，海报不能擅自改成“项目负责人”；如果演示设备尚未确认，也不要写“现场实操”。
+
+### 留下一份最终版本
+
+把确认过的文字集中到一份定稿，记录讲师回复时间和海报发布版本。要修改时先撤回旧图，再通知报名者发生了什么变化。看盘顺序是迁移宫、天机与化科的实际位置，再对照官禄宫与流年背景；最后用原始资料、双方确认和公开页面完成核验。命盘提示你注意外部专业表达，真实性仍靠证据。
+
+英文标题：Zi Wei Dou Shu: Tian Ji Hua Ke in the Travel Palace and Speaker Bios
+英文描述：A practical reading of Tian Ji Hua Ke in the Travel Palace when an event team checks an out-of-town speaker’s public bio.
+英文正文：
+A community library invites an out-of-town speaker. Its draft poster lists three credentials, but the attached bio supports only two. Someone sees Tian Ji Hua Ke in the Travel Palace and assumes the visitor’s reputation is enough to print the claims. Tian Ji points to method and change, while Hua Ke points to visible professional records. The Travel Palace places the issue in an outside relationship. None of these chart symbols verifies a resume.
+
+### First identify whose chart is being read
+The organizer’s chart and the speaker’s chart answer different questions. Check birth data, annual timing, and the actual palace before using this combination. If Hua Ke is in the Career Palace instead, the emphasis may be on the person’s own work record. A palace reading should narrow the question, not settle the facts.
+
+### Verify three kinds of claims
+Confirm the name, organization, and approved public title. Match the poster’s promised format and duration to the course plan. Request a link or document for each credential and mark missing proof as pending. “Worked on a project” cannot silently become “led the project.” If equipment is not confirmed, do not promise a live demonstration.
+
+### Publish one approved version
+Keep the final text and the speaker’s approval together. Remove an old poster before circulating a correction. Read the Travel Palace and transformations, compare the Career Palace, then rely on primary records and written confirmation for the public bio.
+
+---
+
+## 18. 流年夫妻宫见陀罗，婚礼场地改期先谈哪项
+
+slug：`ziwei-liunian-fuqi-tuoluo-hunli-changdi-gaiqi`
+
+写作说明：参考2026-12-09同行研究 https://vocus.cc/article/6af489e4fd89780001362dc6 ，只取“夫妻宫问题须分清年度条件与个人关系”的角度。站内异地恋与婚姻总论较多，本文限定两人共同签订婚礼场地档期，避免泛写感情吉凶。
+
+正文草稿：
+两人订好春季婚礼场地，家人临时要调整日期。场地方说原定金可转档，但只保留三天。有人看见流年夫妻宫陀罗，就把改期说成“感情拖延”。陀罗在这里可提醒进度卡住、反复协调；夫妻宫看的是双方如何承担约定。真正需要先处理的，是合同截止、双方可用日期和谁负责回复，不是给关系下结论。
+
+### 把星曜落宫核准
+
+先核出生时间、换年口径、夫妻宫实际星曜及对宫，再看本命关系结构和当前大限。陀罗若在其他宫，不能借这件事硬套。即使确实落流年夫妻，也只说明这个年度的双人协商容易费时，不表示婚礼必然取消。两个人的盘不能合成一句“一定不合”。
+
+### 两个改期方案分别算
+
+方案一是转到同一场地的工作日，定金不变，但远方亲友请假难；方案二换到周末的新场地，需多付布置和交通费。先把两种日期、费用、取消条款列成同一张表，让双方各写可接受的底线。若一方在意家人出席，另一方在意预算，争点是优先级而非谁“克”谁。也要查司仪、摄影和餐饮是否能同步改期，避免只锁住场地却丢掉其余服务。
+
+### 约定一次最终回复
+
+在定金转档截止前，指定一人向场地方索取书面确认，另一人核其他供应商。决定后保留新版合同和付款凭据，向亲友发送统一日期。看盘按本命夫妻宫、大限、流年宫位与煞曜逐层读；现实执行按时间、费用、书面承诺走。陀罗提醒慢处需要安排，不替双方作决定。
+
+英文标题：Zi Wei Dou Shu Relationship Palace: Delays in a Wedding Venue Change
+英文描述：When an annual Relationship Palace shows Tuo Luo, use the chart to frame coordination, then check dates, deposits, and contracts.
+英文正文：
+A couple books a spring wedding venue, then their families ask for a different date. The venue will transfer the deposit, but only if they respond within three days. Someone reads Tuo Luo in the annual Relationship Palace as a verdict on the relationship. A more useful reading is that shared decisions may take extra coordination. The actual decision rests on the contract, available dates, and both partners’ priorities.
+
+### Check the placement first
+Verify birth details, the year boundary, the palace, and the opposite palace. Read the natal pattern and decade cycle before the annual marker. If Tuo Luo is elsewhere, this example may not apply. Even when it is in the annual Relationship Palace, it does not predict a cancelled wedding.
+
+### Compare two real options
+A weekday at the same venue may keep the deposit but make travel difficult for relatives. A new weekend venue may add setup and transport costs. Put both dates, total costs, cancellation terms, and each person’s nonnegotiable needs on one sheet. Check whether catering, photography, and the ceremony team can also move. A venue date alone is not the whole event.
+
+### Make one confirmed decision
+Ask one partner to get written venue terms and the other to confirm suppliers. Keep the revised contract and receipts, then send guests one consistent date. The chart highlights a slow point; the couple decides through clear information and agreement.
+
+---
+
+## 19. 流年官禄叠本命福德，远程值班轮休怎么定
+
+slug：`ziwei-guanlu-fude-yuancheng-zhiban-lunxiu`
+
+写作说明：参考2026-12-09同行研究 https://tuvidaiviet.com/learn/doi-viec-hay-o-lai-cung-quan-loc ，采用“大限与官禄问题须落到真实工作安排”的角度。站内有岗位转换和家庭照护文章，本文专看远程值班后的轮休边界及双宫叠合。
+
+正文草稿：
+一支远程服务团队排周末值班，主管说轮到谁就“随时在线”，却没写接警时段、交接人或补休日期。有人看到流年官禄叠本命福德，觉得今年工作压力大只能硬扛。官禄宫指向职责，福德宫能提醒精力和休息的承受度；叠宫是把两个问题放在一起检查，不是让员工放弃边界。
+
+### 叠宫先分两层
+
+先确认本命福德宫在哪、流年官禄如何叠入，以及大限是否也把注意力放在工作上。只看“流年官禄”容易把岗位需要放大，只看“本命福德”又可能把轮值解释成个人情绪。再看同宫星曜与四化：化权更要问谁有调度权，化忌更要核哪里反复卡住。不同组合对应不同问题，不能统一断成“今年很累”。
+
+### 一张轮值表解决四件事
+
+例如甲负责周六十点至十八点，乙负责周日同一时段；超出窗口的告警应由谁确认？若甲临时请假，乙代班后何时补休？如果只有“手机别关机”，团队就会把工作时间和私人时间混在一起。表里写清值班窗口、升级联系人、交接记录和补休确认人。再把严重事件的响应规则单列，避免普通消息也触发整晚等待。
+
+### 用记录评估负担
+
+试运行两周，记录实际告警次数、处理分钟数和休息被打断次数，再调整排班。看盘顺序是本命福德、当前大限、流年官禄及四化；现实决定靠岗位规则和运行数据。星曜能提醒你检查职责与恢复力，不能替团队写轮休协议。
+
+英文标题：Zi Wei Dou Shu Career and Wellbeing Palaces: Remote On-Call Rotations
+英文描述：A palace overlap can frame work and recovery, while an on-call rota needs clear hours, handoffs, and compensatory rest.
+英文正文：
+A remote support team is told to be “available all weekend,” with no written alert window or rest day. An annual Career Palace overlaps the natal Wellbeing Palace, and someone reads that as a reason to endure unlimited pressure. The Career Palace concerns duties; the Wellbeing Palace helps frame how work affects recovery. Their overlap is a reason to inspect the schedule, not to erase boundaries.
+
+### Separate the two layers
+Locate the natal Wellbeing Palace, annual Career Palace, and current decade cycle. Then check the stars and transformations actually present. A power marker raises the question of who may assign work. A restriction marker raises the question of repeated bottlenecks. Neither produces a universal claim that the year will be exhausting.
+
+### Put four items in the rota
+For example, one person covers Saturday from 10 a.m. to 6 p.m. and another covers Sunday. Who acknowledges alerts outside those hours? Who replaces someone who is sick, and when does that person take time off? Write the coverage window, escalation contact, handoff record, and rest approval into one schedule. Define severe incidents separately from ordinary messages.
+
+### Review real demand
+Run the schedule for two weeks. Record alert counts, handling time, and interrupted rest, then adjust coverage. Read the chart in layers, but decide the rota from actual workload and written team rules.
+
+---
+
+## 20. 迁移宫见化忌，出差行李托运争议怎样留证
+
+slug：`ziwei-qianyi-huaji-xingli-tuoyun-peifu-liuzheng`
+
+写作说明：参考2026-12-09同行研究 https://www.lnka.tw/html/topic/41834.html ，采用“迁移宫的外出条件须落回可核事实”的角度。站内搬家、外地工作文章较多，本文限定商务出差的托运行李交接与争议留证。
+
+正文草稿：
+员工跨城出差，托运箱抵达后少了一件演示配件。同行者看见流年迁移宫化忌，马上说“外出必有损失”。迁移宫可用来观察外部环境和移动过程，化忌提醒环节可能卡住；它并不能说明配件在何处丢失，也不能代替托运凭证。先把事实时间线搭起来，比追究一句吉凶更有用。
+
+### 看盘别跳过前提
+
+核对出生资料、流年起点、迁移宫的实际星曜及对宫，再看大限是否也与外出有关。化忌若不在迁移，不能凭一次行李问题把它搬过来。即便确实在迁移，也不要把一次延误推成“以后不能出差”。盘面只提醒你检查外部流程；责任归属要看交接记录和承运规则。
+
+### 四个时点保留同一套证据
+
+出发前拍下箱体、封条、配件清单和序列号；托运时保存标签与重量记录；到达时先拍外包装与开箱过程；发现短少后记录服务台受理编号和回复时间。比如箱体完好但清单里缺配件，应先核是否在出发前已经装入；若封条破损，则把破损照片与到达时间对应。两种情况后续询问不同，不能只凭一句“托运丢了”处理。
+
+### 把工作影响与赔付分开
+
+先问客户能否用备用演示资料继续会议，再按承运渠道提交事实材料。需要采购替代件时，先核公司审批和预算；赔付范围以实际条款为准。看盘顺序是本命迁移、大限、流年宫位与四化，最后回到清单、照片、受理编号和会议安排。化忌提醒你别漏证据，不预告损失结果。
+
+英文标题：Zi Wei Dou Shu Travel Palace: Documenting a Checked-Baggage Dispute
+英文描述：An annual restriction in the Travel Palace can prompt a process check; baggage claims still depend on records and carrier terms.
+英文正文：
+An employee arrives for a business trip and finds a presentation accessory missing from a checked case. A colleague sees a restriction marker in the annual Travel Palace and declares that travel brings loss. The Travel Palace can frame outside conditions and movement; the marker can prompt closer attention to bottlenecks. It does not establish where an item went missing.
+
+### Verify the chart’s premise
+Check birth details, annual timing, the actual Travel Palace, its opposite palace, and the decade cycle. If the marker is elsewhere, do not move it into this story. Even if it is in the Travel Palace, one baggage problem does not predict every future trip. Responsibility depends on handover records and the carrier’s terms.
+
+### Keep one timeline
+Before departure, photograph the case, seal, item list, and serial number. Keep the baggage tag and weight receipt. On arrival, photograph the outer case and unpacking. If something is missing, note the service desk reference number and response time. An intact case with a missing item calls for checking the original packing list; a broken seal calls for matching damage photos to the arrival record.
+
+### Separate the meeting from the claim
+Arrange a backup presentation with the client first. Submit the documented facts through the carrier’s process and check company approval before buying a replacement. Read natal, decade, and annual Travel Palace layers, then act on the records rather than a prediction.
+
+---
