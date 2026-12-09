@@ -18,4 +18,4 @@
 | 12 | 已发布 2026-12-09 10:24 https://yuetianai.com/articles/ziwei-wuqu-huaquan-jiaoyou-shoukuan-quanxian.html / https://yuetianai.com/articles/en/ziwei-wuqu-huaquan-jiaoyou-shoukuan-quanxian.html | ziwei-wuqu-huaquan-jiaoyou-shoukuan-quanxian | 武曲化权落交友宫，合伙群收款权限怎样交接 | 四化 |
 | 13 | 已发布 2026-12-09 10:25 https://yuetianai.com/articles/ziwei-wenchang-huaji-guanlu-hetong-fujian.html / https://yuetianai.com/articles/en/ziwei-wenchang-huaji-guanlu-hetong-fujian.html | ziwei-wenchang-huaji-guanlu-hetong-fujian | 文昌化忌牵动官禄宫，合同附件版本不一致先问谁 | 四化 |
 | 14 | 已发布 2026-12-09 10:26 https://yuetianai.com/articles/ziwei-liunian-zinu-di-guanlu-xingquban-huanlaoshi.html / https://yuetianai.com/articles/en/ziwei-liunian-zinu-di-guanlu-xingquban-huanlaoshi.html | ziwei-liunian-zinu-di-guanlu-xingquban-huanlaoshi | 流年子女宫叠本命官禄，兴趣班换导师先核课时 | 宫位组合 |
-| 15 | 待发布 | ziwei-liunian-caibo-lucun-huikuan-fenqi | 流年财帛宫见禄存，合作回款分期怎样核到账 | 财运事业 |
+| 15 | 已发布 2026-12-09 10:27 https://yuetianai.com/articles/ziwei-liunian-caibo-lucun-huikuan-fenqi.html / https://yuetianai.com/articles/en/ziwei-liunian-caibo-lucun-huikuan-fenqi.html | ziwei-liunian-caibo-lucun-huikuan-fenqi | 流年财帛宫见禄存，合作回款分期怎样核到账 | 财运事业 |
