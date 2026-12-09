@@ -11,7 +11,7 @@
 | 05 | 已发布 2026-12-09 10:05 https://yuetianai.com/articles/ziwei-taiyin-hualu-guanlu-yejian-chengguo-liuwen.html / https://yuetianai.com/articles/en/ziwei-taiyin-hualu-guanlu-yejian-chengguo-liuwen.html | ziwei-taiyin-hualu-guanlu-yejian-chengguo-liuwen | 太阴化禄落官禄宫，夜间项目成果怎样留痕 | 四化 |
 | 06 | 已发布 2026-12-09 10:12 https://yuetianai.com/articles/ziwei-liunian-ming-di-benming-qianyi-waipai-zige.html / https://yuetianai.com/articles/en/ziwei-liunian-ming-di-benming-qianyi-waipai-zige.html | ziwei-liunian-ming-di-benming-qianyi-waipai-zige | 流年命宫叠本命迁移，外派名额争议先核资历与授权 | 宫位组合 |
 | 07 | 已发布 2026-12-09 10:14 https://yuetianai.com/articles/ziwei-liunian-fuqi-di-benming-caibo-gongtong-zhanghu.html / https://yuetianai.com/articles/en/ziwei-liunian-fuqi-di-benming-caibo-gongtong-zhanghu.html | ziwei-liunian-fuqi-di-benming-caibo-gongtong-zhanghu | 流年夫妻宫叠本命财帛，共同账户账单怎么分 | 宫位组合 |
-| 08 | 待发布 | ziwei-tianzhai-huaji-weituo-chuzu-gaiyue | 田宅宫见化忌，委托出租临时改约先核书面 | 四化 |
+| 08 | 已发布 2026-12-09 10:16 https://yuetianai.com/articles/ziwei-tianzhai-huaji-weituo-chuzu-gaiyue.html / https://yuetianai.com/articles/en/ziwei-tianzhai-huaji-weituo-chuzu-gaiyue.html | ziwei-tianzhai-huaji-weituo-chuzu-gaiyue | 田宅宫见化忌，委托出租临时改约先核书面 | 四化 |
 | 09 | 待发布 | ziwei-jiee-caibo-tijian-baoxiao-yinsi | 疾厄宫叠财帛宫，体检套餐报销如何兼顾隐私 | 宫位组合 |
 | 10 | 待发布 | ziwei-xiongdi-guanlu-hexie-baogao-shuming | 兄弟宫叠官禄宫，合写报告署名顺序怎么定 | 宫位组合 |
 | 11 | 待发布 | ziwei-daxian-qianyi-liunian-guanlu-lungang | 大限迁移流年官禄，异地轮岗申请先谈哪一层 | 大限流年 |
