@@ -905,7 +905,6 @@
     if (sessionMeta && loggedIn) sessionMeta.textContent = getDesktopQuotaSharedText();
     updateDesktopMemberEntry();
     renderBasicReadingAccess();
-    renderYijingAssistLock();
   }
 
   window._updateQuotaDisplay = updateDesktopQuotaDisplay;
@@ -1719,7 +1718,6 @@
       if (!desktopAuthState.session?.user) {
         desktopFetchJson('/api/payments/member-status', { noAuth: true }).then((data) => {
           desktopAuthState.campaign = data.campaign || null;
-          renderYijingAssistLock();
           renderDesktopAuth();
           renderBasicReadingAccess();
         }).catch(() => {});
@@ -4420,23 +4418,6 @@
       );
     }
     renderYijingTiming(result);
-    renderYijingAssistLock();
-  }
-
-  function renderYijingAssistLock() {
-    const root = $('#mbpYijingAssist');
-    const lock = $('#mbpYijingLock');
-    if (!root || !lock) return;
-    const hasAccess = !!(desktopAuthState.quota?.isMember || desktopAuthState.quota?.campaignActive);
-    root.classList.toggle('is-locked', !hasAccess);
-    root.querySelectorAll('.mbp-yijing-left, .mbp-yijing-right').forEach((panel) => {
-      panel.inert = !hasAccess;
-    });
-    lock.hidden = hasAccess;
-    const register = desktopAuthState.campaign?.active && !hasDesktopAccount();
-    lock.querySelector('.mbp-yijing-lock-title').textContent = register ? '注册后即可查看易经解读' : '易经辅助解读为月卡权益';
-    lock.querySelector('.mbp-yijing-lock-desc').textContent = register ? '活动期间，注册后自动解锁先天卦、后天卦与流年卦的名师解读。' : '开通深度解读月卡后，即可查看先天卦、后天卦与流年卦的名师解读。';
-    $('#mbpYijingUnlockBtn').textContent = register ? '注册并解锁' : '开通月卡 ¥19.90';
   }
 
   function pillarText(stem, branch) {
@@ -9033,10 +9014,6 @@
       if (desktopAuthState.campaign?.active && !hasDesktopAccount()) openDesktopAuth('register');
       else openDesktopMemberPayment();
     });
-    $('#mbpYijingUnlockBtn')?.addEventListener('click', () => {
-      if (desktopAuthState.campaign?.active && !hasDesktopAccount()) openDesktopAuth('register');
-      else openDesktopMemberPayment();
-    });
     $('#mbpAuthClose')?.addEventListener('click', closeDesktopAuth);
     $('#mbpAuthOverlay')?.addEventListener('click', (event) => {
       if (event.target === $('#mbpAuthOverlay') && !desktopAuthState.loading) closeDesktopAuth();
@@ -9162,7 +9139,6 @@
     state.chartRecordId = makeLocalId();
   })();
   renderChart();
-  renderYijingAssistLock();
   bootDesktopAuth();
   hydrateCustomerRecordsFromRemote({ rerender: true });
 }());
