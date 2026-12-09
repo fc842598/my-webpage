@@ -20,7 +20,7 @@
 | 14 | 已发布 2026-12-09 10:26 https://yuetianai.com/articles/ziwei-liunian-zinu-di-guanlu-xingquban-huanlaoshi.html / https://yuetianai.com/articles/en/ziwei-liunian-zinu-di-guanlu-xingquban-huanlaoshi.html | ziwei-liunian-zinu-di-guanlu-xingquban-huanlaoshi | 流年子女宫叠本命官禄，兴趣班换导师先核课时 | 宫位组合 |
 | 15 | 已发布 2026-12-09 10:27 https://yuetianai.com/articles/ziwei-liunian-caibo-lucun-huikuan-fenqi.html / https://yuetianai.com/articles/en/ziwei-liunian-caibo-lucun-huikuan-fenqi.html | ziwei-liunian-caibo-lucun-huikuan-fenqi | 流年财帛宫见禄存，合作回款分期怎样核到账 | 财运事业 |
 | 16 | 已发布 2026-12-09 10:32 https://yuetianai.com/articles/ziwei-caifu-hualu-shebei-yafujin-zhouzhuanjin.html / https://yuetianai.com/articles/en/ziwei-caifu-hualu-shebei-yafujin-zhouzhuanjin.html | ziwei-caifu-hualu-shebei-yafujin-zhouzhuanjin | 财福线见化禄，设备押金垫付前周转金怎么留 | 财运事业 |
-| 17 | 待发布 | ziwei-tianji-huake-qianyi-waidi-jiangshi-jianli | 天机化科入迁移宫，外地讲师简历怎样核对 | 四化 |
+| 17 | 已发布 2026-12-09 10:33 https://yuetianai.com/articles/ziwei-tianji-huake-qianyi-waidi-jiangshi-jianli.html / https://yuetianai.com/articles/en/ziwei-tianji-huake-qianyi-waidi-jiangshi-jianli.html | ziwei-tianji-huake-qianyi-waidi-jiangshi-jianli | 天机化科入迁移宫，外地讲师简历怎样核对 | 四化 |
 | 18 | 待发布 | ziwei-liunian-fuqi-tuoluo-hunli-changdi-gaiqi | 流年夫妻宫见陀罗，婚礼场地改期先谈哪项 | 宫位组合 |
 | 19 | 待发布 | ziwei-guanlu-fude-yuancheng-zhiban-lunxiu | 流年官禄叠本命福德，远程值班轮休怎么定 | 宫位组合 |
 | 20 | 待发布 | ziwei-qianyi-huaji-xingli-tuoyun-peifu-liuzheng | 迁移宫见化忌，出差行李托运争议怎样留证 | 四化 |
