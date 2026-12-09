@@ -6,3 +6,16 @@
 |---|---|---|---|---|
 | 01 | 已发布 2026-12-09 09:00 https://yuetianai.com/articles/ziwei-2027-tianxiang-quanji-tongshi-zhuguan.html / https://yuetianai.com/articles/en/ziwei-2027-tianxiang-quanji-tongshi-zhuguan.html | ziwei-2027-tianxiang-quanji-tongshi-zhuguan | 2027流年命宫天相遇权忌夹，同事争议与主管要求怎么分读？ | 宫位组合 |
 | 02 | 已发布 2026-12-09 09:03 https://yuetianai.com/articles/ziwei-2027-tianzhai-ziwei-tianxiang-zuyue-xuyue.html / https://yuetianai.com/articles/en/ziwei-2027-tianzhai-ziwei-tianxiang-zuyue-xuyue.html | ziwei-2027-tianzhai-ziwei-tianxiang-zuyue-xuyue | 2027流年田宅宫紫微天相，租约到期先续约还是换小户型？ | 宫位组合 |
+| 03 | 已发布 2026-12-09 09:37 https://yuetianai.com/articles/ziwei-jumen-huaji-qianyi-kuacheng-mianshi-tongzhi.html / https://yuetianai.com/articles/en/ziwei-jumen-huaji-qianyi-kuacheng-mianshi-tongzhi.html | ziwei-jumen-huaji-qianyi-kuacheng-mianshi-tongzhi | 巨门化忌落迁移宫，跨城面试通知口径不一致先核什么 | 四化 |
+| 04 | 待发布 | ziwei-tiantong-huaquan-caibo-jiangjin-fenpei | 天同化权入财帛宫，团队奖金池分配先问授权 | 四化 |
+| 05 | 待发布 | ziwei-taiyin-hualu-guanlu-yejian-chengguo-liuwen | 太阴化禄落官禄宫，夜间项目成果怎样留痕 | 四化 |
+| 06 | 待发布 | ziwei-liunian-ming-di-benming-qianyi-waipai-zige | 流年命宫叠本命迁移，外派名额争议先核资历与授权 | 宫位组合 |
+| 07 | 待发布 | ziwei-liunian-fuqi-di-benming-caibo-gongtong-zhanghu | 流年夫妻宫叠本命财帛，共同账户账单怎么分 | 宫位组合 |
+| 08 | 待发布 | ziwei-tianzhai-huaji-weituo-chuzu-gaiyue | 田宅宫见化忌，委托出租临时改约先核书面 | 四化 |
+| 09 | 待发布 | ziwei-jiee-caibo-tijian-baoxiao-yinsi | 疾厄宫叠财帛宫，体检套餐报销如何兼顾隐私 | 宫位组合 |
+| 10 | 待发布 | ziwei-xiongdi-guanlu-hexie-baogao-shuming | 兄弟宫叠官禄宫，合写报告署名顺序怎么定 | 宫位组合 |
+| 11 | 待发布 | ziwei-daxian-qianyi-liunian-guanlu-lungang | 大限迁移流年官禄，异地轮岗申请先谈哪一层 | 大限流年 |
+| 12 | 待发布 | ziwei-wuqu-huaquan-jiaoyou-shoukuan-quanxian | 武曲化权落交友宫，合伙群收款权限怎样交接 | 四化 |
+| 13 | 待发布 | ziwei-wenchang-huaji-guanlu-hetong-fujian | 文昌化忌牵动官禄宫，合同附件版本不一致先问谁 | 四化 |
+| 14 | 待发布 | ziwei-liunian-zinu-di-guanlu-xingquban-huanlaoshi | 流年子女宫叠本命官禄，兴趣班换导师先核课时 | 宫位组合 |
+| 15 | 待发布 | ziwei-liunian-caibo-lucun-huikuan-fenqi | 流年财帛宫见禄存，合作回款分期怎样核到账 | 财运事业 |
