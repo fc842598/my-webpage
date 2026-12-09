@@ -1440,6 +1440,8 @@ html.yl-english-checkout .yl-member-card.is-campaign #ylMemberPrice::after { con
 .yl-campaign-access.is-active { background: linear-gradient(180deg, #9e3a2a, #7e281e); }
 #ylPaidCheckoutArea { display: contents; }
 #ylPaidCheckoutArea[hidden] { display: none; }
+.yl-member-card.is-campaign .yl-plan-picker,
+.yl-member-card.is-campaign .yl-order-summary { display: none !important; }
 
 .yl-human-consult {
   grid-column: 1 / -1;
