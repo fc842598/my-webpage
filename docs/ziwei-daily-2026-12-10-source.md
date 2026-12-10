@@ -353,14 +353,47 @@ slug：`ziwei-liunian-tianzhai-fude-jujia-bangong-kongjian`
 英文描述：Set work and rest boundaries when the annual home palace overlaps wellbeing.
 英文正文：If the annual Property Palace overlaps natal Wellbeing, a home office raises questions about both space and rest. Two people sharing a living room should agree on meeting hours, storage, and noise before buying furniture. The palace overlap calls for a joint reading; it does not promise that moving a desk fixes a relationship.
 
+---
+
 ## 19. 2027年初换岗，口头录用和书面offer冲突先看什么？
 slug：`ziwei-2027-huangang-koutou-shumian-offer-chongtu`
-研究参考：2026-12-09 https://tuvitre.com/bai-viet/co-nen-doi-viec-dau-nam-2027
-采用角度：换岗流程中的合同节点。与旧文区别：口头与书面录用冲突，不重复合同附件版本。
-正文草稿：官禄看岗位、迁移看环境、财帛看现金压力；巨门忌可提示留意表达，却不能证明雇主违约。若电话说有奖金而offer未写，先索取书面说明，核试用期和入职日期，再决定是否提交离职信。月份表不能替个人做决定。
+研究参考：2026-12-10 https://www.etuvi.vn/kien-thuc/van-han/co-nen-doi-viec/
+采用角度：区分“开始找工作”与“接受已到手offer”，只谈HR口头条件和书面录用不一致的核对顺序；不重复站内一般换岗判断。
+正文草稿：招聘电话说新岗位每周可远程三天，正式录用邮件却写全周到岗。此时问“2027换岗运势好不好”，会把可核实的条款冲突变成模糊预测。紫微斗数能帮助整理职业、地点和现金问题，不能替雇主修改offer。
+
+### 先分清两种决定
+
+还没收到书面录用时，问题是要不要开始找岗位；收到offer后，才是要不要接受这份具体条件。本命官禄宫看长期工作方式，大限看阶段环境，流年官禄看当前岗位议题。迁移宫关乎地点和通勤，财帛宫关乎收入安排。盘上有化权或化忌，都不能证明电话里的承诺一定会兑现。
+
+### 对照口头与书面四项
+
+把工作地点、到岗天数、试用期薪资、转正条件列成表，分别记录电话、邮件和合同草案的表述。如果电话承诺远程三天，offer只写“服从办公安排”，应回信询问能否写入附件。另一个例子是口头说月薪两万，邮件写一万八加浮动奖金；先问固定工资和奖金计算口径，再谈盘面财帛宫。可保存的书面回复才方便双方以后核对。
+
+### 按签约状态安排离职
+
+新公司尚未确认关键条款，就不要仅凭口头消息递交辞职信。还要核入职日期、背景核验、试用期、社保衔接和原岗位交接。若新岗位要求异地到岗，算清租房与交通成本；若远程条件已写明，再比较留下和离开的实际方案。流年只是当前问题的时间层次，现实动作仍按合同状态排序。
+
+排盘先看本命官禄，再看大限与2027流年官禄、迁移、财帛；决定前以最终书面offer和附件核对口头承诺。
 英文标题：Zi Wei Dou Shu 2027: A Verbal Job Promise Versus a Written Offer
-英文描述：Check pay, start date, and probation terms before resigning.
-英文正文：Career, Travel, and Wealth Palaces frame role, environment, and cash pressure. Ju Men Ji can raise a communication question but does not prove a broken promise. If a phone call mentions a bonus missing from the offer, request written clarification, check probation and start dates, and only then decide about resignation. A generic monthly calendar cannot decide for a person.
+英文描述：Compare verbal promises with written pay, workplace, and probation terms before resigning.
+英文正文：
+A recruiter says a new job allows three remote days a week. The written offer says everyone must attend the office full time. Asking whether 2027 is a lucky year to change jobs will not resolve that conflict. Zi Wei Dou Shu can organize career, travel, and pay questions; the employer must clarify the terms.
+
+### Identify the decision you face
+
+Without a written offer, you are deciding whether to start looking. With one, you are deciding whether to accept a particular role. The natal Career Palace frames work patterns, the decade cycle gives longer context, and the annual Career Palace raises current issues. The Travel Palace can frame location and commuting; the Wealth Palace can frame income. No chart marker confirms a recruiter's verbal promise.
+
+### Compare four terms across documents
+
+Record workplace, attendance days, probation pay, and confirmation conditions. Put the call, offer email, and contract draft in separate columns. If the call promised three remote days but the offer only says 'subject to office policy,' ask for a written amendment. If a recruiter quoted one salary while the email lists a lower base plus variable bonus, request the fixed amount and bonus formula before deciding.
+
+### Time resignation to the facts
+
+Check the start date, background checks, insurance transition, and notice period. If the new role is in another city, calculate rent and travel costs. If the remote schedule is confirmed in writing, compare staying and moving on the same practical basis. The annual chart may suggest what to examine, while the signed terms determine the next action.
+
+Read natal Career first, then the decade and 2027 annual Career, Travel, and Wealth questions. Decide from the final written offer and its attachments.
+
+---
 
 ## 20. 换岗前财帛宫见化忌，三个月生活费如何单列？
 slug：`ziwei-huangang-caibo-huaji-sangeyue-shenghuofei`
