@@ -383,12 +383,43 @@ Locate annual Travel, check the empty-palace condition and opposite palace, then
 
 ## 15. 同一颗星有生年禄与流年忌，业务回款怎么分层读？
 slug：`ziwei-shengnian-lu-liunian-ji-yewu-huikuan`
-研究参考：2026-12-09 https://www.huidinglaoshi.com/article-3031
-采用角度：同星双层四化并列记录。与旧文区别：业务回款场景，不重复单层化忌的收款文章。
-正文草稿：先确认两层标记确实落在同一颗星，分别写“长期资源”和“当年阻滞”，不能相加得出吉凶。业务回款变慢时，核合同账期、验收节点和实际流水；再看该星落财帛、官禄或交友的哪一宫。别把流年问题说成一生都不顺。
+研究参考：2026-12-10 https://docs.iztro.com/en_US/learn/horoscope
+采用角度：用本命与流年的不同时间层读同星禄忌，聚焦一笔业务尾款的验收、账期和流水；与站内四化叠象总论不同。
+正文草稿：一家工作室长期有稳定客户，今年却有一笔项目尾款迟迟不到账。盘上同一颗星见生年禄与流年忌，有人想直接算成“禄被冲掉”。紫微斗数的时间层不能这样相加减；先弄清长期资源和当年事件分别在问什么，再查合同事实。
+
+### 确认是同星、同宫，还是误看叠盘
+
+把本命星曜、所在宫位、生年四化写一列，再把流年四化写一列。只有两层标记确实落在同一颗星上，才谈“同星叠见”；若只是在叠盘里看到相邻标记，先重新核位置。生年禄可作为长期资源与取得方式的线索，流年忌提示今年某个环节需要反复查证，不代表一生的客户基础消失。再看该星落财帛、官禄还是交友宫，问题可能分别偏现金、交付或合作沟通。
+
+### 把尾款拆成三个节点
+
+第一是合同账期：约定验收后几天付款。第二是验收节点：客户是否已经书面确认成果。第三是实际流水：财务是否开票、款项是否进入账户。比如合同写“验收后30日内付尾款”，客户只在聊天里说“基本满意”，正式验收单尚未签，先催验收比直接催付款更准确。另一个情况是验收已签、发票信息却开错，应先更正票据。化忌在这里帮助提出核对问题，不能替代合同判断违约。
+
+### 让短期问题回到短期处理
+
+若是单笔延迟，记录负责对接的人、发票修改日期和下一次付款承诺；若多个客户都拖延，再看报价、交付和收款制度是否需要调整。本命盘提供较长期的背景，流年只负责当下触发，必要时才用流月缩小时间。不要用一年的回款问题断成永久破财，也不要因生年禄就忽略账期风险。
+
+排盘先核同星及落宫，再分开记录本命、大限、流年；回款按合同、验收单、发票和银行流水推进。
 英文标题：Zi Wei Dou Shu: Natal Lu and Annual Ji on One Star
-英文描述：Keep two time scales separate while checking a delayed business payment.
-英文正文：First confirm that both markers belong to the same star. Record natal Lu as a long term layer and annual Ji as a current layer without adding them into one verdict. For delayed payment, inspect the contract schedule, acceptance milestone, and bank record, then identify whether the star falls in Wealth, Career, or Friends.
+英文描述：Keep natal Lu and annual Ji on separate time scales while checking one late client payment.
+英文正文：
+A studio has worked with reliable clients for years, yet one project balance is late. The same star appears with natal Lu and annual Ji on a chart. It is tempting to subtract one marker from the other and declare the old business advantage gone. Zi Wei Dou Shu timing layers do not work like arithmetic. Check the chart condition and the payment records separately.
+
+### Confirm the star and palace
+
+Put the natal star, its palace, and natal marker in one column, and the annual marker in another. Only discuss a double marker after confirming that both refer to the same star. Natal Lu can frame a longer pattern of resources; annual Ji can raise a question about a current bottleneck. It does not erase every existing client relationship. Identify whether the star sits in Wealth, Career, or Friends, since the practical question may concern cash, delivery, or coordination.
+
+### Trace three payment milestones
+
+Read the contract term, the acceptance record, and the bank transaction. A contract might call for payment within thirty days after signed acceptance. If the client said 'looks good' in a chat but never signed the form, the next step is to secure acceptance. If acceptance is complete but the invoice is wrong, correct the invoice. The chart can remind you to check the chain; it cannot decide whether a legal deadline has passed.
+
+### Treat a current delay as a current problem
+
+For one late balance, note the contact person, invoice correction date, and next promised payment date. If several clients are late, examine the studio's pricing, delivery, and collection process. Natal patterns give a longer backdrop, annual markers describe current pressure, and a month layer can narrow timing only when needed. One late year is not a permanent financial verdict.
+
+Read the star and palace first, keep natal and annual markers separate, and pursue the balance with the contract, acceptance form, invoice, and bank record.
+
+---
 
 ## 16. 大限权与流年科同星，岗位考核看职责还是资质？
 slug：`ziwei-daxian-quan-liunian-ke-gangwei-kaohe`
