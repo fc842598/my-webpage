@@ -1,6 +1,6 @@
-# 2026-12-10 紫微文章待复核队列
+# 2026-12-10 紫微文章发布队列
 
-状态：待次日研究复核，未发布。依据2026-12-09已就绪的10篇同行来源形成20个候选问题；须在2026-12-10完成新研究交接、来源重映射、站内查重、核盘与逐篇编辑后方可正式发布。研究来源10篇，候选问题20个，公开页面0篇。
+本队列始于2026-12-09候选稿。逐篇依据2026-12-10同行研究重新映射、查重、核盘及编辑后才可标记“待发布”。线上数量以当日文章数量核验JSON为准。
 
 | 顺序 | 状态 | slug | 搜索问题 | 大类／待复核旧研究参考 |
 |---|---|---|---|---|
@@ -13,9 +13,9 @@
 | 07 | 已发布 2026-12-10 09:03 https://yuetianai.com/articles/ziwei-guanlu-daxian-shiyongqi-jieshu-sanxiang.html / https://yuetianai.com/articles/en/ziwei-guanlu-daxian-shiyongqi-jieshu-sanxiang.html | ziwei-guanlu-daxian-shiyongqi-jieshu-sanxiang | 官禄大限遇换岗，试用期结束前该核哪三项？ | 看盘方法 |
 | 08 | 已发布 2026-12-10 09:04 https://yuetianai.com/articles/ziwei-tiantong-huaquan-guanlu-neibu-jingpin-shouquan.html / https://yuetianai.com/articles/en/ziwei-tiantong-huaquan-guanlu-neibu-jingpin-shouquan.html | ziwei-tiantong-huaquan-guanlu-neibu-jingpin-shouquan | 官禄宫见天同化权，内部竞聘的授权谁说了算？ | 宫位组合 |
 | 09 | 已发布 2026-12-10 09:22 https://yuetianai.com/articles/ziwei-tianfu-tonggong-gongxiang-cangku-pandian.html / https://yuetianai.com/articles/en/ziwei-tianfu-tonggong-gongxiang-cangku-pandian.html | ziwei-tianfu-tonggong-gongxiang-cangku-pandian | 紫微天府同宫，共享仓库盘点要分哪两种责任？ | 宫位组合 |
-| 10 | 待发布 | ziwei-qisha-tonggong-xingangwei-shigang-tuichuxian | 紫微七杀同宫，新岗位试岗怎样划出退出线？ | 宫位组合 |
-| 11 | 待发布 | ziwei-2027-tianxiang-ming-caibo-dingdan-duizhang | 天相流年命宫叠财帛，订单对账先分证据与审批吗？ | 宫位组合 |
-| 12 | 待发布 | ziwei-2027-tianxiang-quanji-xuexiao-huodong-tuikuan | 天相命宫遇权忌夹，学校活动退款谁能拍板？ | 宫位组合 |
+| 10 | 待编辑复核，未发布 | ziwei-qisha-tonggong-xingangwei-shigang-tuichuxian | 紫微七杀同宫，新岗位试岗怎样划出退出线？ | 宫位组合 |
+| 11 | 待编辑复核，未发布 | ziwei-2027-tianxiang-ming-caibo-dingdan-duizhang | 天相流年命宫叠财帛，订单对账先分证据与审批吗？ | 宫位组合 |
+| 12 | 待编辑复核，未发布 | ziwei-2027-tianxiang-quanji-xuexiao-huodong-tuikuan | 天相命宫遇权忌夹，学校活动退款谁能拍板？ | 宫位组合 |
 | 13 | 已发布 2026-12-10 09:13 https://yuetianai.com/articles/ziwei-2027-mingqian-tianzhai-yidi-zhusu-fei.html / https://yuetianai.com/articles/en/ziwei-2027-mingqian-tianzhai-yidi-zhusu-fei.html | ziwei-2027-mingqian-tianzhai-yidi-zhusu-fei | 2027命迁线叠本命田宅，异地工作住宿费怎么算？ | 宫位组合 |
 | 14 | 已发布 2026-12-10 09:15 https://yuetianai.com/articles/ziwei-2027-qianyi-jie-duigong-huanchengshi-zhufang.html / https://yuetianai.com/articles/en/ziwei-2027-qianyi-jie-duigong-huanchengshi-zhufang.html | ziwei-2027-qianyi-jie-duigong-huanchengshi-zhufang | 2027迁移宫借对宫，换城市前怎样核岗位和住房？ | 看盘方法 |
 | 15 | 已发布 2026-12-10 09:16 https://yuetianai.com/articles/ziwei-shengnian-lu-liunian-ji-yewu-huikuan.html / https://yuetianai.com/articles/en/ziwei-shengnian-lu-liunian-ji-yewu-huikuan.html | ziwei-shengnian-lu-liunian-ji-yewu-huikuan | 同一颗星有生年禄与流年忌，业务回款怎么分层读？ | 看盘方法 |
