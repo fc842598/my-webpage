@@ -423,12 +423,43 @@ Read the star and palace first, keep natal and annual markers separate, and purs
 
 ## 16. 大限权与流年科同星，岗位考核看职责还是资质？
 slug：`ziwei-daxian-quan-liunian-ke-gangwei-kaohe`
-研究参考：2026-12-09 https://www.huidinglaoshi.com/article-3031
-采用角度：十年责任与当年专业证明分层。与旧文区别：同星双层标记及岗位考核，不重复单独天机化科。
-正文草稿：若盘上同一颗星同时有大限权和流年科，先记录大限要求的长期责任，再核流年考核需要的证明材料。竞聘主管岗位时，管理范围与资格证书是两张清单；任何四化都不能替代招聘条件。
+研究参考：2026-12-10 https://docs.iztro.com/en_US/learn/horoscope
+采用角度：同一颗星的大限权与流年科分属不同时间层，借岗位考核拆开持续职责和今年证明材料；不同于已有四化叠象总论及单颗化科文章。
+正文草稿：主管岗位年度考核开始，员工平时带团队，却发现评估表要求补交本年度培训证书。盘上同星见大限权与流年科，能否说“有权就一定有资质”？不能。两层四化关注的时间范围不同，岗位要求又有自己的书面标准。
+
+### 先核同星，再拆时间层
+
+先确认两层标记确实属于同一颗星，记录星曜在本命哪一宫、大限宫位如何叠合、流年化科落在哪里。大限权可用来讨论较长时期持续承担的责任；流年科可提示当年需整理成绩、资格或说明。它们不自动合成一条升职结论。若该星落官禄宫，问题偏岗位；若落交友宫，可能偏团队协作；财帛宫则要核报酬安排。宫位不同，现实问题也不同。
+
+### 把职责和资质写成两张清单
+
+职责清单写团队人数、排班权限、预算审批和交付结果。资质清单写证书、培训时数、考核项目和提交期限。比如员工实际管理五人，但预算仍由上级签字，就不能在申报表里写“全面负责预算”。另一个员工证书齐全，却从未担任项目负责人，也不能用证书代替管理经历。大限权可提醒核长期职责，流年科提醒留证据，真正的评分以岗位说明和评估表为准。
+
+### 处理两张清单不一致
+
+若长期负责的事项未写入岗位说明，请主管确认是否能补充；若今年培训尚未完成，核能否在截止日前补证或申请下一周期。不要因为盘上有化科就伪称已获得资格，也不要因化权就默认审批权已交接。把项目记录、授权邮件、证书编号和人事要求放在同一个文件夹，评估时逐项对应。
+
+排盘先找同星落宫，再分读大限权和流年科；岗位考核按职责证据与资质材料两张清单提交。
 英文标题：Zi Wei Dou Shu: Decade Quan and Annual Ke in a Job Review
-英文描述：Separate ongoing responsibility from this year's evidence of skill.
-英文正文：If one star has decade Quan and annual Ke, keep the time layers in separate notes. A management application may require both an ongoing scope of responsibility and current proof of skill. Write two checklists for team authority and credentials. Neither transformation replaces the employer's stated requirements.
+英文描述：Separate decade-long responsibility from this year's credentials in a job review.
+英文正文：
+A team lead has managed staff for years but an annual review asks for a training certificate completed this year. If the same star carries decade Quan and annual Ke, does responsibility automatically prove the credential? No. The markers belong to different time layers, while the employer has written review rules.
+
+### Verify the star and timing layers
+
+Confirm that the two markers refer to the same star. Record its natal palace, the decade overlay, and the annual Ke position separately. Decade Quan can frame ongoing responsibility; annual Ke can prompt a question about documented skill or evidence this year. Together they do not guarantee promotion. The practical focus changes if the star sits in Career, Friends, or Wealth.
+
+### Make two checklists
+
+One list covers team size, scheduling rights, budget approval, and delivered results. The other covers certificates, training hours, review items, and deadlines. A person may manage five colleagues while a supervisor still approves spending; they should not claim budget authority they lack. Another person may hold every certificate yet have no project leadership record. Both kinds of evidence matter, and neither chart marker supplies a missing document.
+
+### Resolve gaps before submission
+
+If long-standing duties are absent from the job description, ask a manager for written confirmation. If a certificate is still in progress, check whether it can be finished before the deadline or carried into the next cycle. Keep project logs, authorization emails, certificate IDs, and HR requirements together. Do not claim a qualification merely because the chart shows Ke.
+
+Read the star and palace first, then decade Quan and annual Ke as separate layers. Submit evidence of responsibility and credentials against the actual review form.
+
+---
 
 ## 17. 2027田宅紫微天相，老人房改造先定动线还是预算？
 slug：`ziwei-2027-tianzhai-ziwei-tianxiang-laorenfang-gaizao`
