@@ -397,9 +397,38 @@ Read natal Career first, then the decade and 2027 annual Career, Travel, and Wea
 
 ## 20. 换岗前财帛宫见化忌，三个月生活费如何单列？
 slug：`ziwei-huangang-caibo-huaji-sangeyue-shenghuofei`
-研究参考：2026-12-09 https://tuvitre.com/bai-viet/co-nen-doi-viec-dau-nam-2027
-采用角度：现金储备与星曜提示分开。与旧文区别：换岗缓冲金，不重复合作回款分期。
-正文草稿：只有化忌实际落财帛宫时才用此例，不能把它说成一定失业。换岗前列三个月房租、食品、保险和贷款的最低支出，减去确定可用现金；再看新工作的首薪日期和旧岗位离职结算。宫位帮助发现预算问题，数字来自账单。
+研究参考：2026-12-10 https://www.etuvi.vn/kien-thuc/van-han/co-nen-doi-viec/
+采用角度：先确认已有书面新岗位还是仅计划离职，再在化忌实际落财帛宫的条件下核三个月最低生活费；不重复站内跳槽总论与合作回款分期。
+正文草稿：准备换岗时看到财帛宫化忌，有人会直接联想到失业或破财。紫微斗数不提供这种必然结论；更实际的问题是新旧工资之间可能有多长空档，以及手上的钱够付几个月固定账单。
+
+### 先核化忌实际落宫
+
+化忌并不对每个人都落财帛宫，也要分清生年、大限、流年是哪一层。若确在财帛宫，可把现金流与付款时间列为重点；官禄宫看岗位条件，迁移宫看异地或通勤变化。还没拿到新offer的人，是在评估找工作的缓冲期；已经签下新岗位的人，重点则变成首薪日期和交接月份。不要把两个情况用同一个“换岗吉凶”回答。
+
+### 三个月最低支出怎样算
+
+先列房租或房贷、食品、保险、交通、贷款最低还款等必须付款项目，不把可延期的大额购物混进去。比如每月房租四千、食品两千、保险与交通一千五、贷款两千，最低支出是九千五，三个月为两万八千五。再把随时可用的活期现金与确定到账的离职结算分开，尚未批准的奖金不要算作可用余额。若现金只有两万，缺口八千五需要另想安排，不能靠“财帛化忌会过去”代替预算。
+
+### 把首薪与交接放进时间表
+
+新公司可能月底发首薪，旧单位离职结算也可能延后。举例说2月离职、3月入职、4月才收第一笔工资，至少要覆盖2月和3月账单；若异地搬迁，还要加押金与交通。财帛宫提醒检查资金，田宅宫关乎住处，迁移宫关乎搬动，但金额和日期都来自合同、工资制度与实际账单。
+
+排盘先看本命财帛与官禄，再分辨大限、流年化忌落点；换岗决定前用最低支出、确定现金和首薪日期算出真实缓冲期。
 英文标题：Zi Wei Dou Shu: A Three Month Cash Buffer Before Changing Jobs
-英文描述：Use a Wealth Palace question to calculate actual expenses and first pay timing.
-英文正文：Apply this example only if Ji actually falls in the Wealth Palace. It does not predict unemployment. Before changing jobs, total three months of rent, food, insurance, and debt payments, then compare that with available cash. Check the first pay date and final settlement from the old job. The palace prompts the budget question; bills supply the numbers.
+英文描述：Use a Wealth Palace question to calculate essential expenses, cash on hand, and first pay timing.
+英文正文：
+Seeing a Ji marker in the Wealth Palace before a job change can feel alarming. It does not predict unemployment or a fixed loss. The useful question is how long income might pause between the old and new roles, and how many months of essential bills your cash can cover.
+
+### Confirm the palace and the decision stage
+
+Ji does not fall in the Wealth Palace for everyone. Check the actual chart and separate natal, decade, and annual markers. If you have no written offer, you are planning a search buffer. If a new contract is signed, you are checking the first pay date and the handover month. The Career Palace can frame role conditions and the Travel Palace can frame a move or commute.
+
+### Calculate three months of essentials
+
+List rent or mortgage, food, insurance, transport, and minimum debt payments. Keep optional purchases outside this base. Suppose monthly essentials are 4,000 for rent, 2,000 for food, 1,500 for insurance and travel, and 2,000 for debt: 9,500 a month, or 28,500 for three months. Compare that with cash available now. Do not count an unapproved bonus as settled income. With 20,000 on hand, the gap is 8,500 and needs a real plan.
+
+### Put pay dates on a timeline
+
+An employer may pay at the end of the month, while the former employer's final settlement arrives later. If you leave in February, start in March, and receive the first new pay in April, cover the February and March bills. Add a rental deposit and travel costs if moving. The chart can prompt those checks; contracts and bank records supply the dates and amounts.
+
+Read the natal Wealth and Career Palaces first, then identify the timing layer of Ji. Decide with essential spending, confirmed cash, and the actual first pay date.

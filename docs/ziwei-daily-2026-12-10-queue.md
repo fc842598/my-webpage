@@ -23,4 +23,4 @@
 | 17 | 待次日研究复核，未发布 | ziwei-2027-tianzhai-ziwei-tianxiang-laorenfang-gaizao | 2027田宅紫微天相，老人房改造先定动线还是预算？ | https://www.fateclick.com.tw/blog/2027-liunian-tianzhai-ziwei-tianxiang |
 | 18 | 待次日研究复核，未发布 | ziwei-liunian-tianzhai-fude-jujia-bangong-kongjian | 流年田宅叠福德，居家办公空间如何划边界？ | https://www.fateclick.com.tw/blog/2027-liunian-tianzhai-ziwei-tianxiang |
 | 19 | 已发布 2026-12-10 09:10 https://yuetianai.com/articles/ziwei-2027-huangang-koutou-shumian-offer-chongtu.html / https://yuetianai.com/articles/en/ziwei-2027-huangang-koutou-shumian-offer-chongtu.html | ziwei-2027-huangang-koutou-shumian-offer-chongtu | 2027年初换岗，口头录用和书面offer冲突先看什么？ | 看盘方法 |
-| 20 | 待次日研究复核，未发布 | ziwei-huangang-caibo-huaji-sangeyue-shenghuofei | 换岗前财帛宫见化忌，三个月生活费如何单列？ | https://tuvitre.com/bai-viet/co-nen-doi-viec-dau-nam-2027 |
+| 20 | 已发布 2026-12-10 09:12 https://yuetianai.com/articles/ziwei-huangang-caibo-huaji-sangeyue-shenghuofei.html / https://yuetianai.com/articles/en/ziwei-huangang-caibo-huaji-sangeyue-shenghuofei.html | ziwei-huangang-caibo-huaji-sangeyue-shenghuofei | 换岗前财帛宫见化忌，三个月生活费如何单列？ | 宫位组合 |
