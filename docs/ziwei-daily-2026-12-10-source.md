@@ -111,14 +111,43 @@ Read the annual palace, confirm the natal overlap, and then discuss the housing 
 
 ---
 
-## 06. 2027夫妻宫叠本命官禄，合伙接单怎么写分工？
+## 6. 2027夫妻宫叠本命官禄，合伙接单怎么写分工？
 slug：`ziwei-2027-fuqi-guanlu-hehuo-jiedan-fengong`
-研究参考：2026-12-09 https://vocus.cc/article/6af489e4fd89780001362dc6
-采用角度：把关系合作和工作交付拆开。与旧文区别：聚焦接单交付，不重复婚礼改期。
-正文草稿：若流年夫妻宫叠本命官禄，合伙接单时可先问双方承诺与岗位权限是否一致。比如一人谈客户、一人制作，报价修改权与返工费用应写进订单；星曜只提示检查顺序，不能证明合作必成或必败。
+研究参考：2026-12-10 https://www.meetziwei.com/2027/ganqing
+采用角度：限定2027流年夫妻宫叠本命官禄的盘型，讨论小型合伙项目的报价、制作、验收三种责任；与现有婚恋和合作概论区别在于一张实际订单的分工记录。
+正文草稿：两人合接一个品牌设计单，一人谈客户，一人负责交稿。客户提出第三次修改时，销售方说免费，设计方却认为超出合同。若2027流年夫妻宫叠本命官禄，可借这个盘面提醒双方核对合作承诺与工作职责，却不能由命盘判断谁该承担返工费。
+
+### 先核盘型，不把合作当成感情结论
+
+流年夫妻宫可用于看一对一的约定，不只限于恋爱。先定位2027流年夫妻宫，再看它是否叠到本人本命官禄宫；不满足叠宫条件就换用自己的实际盘面。官禄宫讨论工作角色与交付方式，夫妻宫讨论双方怎样约定。还要看主星、对宫和四化实际位置，不能只凭“夫妻叠官禄”断言合作成功或关系紧张。
+
+### 把客户承诺和内部职责拆开
+
+订单最好有两张表。对外表写报价、修改次数、交稿日期、验收标准；对内表写谁联络客户、谁制作、谁确认变更。比如销售方在聊天里答应周五交稿，制作方只收到下周一的内部排期，就需要先统一日期再给客户答复。另一个例子是客户临时增加一套海报：谁能报价、谁能同意免费加做、成本由谁承担，应在开始制作前写明。盘上的宫位提示双方需要对齐，但真实证据仍是订单与聊天记录。
+
+### 把争议处理写进接单前
+
+若两人意见不同，约定由谁最终批准报价修改；若客户迟迟不验收，约定何时提醒和何时收尾款。财帛宫可提示回款节奏，交友宫可提示协作沟通，官禄宫则回到交付责任。不要把对方未回复消息当作某颗星造成的结果。签单前设好变更流程，比出问题后争论“谁的运势不好”更能保护合作。
+
+排盘时先确认流年夫妻宫与本命官禄的叠宫，再连看财帛与交友的相关问题；实际接单按对外订单、内部责任表与书面变更记录执行。
 英文标题：Zi Wei Dou Shu 2027: Partnership Terms for a Shared Client Project
-英文描述：Separate relationship promises from delivery roles when two people take one job.
-英文正文：If the annual Relationship Palace overlaps the natal Career Palace, a shared client job raises two questions: what partners promised each other and who owns delivery. One partner may sell while another produces. Put price changes, revisions, and approval rights in the order. The chart can guide questions, not predict whether the partnership succeeds.
+英文描述：Use a chart-specific palace overlap to separate a partner's client promise from delivery authority.
+英文正文：
+Two people take a small design job. One speaks with the client and the other makes the work. At the third revision, the client-facing partner promises another round for free, while the designer believes it is outside the contract. A Zi Wei Dou Shu chart cannot assign the fee. It can help the partners identify where an agreement between people crosses a work responsibility.
+
+### Check the palace overlap
+
+Locate the 2027 annual Relationship Palace and see which natal palace it overlays on the individual's chart. This example applies only when the natal palace is Career. Relationship can frame a one-to-one commitment, including a business partnership; Career frames the role and the work delivered. Check the actual stars and timing layers before drawing any wider conclusion. An overlap does not promise success or predict a conflict.
+
+### Keep two records
+
+The client-facing order should list price, due date, revision limit, and acceptance criteria. The internal agreement should name who talks to the client, who produces, and who may approve a change. If the seller promises Friday while the maker's schedule says Monday, settle the date before replying. If the client asks for a new poster, agree who can quote it and who pays if it is offered free.
+
+### Decide how changes get approved
+
+Name the person who can approve a price change and the steps for chasing a late acceptance or final payment. The Wealth Palace can frame cash flow questions, and the Friends Palace can frame collaboration, but the written order governs the real project. A delayed message is not proof of a star's effect. The partners need a shared process before work begins.
+
+Read the annual and natal palace overlap first, then relevant Wealth and Friends questions. Use the order, internal role sheet, and written change log to run the job.
 
 ---
 
