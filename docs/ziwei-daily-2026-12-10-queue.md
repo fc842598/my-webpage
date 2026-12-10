@@ -10,7 +10,7 @@
 | 04 | 已发布 2026-12-10 09:01 https://yuetianai.com/articles/ziwei-2027-jumen-huaji-jiaoyou-kefu-zhuandan.html / https://yuetianai.com/articles/en/ziwei-2027-jumen-huaji-jiaoyou-kefu-zhuandan.html | ziwei-2027-jumen-huaji-jiaoyou-kefu-zhuandan | 2027巨门化忌落交友宫，客服转单怎样统一说法？ | 宫位组合 |
 | 05 | 待次日研究复核，未发布 | ziwei-2027-fuqi-tianzhai-hezu-tuilin-yajin | 2027夫妻宫叠本命田宅，合租退租押金怎么分？ | https://vocus.cc/article/6af489e4fd89780001362dc6 |
 | 06 | 待次日研究复核，未发布 | ziwei-2027-fuqi-guanlu-hehuo-jiedan-fengong | 2027夫妻宫叠本命官禄，合伙接单怎么写分工？ | https://vocus.cc/article/6af489e4fd89780001362dc6 |
-| 07 | 待次日研究复核，未发布 | ziwei-guanlu-daxian-shiyongqi-jieshu-sanxiang | 官禄大限遇换岗，试用期结束前该核哪三项？ | https://tuvidaiviet.com/learn/doi-viec-hay-o-lai-cung-quan-loc |
+| 07 | 已发布 2026-12-10 09:03 https://yuetianai.com/articles/ziwei-guanlu-daxian-shiyongqi-jieshu-sanxiang.html / https://yuetianai.com/articles/en/ziwei-guanlu-daxian-shiyongqi-jieshu-sanxiang.html | ziwei-guanlu-daxian-shiyongqi-jieshu-sanxiang | 官禄大限遇换岗，试用期结束前该核哪三项？ | 看盘方法 |
 | 08 | 待次日研究复核，未发布 | ziwei-tiantong-huaquan-guanlu-neibu-jingpin-shouquan | 官禄宫见天同化权，内部竞聘的授权谁说了算？ | https://tuvidaiviet.com/learn/doi-viec-hay-o-lai-cung-quan-loc |
 | 09 | 待次日研究复核，未发布 | ziwei-tianfu-tonggong-gongxiang-cangku-pandian | 紫微天府同宫，共享仓库盘点要分哪两种责任？ | https://wiki.openfate.ai/zh-hant/insights/ziwei-life-palace-ziwei-2027 |
 | 10 | 待次日研究复核，未发布 | ziwei-qisha-tonggong-xingangwei-shigang-tuichuxian | 紫微七杀同宫，新岗位试岗怎样划出退出线？ | https://wiki.openfate.ai/zh-hant/insights/ziwei-life-palace-ziwei-2027 |

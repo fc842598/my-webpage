@@ -89,14 +89,47 @@ slug：`ziwei-2027-fuqi-guanlu-hehuo-jiedan-fengong`
 英文描述：Separate relationship promises from delivery roles when two people take one job.
 英文正文：If the annual Relationship Palace overlaps the natal Career Palace, a shared client job raises two questions: what partners promised each other and who owns delivery. One partner may sell while another produces. Put price changes, revisions, and approval rights in the order. The chart can guide questions, not predict whether the partnership succeeds.
 
-## 07. 官禄大限遇换岗，试用期结束前该核哪三项？
+---
+
+## 7. 官禄大限遇换岗，试用期结束前该核哪三项？
 slug：`ziwei-guanlu-daxian-shiyongqi-jieshu-sanxiang`
-研究参考：2026-12-09 https://tuvidaiviet.com/learn/doi-viec-hay-o-lai-cung-quan-loc
-采用角度：十年背景与一次试用期决定分开。与旧文区别：聚焦试用期评估，不写换岗总论。
-正文草稿：官禄宫看工作方式，大限看较长阶段，流年只能补充当下压力。试用期将满时，先核岗位目标是否书面确定、绩效反馈是谁给的、转正工资何时生效。即使盘上见天同化权，也不能替代人事制度。
+研究参考：2026-12-10 https://www.etuvi.vn/kien-thuc/van-han/co-nen-doi-viec/
+采用角度：试用期已进入最后两周，先把“继续找工作”和“接受转正”分为两个决定；不同于既有外资试用期目标稿，本篇专看最终书面评估、审批与薪资生效节点。
+正文草稿：试用期快结束，主管口头说“表现不错”，人事却还没有发转正确认。看官禄大限时，容易把长期职业方向直接当作本周是否签字的答案。其实两个时间尺度不同：命盘帮助整理问题，转正仍要核对具体文件。
+
+### 第一项：岗位目标是否有书面版本
+
+官禄宫看工作职责与做事方式，大限看十年左右的环境变化。若试用期中途换过岗位，先找入职时的目标和调整后的岗位说明。比如原本负责客户跟进，第二个月又被要求承担数据报表，考核是否按新职责计算，要有邮件或系统记录。盘上官禄宫见化权，可提醒职责可能加重，却不能证明单位已承认新增工作。没拿到目标版本时，先向主管确认考核依据，不宜只凭一句“做得好”判断能否转正。
+
+### 第二项：谁给反馈，谁能批准
+
+部门主管可评价工作，转正批准却可能在人事或更高一级负责人。若项目经理说可以留下，而直属主管仍未填写评估表，应核系统中的审批链和截止时间。另一个常见情形是两位负责人意见不同：这时要区分业务反馈、正式评分和最终签批。流年宫位可提示眼前沟通压力；交友宫涉及协作反馈，官禄宫涉及岗位责任。不能因为同事支持，就把它写成已获转正许可。
+
+### 第三项：工资和身份从哪天生效
+
+转正通知上的日期、劳动合同条款和工资单周期可能不一致。比如15日签字、下月1日调薪，差额是否补发应问清；如果转正附带换岗，还要核工作地点和绩效口径。财帛宫可提示留意现金安排，迁移宫可帮助检查通勤或异地变化，但具体金额以书面通知为准。尚未收到正式答复的人，可以继续投递岗位；已经拿到转正确认的人，则比较留下与新机会的实际条件。这是两道不同的问题。
+
+排盘先看本命官禄宫的工作基础，再看大限提供的阶段背景，最后看流年官禄、财帛和迁移的当下问题。签字前逐项核目标、审批人和生效日期，不用一颗星代替人事文件。
 英文标题：Zi Wei Dou Shu: Three Checks Before a Probation Period Ends
-英文描述：Read career timing at the right scale and verify written job terms.
-英文正文：The Career Palace frames work style, the decade cycle gives a longer backdrop, and the annual layer adds current pressure. Before probation ends, confirm written targets, who gives performance feedback, and when the confirmed salary starts. A Quan marker cannot replace an employer's policy or offer letter.
+英文描述：Separate long-term career timing from written targets, approval, and the date a new salary begins.
+英文正文：
+Your manager says you are doing well, but HR has not sent a confirmation letter. A Career Palace reading may help you organize what to ask; it cannot tell you that the probation period has officially ended. The decade cycle describes a longer career backdrop, while the decision to sign this week depends on records and dates.
+
+### Find the current written targets
+
+Start with the original job description and any later revision. A customer support role may acquire reporting duties during month two. Which version will be used in the review? A Quan marker in the Career Palace can raise a question about added responsibility, but it does not show that the employer accepted the changed scope. Ask for the written target and the evidence used to score it.
+
+### Separate feedback from approval
+
+A project manager may praise your work while a line manager or HR officer still controls the formal decision. Check who submits the evaluation, who signs it, and when the approval is due. If two managers disagree, keep informal feedback apart from the official rating. Colleagues' support can matter to the Friends Palace question, but it is not a signed confirmation.
+
+### Check when pay and role changes begin
+
+A letter signed on the fifteenth may specify a pay rise from the first day of the next month. Ask whether any difference is backdated. If confirmation comes with a new location or role, compare travel costs and the new performance criteria as well. The Wealth and Travel Palaces can frame those questions, while the written terms determine the figures. Someone still waiting for a decision may keep searching; someone with a firm offer can compare two actual options.
+
+Read the natal Career Palace first, the decade context second, and the annual Career, Wealth, and Travel questions last. Before signing, confirm the targets, the approver, and the effective date.
+
+---
 
 ## 08. 官禄宫见天同化权，内部竞聘的授权谁说了算？
 slug：`ziwei-tiantong-huaquan-guanlu-neibu-jingpin-shouquan`
