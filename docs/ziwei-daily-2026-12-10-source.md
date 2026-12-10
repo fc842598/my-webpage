@@ -61,13 +61,7 @@ Apply the same order here: long term budget, then present capacity, then this ye
 
 First, copy the refund clause into your budget sheet. Second, total the four lines above. Third, check that the start date does not collide with your first payday. You end with a number you can sign, not a forecast.
 
-
-研究参考：2026-12-09 https://xingge.tw/zh-hant/notes/touzi-shiji
-采用角度：财福线提示付款焦虑时，区分课程价值与退款条款。与旧文区别：具体讨论培训预付费，不重复设备押金周转。
-正文草稿：财帛宫看支付能力，福德宫看对长期投入的感受；化忌不能直接判定课程无效。报名三个月课程时，先把可退金额、开课日期和家庭固定支出列出，再看这笔钱是否挤占应急预算。排盘要连看本命财福线、大限和流年，最后仍以合同为准。
-英文标题：Zi Wei Dou Shu: Check a Training Deposit Through the Wealth and Wellbeing Palaces
-英文描述：Use palace placement to frame a training budget question, then verify refund terms and cash reserves.
-英文正文：The Wealth Palace can frame what you can pay; the Wellbeing Palace can frame how comfortable you feel with a long commitment. A Ji marker does not prove a course is a bad purchase. Before paying three months up front, write down the refund policy, start date, fixed expenses, and emergency reserve. Read the natal pattern, decade cycle, and annual marker in that order, then decide from the actual contract.
+---
 
 ## 02. 财福线见化科，软件年费值得一次付清吗？
 slug：`ziwei-caifu-huake-ruanjian-nianfei-xufei`
@@ -121,14 +115,6 @@ These four lines explain your hesitation. Ke asks you to document the profession
 Wealth asks about cash on hand. Wellbeing asks about the long term goal. The contract then supplies the term length. The old note that Ke without Lu gives skill but not independent standing applies here in plain form: a professional tool is not an income source.
 
 First, export three months of login days. Second, price the monthly alternative. Third, confirm your files survive cancellation. You finish with a comparable cost, not a verdict of worth.
-
-
-研究参考：2026-12-09 https://xingge.tw/zh-hant/notes/touzi-shiji
-采用角度：把专业投入与现金安排分开。与旧文区别：讨论软件年费的使用率和退出成本，而非投资时点。
-正文草稿：化科可引出专业学习和记录的问题，但不能保证年费有回报。工作室续订设计软件时，先核实际使用人数、可转让席位和按月付款差价；再看财帛宫的现金压力与福德宫的长期目标。没有使用计划，单凭盘上化科不宜预付一年。
-英文标题：Zi Wei Dou Shu and an Annual Software Subscription
-英文描述：Compare skill value, seat use, and cash flow before choosing an annual plan.
-英文正文：A Ke marker may prompt a question about professional skills and documented work, but it cannot guarantee a return. A design studio should check seat usage, cancellation rules, and the monthly price difference before paying for a year. Read the Wealth and Wellbeing Palaces as prompts for budget and purpose, then use the subscription terms to decide.
 
 ---
 
@@ -425,13 +411,7 @@ First, freeze the current entry and exit slips and put them in time order. Secon
 
 One palace asks you to read two matters together. The chart supplies the question; the signed sheet supplies the answer you can actually audit.
 
-
-研究参考：2026-12-09 https://wiki.openfate.ai/zh-hant/insights/ziwei-life-palace-ziwei-2027
-采用角度：限定同宫盘型，再区分保管与核账。与旧文区别：仓库盘点，不重复合作店铺扩柜。
-正文草稿：紫微与天府同宫也要先确认落在哪个本命宫，不能直接推出个人管理能力。两家公司共用仓库时，实物保管和库存账目须分别指定负责人；盘上组合可提示制度问题，实际差异要靠出入库记录核实。
-英文标题：Zi Wei Dou Shu: Zi Wei and Tian Fu in a Shared Warehouse Scenario
-英文描述：Separate custody from inventory accounting in a chart specific example.
-英文正文：Confirm where Zi Wei and Tian Fu share a palace before applying this pattern. A shared warehouse needs one person responsible for custody and another clear process for inventory records. The star pair may prompt a discussion of structure; only entry and exit logs can explain a stock difference.
+---
 
 ## 10. 紫微七杀同宫，新岗位试岗怎样划出退出线？
 slug：`ziwei-qisha-tonggong-xingangwei-shigang-tuichuxian`
@@ -486,13 +466,7 @@ The Career Palace frames duties, the Travel Palace the outside setting, and the 
 
 First, send the four items by email for confirmation. Second, check whether the issue sits in duty or environment. Third, put the review date on the calendar. You gain a line you can walk back along, not a fortune.
 
-
-研究参考：2026-12-09 https://wiki.openfate.ai/zh-hant/insights/ziwei-life-palace-ziwei-2027
-采用角度：限定星曜组合后谈新职责边界。与旧文区别：试岗退出条件，不写主星性格。
-正文草稿：紫微七杀同宫只是一种盘型，不能把岗位变动写成命定。接受新团队试岗前，写清试岗期限、资源、可否回原岗和评估者；再看官禄、迁移与大限是否指向不同问题。若口头承诺与合同冲突，以书面条款为准。
-英文标题：Zi Wei Dou Shu: Zi Wei and Qi Sha Before a Trial Role
-英文描述：Define the trial period, resources, and exit terms for a new position.
-英文正文：A Zi Wei and Qi Sha pairing identifies a chart pattern, not a destined career move. Before a trial role, write down its duration, resources, evaluator, and whether a return is possible. Read the Career Palace, Travel Palace, and decade cycle as separate questions. Written terms settle any conflict with a verbal promise.
+---
 
 ## 11. 天相流年命宫叠财帛，订单对账先分证据与审批吗？
 slug：`ziwei-2027-tianxiang-ming-caibo-dingdan-duizhang`
@@ -547,14 +521,7 @@ First, request the original proof rather than a forwarded image. Second, have fi
 
 The annual palace indicates the subject you are most likely asking about this year. When that subject is money, follow the evidence. You end with a reconciled entry, not a judgement of character.
 
-
-研究参考：2026-12-09 https://www.meetziwei.com/2027/minggong-tianxiang
-年度命宫口径补充参考：2026-12-09 https://www.fatestar.top/ziwei-doushu/learn/annual/2027
-采用角度：权忌夹只在指定盘型成立，财帛叠宫另加收款问题。与旧文区别：订单对账，不重复同事与主管争议。
-正文草稿：先核未宫确为流年天相命宫，且叠本命财帛。若客户说已付、财务说未到，巨门忌提示核沟通记录，天同权提示核谁可确认入账；真正结论来自银行流水和发票，不来自两侧星曜。
-英文标题：Zi Wei Dou Shu 2027: Tian Xiang and an Invoice Dispute
-英文描述：Use a specific annual chart pattern to separate payment evidence from approval.
-英文正文：Confirm that the Wei cell holds the annual Tian Xiang Life Palace and overlaps the natal Wealth Palace. If a customer says an invoice was paid but accounting disagrees, check messages and bank records separately from approval authority. The neighboring markers suggest questions; the payment trail supplies the answer.
+---
 
 ## 12. 天相命宫遇权忌夹，学校活动退款谁能拍板？
 slug：`ziwei-2027-tianxiang-quanji-xuexiao-huodong-tuikuan`
@@ -608,14 +575,6 @@ Quan is the seal of office; Ji is dispute and a mind that cannot settle. The lou
 First, accept only a stamped or official account notice and keep chat messages as leads. Second, compare the receipt with the cost breakdown to find the refundable range. Third, ask in writing which level approves it and keep the reply.
 
 A decade is read with its surrounding palaces before the single year is examined. Handle a refund the same way: rule first, notice second. You leave with a repeatable process, not a side to defend.
-
-
-研究参考：2026-12-09 https://www.meetziwei.com/2027/minggong-tianxiang
-采用角度：沿用限定盘型，换成活动退款的事实与授权。与旧文区别：学校活动退款，不重复工作会议。
-正文草稿：只适用于紫微在丑、未宫天相等条件确实成立的盘。家长群对活动取消理由说法不同，先找学校通知和付款凭证；再问班委是否有退款决定权。巨门忌与天同权可帮助分清沟通和权限，却不能判断谁的说法必然真实。
-英文标题：Zi Wei Dou Shu 2027: Tian Xiang and a School Event Refund
-英文描述：A specific annual chart example separates conflicting messages from refund authority.
-英文正文：Use this example only if the stated Zi Wei in Chou and Tian Xiang in Wei pattern matches the chart. When parents hear different reasons for a cancelled event, read the school notice and payment receipt first. Then identify who can approve refunds. Ju Men Ji and Tian Tong Quan organize two questions; neither proves which message is true.
 
 ---
 
@@ -787,6 +746,8 @@ slug：`ziwei-2027-tianzhai-ziwei-tianxiang-laorenfang-gaizao`
 英文标题：Zi Wei Dou Shu 2027: Zi Wei and Tian Xiang in a Home Renovation
 英文描述：Use a chart specific Property Palace reading to plan an elder's room.
 英文正文：Confirm that Zi Wei and Tian Xiang occupy the stated annual Property Palace before using this pattern. For an elder's room, document the nighttime route, doorway width, and caregiving roles before comparing quotes. The opposite palace may prompt a layout question, but safety advice and the actual floor plan decide what to build.
+
+---
 
 ## 18. 流年田宅叠福德，居家办公空间如何划边界？
 slug：`ziwei-liunian-tianzhai-fude-jujia-bangong-kongjian`
