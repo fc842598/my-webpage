@@ -11,7 +11,7 @@
 | 05 | 待次日研究复核，未发布 | ziwei-2027-fuqi-tianzhai-hezu-tuilin-yajin | 2027夫妻宫叠本命田宅，合租退租押金怎么分？ | https://vocus.cc/article/6af489e4fd89780001362dc6 |
 | 06 | 待次日研究复核，未发布 | ziwei-2027-fuqi-guanlu-hehuo-jiedan-fengong | 2027夫妻宫叠本命官禄，合伙接单怎么写分工？ | https://vocus.cc/article/6af489e4fd89780001362dc6 |
 | 07 | 已发布 2026-12-10 09:03 https://yuetianai.com/articles/ziwei-guanlu-daxian-shiyongqi-jieshu-sanxiang.html / https://yuetianai.com/articles/en/ziwei-guanlu-daxian-shiyongqi-jieshu-sanxiang.html | ziwei-guanlu-daxian-shiyongqi-jieshu-sanxiang | 官禄大限遇换岗，试用期结束前该核哪三项？ | 看盘方法 |
-| 08 | 待次日研究复核，未发布 | ziwei-tiantong-huaquan-guanlu-neibu-jingpin-shouquan | 官禄宫见天同化权，内部竞聘的授权谁说了算？ | https://tuvidaiviet.com/learn/doi-viec-hay-o-lai-cung-quan-loc |
+| 08 | 已发布 2026-12-10 09:04 https://yuetianai.com/articles/ziwei-tiantong-huaquan-guanlu-neibu-jingpin-shouquan.html / https://yuetianai.com/articles/en/ziwei-tiantong-huaquan-guanlu-neibu-jingpin-shouquan.html | ziwei-tiantong-huaquan-guanlu-neibu-jingpin-shouquan | 官禄宫见天同化权，内部竞聘的授权谁说了算？ | 宫位组合 |
 | 09 | 待次日研究复核，未发布 | ziwei-tianfu-tonggong-gongxiang-cangku-pandian | 紫微天府同宫，共享仓库盘点要分哪两种责任？ | https://wiki.openfate.ai/zh-hant/insights/ziwei-life-palace-ziwei-2027 |
 | 10 | 待次日研究复核，未发布 | ziwei-qisha-tonggong-xingangwei-shigang-tuichuxian | 紫微七杀同宫，新岗位试岗怎样划出退出线？ | https://wiki.openfate.ai/zh-hant/insights/ziwei-life-palace-ziwei-2027 |
 | 11 | 待次日研究复核，未发布 | ziwei-2027-tianxiang-ming-caibo-dingdan-duizhang | 天相流年命宫叠财帛，订单对账先分证据与审批吗？ | https://www.meetziwei.com/2027/minggong-tianxiang |

@@ -131,14 +131,45 @@ Read the natal Career Palace first, the decade context second, and the annual Ca
 
 ---
 
-## 08. 官禄宫见天同化权，内部竞聘的授权谁说了算？
+## 8. 官禄宫见天同化权，内部竞聘的授权谁说了算？
 slug：`ziwei-tiantong-huaquan-guanlu-neibu-jingpin-shouquan`
-研究参考：2026-12-09 https://tuvidaiviet.com/learn/doi-viec-hay-o-lai-cung-quan-loc
-采用角度：职位名与实际决策权分开。与旧文区别：内部竞聘，不重复奖金池分配。
-正文草稿：在适用的盘里，天同化权进入官禄可引出责任边界，却不能保证升职。部门内部竞聘时，先核岗位说明、签字权限和考核周期；头衔变了但预算仍由原主管审批，工作负担和决定权就未必同步。
+研究参考：2026-12-10 https://vocus.cc/article/6b0d0fbdfd89780001c94d6d
+采用角度：在天同化权实际落本命官禄的条件下，辨别内部竞聘后的头衔、执行责任和预算批准权；不同于既有管理岗位通论，本篇只谈竞聘公告和授权表如何对应。
+正文草稿：部门开放一个“项目负责人”职位，原岗位员工准备竞聘。看到2027天同化权，容易以为拿到新头衔就能作主。紫微斗数只能提示核查责任变化；真正的决定权要从岗位文件里找。
+
+### 先核天同落宫，再看年度化权
+
+丁年天同化权是年度标记，但天同并非人人都在官禄宫。先在本命盘找天同，确认它确实落官禄，再区分本命宫名和流年重排后的宫名。官禄宫所问的是工作角色、职责和成果；化权可提示“谁承担决定”的议题，却不能直接断定竞聘成功。还要看对宫以及大限、流年如何叠合，避免把一个年度信号当成十年不变的职位。
+
+### 用三张文件核授权
+
+第一张是竞聘公告：它写的是岗位名称、目标和任期。第二张是岗位说明：谁负责排班、质量与客户交付。第三张是授权表：谁能批准预算、签合同、调整人员。比如新负责人要对交付延期负责，却仍需原主管签每一笔采购；这叫责任增加，批准权未必转移。另一个例子是新负责人可以调整班次，却不能改变员工绩效规则。两种权限应分开写，不能只问“升没升职”。
+
+### 询问考核和退出条件
+
+内部竞聘还要核试任期、指标、失败后能否回原岗，以及工资何时变动。官禄宫见化权时，可以把这些问题列成谈判清单；财帛宫帮助看收入安排，交友宫帮助看团队配合。若公告承诺管理权而授权表没有变化，应请人事和主管书面解释。盘上的组合无法替代公司制度，更不能保证团队会配合。
+
+排盘先确认本命天同和官禄宫，再看2027化权及大限、流年；签竞聘文件时，把岗位目标、实际授权、考核期限和薪资生效日逐项对照。
 英文标题：Zi Wei Dou Shu: Tian Tong Quan and Internal Job Authority
-英文描述：Check approval rights and workload before accepting an internal promotion.
-英文正文：When Tian Tong with Quan is in the Career Palace, responsibility is a useful question, but promotion is not guaranteed. An internal applicant should read the job description, signing authority, and review period. A new title can bring extra work while budget approval stays with the old manager.
+英文描述：Read the Career Palace as a prompt to compare a new title with actual approval rights and workload.
+英文正文：
+An internal vacancy is called project lead. You consider applying, and your 2027 Zi Wei Dou Shu chart shows Tian Tong with the annual Quan marker. Does that mean you will control the project? The chart cannot award a job or grant authority. It can help you ask whether the title, workload, and approval rights line up.
+
+### Check the chart condition first
+
+Locate Tian Tong on the natal chart. It does not sit in the Career Palace for everyone. Use this example only if it actually does, and keep the natal palace label separate from the annual palace layout. Quan raises a question about taking responsibility, while the decade and annual layers give different time scales. None of them proves that the internal selection will go your way.
+
+### Compare three documents
+
+The vacancy notice gives the title and term. The job description lists delivery and staffing duties. The authority table names the person who can sign a contract or approve spending. A new lead might answer for late delivery yet still need the former manager to approve each purchase. Another lead might set shifts but have no power over performance ratings. These are different permissions; a title alone does not settle them.
+
+### Ask about review and exit terms
+
+Find out how long the trial appointment lasts, who scores it, whether you can return to the former role, and when pay changes. The Career Palace frames the role question; the Wealth Palace frames income; the Friends Palace can frame team cooperation. Ask HR and the manager to explain any gap between the vacancy notice and the actual authority table in writing.
+
+For chart reading, locate natal Tian Tong, then compare the annual Quan marker and the relevant cycles. For the decision, compare written targets, approval rights, review dates, and pay terms.
+
+---
 
 ## 09. 紫微天府同宫，共享仓库盘点要分哪两种责任？
 slug：`ziwei-tianfu-tonggong-gongxiang-cangku-pandian`
