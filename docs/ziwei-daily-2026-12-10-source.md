@@ -71,14 +71,45 @@ For chart reading, locate the annual marker, then compare the Friends and Career
 
 ---
 
-## 05. 2027夫妻宫叠本命田宅，合租退租押金怎么分？
+## 5. 2027夫妻宫叠本命田宅，合租退租押金怎么分？
 slug：`ziwei-2027-fuqi-tianzhai-hezu-tuilin-yajin`
-研究参考：2026-12-09 https://vocus.cc/article/6af489e4fd89780001362dc6
-采用角度：关系承诺与居住合同交叉。与旧文区别：讨论合租退租押金，不重复共同账户账单。
-正文草稿：先核流年夫妻宫是否叠本命田宅，不满足就不能套用。两人合租退租时，夫妻宫提示谈承诺，田宅宫提示谈房屋责任；陀罗或四化也不能代替合同。逐项核入住前照片、维修记录和押金付款人，再协商分摊。
+研究参考：2026-12-10 https://www.meetziwei.com/2027/ganqing
+采用角度：先核2027流年夫妻宫巳宫在本人本命盘是否叠田宅，再讨论合租退租时关系承诺与房屋责任；与既有夫妻宫关系总论及水电分摊稿不同，专注押金扣款证据。
+正文草稿：两人合租到期，房东从押金扣掉清洁费和墙面修补费。一方认为应均摊，另一方说损坏发生在自己搬进来之前。2027流年夫妻宫若叠本命田宅，可以用来整理“双方怎样协商居住责任”的问题，但分配金额要靠租约和记录。
+
+### 先确定叠宫条件
+
+按所采用的流年起法定位2027夫妻宫，再看它在个人本命盘对应哪一宫。若不叠田宅宫，就不能直接套用此例；同样的流年宫名在不同命盘里会遇到不同星曜。夫妻宫可提醒两人怎样承诺与协商，田宅宫关乎住处、空间与长期安排。两宫叠合只是读盘入口，不能证明哪一方该付钱，更不能把一次退租争议推成关系必然破裂。
+
+### 把押金分成三笔核对
+
+先核原押金由谁支付、支付比例和收据抬头。再核房东扣款项目是否写进合同，附有哪天的照片或维修单。最后核房屋原有损耗与入住后的新损坏。比如墙面旧痕在入住清单里已有照片，就不宜直接算作合租人的共同责任；若一人独自增加了家具并留下固定孔，双方也要看当时有没有书面同意。退租时把每一笔扣款标成“房东主张”“双方认可”或“待证实”，比争论谁的盘更强更有用。
+
+### 让协商与审批分开
+
+伴侣或室友可以约定彼此如何分摊，但房东是否退钱是另一条关系。合同上谁是承租人、谁可签退租确认、退还款项打到哪个账户，都要确认。若一人先垫清洁费，记明垫付日期与转账凭证；若对扣款有异议，先请房东提供明细。四化或煞曜可提示沟通压力，却无法替代入住照片、租约和付款记录。
+
+排盘先找流年夫妻宫，再确认与本命田宅是否叠合，之后看双方协作和住处议题。实际结算按合同、扣款明细与双方可核对的证据逐项处理。
 英文标题：Zi Wei Dou Shu 2027: When the Relationship Palace Meets Housing
-英文描述：Use the palace overlap to organize a shared rental deposit discussion.
-英文正文：Confirm the annual Relationship Palace overlaps the natal Property Palace before using this example. In a shared rental, one palace frames the agreement between people and the other frames responsibility for the home. Neither a star nor a marker settles the deposit. Compare move in photos, repair records, and who paid before dividing the balance.
+英文描述：Use a chart-specific palace overlap to organize a shared rental deposit dispute with real records.
+英文正文：
+Two people end a shared lease. The landlord keeps part of the deposit for cleaning and a wall repair. One tenant wants to split both charges; the other says the mark on the wall was there before moving in. If the annual Relationship Palace overlaps the natal Property Palace in the individual's 2027 chart, the overlap can frame a conversation about shared promises and housing duties. It does not calculate who owes what.
+
+### Verify the overlap
+
+Locate the annual Relationship Palace and check which natal palace it overlays. This example applies only if the natal palace is Property. Different charts can place different stars there. The Relationship Palace points to agreements between people; Property points to the home and its use. Neither a star nor a marker proves that a roommate caused damage or that the relationship will fail.
+
+### Divide the deposit into questions
+
+First, who paid the original deposit, and what does the receipt say? Second, which deductions does the lease permit, and what photographs or invoices support them? Third, which marks existed before the tenants arrived? A wall stain visible in a move-in photo should be treated differently from holes left by furniture installed later. Mark each charge as claimed, accepted, or still unverified before discussing a split.
+
+### Separate the tenants' agreement from the landlord's decision
+
+Roommates can agree on a private split, while the landlord controls the actual refund under the lease. Confirm who signed the tenancy, who may approve the move-out statement, and which account receives the money. Keep transfer receipts if one person advances a cleaning cost. The chart may suggest that communication deserves attention; the lease, photos, and payment trail settle the figures.
+
+Read the annual palace, confirm the natal overlap, and then discuss the housing issue. Calculate the refund from the written terms and itemized evidence.
+
+---
 
 ## 06. 2027夫妻宫叠本命官禄，合伙接单怎么写分工？
 slug：`ziwei-2027-fuqi-guanlu-hehuo-jiedan-fengong`
