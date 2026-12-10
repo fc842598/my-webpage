@@ -4,7 +4,7 @@
 
 | 顺序 | 状态 | slug | 搜索问题 | 大类／待复核旧研究参考 |
 |---|---|---|---|---|
-| 01 | 待发布 | ziwei-caifu-huaji-peixun-yufukuan-yusuan | 财福线见化忌，培训预付款该怎样核预算？ | 财运事业 |
+| 01 | 已发布 2026-12-10 09:20 https://yuetianai.com/articles/ziwei-caifu-huaji-peixun-yufukuan-yusuan.html / https://yuetianai.com/articles/en/ziwei-caifu-huaji-peixun-yufukuan-yusuan.html | ziwei-caifu-huaji-peixun-yufukuan-yusuan | 财福线见化忌，培训预付款该怎样核预算？ | 财运事业 |
 | 02 | 待发布 | ziwei-caifu-huake-ruanjian-nianfei-xufei | 财福线见化科，软件年费值得一次付清吗？ | 四化 |
 | 03 | 已发布 2026-12-10 09:08 https://yuetianai.com/articles/ziwei-2027-tianji-huake-xiongdi-shengao-dingban.html / https://yuetianai.com/articles/en/ziwei-2027-tianji-huake-xiongdi-shengao-dingban.html | ziwei-2027-tianji-huake-xiongdi-shengao-dingban | 2027天机化科落兄弟宫，共同审稿谁负责定版？ | 宫位组合 |
 | 04 | 已发布 2026-12-10 09:01 https://yuetianai.com/articles/ziwei-2027-jumen-huaji-jiaoyou-kefu-zhuandan.html / https://yuetianai.com/articles/en/ziwei-2027-jumen-huaji-jiaoyou-kefu-zhuandan.html | ziwei-2027-jumen-huaji-jiaoyou-kefu-zhuandan | 2027巨门化忌落交友宫，客服转单怎样统一说法？ | 宫位组合 |
