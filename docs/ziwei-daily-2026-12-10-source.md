@@ -397,51 +397,55 @@ slug：`ziwei-qisha-tonggong-xingangwei-shigang-tuichuxian`
 研究参考：2026-12-10 https://www.etuvi.vn/kien-thuc/van-han/co-nen-doi-viec/ ；https://docs.iztro.com/en_US/learn/horoscope
 采用角度：限定紫微七杀盘型后谈试岗的期限、资源、评估者与回岗条件，不写主星性格命定论。
 内部质控：出处（天纪听课笔记）七杀星第4/5/9条、化权第1/3/4条、官禄宫第5条、大运流年批断第5条；观点占比约85%/15%；情绪=安慰。
-正文草稿：有人接到新团队试岗邀请，怕拒绝就没机会，又怕进去回不来。这像先上车再问终点站：车能开不代表路线适合你。紫微七杀同宫在古法里等于化权，**说的是权责集中，不是你必须接下这个岗位**。
+正文草稿：有人接到新团队试岗邀请，担心拒绝就没机会，也担心接下后无法返回原岗位。紫微七杀同宫只限定一种盘面组合，可用来讨论权责和压力；它不会替人决定是否接受试岗。
 
 ### 同宫说的是权力形态
 
-倪师在《天纪》里讲，紫微七杀等于化权，是权星；化权代表官印，也代表性刚。落到官禄这件事上，它提醒你问一句：这个岗位的权力边界写在哪里。
+先确认紫微与七杀确实同宫，再看该宫位与本命官禄、大限和流年的关系。读到岗位议题时，先问权力边界写在哪里，不把星曜组合当成已获授权。
 
-七杀在事业上主耗，流年逢七杀主辛苦奔波。这些是古法里的象，用来提醒你核对资源和节奏，不是断言新岗位一定辛苦。
+若职责增加，可以核对资源和工作节奏；不能由一颗星断言新岗位一定辛苦。
 
 ### 试岗前写清四件事
+
+例如试岗三周的新组长可以调整排班，却不能批准设备采购；期满由部门经理评分，人事才决定是否转正。头衔、执行责任和批准权不一定同步，先把事实问清。
 
 1. 期限：试多少天，哪一天复盘。
 2. 资源：能调动几个人、多少预算。
 3. 评估者：谁给反馈，谁能决定转正。
 4. 回岗条件：不续时回到哪个岗位、什么时间生效。
 
-四项缺一项，就不是试岗，而是无期限调动。口头说得再热闹，也要落到同一张纸上。
+四项缺一项，试岗边界就不清楚，应请对方补齐书面约定。
 
 ### 官禄、迁移与大限分开看
 
-官禄宫看职责，迁移宫看外部环境，大限看这十年的背景。倪师讲批八字先批十年，再一年一年为辅；岗位决定也一样，先看长期方向，再看这一年的具体条件。
+官禄宫看职责，迁移宫看外部环境，大限提供较长阶段的背景，流年补充当前条件。不同时间层不能合成一个必然结论。
 
 第一步，把四项写进邮件请对方确认。第二步，对照本命官禄与迁移，看问题出在职责还是环境。第三步，把复盘日期放进日历。这一步给你的是一条可退可进的线，不是一句吉凶。
 英文标题：Zi Wei Dou Shu: Zi Wei and Qi Sha Before a Trial Role
 英文描述：Define duration, resources, evaluator, and the return path before accepting a trial position.
 英文正文：
-Someone was offered a trial role in a new team, afraid that refusing would close the door and accepting would lock him in. It is like boarding a train before asking where it stops: the train runs, but that says nothing about the route. In classical reading, Zi Wei with Qi Sha functions like a Quan marker. It describes concentrated authority, not an obligation to accept.
+Someone is offered a trial role in a new team. They worry that refusing will close the door, while accepting may leave no route back. Zi Wei with Qi Sha describes a chart pattern that can raise questions about responsibility; it does not decide whether to accept the role.
 
 ### What the pairing actually says
 
-The Tian Ji notes describe Zi Wei and Qi Sha as a power star pattern, and Quan as an official seal, a formation of will and authority. Applied to work, it asks one question: where is the boundary of this role written down?
+First confirm that the two stars actually share a palace, then check how that palace relates to natal Career and the current cycles. For the job, ask where authority and its limits are recorded.
 
-Qi Sha is also linked with expenditure and heavy effort in career matters. That image is a prompt to check resources and pace, not a prediction that the new job must be exhausting.
+If duties increase, check resources and pace. One star cannot prove that the job will be exhausting.
 
 ### Four items before the trial
+
+A three-week trial lead might set shifts but lack authority to approve equipment purchases. The department manager reviews performance while HR decides whether the appointment becomes permanent. The title, duties, and approval rights need separate answers.
 
 1. Duration and the exact review date.
 2. Resources: people and budget you can actually use.
 3. Evaluator: who gives feedback and who confirms conversion.
 4. Return path: which role you resume and when it takes effect.
 
-If any line is missing, this is not a trial but an open ended transfer. Enthusiasm in conversation still needs one written page.
+If a line is missing, the trial boundary is unclear. Ask for a written agreement.
 
 ### Keep career, travel, and decade separate
 
-The Career Palace frames duties, the Travel Palace the outside setting, and the decade cycle the long background. The classical order reads ten years first, then individual years. Apply the same order to a job decision.
+The Career Palace frames duties, Travel the outside setting, the decade cycle longer context, and the annual layer current conditions. Keep these time scales separate.
 
 First, send the four items by email for confirmation. Second, check whether the issue sits in duty or environment. Third, put the review date on the calendar. You gain a line you can walk back along, not a fortune.
 
