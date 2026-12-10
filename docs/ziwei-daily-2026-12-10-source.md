@@ -727,12 +727,41 @@ Read the star and palace first, then decade Quan and annual Ke as separate layer
 
 ## 17. 2027田宅紫微天相，老人房改造先定动线还是预算？
 slug：`ziwei-2027-tianzhai-ziwei-tianxiang-laorenfang-gaizao`
-研究参考：2026-12-09 https://www.fateclick.com.tw/blog/2027-liunian-tianzhai-ziwei-tianxiang
-采用角度：限定戌宫紫微天相盘型，讨论家庭成员的空间需求。与旧文区别：老人房无障碍改造，不重复续租换房。
-正文草稿：先核流年田宅戌宫确有紫微天相，才谈该组合。老人房改造应先记录夜间起身路线、门宽和家人照护分工，再比施工报价；对宫破军可提醒动线变化，却不能证明改造一定顺利。专业安全意见优先于命盘。
+研究参考：2026-12-10 https://wiki.openfate.ai/zh-hant/insights/ziwei-annual-life-palace-2027；https://www.getkincode.com/zh-tw/blog/ziwei-shier-gong
+采用角度：先核2027流年田宅戌宫，再限定紫微天相实际同宫的个人盘型；用老人房改造区分家庭决策、空间使用与预算，不重复站内续租换房话题。
+正文草稿：家人准备改造长辈的卧室，设计公司先报价，家里却还没说清夜间起身路线和谁陪同看方案。若2027流年田宅宫恰坐紫微天相，盘面可提醒把居住安排与家庭决策一起读；它不能告诉施工队该怎么做，也不能替现场评估。
+
+### 先核田宅宫和星曜条件
+
+按本文采用的太岁流年口径，2027命宫在未，逆排到田宅在戌。戌只是流年宫位的地支位置；各人的本命戌宫与主星组合不同。只有戌宫确实坐紫微与天相，才使用本文的星曜例子。田宅宫关乎住处与空间，紫微天相可引出“谁组织决定、谁整理细节”的问题，但不能据此推出工程必成，也不能用星曜代替长辈的实际使用感受。
+
+### 先画使用路线，再谈报价
+
+把床到门、床到卫生间、衣物收纳与照明的位置画在平面图上，请实际使用者和照护者一起走一遍。比如床头柜放在常走的路线旁，先问是否妨碍经过；若门口有高差，让专业人员到场评估可行处理。另一个例子是家人想增加大柜，却使轮椅或助行设备的通行空间变窄，应该先确认使用需求再定柜体。盘面只提醒“居住安排需合议”，具体安全方案靠现场测量和专业意见。
+
+### 把决策人与付款人写清
+
+同一工程可能由子女出钱、长辈使用、房主签施工合同。先列谁能确定方案、谁能批准增项、谁负责验收。报价单还要分基础施工、材料、临时住宿和可能的返工；若三家报价范围不同，不能只比总价。比如一家含拆旧和清运，另一家不含，差额不代表质量高低。财帛宫可提示资金安排，父母宫可帮助整理家庭沟通，但合同才约束施工方。
+
+排盘先定位流年田宅与个人主星，再连看财帛及家人关系；动工前以长辈需求、现场评估、分项报价和书面授权定案。
 英文标题：Zi Wei Dou Shu 2027: Zi Wei and Tian Xiang in a Home Renovation
-英文描述：Use a chart specific Property Palace reading to plan an elder's room.
-英文正文：Confirm that Zi Wei and Tian Xiang occupy the stated annual Property Palace before using this pattern. For an elder's room, document the nighttime route, doorway width, and caregiving roles before comparing quotes. The opposite palace may prompt a layout question, but safety advice and the actual floor plan decide what to build.
+英文描述：Check the annual Property Palace condition, then plan an elder's room from use, approval, and itemized costs.
+英文正文：
+A family wants to renovate an older relative's bedroom. A contractor quotes a price before anyone has checked the route used at night or who will approve the layout. If Zi Wei and Tian Xiang actually sit in the person's 2027 annual Property Palace, the chart may frame questions about organizing a household decision. It cannot design a safe room or replace an on-site assessment.
+
+### Confirm the chart condition
+
+Under the annual method used here, the 2027 Life Palace is at Wei and the Property Palace falls at Xu. Xu is a branch position; natal palace labels and star arrangements differ across personal charts. Apply this example only when Zi Wei and Tian Xiang actually occupy that annual Property Palace. Property frames the home and its use. The star pair can prompt a question about who organizes a decision and who checks details, but cannot promise a successful renovation.
+
+### Map use before pricing
+
+Draw the route from bed to door and bathroom, plus storage and lighting positions. Ask the person using the room and the caregiver to walk the route. A bedside cabinet may obstruct it. A new large wardrobe may reduce space needed by a mobility aid. Have a qualified professional inspect a doorway or floor level before choosing a technical fix. The chart prompts a household conversation; measurements and professional advice determine the work.
+
+### Name the approver and payer
+
+The person paying, the person using the room, and the property owner may be different people. Record who chooses the design, approves extra work, and signs completion. Compare quotes by demolition, materials, temporary accommodation, and cleanup, not the headline price alone. One contractor may include debris removal while another omits it. Wealth can frame budget, but the written contract binds the contractor.
+
+Read the annual Property Palace and personal stars first, then related Wealth and family questions. Decide with user needs, an on-site review, itemized quotes, and written approval.
 
 ---
 
