@@ -2,64 +2,43 @@
 
 状态：待次日研究复核，未发布。以下20题仅据2026-12-09已就绪的10篇同行研究准备；12月10日须重新检索、逐题映射、查重、核盘并扩写。研究来源数为10，候选原创问题数为20。不得直接用本稿生成公开页面。
 
-## 01. 财福线见化忌，培训预付款该怎样核预算？
+## 1. 财福线见化忌，培训预付款该怎样核预算？
 slug：`ziwei-caifu-huaji-peixun-yufukuan-yusuan`
-研究参考：2026-12-10 https://www.getkincode.com/zh-tw/blog/ziwei-shier-gong ；https://docs.iztro.com/en_US/learn/horoscope
-采用角度：以本命、大限、流年三层看付款压力，专论培训预付款的退款与预算，不谈课程好坏。
-内部质控：出处（天纪听课笔记）财帛宫第3条、化忌第1/5/9条、福德宫第2/7条、大运流年批断第5/6条；观点占比约85%/15%；情绪=安慰。
-正文草稿：一位读者交完三个月课程费，晚上翻来覆去，问是不是自己命里留不住钱。这像把行李塞进已经装满的后备箱：问题常常不在行李好坏，而是箱子能不能关上。财福线见化忌，提醒的是**现金被卡住的那一段，不是课程一定没价值**。
+研究参考：2026-12-10 https://docs.iztro.com/en_US/learn/horoscope
+采用角度：把本命财福线、大限与流年化忌分层读，落到三个月培训预付款的可退金额与应急预算；不重复站内设备押金与换岗缓冲金文章。
+正文草稿：报名一个三个月的课程，机构要求一次付清。盘上财福线见化忌，有人会担心“是不是一定不值得”。化忌不是课程质量鉴定，也不能替代预算。先分清盘面是哪一层的标记，再看付款条款与家庭现金。
 
-### 先把财帛和福德分开问
+### 财帛与福德分别问什么
 
-财帛宫看手头能挪动的钱，福德宫看你对长期投入的感受。倪师在《天纪》里讲，化忌有停滞和放不下的意思，它落到哪条线，就在那里多问一句。
+财帛宫关乎钱从哪里来、什么时候要付；福德宫可帮助讨论对长期投入的感受和目标。两宫成对读，不能把“想学”直接当成“付得起”。先确认化忌落在哪颗星、哪一宫，是生年、大限还是流年。若只是流年标记，讨论的是当前一段时间的压力，不代表一生都不宜学习。也要看官禄宫是否说明课程与实际工作有关，而不是只凭焦虑付款。
 
-同一笔培训费，财帛问的是这三个月会不会挤到日常，福德问的是学完以后是否真的会用。两个问题不能合成一句命不好。化忌也代表想不开，先让念头落地，账才算得清。
+### 先算三笔数
 
-很多人一焦虑就只想退或不退，忘了课程价值与付款能力是两件事。把这两件事分开写，情绪就少一半。
+第一笔是本月必须支付的房租、保险和贷款。第二笔是课程已付后还能保留多少应急现金。第三笔是按合同最坏情形能退回多少。例如课程费九千，分三期每期三千；若一次付款省五百，但开课后只退一半，节省的五百未必补得上退出风险。另一个例子是企业报销课程，但员工要先垫付两个月，此时现金占用仍需计入。财帛宫提示看支付节奏，数字来自银行余额和合同。
 
-### 报名前先列四笔账
+### 把课程价值与退款安排分开
 
-1. 可退金额：开课前退多少，开课后按什么比例退。
-2. 开课日期：从付款到实际上课之间有多长空窗。
-3. 家庭固定支出：房租、伙食、孩子费用照常要留。
-4. 应急金：至少留出一到两个月的基本开销。
+核课程是否有试听、老师与教材是否匹配需求、结课成果能否用于工作；再单独核开课日期、退款期限、手续费和转班规则。若课程与当下岗位不相关，即使盘上有化科，也不代表应该一次付清。若课程合适但现金紧，可问分期或延后报名。福德宫讨论长期目标，官禄宫讨论用途，最后仍由现实条件决定。
 
-这四行不是命盘给的，是合同和账本给的。清单写完，再看化忌落在哪一层，先后次序不能颠倒。
-
-### 本命、大限、流年按顺序看
-
-本命财福线是长期习惯，大限是这十年的背景，流年只说今年哪里被碰到。倪师讲过，十年财星走得稳，某一年碰到化忌也会有一笔耗出去，不等于十年都白做。
-
-付款决定同理：先看长期预算有没有余力，再看这十年是否适合加大投入，最后看这一年现金流是否够。任何一层都不能单独定论。
-
-第一步，把退款条款抄进预算表；第二步，按四行算可动用的钱；第三步，确认开课日期不与首薪撞车。这一步给你的是一个能签字的数，不是一句吉凶。
-英文标题：Zi Wei Dou Shu: Check a Training Deposit Through Wealth and Wellbeing Palaces
-英文描述：A chart-based way to separate course value from refund terms and monthly cash flow.
+排盘先看本命财帛与福德，再看大限和流年化忌的时间层；付款前列固定支出、可退金额和剩余应急金。
+英文标题：Zi Wei Dou Shu: Check a Training Deposit Through the Wealth and Wellbeing Palaces
+英文描述：Use Wealth and Wellbeing Palace questions to check course refunds, fixed bills, and emergency cash.
 英文正文：
-A reader paid for a three month course and lay awake wondering whether money simply never stays with him. Picture a suitcase being pushed into an already full car trunk. The problem is rarely the suitcase itself; you first check whether the trunk can close. When a Ji marker touches the Wealth and Wellbeing axis, it points to the stretch where cash gets stuck. It does not pronounce the course worthless.
+A three-month course asks for full payment up front. A Ji marker on the Wealth and Wellbeing axis may make the decision feel urgent, but it does not rate the course or replace a budget. Identify the timing layer and then inspect the payment terms.
 
-### Ask two different questions
+### Ask two different palace questions
 
-The Wealth Palace describes money you can actually move this month. The Wellbeing Palace describes how you feel about a long commitment. In the Tian Ji tradition, a Ji marker is read as a pause or a thought you cannot put down; whichever line it touches asks for one more question.
+Wealth concerns when money is available and when it must be paid. Wellbeing can frame whether the commitment fits a longer goal. Do not equate wanting to learn with having enough cash today. Confirm the star, palace, and whether Ji belongs to the natal, decade, or annual layer. An annual marker describes a current question, not a lifelong ban on training. The Career Palace can help ask whether the course serves real work.
 
-For a training fee, the Wealth question is whether three months of payments crowd out daily life. The Wellbeing question is whether you will use what you learn. Neither answer cancels the other, and neither is a verdict on your character.
+### Calculate three amounts
 
-### Write four lines before you pay
+List this month's required bills, cash remaining after payment, and the worst-case refundable amount. Suppose the course costs 9,000 in three payments of 3,000. Paying up front saves 500, but the contract returns only half after classes begin. The discount may not justify the exit risk. An employer might reimburse the course while still requiring the employee to advance two months of payments. Count that cash gap too.
 
-1. The refundable amount before and after the start date.
-2. The gap between payment day and the first real class.
-3. Fixed household costs that continue regardless.
-4. An emergency reserve covering one or two months of basics.
+### Separate course value from refund terms
 
-None of these lines comes from a chart. They come from the contract and your own ledger. Only after writing them do you look at where the Ji marker sits; the order matters.
+Check a sample lesson, instructor fit, and the practical result the course promises. Separately check the start date, refund deadline, fees, and transfer rules. A useful course can still be badly timed for your budget. Ask about installments or a later cohort if the emergency reserve is too small. Use the contract and bank balance to decide.
 
-### Read natal, decade, then year
-
-Your natal pattern describes a long term habit with money. The decade cycle is the background of these ten years. The annual marker only says where this year applies pressure. A strong decade can still contain one costly year, and that one year does not erase the decade.
-
-Apply the same order here: long term budget, then present capacity, then this year's cash flow. No single layer is allowed to decide alone.
-
-First, copy the refund clause into your budget sheet. Second, total the four lines above. Third, check that the start date does not collide with your first payday. You end with a number you can sign, not a forecast.
+Read natal Wealth and Wellbeing first, then the decade and annual markers. Before paying, write down fixed bills, the refundable amount, and cash left for emergencies.
 
 ---
 
@@ -72,7 +51,7 @@ slug：`ziwei-caifu-huake-ruanjian-nianfei-xufei`
 
 ### 化科说的是专业和记录
 
-倪师在《天纪》里讲，化科主科名、才艺和文笔，也主名气。转到财帛线上，它更像一个提问：这笔钱花出去，能不能留下可展示的作品或可复用的方法。
+化科可引出专业能力、作品记录与外界评价的问题。转到财帛线上，它更像一个提问：这笔钱花出去，能不能留下可展示的作品或可复用的方法。
 
 化科不等于统御，古书里说有科无权多是佐才。放到工作室里，懂软件的人未必是决定预算的人。把这两件事分开，就不会把续订冲动当成专业判断。
 
@@ -87,7 +66,7 @@ slug：`ziwei-caifu-huake-ruanjian-nianfei-xufei`
 
 ### 财福线是提问顺序，不是答案
 
-财帛宫先问现金压力，福德宫再问长期目标，最后回到合同期限。倪师讲过，有科无禄的人有专长却未必能自己立业；这句话用在订阅上，就是别把专业工具当成收入来源。
+财帛宫先问现金压力，福德宫再问长期目标，最后回到合同期限。有专业工具不等于已有稳定收入；订阅前仍应核席位使用率与现金安排。
 
 第一步，导出近三个月的登录天数；第二步，算出按月付款的总额作对照；第三步，确认停用后文件还能打开。这一步给你的是可比较的成本，不是一句值或不值。
 英文标题：Zi Wei Dou Shu and an Annual Software Subscription
@@ -367,7 +346,7 @@ slug：`ziwei-tianfu-tonggong-gongxiang-cangku-pandian`
 
 ### 先确认同宫落在哪一宫
 
-同宫是盘型条件，不是人格证书。先找本命紫微和天府，确认它们真的同在一宫，再看这个宫位在本命里叫什么名字。倪师在《天纪》里讲，天府厚道温和，是文官星，府相会命天生是佐才；这些都说的是星性倾向，不是盘点结论。
+同宫是盘型条件，不是人格证书。先找本命紫微和天府，确认它们真的同在一宫，再看这个宫位在本命里叫什么名字。天府可用于讨论资源保管与秩序；与紫微同宫仍需看实际落宫和其他组合，不能由此推出盘点结论。
 
 田宅宫在古法里看祖业与自产，也提示看不见的耗损。把它借到仓库场景，也只是提醒你要查记录，不是宣布有人私拿。
 
@@ -378,7 +357,7 @@ slug：`ziwei-tianfu-tonggong-gongxiang-cangku-pandian`
 3. 差异确认：盘亏由谁先出说明，多久内出。
 4. 签核权限：调整账面数需要哪一级批准。
 
-倪师讲天相是佐才星，适合助理与秘书的角色。佐才的价值在于把流程记全，所以核账这条线必须有名字、有时间、有签字。
+核账流程必须有明确负责人、时间与签字，不能靠盘面称谓分配岗位。
 
 ### 三步把争议变回记录
 
