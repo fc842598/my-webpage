@@ -299,14 +299,47 @@ slug：`ziwei-2027-tianxiang-quanji-xuexiao-huodong-tuikuan`
 英文描述：A specific annual chart example separates conflicting messages from refund authority.
 英文正文：Use this example only if the stated Zi Wei in Chou and Tian Xiang in Wei pattern matches the chart. When parents hear different reasons for a cancelled event, read the school notice and payment receipt first. Then identify who can approve refunds. Ju Men Ji and Tian Tong Quan organize two questions; neither proves which message is true.
 
+---
+
 ## 13. 2027命迁线叠本命田宅，异地工作住宿费怎么算？
 slug：`ziwei-2027-mingqian-tianzhai-yidi-zhusu-fei`
-研究参考：2026-12-09 https://www.lnka.tw/html/topic/41834.html
-采用角度：未丑命迁线与本命田宅叠宫。与旧文区别：住宿费用分担，不重复外派资格。
-正文草稿：先核2027未丑流年命迁线在个人本命盘分别是什么宫。若迁移一侧叠田宅，异地工作时把公司补贴、短租押金和原住处固定费用分开算。流年四化可提示今年重点，不能代替实际报销政策。
+研究参考：2026-12-10 https://wiki.openfate.ai/zh-hant/insights/ziwei-annual-life-palace-2027
+采用角度：先用2027未宫定位流年命宫、丑宫核对迁移对宫，再确认迁移侧是否叠个人本命田宅；与旧文外派资格判断不同，专算原住处和异地短租同时存在的住宿费。
+正文草稿：公司让员工去另一座城市工作三个月，给住宿补贴，却要求员工自己先付短租押金。看见2027命迁线叠本命田宅，不能直接断言这次外派划算。先把盘上宫位叠合核对正确，再把两处住所的费用分开算。
+
+### 从未宫找命宫，再核丑宫
+
+采用太岁定位的流年盘，先找到2027未宫作为流年命宫，再看对面的丑宫对应流年迁移。这里的未、丑是地支位置，不是本命宫名。回到个人出生盘，确认丑宫原本是哪一宫；只有迁移侧叠本命田宅，才适用本文情境。若叠的是别的宫，应按实际盘面读，不能拿“异地住宿”套所有人。主星和四化也要依自己的盘核对。
+
+### 把两处居住成本各列一栏
+
+原住处的房租、物业与贷款，不会因外派自动停止。异地短租又有押金、租金、水电、清洁费。比如原房每月四千，短租每月三千五，短租押金三千五；公司每月补贴三千，先算三个月净支出，再单独标出押金何时退还。押金是占用现金，未必是最终费用，但不能在付款当天当作没有现金压力。迁移宫提醒看外部安排，田宅宫提醒看居住负担，金额要从账单和合同取得。
+
+### 核补贴范围和报销时点
+
+有的单位只报房费，不报押金和通勤；有的按月报销，员工要先垫付。若外派提前结束，短租违约金由谁承担也要确认。另一个例子是公司提供宿舍，却仍要求员工付原住处租金，此时补贴虽足够覆盖异地房费，双重居住成本仍然存在。财帛宫可提示现金周转，但不能代替报销制度。
+
+排盘先定位流年命迁线和本命田宅的叠宫，再看主星与时间层；决定前把原住处、异地租约、补贴范围和到账日期列成一张表。
 英文标题：Zi Wei Dou Shu 2027: Travel and Property Palaces in a Relocation Budget
-英文描述：Map the annual Life and Travel axis to natal housing before estimating costs.
-英文正文：Map the 2027 annual Life and Travel axis to the reader's natal palace labels first. If the Travel side overlaps Property, separate employer support, short term rental deposits, and costs that continue at home. Annual transformations can frame a question, but reimbursement policy and the lease determine the budget.
+英文描述：Locate the annual Life and Travel axis before comparing two homes, employer support, and cash timing.
+英文正文：
+An employer sends someone to another city for three months and offers a housing allowance, but the employee must first pay a short-term rental deposit. A 2027 Zi Wei Dou Shu chart may connect the annual Life and Travel axis with natal housing. That does not prove the assignment is affordable. Check the chart placement and then calculate both homes.
+
+### Locate the annual axis
+
+Under the annual method used here, find the Wei branch for the 2027 Life Palace and its opposite Chou branch for Travel. These are branch positions, not the natal palace names. On the individual's natal chart, check which palace occupies Chou. This housing example applies only if the annual Travel side overlays natal Property. If it does not, read the actual overlap instead. Check the person's stars and markers rather than assuming they are shared by all charts.
+
+### List costs for both homes
+
+Rent, loan payments, and service charges at home may continue during the assignment. The new city may require rent, utilities, and a refundable deposit. Suppose home rent is 4,000 monthly, the short rental is 3,500, its deposit is 3,500, and the employer pays 3,000 monthly. Calculate the three-month net cost, and show the deposit separately as cash tied up until it is returned. Travel frames the external arrangement; Property frames the housing burden. The figures come from the leases.
+
+### Check reimbursement timing
+
+Some employers cover rent but not deposits or commuting. Others reimburse monthly after the employee pays first. Ask who covers an early termination fee if the assignment ends ahead of schedule. Even a company dormitory does not erase rent on the original home. The Wealth Palace can prompt a cash-flow question, but the expense policy determines what is paid.
+
+Read the annual axis and natal overlap first, then the personal stars and timing layers. Decide with a table of both leases, employer coverage, and payment dates.
+
+---
 
 ## 14. 2027迁移宫借对宫，换城市前怎样核岗位和住房？
 slug：`ziwei-2027-qianyi-jie-duigong-huanchengshi-zhufang`
