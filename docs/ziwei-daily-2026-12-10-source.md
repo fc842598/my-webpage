@@ -343,12 +343,43 @@ Read the annual axis and natal overlap first, then the personal stars and timing
 
 ## 14. 2027迁移宫借对宫，换城市前怎样核岗位和住房？
 slug：`ziwei-2027-qianyi-jie-duigong-huanchengshi-zhufang`
-研究参考：2026-12-09 https://www.lnka.tw/html/topic/41834.html
-采用角度：流年迁移无主星时借对宫须同时看现实条件。与旧文区别：岗位与住房联动，不写一般迁移宫定义。
-正文草稿：迁移宫空宫时先借对宫星曜，再看本命迁移和当前大限，不能把“空”说成不能外出。比较两个城市的岗位时，分别核到手工资、通勤、住房押金和家人安排；看盘只负责提醒核哪些条件。
+研究参考：2026-12-10 https://wiki.openfate.ai/zh-hant/insights/ziwei-annual-life-palace-2027；https://www.getkincode.com/zh-tw/blog/ziwei-shier-gong
+采用角度：先定位2027流年迁移宫，再限定“无主星、参考对宫”的盘型；用两城offer比较岗位与住房，不重写站内空宫总论。
+正文草稿：两座城市都有岗位邀请：一边工资高却要自付租房押金，另一边工资稍低但提供宿舍。若2027流年迁移宫无主星，不能因此说外出无望。先核个人盘里的空宫和对宫，再看两份真实offer。
+
+### 先定位迁移宫和空宫
+
+采用的2027流年盘若以未宫为命宫，迁移在对面的丑宫。未、丑是地支位置，不是人人相同的本命宫名。若迁移宫无主星，可参考对宫和三方四正；不同流派对借星权重有别，应说明方法。空宫不代表不能换城市，也不等于外地一定好。回看本命迁移宫和大限，分别判断长期基础与当下变化。
+
+### 岗位和住处分开比
+
+先列到手工资、职责、试用期；再列租金、押金、通勤和搬迁成本。比如甲城每月多三千工资，但租金多两千五，还要先垫两个月押金。乙城有宿舍，奖金却未写入合同。只看月薪会漏掉现金占用。官禄宫问职责，财帛宫问收入，田宅宫问住房，迁移宫问外部环境。宫位整理问题，不能给两城自动打分。
+
+### 把补贴和家人安排写清
+
+公司提供宿舍，要问住多久、是否扣工资、离职时几天搬离。承诺搬迁补贴，要问报销上限、凭证和到账日期。若岗位需要出差，再核差旅制度。一个offer把补贴写入附件，另一个只有招聘电话口头说法，实际保障不同。家人同行时，还要另算他们的通勤和照护成本。
+
+排盘先确定迁移宫、空宫与对宫，再合看本命迁移和官禄、财帛、田宅；最终以书面岗位、住房和补贴条款比较。
 英文标题：Zi Wei Dou Shu 2027: An Empty Travel Palace and a City Move
-英文描述：Read the opposite palace, then compare job and housing facts.
-英文正文：When the Travel Palace has no major star, consult its opposite palace and then the natal Travel Palace and current decade cycle. Empty does not mean travel is impossible. For two city offers, compare net pay, commute, housing deposit, and family arrangements. The chart helps set questions; the offers supply the facts.
+英文描述：Use the opposite palace as a chart question, then compare written job and housing terms.
+英文正文：
+Two employers offer jobs in different cities. One pays more but requires a large rental deposit; the other pays less and provides accommodation. If the annual Travel Palace has no major star, moving is not automatically a bad idea. Read the personal chart and compare the real offers.
+
+### Locate the annual palace
+
+Under the 2027 annual method used here, the Life Palace is at Wei and Travel is opposite at Chou. These are branch positions, not universal natal palace names. If Travel has no major star on the individual's chart, consult the opposite palace and triad, noting that schools differ on how much weight to give a borrowed star. Compare natal Travel and the decade cycle too. An empty palace does not decide the move.
+
+### Compare work and housing separately
+
+List net pay, role, and probation terms. In another column put rent, deposits, commuting, and moving costs. City A might pay 3,000 more monthly yet cost 2,500 more in rent and require two months of deposit. City B might supply a dorm room while leaving bonuses uncertain. Career frames duties, Wealth frames pay, Property frames housing, and Travel frames the external setting. The chart does not score offers automatically.
+
+### Get promises in writing
+
+For employer housing, confirm the term, deductions, and move-out rules. For relocation support, check the cap and reimbursement date. If the role requires travel, read the expense policy. A written allowance and a telephone promise have different practical value. Add family commuting and care needs if others will move too.
+
+Locate annual Travel, check the empty-palace condition and opposite palace, then compare natal and timing layers. Choose from written job, housing, and reimbursement terms.
+
+---
 
 ## 15. 同一颗星有生年禄与流年忌，业务回款怎么分层读？
 slug：`ziwei-shengnian-lu-liunian-ji-yewu-huikuan`

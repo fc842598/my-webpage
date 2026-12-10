@@ -17,7 +17,7 @@
 | 11 | 待次日研究复核，未发布 | ziwei-2027-tianxiang-ming-caibo-dingdan-duizhang | 天相流年命宫叠财帛，订单对账先分证据与审批吗？ | https://www.meetziwei.com/2027/minggong-tianxiang |
 | 12 | 待次日研究复核，未发布 | ziwei-2027-tianxiang-quanji-xuexiao-huodong-tuikuan | 天相命宫遇权忌夹，学校活动退款谁能拍板？ | https://www.meetziwei.com/2027/minggong-tianxiang |
 | 13 | 已发布 2026-12-10 09:13 https://yuetianai.com/articles/ziwei-2027-mingqian-tianzhai-yidi-zhusu-fei.html / https://yuetianai.com/articles/en/ziwei-2027-mingqian-tianzhai-yidi-zhusu-fei.html | ziwei-2027-mingqian-tianzhai-yidi-zhusu-fei | 2027命迁线叠本命田宅，异地工作住宿费怎么算？ | 宫位组合 |
-| 14 | 待次日研究复核，未发布 | ziwei-2027-qianyi-jie-duigong-huanchengshi-zhufang | 2027迁移宫借对宫，换城市前怎样核岗位和住房？ | https://www.lnka.tw/html/topic/41834.html |
+| 14 | 已发布 2026-12-10 09:15 https://yuetianai.com/articles/ziwei-2027-qianyi-jie-duigong-huanchengshi-zhufang.html / https://yuetianai.com/articles/en/ziwei-2027-qianyi-jie-duigong-huanchengshi-zhufang.html | ziwei-2027-qianyi-jie-duigong-huanchengshi-zhufang | 2027迁移宫借对宫，换城市前怎样核岗位和住房？ | 看盘方法 |
 | 15 | 待次日研究复核，未发布 | ziwei-shengnian-lu-liunian-ji-yewu-huikuan | 同一颗星有生年禄与流年忌，业务回款怎么分层读？ | https://www.huidinglaoshi.com/article-3031 |
 | 16 | 待次日研究复核，未发布 | ziwei-daxian-quan-liunian-ke-gangwei-kaohe | 大限权与流年科同星，岗位考核看职责还是资质？ | https://www.huidinglaoshi.com/article-3031 |
 | 17 | 待次日研究复核，未发布 | ziwei-2027-tianzhai-ziwei-tianxiang-laorenfang-gaizao | 2027田宅紫微天相，老人房改造先定动线还是预算？ | https://www.fateclick.com.tw/blog/2027-liunian-tianzhai-ziwei-tianxiang |
