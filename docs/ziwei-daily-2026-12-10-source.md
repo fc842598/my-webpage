@@ -20,14 +20,45 @@ slug：`ziwei-caifu-huake-ruanjian-nianfei-xufei`
 英文描述：Compare skill value, seat use, and cash flow before choosing an annual plan.
 英文正文：A Ke marker may prompt a question about professional skills and documented work, but it cannot guarantee a return. A design studio should check seat usage, cancellation rules, and the monthly price difference before paying for a year. Read the Wealth and Wellbeing Palaces as prompts for budget and purpose, then use the subscription terms to decide.
 
-## 03. 2027天机化科落兄弟宫，共同审稿谁负责定版？
+---
+
+## 3. 2027天机化科落兄弟宫，共同审稿谁负责定版？
 slug：`ziwei-2027-tianji-huake-xiongdi-shengao-dingban`
-研究参考：2026-12-09 https://wiki.openfate.ai/zh-hant/insights/ziwei-life-palace-ziwei-2027
-采用角度：同辈协作中的专业核对。与旧文区别：聚焦定版责任，不重复合写报告署名。
-正文草稿：先确认个人盘中天机所在宫位，不能把所有人的2027化科都写成兄弟宫。同宫条件成立时，团队审稿可分资料核实、文字修改和最终签发三步；化科提示留下依据，兄弟宫提示同辈沟通。最终版本仍由实际授权人确认。
+研究参考：2026-12-10 https://vocus.cc/article/6b0d0fbdfd89780001c94d6d
+采用角度：取2027丁年天机化科需先核本命落宫的读盘方法，专看同辈共同审稿时的资料核实、文字修改与定版权限；区别于既有跨部门沟通和报告署名稿。
+正文草稿：两位同事合写一份行业报告。一人发现数字出处有误，另一人已经把排版稿发给客户。若2027天机化科恰在本人兄弟宫，这个组合可以提醒团队重视同辈之间的信息核对；它不会自动指定谁有定版权。
+
+### 先确认天机实际落宫
+
+2027丁年天机化科属于年度四化，天机在每张本命盘的位置并不一样。先找个人本命天机，确认落在兄弟宫，再区分本命宫名与流年重排后的宫名。兄弟宫可用来讨论同辈协作，化科提示整理依据与专业说明，但不能由此推断某位同事一定细心。还要连看官禄宫的岗位职责，以及大限、流年各自代表的时间层次。
+
+### 审稿分三道责任
+
+第一道是事实核对：数字、来源日期和图表口径由谁复查。第二道是文字与排版：改动是否影响结论，谁负责记录版本。第三道是定版：哪个人能签字发给客户。例如研究员修正“今年增长”所用的统计区间，编辑需要同步改摘要和图表说明；若只有编辑改了标题，研究员仍应复核标题是否夸大数据。把这三道责任写进协作表，避免双方都以为对方已检查。
+
+### 出现冲突时回到版本记录
+
+若客户收到了旧稿，先比对文件编号、发送时间、修改说明和客户确认，而不是争论谁的星曜更像“犯错者”。一个例子是数据已改，附件仍是旧图；另一个是正文已定版，销售又自行换了封面结论。处理方式分别是补齐附件或收回未经授权的版本。官禄宫可提示岗位边界，兄弟宫提示沟通链，但真正的定版人应以项目授权为准。
+
+排盘先确认本命天机在兄弟宫，再合看2027化科、官禄与时间层次。实际审稿按事实核对、版本修改、最终签发逐项留痕。
 英文标题：Zi Wei Dou Shu 2027: Tian Ji Ke in the Siblings Palace During Peer Review
-英文描述：A chart specific reading for evidence checks and final approval in team editing.
-英文正文：First confirm that Tian Ji actually sits in the Siblings Palace on the reader's chart. If it does, a team review can separate fact checking, wording changes, and final approval. Ke suggests documenting the basis for edits; the palace points to peer coordination. The real editor with approval authority still signs off on the final version.
+英文描述：A chart-specific way to separate fact checking, version edits, and final approval in team writing.
+英文正文：
+Two colleagues prepare a client report. One notices that a figure uses the wrong date range; the other has already sent a layout proof. If Tian Ji with the 2027 Ke marker sits in the individual's Siblings Palace, the chart can raise a question about how peers check information together. It cannot appoint a final editor.
+
+### Locate Tian Ji first
+
+The annual Ke marker does not put Tian Ji in the same natal palace for everyone. Find the star on the personal chart and use this example only if it is actually in the Siblings Palace. Keep natal and annual palace labels separate. The palace frames peer coordination; Ke can prompt careful documentation. The Career Palace and the person's real job description still matter when assigning duties.
+
+### Give three review steps an owner
+
+One person checks figures, dates, and chart labels. Another records wording and layout changes. A named approver signs the final version. If a researcher corrects the statistical period, the editor must also update the summary and figure caption. If an editor changes a headline, the researcher should confirm that it still matches the data. A shared checklist prevents each person from assuming the other has already checked.
+
+### Resolve disputes with version evidence
+
+When a client receives an old file, compare file numbers, send times, change notes, and approval records. A corrected paragraph paired with an old image needs an updated attachment. A sales colleague replacing the cover claim after approval needs a fresh sign-off. The chart can organize the questions; the project record identifies what happened and who may release a new file.
+
+Read natal Tian Ji, the annual Ke marker, the Career Palace, and the relevant time layers. In the real workflow, document fact checking, version changes, and final approval separately.
 
 ---
 

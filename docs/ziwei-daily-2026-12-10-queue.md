@@ -6,7 +6,7 @@
 |---|---|---|---|---|
 | 01 | 待次日研究复核，未发布 | ziwei-caifu-huaji-peixun-yufukuan-yusuan | 财福线见化忌，培训预付款该怎样核预算？ | https://xingge.tw/zh-hant/notes/touzi-shiji |
 | 02 | 待次日研究复核，未发布 | ziwei-caifu-huake-ruanjian-nianfei-xufei | 财福线见化科，软件年费值得一次付清吗？ | https://xingge.tw/zh-hant/notes/touzi-shiji |
-| 03 | 待次日研究复核，未发布 | ziwei-2027-tianji-huake-xiongdi-shengao-dingban | 2027天机化科落兄弟宫，共同审稿谁负责定版？ | https://wiki.openfate.ai/zh-hant/insights/ziwei-life-palace-ziwei-2027 |
+| 03 | 已发布 2026-12-10 09:08 https://yuetianai.com/articles/ziwei-2027-tianji-huake-xiongdi-shengao-dingban.html / https://yuetianai.com/articles/en/ziwei-2027-tianji-huake-xiongdi-shengao-dingban.html | ziwei-2027-tianji-huake-xiongdi-shengao-dingban | 2027天机化科落兄弟宫，共同审稿谁负责定版？ | 宫位组合 |
 | 04 | 已发布 2026-12-10 09:01 https://yuetianai.com/articles/ziwei-2027-jumen-huaji-jiaoyou-kefu-zhuandan.html / https://yuetianai.com/articles/en/ziwei-2027-jumen-huaji-jiaoyou-kefu-zhuandan.html | ziwei-2027-jumen-huaji-jiaoyou-kefu-zhuandan | 2027巨门化忌落交友宫，客服转单怎样统一说法？ | 宫位组合 |
 | 05 | 已发布 2026-12-10 09:06 https://yuetianai.com/articles/ziwei-2027-fuqi-tianzhai-hezu-tuilin-yajin.html / https://yuetianai.com/articles/en/ziwei-2027-fuqi-tianzhai-hezu-tuilin-yajin.html | ziwei-2027-fuqi-tianzhai-hezu-tuilin-yajin | 2027夫妻宫叠本命田宅，合租退租押金怎么分？ | 宫位组合 |
 | 06 | 已发布 2026-12-10 09:07 https://yuetianai.com/articles/ziwei-2027-fuqi-guanlu-hehuo-jiedan-fengong.html / https://yuetianai.com/articles/en/ziwei-2027-fuqi-guanlu-hehuo-jiedan-fengong.html | ziwei-2027-fuqi-guanlu-hehuo-jiedan-fengong | 2027夫妻宫叠本命官禄，合伙接单怎么写分工？ | 宫位组合 |
