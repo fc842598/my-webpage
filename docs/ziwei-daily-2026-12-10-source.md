@@ -4,6 +4,64 @@
 
 ## 01. 财福线见化忌，培训预付款该怎样核预算？
 slug：`ziwei-caifu-huaji-peixun-yufukuan-yusuan`
+研究参考：2026-12-10 https://www.getkincode.com/zh-tw/blog/ziwei-shier-gong ；https://docs.iztro.com/en_US/learn/horoscope
+采用角度：以本命、大限、流年三层看付款压力，专论培训预付款的退款与预算，不谈课程好坏。
+内部质控：出处（天纪听课笔记）财帛宫第3条、化忌第1/5/9条、福德宫第2/7条、大运流年批断第5/6条；观点占比约85%/15%；情绪=安慰。
+正文草稿：一位读者交完三个月课程费，晚上翻来覆去，问是不是自己命里留不住钱。这像把行李塞进已经装满的后备箱：问题常常不在行李好坏，而是箱子能不能关上。财福线见化忌，提醒的是**现金被卡住的那一段，不是课程一定没价值**。
+
+### 先把财帛和福德分开问
+
+财帛宫看手头能挪动的钱，福德宫看你对长期投入的感受。倪师在《天纪》里讲，化忌有停滞和放不下的意思，它落到哪条线，就在那里多问一句。
+
+同一笔培训费，财帛问的是这三个月会不会挤到日常，福德问的是学完以后是否真的会用。两个问题不能合成一句命不好。化忌也代表想不开，先让念头落地，账才算得清。
+
+很多人一焦虑就只想退或不退，忘了课程价值与付款能力是两件事。把这两件事分开写，情绪就少一半。
+
+### 报名前先列四笔账
+
+1. 可退金额：开课前退多少，开课后按什么比例退。
+2. 开课日期：从付款到实际上课之间有多长空窗。
+3. 家庭固定支出：房租、伙食、孩子费用照常要留。
+4. 应急金：至少留出一到两个月的基本开销。
+
+这四行不是命盘给的，是合同和账本给的。清单写完，再看化忌落在哪一层，先后次序不能颠倒。
+
+### 本命、大限、流年按顺序看
+
+本命财福线是长期习惯，大限是这十年的背景，流年只说今年哪里被碰到。倪师讲过，十年财星走得稳，某一年碰到化忌也会有一笔耗出去，不等于十年都白做。
+
+付款决定同理：先看长期预算有没有余力，再看这十年是否适合加大投入，最后看这一年现金流是否够。任何一层都不能单独定论。
+
+第一步，把退款条款抄进预算表；第二步，按四行算可动用的钱；第三步，确认开课日期不与首薪撞车。这一步给你的是一个能签字的数，不是一句吉凶。
+英文标题：Zi Wei Dou Shu: Check a Training Deposit Through Wealth and Wellbeing Palaces
+英文描述：A chart-based way to separate course value from refund terms and monthly cash flow.
+英文正文：
+A reader paid for a three month course and lay awake wondering whether money simply never stays with him. Picture a suitcase being pushed into an already full car trunk. The problem is rarely the suitcase itself; you first check whether the trunk can close. When a Ji marker touches the Wealth and Wellbeing axis, it points to the stretch where cash gets stuck. It does not pronounce the course worthless.
+
+### Ask two different questions
+
+The Wealth Palace describes money you can actually move this month. The Wellbeing Palace describes how you feel about a long commitment. In the Tian Ji tradition, a Ji marker is read as a pause or a thought you cannot put down; whichever line it touches asks for one more question.
+
+For a training fee, the Wealth question is whether three months of payments crowd out daily life. The Wellbeing question is whether you will use what you learn. Neither answer cancels the other, and neither is a verdict on your character.
+
+### Write four lines before you pay
+
+1. The refundable amount before and after the start date.
+2. The gap between payment day and the first real class.
+3. Fixed household costs that continue regardless.
+4. An emergency reserve covering one or two months of basics.
+
+None of these lines comes from a chart. They come from the contract and your own ledger. Only after writing them do you look at where the Ji marker sits; the order matters.
+
+### Read natal, decade, then year
+
+Your natal pattern describes a long term habit with money. The decade cycle is the background of these ten years. The annual marker only says where this year applies pressure. A strong decade can still contain one costly year, and that one year does not erase the decade.
+
+Apply the same order here: long term budget, then present capacity, then this year's cash flow. No single layer is allowed to decide alone.
+
+First, copy the refund clause into your budget sheet. Second, total the four lines above. Third, check that the start date does not collide with your first payday. You end with a number you can sign, not a forecast.
+
+
 研究参考：2026-12-09 https://xingge.tw/zh-hant/notes/touzi-shiji
 采用角度：财福线提示付款焦虑时，区分课程价值与退款条款。与旧文区别：具体讨论培训预付费，不重复设备押金周转。
 正文草稿：财帛宫看支付能力，福德宫看对长期投入的感受；化忌不能直接判定课程无效。报名三个月课程时，先把可退金额、开课日期和家庭固定支出列出，再看这笔钱是否挤占应急预算。排盘要连看本命财福线、大限和流年，最后仍以合同为准。
@@ -13,6 +71,58 @@ slug：`ziwei-caifu-huaji-peixun-yufukuan-yusuan`
 
 ## 02. 财福线见化科，软件年费值得一次付清吗？
 slug：`ziwei-caifu-huake-ruanjian-nianfei-xufei`
+研究参考：2026-12-10 https://docs.iztro.com/en_US/learn/horoscope ；https://www.getkincode.com/zh-tw/blog/ziwei-shier-gong
+采用角度：化科只指专业与记录，不保证年费回本；用席位使用率和退出条款决定。
+内部质控：出处（天纪听课笔记）化科第1/3/5条、财帛宫第3/18条、化禄第2条、大运流年批断第5/6条；观点占比约85%/15%；情绪=解释。
+正文草稿：工作室续订设计软件时，有人把年费当成专业能力的证明。这像买一整套厨具来证明自己会做菜：工具齐全不等于天天开火。财福线见化科，解释的是**你为什么重视专业名声，而不是年费一定会回本**。
+
+### 化科说的是专业和记录
+
+倪师在《天纪》里讲，化科主科名、才艺和文笔，也主名气。转到财帛线上，它更像一个提问：这笔钱花出去，能不能留下可展示的作品或可复用的方法。
+
+化科不等于统御，古书里说有科无权多是佐才。放到工作室里，懂软件的人未必是决定预算的人。把这两件事分开，就不会把续订冲动当成专业判断。
+
+### 续订前核四行事实
+
+1. 实际使用人数：登录记录里有几个人在干活。
+2. 席位可否转让：停用时能否退回或转移。
+3. 按月与按年差价：一次付清究竟省多少。
+4. 退出成本：文件格式为软件专有还是通用。
+
+这四行解释你为什么犹豫。化科提醒你把专业投入写清楚，但使用率表才是证据。
+
+### 财福线是提问顺序，不是答案
+
+财帛宫先问现金压力，福德宫再问长期目标，最后回到合同期限。倪师讲过，有科无禄的人有专长却未必能自己立业；这句话用在订阅上，就是别把专业工具当成收入来源。
+
+第一步，导出近三个月的登录天数；第二步，算出按月付款的总额作对照；第三步，确认停用后文件还能打开。这一步给你的是可比较的成本，不是一句值或不值。
+英文标题：Zi Wei Dou Shu and an Annual Software Subscription
+英文描述：Check seat usage, exit costs, and cash flow before paying a full year up front.
+英文正文：
+A studio was about to renew a design subscription because someone called it a professional necessity. Think of buying a full set of kitchen knives to prove you can cook: owning the tools is not the same as using them. A Ke marker on the Wealth and Wellbeing axis explains why skill and reputation matter to you. It does not promise the annual fee will pay for itself.
+
+### What Ke actually describes
+
+In the Tian Ji notes, Ke points to credentials, craft, writing, and recognition. Moved onto the money line, it asks a narrower question: will this purchase leave behind work you can show or a method you can reuse?
+
+Ke also describes expertise without authority. The person who knows the software best is not automatically the person who sets the budget. Separating those roles keeps a renewal impulse from becoming a professional verdict.
+
+### Four facts before renewal
+
+1. How many seats were genuinely active in recent months.
+2. Whether unused seats can be transferred or refunded.
+3. The real difference between monthly and annual totals.
+4. Whether exported files remain readable after cancellation.
+
+These four lines explain your hesitation. Ke asks you to document the professional purpose; the usage log supplies the evidence.
+
+### The palaces set the order
+
+Wealth asks about cash on hand. Wellbeing asks about the long term goal. The contract then supplies the term length. The old note that Ke without Lu gives skill but not independent standing applies here in plain form: a professional tool is not an income source.
+
+First, export three months of login days. Second, price the monthly alternative. Third, confirm your files survive cancellation. You finish with a comparable cost, not a verdict of worth.
+
+
 研究参考：2026-12-09 https://xingge.tw/zh-hant/notes/touzi-shiji
 采用角度：把专业投入与现金安排分开。与旧文区别：讨论软件年费的使用率和退出成本，而非投资时点。
 正文草稿：化科可引出专业学习和记录的问题，但不能保证年费有回报。工作室续订设计软件时，先核实际使用人数、可转让席位和按月付款差价；再看财帛宫的现金压力与福德宫的长期目标。没有使用计划，单凭盘上化科不宜预付一年。
@@ -264,6 +374,58 @@ For chart reading, locate natal Tian Tong, then compare the annual Quan marker a
 
 ## 09. 紫微天府同宫，共享仓库盘点要分哪两种责任？
 slug：`ziwei-tianfu-tonggong-gongxiang-cangku-pandian`
+研究参考：2026-12-10 https://xingge.tw/zh-hant/notes/2027-liunian-jiaoyou ；https://www.getkincode.com/zh-tw/blog/ziwei-shier-gong
+采用角度：先限定同宫落宫，再区分实物保管与库存核账两种责任，不写性格断言。
+内部质控：出处（天纪听课笔记）天府星第4/5/7条、田宅宫第1/3条、天相星第1/6条、大运流年批断第3条；观点占比约85%/15%；情绪=方法。
+正文草稿：两家公司共用一个仓库，月底少了几箱货，双方都说是对方的人动过。这像两个人共管一把钥匙：谁都能开，却没人写谁开的。紫微与天府同宫可以提示制度要稳，**但不能直接判定谁该负责**。
+
+### 先确认同宫落在哪一宫
+
+同宫是盘型条件，不是人格证书。先找本命紫微和天府，确认它们真的同在一宫，再看这个宫位在本命里叫什么名字。倪师在《天纪》里讲，天府厚道温和，是文官星，府相会命天生是佐才；这些都说的是星性倾向，不是盘点结论。
+
+田宅宫在古法里看祖业与自产，也提示看不见的耗损。把它借到仓库场景，也只是提醒你要查记录，不是宣布有人私拿。
+
+### 保管与核账分两条线
+
+1. 实物保管：谁持有钥匙，谁签收入库。
+2. 库存核账：谁录入数量，谁复核差异。
+3. 差异确认：盘亏由谁先出说明，多久内出。
+4. 签核权限：调整账面数需要哪一级批准。
+
+倪师讲天相是佐才星，适合助理与秘书的角色。佐才的价值在于把流程记全，所以核账这条线必须有名字、有时间、有签字。
+
+### 三步把争议变回记录
+
+第一步，封存当期出入库单，按时间排成一列。第二步，让保管人与核账人各写一份说明，互不补充。第三步，把差异表交给双方都能接受的人复核。
+
+同一宫位提示你联读两件事，盘上组合只给问题，不给答案。真正能收尾的是那张有签名的差异表，这一步给你的是可复核的事实。
+英文标题：Zi Wei Dou Shu: Zi Wei and Tian Fu in a Shared Warehouse Scenario
+英文描述：Separate custody from inventory accounting before reading any star combination as blame.
+英文正文：
+Two companies shared one warehouse. At month end several cartons were missing, and each team assumed the other had moved them. It resembles a single key held by two people: both can open the door, but nobody recorded who did. A Zi Wei and Tian Fu pairing can raise a question about structure. It cannot assign responsibility.
+
+### Confirm the palace first
+
+A shared palace is a chart condition, not a character certificate. Locate natal Zi Wei and Tian Fu, confirm they truly occupy the same cell, and only then name that palace. In the Tian Ji notes, Tian Fu is described as gentle and steady, a civil star; together with Tian Xiang it forms the supporting talent pattern. These describe tendencies, not an inventory finding.
+
+The Property Palace traditionally covers assets and unseen losses. Borrowed into a warehouse context, it tells you to check records. It does not accuse anyone.
+
+### Two lines of responsibility
+
+1. Custody: who holds the key and signs goods in.
+2. Accounting: who enters quantities and who rechecks them.
+3. Variance: who explains a shortage and by when.
+4. Approval: whose signature adjusts the ledger.
+
+Tian Xiang is described as a supporting star, the role that keeps records complete. That is why the accounting line needs a name, a time, and a signature on every step.
+
+### Three steps back to evidence
+
+First, freeze the current entry and exit slips and put them in time order. Second, ask the custodian and the recorder to write separate notes. Third, hand the variance sheet to a reviewer both sides accept.
+
+One palace asks you to read two matters together. The chart supplies the question; the signed sheet supplies the answer you can actually audit.
+
+
 研究参考：2026-12-09 https://wiki.openfate.ai/zh-hant/insights/ziwei-life-palace-ziwei-2027
 采用角度：限定同宫盘型，再区分保管与核账。与旧文区别：仓库盘点，不重复合作店铺扩柜。
 正文草稿：紫微与天府同宫也要先确认落在哪个本命宫，不能直接推出个人管理能力。两家公司共用仓库时，实物保管和库存账目须分别指定负责人；盘上组合可提示制度问题，实际差异要靠出入库记录核实。
@@ -273,6 +435,58 @@ slug：`ziwei-tianfu-tonggong-gongxiang-cangku-pandian`
 
 ## 10. 紫微七杀同宫，新岗位试岗怎样划出退出线？
 slug：`ziwei-qisha-tonggong-xingangwei-shigang-tuichuxian`
+研究参考：2026-12-10 https://www.etuvi.vn/kien-thuc/van-han/co-nen-doi-viec/ ；https://docs.iztro.com/en_US/learn/horoscope
+采用角度：限定紫微七杀盘型后谈试岗的期限、资源、评估者与回岗条件，不写主星性格命定论。
+内部质控：出处（天纪听课笔记）七杀星第4/5/9条、化权第1/3/4条、官禄宫第5条、大运流年批断第5条；观点占比约85%/15%；情绪=安慰。
+正文草稿：有人接到新团队试岗邀请，怕拒绝就没机会，又怕进去回不来。这像先上车再问终点站：车能开不代表路线适合你。紫微七杀同宫在古法里等于化权，**说的是权责集中，不是你必须接下这个岗位**。
+
+### 同宫说的是权力形态
+
+倪师在《天纪》里讲，紫微七杀等于化权，是权星；化权代表官印，也代表性刚。落到官禄这件事上，它提醒你问一句：这个岗位的权力边界写在哪里。
+
+七杀在事业上主耗，流年逢七杀主辛苦奔波。这些是古法里的象，用来提醒你核对资源和节奏，不是断言新岗位一定辛苦。
+
+### 试岗前写清四件事
+
+1. 期限：试多少天，哪一天复盘。
+2. 资源：能调动几个人、多少预算。
+3. 评估者：谁给反馈，谁能决定转正。
+4. 回岗条件：不续时回到哪个岗位、什么时间生效。
+
+四项缺一项，就不是试岗，而是无期限调动。口头说得再热闹，也要落到同一张纸上。
+
+### 官禄、迁移与大限分开看
+
+官禄宫看职责，迁移宫看外部环境，大限看这十年的背景。倪师讲批八字先批十年，再一年一年为辅；岗位决定也一样，先看长期方向，再看这一年的具体条件。
+
+第一步，把四项写进邮件请对方确认。第二步，对照本命官禄与迁移，看问题出在职责还是环境。第三步，把复盘日期放进日历。这一步给你的是一条可退可进的线，不是一句吉凶。
+英文标题：Zi Wei Dou Shu: Zi Wei and Qi Sha Before a Trial Role
+英文描述：Define duration, resources, evaluator, and the return path before accepting a trial position.
+英文正文：
+Someone was offered a trial role in a new team, afraid that refusing would close the door and accepting would lock him in. It is like boarding a train before asking where it stops: the train runs, but that says nothing about the route. In classical reading, Zi Wei with Qi Sha functions like a Quan marker. It describes concentrated authority, not an obligation to accept.
+
+### What the pairing actually says
+
+The Tian Ji notes describe Zi Wei and Qi Sha as a power star pattern, and Quan as an official seal, a formation of will and authority. Applied to work, it asks one question: where is the boundary of this role written down?
+
+Qi Sha is also linked with expenditure and heavy effort in career matters. That image is a prompt to check resources and pace, not a prediction that the new job must be exhausting.
+
+### Four items before the trial
+
+1. Duration and the exact review date.
+2. Resources: people and budget you can actually use.
+3. Evaluator: who gives feedback and who confirms conversion.
+4. Return path: which role you resume and when it takes effect.
+
+If any line is missing, this is not a trial but an open ended transfer. Enthusiasm in conversation still needs one written page.
+
+### Keep career, travel, and decade separate
+
+The Career Palace frames duties, the Travel Palace the outside setting, and the decade cycle the long background. The classical order reads ten years first, then individual years. Apply the same order to a job decision.
+
+First, send the four items by email for confirmation. Second, check whether the issue sits in duty or environment. Third, put the review date on the calendar. You gain a line you can walk back along, not a fortune.
+
+
 研究参考：2026-12-09 https://wiki.openfate.ai/zh-hant/insights/ziwei-life-palace-ziwei-2027
 采用角度：限定星曜组合后谈新职责边界。与旧文区别：试岗退出条件，不写主星性格。
 正文草稿：紫微七杀同宫只是一种盘型，不能把岗位变动写成命定。接受新团队试岗前，写清试岗期限、资源、可否回原岗和评估者；再看官禄、迁移与大限是否指向不同问题。若口头承诺与合同冲突，以书面条款为准。
@@ -282,6 +496,58 @@ slug：`ziwei-qisha-tonggong-xingangwei-shigang-tuichuxian`
 
 ## 11. 天相流年命宫叠财帛，订单对账先分证据与审批吗？
 slug：`ziwei-2027-tianxiang-ming-caibo-dingdan-duizhang`
+研究参考：2026-12-10 https://wiki.openfate.ai/zh-hant/insights/ziwei-annual-life-palace-2027 ；https://docs.iztro.com/en_US/learn/horoscope
+采用角度：先核流年命宫与本命财帛叠宫条件，再把收款证据与入账审批分成两张表。
+内部质控：出处（天纪听课笔记）天相星第1/4条、化忌第1/9条、化权第1条、财帛宫第3条、大运流年批断第11/12条；观点占比约85%/15%；情绪=解释。
+正文草稿：客户说款已付，财务说没到账，两边都很确定。这像两个人都拿着半张收据：各自没说错，却拼不成结论。2027年天相落流年命宫并叠本命财帛时，**盘面给的是提问顺序，不是谁在说谎**。
+
+### 先核盘型再谈订单
+
+流年命宫要按个人本命重排，不能把 2027 未宫当成所有人的命宫。先确认天相确实落在这一年命宫，再看它是否叠住本命财帛宫。倪师在《天纪》里讲，天相是佐才星，厚道谦和，不为自己争权位。
+
+这个象用在账上，是提醒你把协调与决定分开：佐才能整理材料，签字入账却是另一道权限。
+
+### 证据与审批分成两张表
+
+1. 客户侧：付款时间、凭证编号、金额与账号尾号。
+2. 银行侧：到账流水、退款记录、手续费扣除。
+3. 审批侧：谁确认这笔可计入营收。
+4. 时间侧：订单日期与入账日期是否跨期。
+
+化忌在古法里主纠纷与停滞，化权主官印。两个象一起出现时，正好对应上面两张表：一张查事实，一张查权限，不能混着看。
+
+### 三步把对账做完
+
+第一步，请客户提供凭证原件而不是截图转述。第二步，让财务按流水逐笔标注，不写结论只写事实。第三步，把差异交给有审批权的人签注意见。
+
+倪师讲，流年所值之宫就是当年最想问的那件事。今年问到钱，就按钱的证据走。这一步给你的是一条对得上的账，不是一句谁对谁错。
+英文标题：Zi Wei Dou Shu 2027: Tian Xiang and an Invoice Dispute
+英文描述：Map the annual Life Palace onto natal Wealth, then separate payment evidence from approval.
+英文正文：
+A customer insists the invoice was paid; the finance team insists nothing arrived. Both hold half a receipt, and neither half is false. When the 2027 annual Life Palace holds Tian Xiang and overlaps the natal Wealth Palace, the chart offers an order of questions. It does not tell you who is lying.
+
+### Verify the pattern first
+
+Annual palaces are rebuilt from each person's natal chart. Do not call the Wei cell everyone's Life Palace. Confirm that Tian Xiang actually sits there this year and that it overlaps natal Wealth. The Tian Ji notes describe Tian Xiang as a supporting star, honest and modest, not one that seeks authority.
+
+Applied to accounting, that image separates coordination from decision. A supporting role can gather documents; posting the revenue requires a different signature.
+
+### Two tables, not one argument
+
+1. Customer side: payment time, reference number, amount, account suffix.
+2. Bank side: incoming record, refunds, deducted fees.
+3. Approval side: who may count this as revenue.
+4. Timing: whether order date and receipt date cross periods.
+
+Ji is read as dispute or stagnation; Quan as the official seal. Together they map neatly onto the two tables: one for facts, one for authority. Never merge them.
+
+### Three steps to close it
+
+First, request the original proof rather than a forwarded image. Second, have finance mark each bank line with facts only. Third, send the variance to whoever holds approval for a written note.
+
+The annual palace indicates the subject you are most likely asking about this year. When that subject is money, follow the evidence. You end with a reconciled entry, not a judgement of character.
+
+
 研究参考：2026-12-09 https://www.meetziwei.com/2027/minggong-tianxiang
 年度命宫口径补充参考：2026-12-09 https://www.fatestar.top/ziwei-doushu/learn/annual/2027
 采用角度：权忌夹只在指定盘型成立，财帛叠宫另加收款问题。与旧文区别：订单对账，不重复同事与主管争议。
@@ -292,6 +558,58 @@ slug：`ziwei-2027-tianxiang-ming-caibo-dingdan-duizhang`
 
 ## 12. 天相命宫遇权忌夹，学校活动退款谁能拍板？
 slug：`ziwei-2027-tianxiang-quanji-xuexiao-huodong-tuikuan`
+研究参考：2026-12-10 https://wiki.openfate.ai/zh-hant/insights/ziwei-annual-life-palace-2027 ；https://www.meetziwei.com/2027/ganqing
+采用角度：限定盘型条件后谈退款通知与授权，不判断家长群消息真伪。
+内部质控：出处（天纪听课笔记）天相星第1/5条、化权第1/2条、化忌第1/5条、父母宫第11条、大运流年批断第3条；观点占比约85%/15%；情绪=方法。
+正文草稿：家长群里对活动取消的理由说法不一，有人已经把退款截图转了三手。这像听三个人描述同一场会议：每个人都说了自己听到的那句。天相命宫遇权忌夹，**提醒你分开通报和批准两件事，不替任何一方作证**。
+
+### 只在条件成立时用这个例子
+
+先核本命盘是否符合所说的配置，再看 2027 流年命宫是否真的落在对应宫位。倪师在《天纪》里讲，天相是佐才，适合助理秘书的位置，也讲过大限走到天相时容易有位无权。
+
+这两句话合起来，正好用在学校场景：班委可以收集意见、转达通知，但未必有权决定退多少、什么时候退。
+
+### 通知与凭证分开摆
+
+1. 学校正式通知：谁发的、哪一天、写明了什么。
+2. 付款凭证：金额、收款方、交易时间。
+3. 费用明细：哪些已发生、哪些可退。
+4. 授权链：谁提出、谁审核、谁放款。
+
+化权代表官印，化忌代表纠纷与想不开。群里争论越多，越要回到上面四行。星曜帮你把问题排好队，不能告诉你哪条微信更真。
+
+### 三步问清谁能拍板
+
+第一步，只认学校盖章或官方账号的通知，群消息留作线索。第二步，把付款凭证与费用明细并排，算出可退区间。第三步，书面问一句由哪一级批准，留回执。
+
+倪师讲看十年要先看三方四正，看一年再看本宫对宫。退款这件事也一样，先看整体规则，再看这一张通知。这一步给你的是可复述的流程，不是站队。
+英文标题：Zi Wei Dou Shu 2027: Tian Xiang and a School Event Refund
+英文描述：Use a chart specific pattern to separate notices from refund authority in a parent group.
+英文正文：
+Parents in a chat group disagreed about why a school event was cancelled, and a refund screenshot had already been forwarded three times. It resembles three people describing one meeting: each repeats the sentence he happened to hear. A Tian Xiang Life Palace with Quan and Ji nearby asks you to separate notice from approval. It does not witness for either side.
+
+### Use the example only if it fits
+
+Check the natal arrangement first, then confirm where the 2027 annual Life Palace actually falls. The Tian Ji notes call Tian Xiang a supporting star, at home in assistant and secretary roles, and note that a phase under Tian Xiang may carry position without full authority.
+
+That maps cleanly onto a school setting. A class committee can collect opinions and pass along notices, yet may not decide how much is refunded or when.
+
+### Notices and receipts side by side
+
+1. The official notice: sender, date, exact wording.
+2. The payment proof: amount, payee, transaction time.
+3. The cost breakdown: what was spent and what remains.
+4. The approval chain: who proposes, reviews, and releases funds.
+
+Quan is the seal of office; Ji is dispute and a mind that cannot settle. The louder the group becomes, the more you need these four lines. Stars arrange the questions; they do not authenticate a message.
+
+### Three steps to find the decision maker
+
+First, accept only a stamped or official account notice and keep chat messages as leads. Second, compare the receipt with the cost breakdown to find the refundable range. Third, ask in writing which level approves it and keep the reply.
+
+A decade is read with its surrounding palaces before the single year is examined. Handle a refund the same way: rule first, notice second. You leave with a repeatable process, not a side to defend.
+
+
 研究参考：2026-12-09 https://www.meetziwei.com/2027/minggong-tianxiang
 采用角度：沿用限定盘型，换成活动退款的事实与授权。与旧文区别：学校活动退款，不重复工作会议。
 正文草稿：只适用于紫微在丑、未宫天相等条件确实成立的盘。家长群对活动取消理由说法不同，先找学校通知和付款凭证；再问班委是否有退款决定权。巨门忌与天同权可帮助分清沟通和权限，却不能判断谁的说法必然真实。

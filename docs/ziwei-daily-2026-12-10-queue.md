@@ -4,18 +4,18 @@
 
 | 顺序 | 状态 | slug | 搜索问题 | 大类／待复核旧研究参考 |
 |---|---|---|---|---|
-| 01 | 待次日研究复核，未发布 | ziwei-caifu-huaji-peixun-yufukuan-yusuan | 财福线见化忌，培训预付款该怎样核预算？ | https://xingge.tw/zh-hant/notes/touzi-shiji |
-| 02 | 待次日研究复核，未发布 | ziwei-caifu-huake-ruanjian-nianfei-xufei | 财福线见化科，软件年费值得一次付清吗？ | https://xingge.tw/zh-hant/notes/touzi-shiji |
+| 01 | 待发布| ziwei-caifu-huaji-peixun-yufukuan-yusuan | 财福线见化忌，培训预付款该怎样核预算？ | https://xingge.tw/zh-hant/notes/touzi-shiji |
+| 02 | 待发布| ziwei-caifu-huake-ruanjian-nianfei-xufei | 财福线见化科，软件年费值得一次付清吗？ | https://xingge.tw/zh-hant/notes/touzi-shiji |
 | 03 | 已发布 2026-12-10 09:08 https://yuetianai.com/articles/ziwei-2027-tianji-huake-xiongdi-shengao-dingban.html / https://yuetianai.com/articles/en/ziwei-2027-tianji-huake-xiongdi-shengao-dingban.html | ziwei-2027-tianji-huake-xiongdi-shengao-dingban | 2027天机化科落兄弟宫，共同审稿谁负责定版？ | 宫位组合 |
 | 04 | 已发布 2026-12-10 09:01 https://yuetianai.com/articles/ziwei-2027-jumen-huaji-jiaoyou-kefu-zhuandan.html / https://yuetianai.com/articles/en/ziwei-2027-jumen-huaji-jiaoyou-kefu-zhuandan.html | ziwei-2027-jumen-huaji-jiaoyou-kefu-zhuandan | 2027巨门化忌落交友宫，客服转单怎样统一说法？ | 宫位组合 |
 | 05 | 已发布 2026-12-10 09:06 https://yuetianai.com/articles/ziwei-2027-fuqi-tianzhai-hezu-tuilin-yajin.html / https://yuetianai.com/articles/en/ziwei-2027-fuqi-tianzhai-hezu-tuilin-yajin.html | ziwei-2027-fuqi-tianzhai-hezu-tuilin-yajin | 2027夫妻宫叠本命田宅，合租退租押金怎么分？ | 宫位组合 |
 | 06 | 已发布 2026-12-10 09:07 https://yuetianai.com/articles/ziwei-2027-fuqi-guanlu-hehuo-jiedan-fengong.html / https://yuetianai.com/articles/en/ziwei-2027-fuqi-guanlu-hehuo-jiedan-fengong.html | ziwei-2027-fuqi-guanlu-hehuo-jiedan-fengong | 2027夫妻宫叠本命官禄，合伙接单怎么写分工？ | 宫位组合 |
 | 07 | 已发布 2026-12-10 09:03 https://yuetianai.com/articles/ziwei-guanlu-daxian-shiyongqi-jieshu-sanxiang.html / https://yuetianai.com/articles/en/ziwei-guanlu-daxian-shiyongqi-jieshu-sanxiang.html | ziwei-guanlu-daxian-shiyongqi-jieshu-sanxiang | 官禄大限遇换岗，试用期结束前该核哪三项？ | 看盘方法 |
 | 08 | 已发布 2026-12-10 09:04 https://yuetianai.com/articles/ziwei-tiantong-huaquan-guanlu-neibu-jingpin-shouquan.html / https://yuetianai.com/articles/en/ziwei-tiantong-huaquan-guanlu-neibu-jingpin-shouquan.html | ziwei-tiantong-huaquan-guanlu-neibu-jingpin-shouquan | 官禄宫见天同化权，内部竞聘的授权谁说了算？ | 宫位组合 |
-| 09 | 待次日研究复核，未发布 | ziwei-tianfu-tonggong-gongxiang-cangku-pandian | 紫微天府同宫，共享仓库盘点要分哪两种责任？ | https://wiki.openfate.ai/zh-hant/insights/ziwei-life-palace-ziwei-2027 |
-| 10 | 待次日研究复核，未发布 | ziwei-qisha-tonggong-xingangwei-shigang-tuichuxian | 紫微七杀同宫，新岗位试岗怎样划出退出线？ | https://wiki.openfate.ai/zh-hant/insights/ziwei-life-palace-ziwei-2027 |
-| 11 | 待次日研究复核，未发布 | ziwei-2027-tianxiang-ming-caibo-dingdan-duizhang | 天相流年命宫叠财帛，订单对账先分证据与审批吗？ | https://www.meetziwei.com/2027/minggong-tianxiang |
-| 12 | 待次日研究复核，未发布 | ziwei-2027-tianxiang-quanji-xuexiao-huodong-tuikuan | 天相命宫遇权忌夹，学校活动退款谁能拍板？ | https://www.meetziwei.com/2027/minggong-tianxiang |
+| 09 | 待发布| ziwei-tianfu-tonggong-gongxiang-cangku-pandian | 紫微天府同宫，共享仓库盘点要分哪两种责任？ | https://wiki.openfate.ai/zh-hant/insights/ziwei-life-palace-ziwei-2027 |
+| 10 | 待发布| ziwei-qisha-tonggong-xingangwei-shigang-tuichuxian | 紫微七杀同宫，新岗位试岗怎样划出退出线？ | https://wiki.openfate.ai/zh-hant/insights/ziwei-life-palace-ziwei-2027 |
+| 11 | 待发布| ziwei-2027-tianxiang-ming-caibo-dingdan-duizhang | 天相流年命宫叠财帛，订单对账先分证据与审批吗？ | https://www.meetziwei.com/2027/minggong-tianxiang |
+| 12 | 待发布| ziwei-2027-tianxiang-quanji-xuexiao-huodong-tuikuan | 天相命宫遇权忌夹，学校活动退款谁能拍板？ | https://www.meetziwei.com/2027/minggong-tianxiang |
 | 13 | 已发布 2026-12-10 09:13 https://yuetianai.com/articles/ziwei-2027-mingqian-tianzhai-yidi-zhusu-fei.html / https://yuetianai.com/articles/en/ziwei-2027-mingqian-tianzhai-yidi-zhusu-fei.html | ziwei-2027-mingqian-tianzhai-yidi-zhusu-fei | 2027命迁线叠本命田宅，异地工作住宿费怎么算？ | 宫位组合 |
 | 14 | 已发布 2026-12-10 09:15 https://yuetianai.com/articles/ziwei-2027-qianyi-jie-duigong-huanchengshi-zhufang.html / https://yuetianai.com/articles/en/ziwei-2027-qianyi-jie-duigong-huanchengshi-zhufang.html | ziwei-2027-qianyi-jie-duigong-huanchengshi-zhufang | 2027迁移宫借对宫，换城市前怎样核岗位和住房？ | 看盘方法 |
 | 15 | 已发布 2026-12-10 09:16 https://yuetianai.com/articles/ziwei-shengnian-lu-liunian-ji-yewu-huikuan.html / https://yuetianai.com/articles/en/ziwei-shengnian-lu-liunian-ji-yewu-huikuan.html | ziwei-shengnian-lu-liunian-ji-yewu-huikuan | 同一颗星有生年禄与流年忌，业务回款怎么分层读？ | 看盘方法 |
