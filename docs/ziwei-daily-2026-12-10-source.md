@@ -456,13 +456,13 @@ slug：`ziwei-2027-tianxiang-ming-caibo-dingdan-duizhang`
 研究参考：2026-12-10 https://wiki.openfate.ai/zh-hant/insights/ziwei-annual-life-palace-2027 ；https://docs.iztro.com/en_US/learn/horoscope
 采用角度：先核流年命宫与本命财帛叠宫条件，再把收款证据与入账审批分成两张表。
 内部质控：出处（天纪听课笔记）天相星第1/4条、化忌第1/9条、化权第1条、财帛宫第3条、大运流年批断第11/12条；观点占比约85%/15%；情绪=解释。
-正文草稿：客户说款已付，财务说没到账，两边都很确定。这像两个人都拿着半张收据：各自没说错，却拼不成结论。2027年天相落流年命宫并叠本命财帛时，**盘面给的是提问顺序，不是谁在说谎**。
+正文草稿：客户说款已付，财务查不到到账流水。2027年若天相位于流年命宫，且该宫叠到本命财帛，可以把对账当作具体问题来读；盘面不能判断谁在说谎，必须回到付款凭证和审批流程。
 
 ### 先核盘型再谈订单
 
-流年命宫要按个人本命重排，不能把 2027 未宫当成所有人的命宫。先确认天相确实落在这一年命宫，再看它是否叠住本命财帛宫。倪师在《天纪》里讲，天相是佐才星，厚道谦和，不为自己争权位。
+按本文采用的太岁法，2027流年命宫在未宫；但未宫在每个人本命盘中叠到的宫位和星曜不同。先确认未宫确有天相，且本命未宫是财帛，条件不符就不能套用。天相可提示协调和核对，不能自动赋予入账审批权。
 
-这个象用在账上，是提醒你把协调与决定分开：佐才能整理材料，签字入账却是另一道权限。
+用在对账时，把整理证据和最终批准分开：客服或项目人员可收集材料，签字入账则要由有权限的人负责。
 
 ### 证据与审批分成两张表
 
@@ -471,23 +471,23 @@ slug：`ziwei-2027-tianxiang-ming-caibo-dingdan-duizhang`
 3. 审批侧：谁确认这笔可计入营收。
 4. 时间侧：订单日期与入账日期是否跨期。
 
-化忌在古法里主纠纷与停滞，化权主官印。两个象一起出现时，正好对应上面两张表：一张查事实，一张查权限，不能混着看。
+若个人盘上另见四化，应再核它实际落到哪颗星与哪一宫；不满足条件就不要额外加上“权忌”结论。一张表查事实，一张表查权限，不能混成一句“已经付了”。
 
 ### 三步把对账做完
 
 第一步，请客户提供凭证原件而不是截图转述。第二步，让财务按流水逐笔标注，不写结论只写事实。第三步，把差异交给有审批权的人签注意见。
 
-倪师讲，流年所值之宫就是当年最想问的那件事。今年问到钱，就按钱的证据走。这一步给你的是一条对得上的账，不是一句谁对谁错。
+流年层提示今年要问的具体事项，但付款是否完成仍以银行流水和合同账期为准。对账的目标是核出差额，不是给人贴标签。
 英文标题：Zi Wei Dou Shu 2027: Tian Xiang and an Invoice Dispute
 英文描述：Map the annual Life Palace onto natal Wealth, then separate payment evidence from approval.
 英文正文：
-A customer insists the invoice was paid; the finance team insists nothing arrived. Both hold half a receipt, and neither half is false. When the 2027 annual Life Palace holds Tian Xiang and overlaps the natal Wealth Palace, the chart offers an order of questions. It does not tell you who is lying.
+A customer says an invoice was paid, while finance cannot find the incoming transfer. If the 2027 annual Life Palace holds Tian Xiang and overlaps natal Wealth on this individual's chart, the pattern can frame a reconciliation question. It cannot tell you who is lying.
 
 ### Verify the pattern first
 
-Annual palaces are rebuilt from each person's natal chart. Do not call the Wei cell everyone's Life Palace. Confirm that Tian Xiang actually sits there this year and that it overlaps natal Wealth. The Tian Ji notes describe Tian Xiang as a supporting star, honest and modest, not one that seeks authority.
+Under the annual method used here, the 2027 Life Palace sits at the Wei branch. The natal palace and stars at Wei vary by person. Confirm that Tian Xiang is actually there and that Wei overlays natal Wealth before applying this example. A star does not grant accounting authority.
 
-Applied to accounting, that image separates coordination from decision. A supporting role can gather documents; posting the revenue requires a different signature.
+For accounting, separate coordination from decision. A support or project worker can gather documents; posting revenue requires the authorized person's approval.
 
 ### Two tables, not one argument
 
@@ -496,13 +496,13 @@ Applied to accounting, that image separates coordination from decision. A suppor
 3. Approval side: who may count this as revenue.
 4. Timing: whether order date and receipt date cross periods.
 
-Ji is read as dispute or stagnation; Quan as the official seal. Together they map neatly onto the two tables: one for facts, one for authority. Never merge them.
+If other transformations appear on the personal chart, locate their actual stars and palaces before using them. Keep one table for evidence and another for approval.
 
 ### Three steps to close it
 
 First, request the original proof rather than a forwarded image. Second, have finance mark each bank line with facts only. Third, send the variance to whoever holds approval for a written note.
 
-The annual palace indicates the subject you are most likely asking about this year. When that subject is money, follow the evidence. You end with a reconciled entry, not a judgement of character.
+The annual layer can frame a current question about money. Whether payment cleared depends on bank records and contract timing. The result should be a reconciled entry, not a judgement of character.
 
 ---
 
