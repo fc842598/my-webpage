@@ -29,14 +29,47 @@ slug：`ziwei-2027-tianji-huake-xiongdi-shengao-dingban`
 英文描述：A chart specific reading for evidence checks and final approval in team editing.
 英文正文：First confirm that Tian Ji actually sits in the Siblings Palace on the reader's chart. If it does, a team review can separate fact checking, wording changes, and final approval. Ke suggests documenting the basis for edits; the palace points to peer coordination. The real editor with approval authority still signs off on the final version.
 
-## 04. 2027巨门化忌落交友宫，客服转单怎样统一说法？
+---
+
+## 4. 2027巨门化忌落交友宫，客服转单怎样统一说法？
 slug：`ziwei-2027-jumen-huaji-jiaoyou-kefu-zhuandan`
-研究参考：2026-12-09 https://www.huidinglaoshi.com/article-3031
-采用角度：区分年度沟通标记与长期团队关系。与旧文区别：讨论客服转单，不重复跨城面试通知。
-正文草稿：只有巨门确实落交友宫的盘才能用此例。化忌不等于同事一定说错；若客户被转给两位客服，先核工单时间、承诺内容和退款权限。生年、大限、流年标记分栏记录，避免把一时口径问题写成永久人际结论。
+研究参考：2026-12-10 https://classic-blog.udn.com/G_105238913868940081/192658146
+采用角度：将巨门化忌的信息核实问题用于客服转单的承诺与权限核对；不同于既有交友宫通论、合同附件与客诉分流文章，聚焦一张工单在两位客服之间交接后的版本责任。
+正文草稿：客户向第一位客服问退费，第二位接手后给出不同答复。看到2027巨门化忌，能否断定同事失误？不能。先看个人盘里巨门是否真的在交友宫，再把盘上的信息提醒与工单里的事实分开。
+
+### 先确认巨门在哪一宫
+
+丁年巨门化忌是年度标记，落宫仍随个人命盘而变。巨门若不在交友宫，就不要把这个客服例子套到交友宫。若巨门落交友宫，可把同事、协作方及客户之间的信息传递列为观察范围；再对照本命交友宫、对宫和官禄宫，看它是长期的协作习惯，还是当年的一次沟通压力。化忌提示核对遗漏与误解，不等于有人撒谎，更不能直接推成客户一定退款。
+
+### 把两次答复写成同一张记录
+
+例如客户周一问三个月课程能否退剩余学费，客服甲口头说可以；周三客服乙接手，只看到系统里“不可退”的标签。先找原订单、付款时间、合同退款条款与甲的聊天记录，再标明乙收到工单的时间。另一个例子是客户改签服务日期：甲同意改期，乙只看到旧预约。此时要核修改记录是否同步，而不是仅凭两个人说法判断谁对谁错。巨门化忌在这里提供的是追问顺序，证据来自真实记录。
+
+### 区分解释权与批准权
+
+客服可以解释既有规则，却未必有例外退款的批准权。交接单应写清已承诺什么、依据哪条条款、谁能改口、需要谁签字。若牵涉主管授权，可再看官禄宫所指的职责边界；若牵涉长期合作关系，则回看本命交友宫。把本命、大限、流年标记分栏记录，避免把本周一次转单失误讲成一个人的永久人际问题。
+
+排盘时，先定2027巨门化忌实际落宫，再合看交友宫、官禄宫及时间层次；处理客服转单，最后仍要以合同、工单时间线和有权审批者的书面回复为准。
 英文标题：Zi Wei Dou Shu 2027: Ju Men Ji and a Customer Handoff
-英文描述：Keep annual communication signals separate from actual ticket records and authority.
-英文正文：This example applies only if Ju Men falls in the Friends Palace on the chart. Ji does not prove a colleague made a mistake. When two agents hand off one customer, compare ticket times, promised terms, and refund authority. Record natal, decade, and annual markers separately so one disputed message does not become a permanent judgement about a team.
+英文描述：Use a chart-specific communication question to audit promises, ticket history, and refund authority.
+英文正文：
+A customer asks one support agent whether an unused portion of a course can be refunded. A second agent takes the ticket and gives a different answer. Does Ju Men with Ji in 2027 prove that one of them made a mistake? No. The chart can suggest a question about how information moves, but the actual answer comes from the order and the conversation record.
+
+### Check the palace before applying the example
+
+The annual Ji marker for Ju Men does not place that star in the same palace for everyone. First locate Ju Men on the individual chart. This particular reading applies only when it is in the Friends Palace, which can bring colleagues and other working contacts into focus. Compare the natal palace and the Career Palace before treating a short-term handoff problem as a lasting relationship pattern. Ji can prompt a search for missing context; it does not prove dishonesty or predict a refund.
+
+### Build one timeline from two answers
+
+Suppose the first agent said on Monday that the remaining fees could be returned. On Wednesday the second agent sees a system label saying the order is non-refundable. Check the original purchase, payment time, contract terms, and Monday chat before choosing a response. In another case, one agent approves a new appointment date while the next sees the old booking. The useful question is whether the change was recorded and transferred. A star cannot settle either dispute; the ticket history can.
+
+### Name the person who can approve an exception
+
+Support staff may explain a policy without having authority to make an exception. A handoff note should say what was promised, which clause supports it, who can revise the answer, and whose approval is required. Keep natal, decade, and annual chart markers in separate columns so one contested ticket does not become a permanent judgement about a colleague.
+
+For chart reading, locate the annual marker, then compare the Friends and Career Palaces and the relevant time layers. For the customer, use the written terms, the ticket timeline, and a reply from the person authorized to decide.
+
+---
 
 ## 05. 2027夫妻宫叠本命田宅，合租退租押金怎么分？
 slug：`ziwei-2027-fuqi-tianzhai-hezu-tuilin-yajin`

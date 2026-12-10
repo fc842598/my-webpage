@@ -2,12 +2,12 @@
 
 状态：待次日研究复核，未发布。依据2026-12-09已就绪的10篇同行来源形成20个候选问题；须在2026-12-10完成新研究交接、来源重映射、站内查重、核盘与逐篇编辑后方可正式发布。研究来源10篇，候选问题20个，公开页面0篇。
 
-| 顺序 | 状态 | slug | 搜索问题 | 旧研究参考 |
+| 顺序 | 状态 | slug | 搜索问题 | 大类／待复核旧研究参考 |
 |---|---|---|---|---|
 | 01 | 待次日研究复核，未发布 | ziwei-caifu-huaji-peixun-yufukuan-yusuan | 财福线见化忌，培训预付款该怎样核预算？ | https://xingge.tw/zh-hant/notes/touzi-shiji |
 | 02 | 待次日研究复核，未发布 | ziwei-caifu-huake-ruanjian-nianfei-xufei | 财福线见化科，软件年费值得一次付清吗？ | https://xingge.tw/zh-hant/notes/touzi-shiji |
 | 03 | 待次日研究复核，未发布 | ziwei-2027-tianji-huake-xiongdi-shengao-dingban | 2027天机化科落兄弟宫，共同审稿谁负责定版？ | https://wiki.openfate.ai/zh-hant/insights/ziwei-life-palace-ziwei-2027 |
-| 04 | 待次日研究复核，未发布 | ziwei-2027-jumen-huaji-jiaoyou-kefu-zhuandan | 2027巨门化忌落交友宫，客服转单怎样统一说法？ | https://www.huidinglaoshi.com/article-3031 |
+| 04 | 已发布 2026-12-10 09:01 https://yuetianai.com/articles/ziwei-2027-jumen-huaji-jiaoyou-kefu-zhuandan.html / https://yuetianai.com/articles/en/ziwei-2027-jumen-huaji-jiaoyou-kefu-zhuandan.html | ziwei-2027-jumen-huaji-jiaoyou-kefu-zhuandan | 2027巨门化忌落交友宫，客服转单怎样统一说法？ | 宫位组合 |
 | 05 | 待次日研究复核，未发布 | ziwei-2027-fuqi-tianzhai-hezu-tuilin-yajin | 2027夫妻宫叠本命田宅，合租退租押金怎么分？ | https://vocus.cc/article/6af489e4fd89780001362dc6 |
 | 06 | 待次日研究复核，未发布 | ziwei-2027-fuqi-guanlu-hehuo-jiedan-fengong | 2027夫妻宫叠本命官禄，合伙接单怎么写分工？ | https://vocus.cc/article/6af489e4fd89780001362dc6 |
 | 07 | 待次日研究复核，未发布 | ziwei-guanlu-daxian-shiyongqi-jieshu-sanxiang | 官禄大限遇换岗，试用期结束前该核哪三项？ | https://tuvidaiviet.com/learn/doi-viec-hay-o-lai-cung-quan-loc |
