@@ -508,16 +508,16 @@ The annual layer can frame a current question about money. Whether payment clear
 
 ## 12. 天相命宫遇权忌夹，学校活动退款谁能拍板？
 slug：`ziwei-2027-tianxiang-quanji-xuexiao-huodong-tuikuan`
-研究参考：2026-12-10 https://wiki.openfate.ai/zh-hant/insights/ziwei-annual-life-palace-2027 ；https://www.meetziwei.com/2027/ganqing
+研究参考：2026-12-10 https://wiki.openfate.ai/zh-hant/insights/ziwei-annual-life-palace-2027
 采用角度：限定盘型条件后谈退款通知与授权，不判断家长群消息真伪。
 内部质控：出处（天纪听课笔记）天相星第1/5条、化权第1/2条、化忌第1/5条、父母宫第11条、大运流年批断第3条；观点占比约85%/15%；情绪=方法。
-正文草稿：家长群里对活动取消的理由说法不一，有人已经把退款截图转了三手。这像听三个人描述同一场会议：每个人都说了自己听到的那句。天相命宫遇权忌夹，**提醒你分开通报和批准两件事，不替任何一方作证**。
+正文草稿：学校活动取消，家长群里流传不同版本的退款截图。若个人盘的2027流年命宫坐天相，且相邻宫位确实构成权忌夹，可把“谁传达通知、谁有批准权”列为读盘问题；不能靠盘面证明某张截图是真的。
 
 ### 只在条件成立时用这个例子
 
-先核本命盘是否符合所说的配置，再看 2027 流年命宫是否真的落在对应宫位。倪师在《天纪》里讲，天相是佐才，适合助理秘书的位置，也讲过大限走到天相时容易有位无权。
+按本文采用的太岁口径，2027流年命宫在未宫。核个人本命未宫是否坐天相，再核权与忌是否真的分居相邻宫位、形成所说的夹宫；缺任何一项就不套用。还要分清本命、大限与流年的四化，不能把不同时间层拼成一个固定盘型。
 
-这两句话合起来，正好用在学校场景：班委可以收集意见、转达通知，但未必有权决定退多少、什么时候退。
+在学校场景里，班委可以收集意见、转达通知，但退款金额和日期须由实际授权的学校部门确认。
 
 ### 通知与凭证分开摆
 
@@ -526,23 +526,25 @@ slug：`ziwei-2027-tianxiang-quanji-xuexiao-huodong-tuikuan`
 3. 费用明细：哪些已发生、哪些可退。
 4. 授权链：谁提出、谁审核、谁放款。
 
-化权代表官印，化忌代表纠纷与想不开。群里争论越多，越要回到上面四行。星曜帮你把问题排好队，不能告诉你哪条微信更真。
+比如一名家长已付全款，需核付款账户和活动已发生费用；另一名家长只交定金，退费基数就不同。不能用群里同一张截图给两人算出相同退款。
+
+盘上的权忌若满足夹宫条件，也只提示核实责任与沟通压力。群里争论越多，越要回到通知、凭证、明细和授权链；星曜不能认证微信截图。
 
 ### 三步问清谁能拍板
 
 第一步，只认学校盖章或官方账号的通知，群消息留作线索。第二步，把付款凭证与费用明细并排，算出可退区间。第三步，书面问一句由哪一级批准，留回执。
 
-倪师讲看十年要先看三方四正，看一年再看本宫对宫。退款这件事也一样，先看整体规则，再看这一张通知。这一步给你的是可复述的流程，不是站队。
+排盘时先看本命与大限背景，再看流年命宫和两侧宫位；办理退款时先看学校规则，再看本次正式通知和书面回复。不要用盘面替家长或学校站队。
 英文标题：Zi Wei Dou Shu 2027: Tian Xiang and a School Event Refund
 英文描述：Use a chart specific pattern to separate notices from refund authority in a parent group.
 英文正文：
-Parents in a chat group disagreed about why a school event was cancelled, and a refund screenshot had already been forwarded three times. It resembles three people describing one meeting: each repeats the sentence he happened to hear. A Tian Xiang Life Palace with Quan and Ji nearby asks you to separate notice from approval. It does not witness for either side.
+A school event is cancelled, and parents circulate different screenshots about refunds. If Tian Xiang sits in the individual's 2027 annual Life Palace and Quan and Ji actually flank it in the adjacent palaces, the chart can frame a question about who relays a notice and who approves a refund. It cannot authenticate a screenshot.
 
 ### Use the example only if it fits
 
-Check the natal arrangement first, then confirm where the 2027 annual Life Palace actually falls. The Tian Ji notes call Tian Xiang a supporting star, at home in assistant and secretary roles, and note that a phase under Tian Xiang may carry position without full authority.
+Under the annual method used here, the 2027 Life Palace is at Wei. Check whether the individual's chart places Tian Xiang there, then verify that Quan and Ji really flank the palace. Keep natal, decade, and annual transformations separate; do not combine markers from different layers to invent this pattern.
 
-That maps cleanly onto a school setting. A class committee can collect opinions and pass along notices, yet may not decide how much is refunded or when.
+A class committee can gather questions and pass along a notice, but the authorized school office must confirm the amount and timing of a refund.
 
 ### Notices and receipts side by side
 
@@ -551,13 +553,15 @@ That maps cleanly onto a school setting. A class committee can collect opinions 
 3. The cost breakdown: what was spent and what remains.
 4. The approval chain: who proposes, reviews, and releases funds.
 
-Quan is the seal of office; Ji is dispute and a mind that cannot settle. The louder the group becomes, the more you need these four lines. Stars arrange the questions; they do not authenticate a message.
+One parent may have paid in full, while another paid only a deposit. Their refund bases differ, and any event costs already incurred may matter under the written policy. One forwarded screenshot cannot calculate both refunds.
+
+Even when the chart condition fits, the markers only prompt questions about responsibility and communication. The four records above provide the facts; stars cannot verify a message.
 
 ### Three steps to find the decision maker
 
 First, accept only a stamped or official account notice and keep chat messages as leads. Second, compare the receipt with the cost breakdown to find the refundable range. Third, ask in writing which level approves it and keep the reply.
 
-A decade is read with its surrounding palaces before the single year is examined. Handle a refund the same way: rule first, notice second. You leave with a repeatable process, not a side to defend.
+Read natal and decade context before the annual Life Palace and its neighbors. For the refund, read school policy, the current official notice, and the written reply. The chart cannot take a side.
 
 ---
 
