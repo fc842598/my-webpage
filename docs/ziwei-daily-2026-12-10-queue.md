@@ -12,7 +12,7 @@
 | 06 | 已发布 2026-12-10 09:07 https://yuetianai.com/articles/ziwei-2027-fuqi-guanlu-hehuo-jiedan-fengong.html / https://yuetianai.com/articles/en/ziwei-2027-fuqi-guanlu-hehuo-jiedan-fengong.html | ziwei-2027-fuqi-guanlu-hehuo-jiedan-fengong | 2027夫妻宫叠本命官禄，合伙接单怎么写分工？ | 宫位组合 |
 | 07 | 已发布 2026-12-10 09:03 https://yuetianai.com/articles/ziwei-guanlu-daxian-shiyongqi-jieshu-sanxiang.html / https://yuetianai.com/articles/en/ziwei-guanlu-daxian-shiyongqi-jieshu-sanxiang.html | ziwei-guanlu-daxian-shiyongqi-jieshu-sanxiang | 官禄大限遇换岗，试用期结束前该核哪三项？ | 看盘方法 |
 | 08 | 已发布 2026-12-10 09:04 https://yuetianai.com/articles/ziwei-tiantong-huaquan-guanlu-neibu-jingpin-shouquan.html / https://yuetianai.com/articles/en/ziwei-tiantong-huaquan-guanlu-neibu-jingpin-shouquan.html | ziwei-tiantong-huaquan-guanlu-neibu-jingpin-shouquan | 官禄宫见天同化权，内部竞聘的授权谁说了算？ | 宫位组合 |
-| 09 | 待发布 | ziwei-tianfu-tonggong-gongxiang-cangku-pandian | 紫微天府同宫，共享仓库盘点要分哪两种责任？ | 宫位组合 |
+| 09 | 已发布 2026-12-10 09:22 https://yuetianai.com/articles/ziwei-tianfu-tonggong-gongxiang-cangku-pandian.html / https://yuetianai.com/articles/en/ziwei-tianfu-tonggong-gongxiang-cangku-pandian.html | ziwei-tianfu-tonggong-gongxiang-cangku-pandian | 紫微天府同宫，共享仓库盘点要分哪两种责任？ | 宫位组合 |
 | 10 | 待发布 | ziwei-qisha-tonggong-xingangwei-shigang-tuichuxian | 紫微七杀同宫，新岗位试岗怎样划出退出线？ | 宫位组合 |
 | 11 | 待发布 | ziwei-2027-tianxiang-ming-caibo-dingdan-duizhang | 天相流年命宫叠财帛，订单对账先分证据与审批吗？ | 宫位组合 |
 | 12 | 待发布 | ziwei-2027-tianxiang-quanji-xuexiao-huodong-tuikuan | 天相命宫遇权忌夹，学校活动退款谁能拍板？ | 宫位组合 |
