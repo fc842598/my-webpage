@@ -767,12 +767,41 @@ Read the annual Property Palace and personal stars first, then related Wealth an
 
 ## 18. 流年田宅叠福德，居家办公空间如何划边界？
 slug：`ziwei-liunian-tianzhai-fude-jujia-bangong-kongjian`
-研究参考：2026-12-09 https://www.fateclick.com.tw/blog/2027-liunian-tianzhai-ziwei-tianxiang
-采用角度：居住秩序和休息需求分开。与旧文区别：居家办公空间，不重复远程值班轮休。
-正文草稿：如果流年田宅叠本命福德，房间布置可同时问工作便利与休息边界。两人共用客厅办公时，先谈会议时段、收纳和噪声，再看预算；叠宫只说明需要联读，不保证搬桌子就改善关系。
+研究参考：2026-12-10 https://wiki.openfate.ai/zh-hant/insights/ziwei-annual-life-palace-2027；https://www.getkincode.com/zh-tw/blog/ziwei-shier-gong
+采用角度：核2027流年田宅戌宫在个人本命盘是否叠福德，用两人共用客厅的办公与休息冲突说明空间规则；不同于老人房改造和远程值班轮休文章。
+正文草稿：两个人都在家工作，一个下午开视频会议，另一个需要安静写方案。客厅白天是工位，晚上又是休息空间。若2027流年田宅宫叠本命福德，可把居住安排与休息感受一起读；叠宫不能自动给出“换一张桌子就好”的答案。
+
+### 先确认田宅叠福德
+
+按本文采用的太岁流年口径，2027命宫在未，田宅宫在戌。再回到个人本命盘，核戌宫原本是否为福德宫；不是就不要套用本文叠宫例子。田宅宫问空间如何使用，福德宫问长期的精神负担与休息需求。还要看本命田宅、对宫和实际星曜，不能仅凭宫名推断家庭关系。若双方都有各自的盘，也不能把一个人的叠宫当成两个人共同的命令。
+
+### 先排时段，再摆家具
+
+把一周会议时间、需要安静的工作时段、吃饭与休息时段列出来。例如甲每周二、四下午两点开会，乙同一时段录音；先协商谁用客厅、谁去卧室，或是否能改会议时间。另一个例子是下班后电脑仍摆在餐桌，家人无法用桌吃饭，应该先约定收起设备的时间与位置。若时间冲突持续存在，买隔板或新桌子也未必解决。宫位提示把居住与休息一起问，答案来自双方可执行的安排。
+
+### 再核预算和责任
+
+确定真正需要的设备后，才比耳机、灯光、收纳或空间改造报价。先问谁出钱、谁维护、租住房屋能否打孔。比如公司补贴办公椅，却不报销隔音工程，个人不能把补贴当成所有改造的预算。若家人临时需要客厅照顾孩子，预先约定替代工位。田宅宫可帮助看空间，财帛宫可提示费用，福德宫提醒休息边界，但合同和家庭约定决定实际做法。
+
+排盘先核流年田宅与本命福德是否叠合，再看主星与时间层；实际安排按会议时段、收纳规则、预算和替代空间逐项确定。
 英文标题：Zi Wei Dou Shu: Property and Wellbeing Palaces for a Home Office
-英文描述：Set work and rest boundaries when the annual home palace overlaps wellbeing.
-英文正文：If the annual Property Palace overlaps natal Wellbeing, a home office raises questions about both space and rest. Two people sharing a living room should agree on meeting hours, storage, and noise before buying furniture. The palace overlap calls for a joint reading; it does not promise that moving a desk fixes a relationship.
+英文描述：Check a chart-specific Property and Wellbeing overlap, then agree on meeting hours, storage, and costs.
+英文正文：
+Two people work from home. One holds video meetings in the afternoon while the other needs a quiet room to write. The living room serves as an office by day and a place to rest at night. If the 2027 annual Property Palace overlays natal Wellbeing, the chart can frame both space and rest questions. It does not solve them by moving a desk.
+
+### Confirm the overlap
+
+Under the annual method used here, the 2027 Life Palace is at Wei and Property at Xu. Check the personal natal chart to see whether Xu is the Wellbeing Palace. If it is not, use the actual overlay instead. Property asks how a home is used; Wellbeing asks about sustained rest and mental load. Check natal Property and the personal stars too. One person's chart cannot issue rules to everyone living in the home.
+
+### Schedule before buying furniture
+
+List meetings, quiet work, meals, and rest for a full week. Suppose one person meets clients on Tuesday and Thursday afternoons while the other records audio then. Agree who uses the living room and whether a meeting can move. In another household, a laptop stays on the dining table after work and blocks dinner. Set a time and place for packing equipment away. A divider will not cure a schedule conflict that remains unspoken.
+
+### Budget and assign responsibility
+
+Once the schedule is clear, compare the actual need for headphones, lighting, storage, or a layout change. Record who pays, maintains the items, and whether a rental lease permits drilling. An employer might cover a chair but not soundproofing. If a child needs the living room unexpectedly, name an alternative workspace in advance. Property frames the room, Wealth frames spending, and Wellbeing frames rest; the lease and household agreement govern the arrangements.
+
+Locate the annual and natal palace overlap first, then read personal stars and timing layers. Make the practical plan from meeting hours, storage rules, budget, and backup space.
 
 ---
 
