@@ -2,13 +2,13 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://yuetianai.com/articles/</loc>
-    <lastmod>2026-12-11T11:06:00+08:00</lastmod>
+    <lastmod>2026-12-11T11:07:00+08:00</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://yuetianai.com/articles/ziwei-learning-path.html</loc>
-    <lastmod>2026-12-11T11:03:00+08:00</lastmod>
+    <lastmod>2026-12-11T11:07:00+08:00</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
@@ -18273,4 +18273,5 @@
   <url><loc>https://yuetianai.com/articles/ziwei-2027-guanlu-hai-gong-tuixiu.html</loc><lastmod>2026-12-11T11:03:00+08:00</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://yuetianai.com/articles/ziwei-2027-jiaoyou-die-guanlu-kehu-neibu.html</loc><lastmod>2026-12-11T11:05:00+08:00</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://yuetianai.com/articles/ziwei-2027-jiaoyou-die-zinv-chengguo.html</loc><lastmod>2026-12-11T11:06:00+08:00</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://yuetianai.com/articles/ziwei-minggong-shengong-shichen-bianjie.html</loc><lastmod>2026-12-11T11:07:00+08:00</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 </urlset>
