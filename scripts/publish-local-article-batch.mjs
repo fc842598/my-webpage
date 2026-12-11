@@ -198,17 +198,20 @@ mkdirSync(path.join(root, "articles", "en"), { recursive: true });
 
 for (const [index, article] of articles.entries()) {
   const time = scheduleTimes[index];
-  article.publishedAt = toPublishDateTime(time);
+  article.modifiedAt = toPublishDateTime(time);
   article.publishTime = time;
   const zhPath = path.join(root, "articles", `${article.slug}.html`);
   const enPath = path.join(root, "articles", "en", `${article.slug}.html`);
   if (repairExisting) {
     if (!existsSync(zhPath) || !existsSync(enPath)) fail("Repair requires both existing article pages.");
+    article.publishedAt = readFileSync(zhPath, "utf8").match(/"datePublished":\s*"([^"]+)"/)?.[1];
+    if (!article.publishedAt) fail("Repair requires the original article publication time.");
     for (const rel of [`articles/${article.slug}.html`, `articles/en/${article.slug}.html`]) {
       try { execFileSync("git", ["ls-files", "--error-unmatch", rel], { cwd: root, stdio: "ignore", windowsHide: true }); }
       catch { fail(`Repair requires tracked article: ${rel}`); }
     }
   } else {
+    article.publishedAt = article.modifiedAt;
     if (existsSync(zhPath) && !overwriteExisting) fail(`Article already exists: ${zhPath}`);
     if (existsSync(enPath) && !overwriteExisting) fail(`English article already exists: ${enPath}`);
   }
@@ -328,9 +331,9 @@ function parseSourceArticles(raw) {
     let body = englishIndex >= 0 ? content.slice(0, englishIndex).trim() : content;
     const enTitle = englishBlock.match(/^英文标题[：:]\s*(.+)$/m)?.[1]?.trim() || "";
     const enDescription = englishBlock.match(/^英文描述[：:]\s*(.+)$/m)?.[1]?.trim() || "";
-    const enBodyIndex = englishBlock.search(/^英文正文[：:]\s*$/m);
+    const enBodyIndex = englishBlock.search(/^英文正文[：:]/m);
     const enBody = enBodyIndex >= 0
-      ? englishBlock.slice(enBodyIndex).replace(/^英文正文[：:]\s*$/m, "").trim()
+      ? englishBlock.slice(enBodyIndex).replace(/^英文正文[：:]/, "").trim()
       : "";
     body = body
       .split("\n")
@@ -550,7 +553,7 @@ function chinesePage(article, time) {
     description,
     image: defaultImage,
     datePublished: publishedAt,
-    dateModified: publishedAt,
+    dateModified: article.modifiedAt || publishedAt,
     inLanguage: "zh-CN",
     articleSection: section,
     about: ["紫微斗数", section, hub.shortName, title],
@@ -659,7 +662,7 @@ function englishPage(article, time) {
     description,
     image: defaultImage,
     datePublished: publishedAt,
-    dateModified: publishedAt,
+    dateModified: article.modifiedAt || publishedAt,
     inLanguage: "en",
     articleSection: "Zi Wei Dou Shu",
     about: ["Zi Wei Dou Shu", "Chinese astrology chart", title],
