@@ -41,3 +41,4 @@ go-*.webp
 *-smoke.jpeg
 *-smoke.png
 *-smoke.webp
+_seo_cleanup_backup_*/
