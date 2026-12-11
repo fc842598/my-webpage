@@ -21,6 +21,6 @@
 | 15 | 待次日研究复核，未发布 | ziwei-2027-jiaoyou-die-guanlu-kehu-neibu | 2027交友宫叠本命官禄，客户和同事为何要分开看？ | 宫位组合 |
 | 16 | 待次日研究复核，未发布 | ziwei-2027-jiaoyou-die-zinv-chengguo | 2027交友宫叠本命子女，合作成果归谁？ | 宫位组合 |
 | 17 | 已发布 2026-12-11 09:02 https://yuetianai.com/articles/ziwei-2027-liunian-gonggan-dizhi-hundong.html / https://yuetianai.com/articles/en/ziwei-2027-liunian-gonggan-dizhi-hundong.html | ziwei-2027-liunian-gonggan-dizhi-hundong | 2027流年盘把宫干当年干，会错在哪里？ | 看盘方法 |
-| 18 | 待次日研究复核，未发布 | ziwei-2027-liunian-fanxiang-jiancha | 2027流年十二宫排错方向，怎样反向自检？ | 看盘方法 |
+| 18 | 已发布 2026-12-11 09:03 https://yuetianai.com/articles/ziwei-2027-liunian-fanxiang-jiancha.html / https://yuetianai.com/articles/en/ziwei-2027-liunian-fanxiang-jiancha.html | ziwei-2027-liunian-fanxiang-jiancha | 2027流年十二宫排错方向，怎样反向自检？ | 看盘方法 |
 | 19 | 待次日研究复核，未发布 | ziwei-minggong-shengong-shichen-bianjie | 出生时辰临界，命宫和身宫要一起复核吗？ | 排盘入门 |
 | 20 | 待次日研究复核，未发布 | ziwei-konggong-jie-duigong-shichen | 空宫借对宫前，出生时辰为什么必须确认？ | 排盘入门 |

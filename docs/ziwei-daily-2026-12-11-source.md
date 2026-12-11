@@ -222,12 +222,41 @@ Start with the year convention and Wei position, then the palace labels, and onl
 
 ## 18. 2027流年十二宫排错方向，怎样反向自检？
 slug：`ziwei-2027-liunian-fanxiang-jiancha`
-研究参考：2026-12-10 https://wiki.openfate.ai/zh-hant/insights/ziwei-annual-life-palace-2027
-采用角度及查重：设计双向核对步骤，不重写十二宫逐项解释。
-正文草稿：手工标流年十二宫时，第一格对了，后面却可能顺逆方向颠倒。先在所用派别和换年口径下确定流年命宫，再按规则排完整圈；回头查一处本命宫与流年宫的叠位，若不一致便停止解释并重排。
-英文标题：A Reverse Check for Annual Palace Placement
-英文描述：Catch a reversed palace sequence before interpreting a 2027 chart.
-英文正文：Getting the first annual cell right does not guarantee the rest of the sequence. Establish the year convention, lay out the twelve palaces, and verify a second natal to annual overlap in the opposite direction. Correct a mismatch before drawing conclusions.
+研究参考：2026-12-11 https://www.meetziwei.com/2027/shiye；https://www.huidinglaoshi.com/article-3068
+采用角度及查重：以2027未、亥、卯、丑四处锚点核手工流年宫名方向，区别17篇宫干/年干辨认与站内既有十二宫含义文章；索引、Feed与sitemap未见同题。
+正文草稿：手工把2027流年命宫标到未宫，第一格没错；继续填十二宫时却把方向走反，最后误以为官禄在卯、财帛在亥。这样的错不靠再解释主星就能纠正，必须回到流年宫名的排列规则。先确认所用排盘体系和换年日，再用相距较远的宫位做第二次核对。
+
+### 先固定起点和排法
+
+2027丁未年，按本例采用的年支起流年命宫方法，命宫定位在未。这里说的是年度宫名挂到原盘地支格，并不是把本命主星移动到另一格。不同软件可能采用不同换年口径或另有斗君等标示，抄表前先读图例。若出生或提问日期正好贴着年界，先确认软件此时显示的是哪一年，再决定是否用这张2027盘。
+
+### 用两处远离起点的锚点复核
+
+按本例同一排列规则，流年官禄落亥，财帛落卯，迁移落丑。手工排完后不要只回头看未宫，因为顺排与逆排都会把第一格写对。可以先看亥是否标官禄，再看卯是否标财帛；两处只要有一处不合，就停下重排。比如求职者看到卯宫星曜很强，却把卯误标成官禄，会把收入议题当成职位议题；先纠正宫名，再看具体星曜和本命叠宫。
+
+### 把排盘错误与解释分开
+
+另一个例子是出差换岗：迁移应核丑宫，若手写表把它放到别处，通勤与岗位的讨论就会混线。复核时可在纸上并列写“地支格、本命宫名、流年宫名、主星、四化”五栏。同一格可以同时有本命与流年的不同宫名，不能因名称不一致就移动星曜。核对完成后才把官禄、财帛、迁移的条件接到实际岗位、收入和通勤资料上。
+
+使用顺序是先核年份和排法，未宫定起点，亥与卯做交叉检查，必要时再查丑宫；任何锚点不符都先重排，暂不做吉凶判断。
+英文标题：Zi Wei Dou Shu 2027: Check the Annual Palace Sequence
+英文描述：Use the Wei, Hai, Mao, and Chou cells to catch a reversed annual palace sequence before reading career or money.
+英文正文：
+You put the 2027 annual Life Palace in the Wei cell and start writing the other palace names by hand. The first cell is right, yet the rest of the sequence runs in the wrong direction. A career question can then be read as a money question. Check the layout before interpreting any star.
+
+### Establish the chart convention
+
+In this example, the Ding Wei year's branch places the annual Life Palace at Wei. The annual names are assigned to the existing branch cells; the natal stars have not moved. First confirm the application's year boundary and the method it uses for annual palaces. A date close to the boundary may still be shown under the previous year in a different convention.
+
+### Check distant anchor cells
+
+Under the same method, annual Career is at Hai, Wealth at Mao, and Travel at Chou. Looking only at Wei cannot expose a reversed sequence, because both directions start there. After laying out the circle, verify Hai and Mao independently. If either label differs, stop and rebuild the sequence. A job seeker might see a striking pattern at Mao and call it a Career sign; the correct annual label makes it a Wealth question instead.
+
+### Keep placement separate from interpretation
+
+A person changing jobs across cities also needs the Travel question at Chou. Write five columns for branch cell, natal palace name, annual palace name, stars, and transformations. Two palace names may belong to different timing layers in the same cell. That is normal; the stars should not be shifted to make the names match. Once the labels check out, compare the chart with the actual role, pay, and commute.
+
+Start with the year convention, locate Wei, cross-check Hai and Mao, and then inspect Chou if travel matters. Fix any placement error before drawing a conclusion.
 
 ---
 
