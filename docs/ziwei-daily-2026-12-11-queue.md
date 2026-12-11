@@ -16,7 +16,7 @@
 | 10 | 待次日研究复核，未发布 | ziwei-benming-daxian-liunian-tonggong | 本命大限流年同宫，家庭开支该看哪一层？ | 看盘方法 |
 | 11 | 待次日研究复核，未发布 | ziwei-hualu-fapiao-kuanxiang | 财帛化禄遇发票延迟，收入和到账如何区分？ | 四化 |
 | 12 | 待次日研究复核，未发布 | ziwei-huake-zuopin-guishudengji | 化科落官禄，团队作品署名如何留证？ | 四化 |
-| 13 | 待次日研究复核，未发布 | ziwei-jumen-huaji-kouhuo-shouhuo | 巨门化忌遇口头交货承诺，验收条件怎么写？ | 宫位组合 |
+| 13 | 已发布 2026-12-11 10:13 https://yuetianai.com/articles/ziwei-jumen-huaji-kouhuo-shouhuo.html / https://yuetianai.com/articles/en/ziwei-jumen-huaji-kouhuo-shouhuo.html | ziwei-jumen-huaji-kouhuo-shouhuo | 巨门化忌遇口头交货承诺，验收条件怎么写？ | 宫位组合 |
 | 14 | 待次日研究复核，未发布 | ziwei-jumen-huaji-zufang-weixiu | 巨门化忌遇租房维修争议，谁负责留证？ | 宫位组合 |
 | 15 | 待次日研究复核，未发布 | ziwei-2027-jiaoyou-die-guanlu-kehu-neibu | 2027交友宫叠本命官禄，客户和同事为何要分开看？ | 宫位组合 |
 | 16 | 待次日研究复核，未发布 | ziwei-2027-jiaoyou-die-zinv-chengguo | 2027交友宫叠本命子女，合作成果归谁？ | 宫位组合 |

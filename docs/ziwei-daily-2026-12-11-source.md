@@ -195,12 +195,40 @@ slug：`ziwei-huake-zuopin-guishudengji`
 
 ## 13. 巨门化忌遇口头交货承诺，验收条件怎么写？
 slug：`ziwei-jumen-huaji-kouhuo-shouhuo`
-研究参考：2026-12-10 https://classic-blog.udn.com/G_105238913868940081/192658146
-采用角度及查重：从交货验收节点切入；区别今日客服转单及口头offer稿。
-正文草稿：供货方说“周五差不多能到”，采购方却按周五上午安排开工。巨门化忌适合提醒信息尚未核清，不能推断对方失信。把数量、到货时间、验收标准和延期通知方式写成同一份确认单。
-英文标题：Turn a Verbal Delivery Promise Into Acceptance Terms
-英文描述：Use a Ju Men Ji question to identify missing contract details.
-英文正文：“Around Friday” is not a delivery window. A Ju Men Ji placement may prompt a review of unclear information, but it cannot prove bad intent. Confirm quantity, arrival time, inspection criteria, and the process for delay notices in writing.
+研究参考：2026-12-11 https://douya.co/articles/ziwei-2027-dingwei-sihua-yintongjiju
+采用角度及查重：把巨门化忌限定在口头交货与验收条件的沟通缺口，不写人人都会遇到合同纠纷。已查中英索引、Feed、sitemap和既有巨门化忌会议记录稿；交货到达与验收是独立搜索问题。
+正文草稿：供货方说“周五差不多能到”，采购方却按周五上午安排安装。货没到，双方都觉得对方误解了自己。若个人盘中巨门化忌牵动这次交易相关的宫位，可以用它提醒核对言语与记录的差距；不能由一颗星推断供货方失信，更不能跳过实际合同。
+
+### 先确认巨门化忌在哪一层
+
+丁年巨门化忌是流年四化线索，仍需看巨门实际落在哪宫、与本命和大限怎样叠合，以及这件事究竟涉及工作、合作还是资金。若牵动官禄，重点可能是项目交付责任；若牵动交友，先辨对接人与有权承诺的人；若财帛受牵，付款和退款节点尤其要清楚。不能只见“忌”就把所有晚到货归为盘面预言。读盘的用途是把含混问题列出来，再交由证据核实。
+
+### 把“周五左右”改成可执行时间
+
+一张采购单写“本周到货”，实际缺少日期、时区、收货地址和联系人。即使双方都诚实，司机周五下午到仓库，安装队周五上午到现场，也会造成损失。确认单应写明最迟到达时间、送到哪个门、谁签收、迟到时提前多久通知。若需分批交货，还要列每批数量和可否先安装；不能把口头聊天里的“应该可以”当成正式变更。
+
+### 到货不等于验收合格
+
+例如订了二十台设备，外箱齐全却有两台规格错误。签收只证明收到箱子，验收还要核型号、数量、外观和必要的测试。确认单可附订单编号、规格表、抽检方法、异议期限，以及不合格时补发或退换的联系人。付款若分阶段，应把“到货”“验收合格”“尾款到期”分别列出。是否适用具体条款，仍由双方合同与当地规则决定，盘面不负责制定法律义务。
+
+排盘时先核本命宫位和巨门所在宫，再分辨流年四化是否真的触及这笔交易；现实操作则核授权人、交货时间、验收标准与付款节点。把口头承诺转成双方确认的记录，才是减少误解的关键。
+英文标题：Zi Wei Dou Shu: Clarify a Verbal Delivery Promise
+英文描述：Use a Ju Men Ji reading to spot unclear delivery and acceptance terms without assuming bad intent.
+英文正文：A supplier says a shipment should arrive “around Friday.” The buyer schedules an installation crew for Friday morning. When the truck arrives in the afternoon, both sides believe the other misunderstood. If Ju Men Ji, a restrictive annual transformation of the Ju Men star, touches the relevant part of an individual Zi Wei Dou Shu chart, it can prompt a closer look at the communication gap. It cannot establish dishonesty or replace a purchase agreement.
+
+### Check the chart layer first
+
+Confirm where Ju Men actually sits and how the annual layer overlaps the natal and decade charts. A Career Palace connection may point the reader toward project responsibility; a Friends Palace connection may raise the question of who had authority to promise a delivery; a Wealth Palace connection may make payment timing the practical issue. The placement identifies a question to investigate. It does not predict that every shipment will be late.
+
+### Make the time usable
+
+“This week” leaves out a date, a destination, and a person who can receive the goods. A written confirmation can state the latest arrival time, the correct door or warehouse, the receiving contact, and the advance notice required for a delay. If the shipment comes in stages, list the quantity and whether partial installation is possible. A casual “probably” in a chat should not silently change an agreed schedule.
+
+### Separate receipt from acceptance
+
+Twenty boxes may arrive while two devices have the wrong specification. Signing for the boxes records delivery; acceptance requires checking model numbers, quantities, condition, and any agreed test. Attach the order number, specification sheet, inspection period, and contact for replacement. If payment has stages, keep delivery, accepted goods, and final payment as separate dates. The actual agreement and applicable rules govern the parties' rights.
+
+For a chart reading, verify the natal placement and the annual transformation before connecting it to this transaction. For the transaction itself, confirm the authorized speaker, delivery window, acceptance test, and payment trigger in a shared record.
 
 ---
 
