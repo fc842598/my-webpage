@@ -44,7 +44,7 @@
   </url>
   <url>
     <loc>https://yuetianai.com/articles/</loc>
-    <lastmod>2026-12-11T11:03:00+08:00</lastmod>
+    <lastmod>2026-12-11T11:05:00+08:00</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
@@ -56,7 +56,7 @@
   </url>
   <url>
     <loc>https://yuetianai.com/articles/ziwei-palaces.html</loc>
-    <lastmod>2026-12-11T10:13:00+08:00</lastmod>
+    <lastmod>2026-12-11T11:05:00+08:00</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
@@ -27142,4 +27142,6 @@
   <url><loc>https://yuetianai.com/articles/en/ziwei-huake-zuopin-guishudengji.html</loc><lastmod>2026-12-11T10:30:00+08:00</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://yuetianai.com/articles/ziwei-2027-guanlu-hai-gong-tuixiu.html</loc><lastmod>2026-12-11T11:03:00+08:00</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://yuetianai.com/articles/en/ziwei-2027-guanlu-hai-gong-tuixiu.html</loc><lastmod>2026-12-11T11:03:00+08:00</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://yuetianai.com/articles/ziwei-2027-jiaoyou-die-guanlu-kehu-neibu.html</loc><lastmod>2026-12-11T11:05:00+08:00</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://yuetianai.com/articles/en/ziwei-2027-jiaoyou-die-guanlu-kehu-neibu.html</loc><lastmod>2026-12-11T11:05:00+08:00</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 </urlset>
