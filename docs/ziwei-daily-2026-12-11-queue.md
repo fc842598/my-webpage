@@ -7,7 +7,7 @@
 | 01 | 待次日研究复核，未发布 | ziwei-2027-jiaoyou-ziwei-kehu-jieshao-ren | 2027交友宫见紫微，客户与介绍人的责任怎样分？ | 宫位组合 |
 | 02 | 待次日研究复核，未发布 | ziwei-2027-jiaoyou-ziwei-tuandui-shouquan | 2027交友宫见紫微，团队临时授权怎么核？ | 宫位组合 |
 | 03 | 待次日研究复核，未发布 | ziwei-wenchang-wenqu-shichen-kuaijie | 出生时间跨时辰，文昌文曲位置为何要重排？ | 看盘方法 |
-| 04 | 待次日研究复核，未发布 | ziwei-fuxing-jia-gong-shijian-jiaoyan | 左辅右弼夹宫，校对出生时间先看什么？ | 看盘方法 |
+| 04 | 已发布 2026-12-11 09:06 https://yuetianai.com/articles/ziwei-fuxing-jia-gong-shijian-jiaoyan.html / https://yuetianai.com/articles/en/ziwei-fuxing-jia-gong-shijian-jiaoyan.html | ziwei-fuxing-jia-gong-shijian-jiaoyan | 左辅右弼夹宫，校对出生时间先看什么？ | 看盘方法 |
 | 05 | 待次日研究复核，未发布 | ziwei-huangong-you-offer-yu-zhizhao | 已有书面offer和刚开始找工作，官禄宫读法一样吗？ | 看盘方法 |
 | 06 | 待次日研究复核，未发布 | ziwei-huangong-jiaqi-jiaojie-shunxu | 换岗要跨假期交接，官禄迁移财帛先看哪宫？ | 看盘方法 |
 | 07 | 待次日研究复核，未发布 | ziwei-2027-fuqi-gong-gongtong-zhanghu | 2027夫妻宫议共同账户，约定出资先看什么？ | 宫位组合 |

@@ -39,12 +39,41 @@ slug：`ziwei-wenchang-wenqu-shichen-kuaijie`
 
 ## 04. 左辅右弼夹宫，校对出生时间先看什么？
 slug：`ziwei-fuxing-jia-gong-shijian-jiaoyan`
-研究参考：2026-12-10 https://app.qiantemple.online/guides/zi-wei-minor-stars
-采用角度及查重：聚焦夹宫组合与时间输入，不重写六吉六煞总论。
-正文草稿：两款排盘软件对同一份出生证明给出不同的辅星夹宫。先核时区、夏令时、真太阳时开关和日期，再查两星是否真在目标宫两侧；不要先拿“被夹就好”的说法倒推出生时间。
-英文标题：Check a Supporting Star Pair Before Reading the Chart
-英文描述：Audit time settings and palace positions before interpreting a flanking pair.
-英文正文：Two chart apps disagree about a flanking pair. Compare the recorded birth time, location, daylight saving rule, and conversion settings first. Then verify whether the two stars actually occupy adjacent cells. The interpretation comes after the placement check.
+研究参考：2026-12-11 https://ziweihome.com/zh-hant/faq
+采用角度及查重：从两款盘的时间设置差异核左辅右弼夹宫，不写一般辅曜吉凶；站内标题、Feed、sitemap未见同一问题。
+正文草稿：两款紫微排盘工具输入同一份出生证明，一款显示左辅右弼分居命宫两侧，另一款却只有一颗靠近。有人急着选“夹得漂亮”的那张盘。夹宫关系首先是位置问题，不是挑选人生解释的依据。要先核出生记录和排盘设置，再问两颗星是否真的落在目标宫的两侧。
+
+### 先对齐输入资料
+
+把出生证明上的日期、时刻和出生城市原样记下，另列软件实际采用的时区、是否处理夏令时、真太阳时开关及农历闰月口径。出生时刻靠近时辰边界时，几分钟的换算差异可能让候选盘不同。若两款软件使用的输入口径不一致，暂时不能比较星曜位置，更不能据此判断哪张盘“更准”。例如国外出生的记录若带夏令时间，一款自动扣除、一款要求手动扣除，先处理这个差别。
+
+### 逐格核左辅右弼
+
+确认两张盘的命宫位置和十二地支排列，再把左辅、右弼各自所在宫格写出来。所谓夹某宫，应分别位于该宫的两侧相邻宫，不能因为图上视觉距离近就算夹。第一张盘若左辅在命宫前一格、右弼在后一格，第二张盘却把右弼放进命宫，两个结果是不同结构；先查安星规则和时辰设置，不要直接把两种解释拼在一起。也要注明你比较的是本命命宫还是另一个宫位，避免把不同对象混算。
+
+### 不用性格反推时间
+
+有人因自己在团队里善于协调，就认定被左辅右弼夹宫的盘一定正确。这是先看结论再改输入，无法校时。应先找更可靠的时间记录；记录仍含糊时，保留两个候选盘，比较命宫、身宫、主星和辅曜的整体变化，必要时以可核对的生活节点作辅助，而不是只选一颗讨喜的星。即使夹宫成立，也还要合看主星、三方四正与问题所在宫，不宜写成一条必然的好运断语。
+
+排盘顺序是留原始记录、统一时间口径、逐格核辅曜位置，再把夹宫放回主星和实际问题中解释。时间未证实时，明确标注候选盘。
+英文标题：Zi Wei Dou Shu: Verify a Zuo Fu and You Bi Flanking Pair
+英文描述：Compare birth time settings and actual palace cells before interpreting a supporting star pair.
+英文正文：
+Two Zi Wei Dou Shu chart apps use the same birth certificate, yet one shows Zuo Fu and You Bi on either side of the Life Palace while the other does not. It is tempting to choose the chart with the more flattering pattern. The useful first question is simpler: did both apps calculate the same birth time and place the stars in the same cells?
+
+### Match the input settings
+
+Keep the certificate's date, clock time, and birth city separate from the converted time used by each app. Compare time zone, daylight saving, true solar time, and leap month settings. Near an hour boundary, a small conversion difference can produce another candidate chart. For an overseas birth, one app may handle daylight saving automatically while another expects manual correction. Resolve that difference before comparing stars.
+
+### Check both neighboring cells
+
+Write down the Life Palace and the cell containing each supporting star. A flanking pair requires the two stars to occupy the cells immediately on either side of the target palace. A crowded diagram may make two icons look close even when the cells do not meet that test. If one app puts You Bi inside the Life Palace, inspect the placement rule and time setting; do not combine the two chart interpretations. State whether the target is the natal Life Palace or another palace.
+
+### Keep uncertain time visible
+
+Being good at team coordination does not prove that a particular flanking pattern is your birth chart. Seek a stronger time record first. If the record remains approximate, compare candidate charts for the Life and Body Palaces, main stars, and supporting stars, and label the uncertainty. Even a confirmed pair needs the main pattern and the relevant real-life question before interpretation.
+
+Start with the original record, align the calculation settings, verify the neighboring cells, and only then read the pair in context.
 
 ---
 
