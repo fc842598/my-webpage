@@ -2,6 +2,8 @@
 
 依据2026-12-10就绪研究形成20个不同问题。研究来源为10篇，不充作20篇。这里仅供次日选题复核；2026-12-11须先完成当日同行交接，再逐题查重、核盘、扩写和编辑。以下短稿不符合直接发布条件，队列均为“待次日研究复核，未发布”。英文是独立表达草稿，不作逐句翻译。
 
+---
+
 ## 01. 2027交友宫见紫微，客户与介绍人的责任怎样分？
 slug：`ziwei-2027-jiaoyou-ziwei-kehu-jieshao-ren`
 研究参考：2026-12-10 https://www.fateclick.com.tw/blog/2027-liunian-jiaoyou-ziwei
@@ -10,6 +12,8 @@ slug：`ziwei-2027-jiaoyou-ziwei-kehu-jieshao-ren`
 英文标题：Zi Wei Dou Shu: Separate a Client From a Referrer
 英文描述：Use a specific annual Friends Palace pattern to ask who approves scope and payment.
 英文正文：A referral may open a project without making the referrer the buyer. If Zi Wei occupies the relevant annual Friends Palace in the individual chart, use that placement to map people and authority. Obtain the actual client's written scope and payment terms before work starts.
+
+---
 
 ## 02. 2027交友宫见紫微，团队临时授权怎么核？
 slug：`ziwei-2027-jiaoyou-ziwei-tuandui-shouquan`
@@ -20,6 +24,8 @@ slug：`ziwei-2027-jiaoyou-ziwei-tuandui-shouquan`
 英文描述：Check the scope and end date of delegated decisions in a team.
 英文正文：A colleague covering a meeting may explain a proposal but may not approve a price change. Confirm the specific annual palace pattern, then distinguish the substitute's speaking role from the manager's decision right. Record the limit and expiry of that authority.
 
+---
+
 ## 03. 出生时间跨时辰，文昌文曲位置为何要重排？
 slug：`ziwei-wenchang-wenqu-shichen-kuaijie`
 研究参考：2026-12-10 https://app.qiantemple.online/guides/zi-wei-minor-stars
@@ -28,6 +34,8 @@ slug：`ziwei-wenchang-wenqu-shichen-kuaijie`
 英文标题：When Birth Time Changes a Zi Wei Dou Shu Star Placement
 英文描述：Compare two chart settings before interpreting Wen Chang or Wen Qu.
 英文正文：A birth time near an hour boundary can alter the chart. Keep the original record and location, compare both candidate charts under the same calendar settings, and inspect the supporting stars alongside the main pattern. A flattering reading is not evidence that a time is correct.
+
+---
 
 ## 04. 左辅右弼夹宫，校对出生时间先看什么？
 slug：`ziwei-fuxing-jia-gong-shijian-jiaoyan`
@@ -38,6 +46,8 @@ slug：`ziwei-fuxing-jia-gong-shijian-jiaoyan`
 英文描述：Audit time settings and palace positions before interpreting a flanking pair.
 英文正文：Two chart apps disagree about a flanking pair. Compare the recorded birth time, location, daylight saving rule, and conversion settings first. Then verify whether the two stars actually occupy adjacent cells. The interpretation comes after the placement check.
 
+---
+
 ## 05. 已有书面offer和刚开始找工作，官禄宫读法一样吗？
 slug：`ziwei-huangong-you-offer-yu-zhizhao`
 研究参考：2026-12-10 https://www.etuvi.vn/kien-thuc/van-han/co-nen-doi-viec/
@@ -46,6 +56,8 @@ slug：`ziwei-huangong-you-offer-yu-zhizhao`
 英文标题：An Offer in Hand Versus Starting a Job Search
 英文描述：Read the Career Palace against two distinct career decisions.
 英文正文：A signed offer creates a choice between concrete terms. A vague desire to leave calls for a search plan. In Zi Wei Dou Shu, inspect the natal Career base, decade direction, and annual timing, then compare actual pay, probation, and household needs for the decision at hand.
+
+---
 
 ## 06. 换岗要跨假期交接，官禄迁移财帛先看哪宫？
 slug：`ziwei-huangong-jiaqi-jiaojie-shunxu`
@@ -56,6 +68,8 @@ slug：`ziwei-huangong-jiaqi-jiaojie-shunxu`
 英文描述：Check role, travel, and cash timing during a job handover.
 英文正文：A holiday between jobs can interrupt pay or coverage. Use Career for the new role, Travel for the location change, and Wealth for the cash gap. Confirm the last and first workdays in writing; the chart cannot supply those dates.
 
+---
+
 ## 07. 2027夫妻宫议共同账户，约定出资先看什么？
 slug：`ziwei-2027-fuqi-gong-gongtong-zhanghu`
 研究参考：2026-12-10 https://www.meetziwei.com/2027/ganqing
@@ -64,6 +78,8 @@ slug：`ziwei-2027-fuqi-gong-gongtong-zhanghu`
 英文标题：A Shared Account Through the Relationship Palace
 英文描述：Discuss contributions, access, and exit terms without assuming one chart fits every couple.
 英文正文：Partners may share rent while earning on different schedules. Check the individual's annual Relationship Palace and natal overlap before applying any pattern. Then agree on deposit amounts, withdrawal rights, and how the account closes if the arrangement ends.
+
+---
 
 ## 08. 2027夫妻宫遇异地通勤，时间分工怎样谈？
 slug：`ziwei-2027-fuqi-gong-yidi-tongqin`
@@ -74,6 +90,8 @@ slug：`ziwei-2027-fuqi-gong-yidi-tongqin`
 英文描述：Use a personal chart to frame time and care duties in a long commute.
 英文正文：Three travel days each week change childcare and household work. Read the person's annual Relationship Palace with its actual stars and natal overlap. Put the calendar and backup care plan on paper instead of turning a palace label into a relationship verdict.
 
+---
+
 ## 09. 流年与流月宫位不同，项目截止日怎样分层读？
 slug：`ziwei-liunian-yuefen-jiehuan-gongwei`
 研究参考：2026-12-10 https://docs.iztro.com/en_US/learn/horoscope
@@ -82,6 +100,8 @@ slug：`ziwei-liunian-yuefen-jiehuan-gongwei`
 英文标题：Annual and Monthly Layers for a Project Deadline
 英文描述：Separate a year's work theme from a particular month's due date.
 英文正文：An earlier deadline is a scheduling fact. Confirm the chart's year and month boundary settings, then read natal, annual, and monthly Career indicators at their own time scales. Use the client's dated notice to set the actual delivery plan.
+
+---
 
 ## 10. 本命大限流年同宫，家庭开支该看哪一层？
 slug：`ziwei-benming-daxian-liunian-tonggong`
@@ -92,6 +112,8 @@ slug：`ziwei-benming-daxian-liunian-tonggong`
 英文描述：Read natal, decade, and annual signals at different time scales.
 英文正文：The same palace can carry three layers without predicting three identical bills. Use the natal chart for a long pattern, the decade for a stage of responsibility, and the year for current payments. A household ledger establishes the amounts.
 
+---
+
 ## 11. 财帛化禄遇发票延迟，收入和到账如何区分？
 slug：`ziwei-hualu-fapiao-kuanxiang`
 研究参考：2026-12-10 https://vocus.cc/article/6b0d0fbdfd89780001c94d6d
@@ -100,6 +122,8 @@ slug：`ziwei-hualu-fapiao-kuanxiang`
 英文标题：A Wealth Palace Marker Is Not Cash in the Bank
 英文描述：Separate completed work, invoicing, and payment collection.
 英文正文：A finished service is not the same as settled cash. Check the timing and placement of a Lu marker, then track work completed, invoices sent, and money received in separate columns. Spend against the account balance, not the chart symbol.
+
+---
 
 ## 12. 化科落官禄，团队作品署名如何留证？
 slug：`ziwei-huake-zuopin-guishudengji`
@@ -110,6 +134,8 @@ slug：`ziwei-huake-zuopin-guishudengji`
 英文描述：Document contribution and usage rights for shared work.
 英文正文：A Ke marker can prompt a question about professional records, but it does not assign copyright. Check its chart layer, then retain the work agreement, task history, and written permission for portfolio use. Credit follows the actual arrangement.
 
+---
+
 ## 13. 巨门化忌遇口头交货承诺，验收条件怎么写？
 slug：`ziwei-jumen-huaji-kouhuo-shouhuo`
 研究参考：2026-12-10 https://classic-blog.udn.com/G_105238913868940081/192658146
@@ -118,6 +144,8 @@ slug：`ziwei-jumen-huaji-kouhuo-shouhuo`
 英文标题：Turn a Verbal Delivery Promise Into Acceptance Terms
 英文描述：Use a Ju Men Ji question to identify missing contract details.
 英文正文：“Around Friday” is not a delivery window. A Ju Men Ji placement may prompt a review of unclear information, but it cannot prove bad intent. Confirm quantity, arrival time, inspection criteria, and the process for delay notices in writing.
+
+---
 
 ## 14. 巨门化忌遇租房维修争议，谁负责留证？
 slug：`ziwei-jumen-huaji-zufang-weixiu`
@@ -128,6 +156,8 @@ slug：`ziwei-jumen-huaji-zufang-weixiu`
 英文描述：Keep dated evidence when housing repair terms are unclear.
 英文正文：A tenant and landlord may remember a repair call differently. If a relevant Tian Zhai pattern includes Ju Men Ji, treat it as a reason to check records, not as a verdict. Keep photos, quotes, consent messages, and receipts alongside the lease.
 
+---
+
 ## 15. 2027交友宫叠本命官禄，客户和同事为何要分开看？
 slug：`ziwei-2027-jiaoyou-die-guanlu-kehu-neibu`
 研究参考：2026-12-10 https://xingge.tw/zh-hant/notes/2027-liunian-jiaoyou
@@ -136,6 +166,8 @@ slug：`ziwei-2027-jiaoyou-die-guanlu-kehu-neibu`
 英文标题：Clients and Coworkers in an Annual Friends Palace
 英文描述：Separate external requests from internal approval and delivery.
 英文正文：A client can ask for a feature while a coworker estimates the work. If the annual Friends Palace overlaps the natal Career Palace in this chart, use that overlap to ask who owns each step. Record customer approval and internal capacity separately.
+
+---
 
 ## 16. 2027交友宫叠本命子女，合作成果归谁？
 slug：`ziwei-2027-jiaoyou-die-zinv-chengguo`
@@ -146,14 +178,47 @@ slug：`ziwei-2027-jiaoyou-die-zinv-chengguo`
 英文描述：Read an annual Friends overlap as a question about shared output.
 英文正文：Two creators build a course together. If the annual Friends Palace overlaps the natal Children Palace in the individual's chart, the useful question may concern a shared product. Agree on recording rights, revenue shares, and removal terms before launch.
 
-## 17. 2027流年盘把宫干当太岁地支，会错在哪里？
+---
+
+## 17. 2027流年盘把宫干当年干，会错在哪里？
 slug：`ziwei-2027-liunian-gonggan-dizhi-hundong`
-研究参考：2026-12-10 https://wiki.openfate.ai/zh-hant/insights/ziwei-annual-life-palace-2027
-采用角度及查重：只处理盘面两个标签混淆；区别流年宫位入门总论。
-正文草稿：在排盘格子看见“癸未”，有人把癸当成2027天干。宫干是该格标签，年份干支另有来源。先确认软件换年口径，再找地支未的位置，核对流年命宫与本命宫的叠合；不要只凭一个字重排整盘。
-英文标题：A Palace Stem Is Not the Year Stem
-英文描述：Check the Earthly Branch cell before reading the 2027 annual chart.
-英文正文：A cell label such as Gui Wei combines two different pieces of chart information. It does not make Gui the stem of every 2027 reading. Confirm the application's year boundary, locate the Wei branch, and only then map the annual and natal palaces.
+研究参考：2026-12-11 https://www.huidinglaoshi.com/article-3068
+采用角度及查重：只处理盘格宫干、地支与年份干支三个标签的混淆；站内索引、Feed、sitemap及文章标题未见同一搜索问题，区别既有流年总论。
+正文草稿：排2027流年盘时，读者在未宫格子看到“癸未”，便把癸认成2027年的天干，接着按癸年四化去解释工作。这一步把宫格标签和年份标签混成了一件事。2027是丁未年；年干丁与年支未各有用途，格子上的宫干则属于该宫位的标示，不能拿来替换年干。先核软件采用哪一天换年，再看盘上写的是宫干还是年份，才能继续谈星曜与四化。
+
+### 把三个标签分开读
+
+“丁未”是年度干支；“未”也是十二地支中的一个固定位置。一个宫格若显示“癸未”，其中未指出格子的位置，癸是该格的宫干，并不宣告这一年变成癸年。同一张盘的十二个格子各有自己的干支标签，不会因此同时出现十二个不同的年份。若把宫干误当年干，四化表一换，后续关于财帛、官禄的判断都会跟着偏移。
+
+### 用两个实际问题核对
+
+例如一位读者想看2027换岗，先在盘上找未的位置及流年命宫，再看官禄宫与本命官禄如何叠合。不能因为未宫格写“癸未”，就跳去查癸年的职业结论。另一位读者想核培训支出，即使财帛宫格另有宫干，也不能把它当成丁年的替代值；先分清年度四化与该宫的星曜、原局和大限，最后把课程费用与现金余额另列出来。两个例子都要求先确认盘面字段，再讨论现实决定。
+
+### 排盘时的复核顺序
+
+先记下出生资料、地点及软件的换年口径；临近年界的日期更要确认是否已进入所用体系的2027年。随后在盘面分别标出年度干支、未宫位置、各格宫干，以及本命与流年宫名。再核丁年四化落在哪些星曜、星曜处在哪些宫位。软件若没有明确说明字段含义，可对照其图例或另一份同口径盘，不要凭一个“癸”字重排整盘。
+
+排盘使用时，先定年份口径和未宫，再分开读宫干、年干与年支，最后才接官禄或财帛的具体问题。盘面标签的校对只能减少误读，不能替代岗位合同和实际账目。
+英文标题：Zi Wei Dou Shu 2027: A Palace Stem Is Not the Year Stem
+英文描述：Separate a palace label from the Ding Wei year before reading annual transformations in a Chinese astrology chart.
+英文正文：
+A reader opens a 2027 Zi Wei Dou Shu chart and sees “Gui Wei” inside one palace cell. They assume Gui is the year's stem and use the wrong annual transformation table to assess a job move. The mistake starts before interpretation: a cell label and a year label answer different questions. The year is Ding Wei under the chosen calendar convention. Check that convention first, especially near the year boundary.
+
+### Read the labels separately
+
+Ding Wei names the year. Wei also names one of twelve fixed branch positions on the chart. If a cell says Gui Wei, Gui is the stem printed for that palace; it does not rename the year. Every cell can carry its own stem and branch label. Treating one palace stem as the annual stem changes the transformation set and can distort every later reading.
+
+### Test a career and a money question
+
+Suppose someone is weighing a new role. Locate the Wei cell, identify the annual Life Palace, and then compare the annual Career question with the natal Career pattern. The “Gui” on the cell is not a reason to switch to Gui year rules. In a second case, someone is paying for a course. A stem printed in the Wealth cell still does not replace the annual Ding stem. Check the actual stars and timing layers, then use the course agreement and cash balance for the spending decision.
+
+### A practical chart check
+
+Record the birth details and the app's year boundary. Label the year stem, year branch, palace stems, natal palace names, and annual palace names as separate fields. Only then trace the annual transformations to their stars and positions. If the app leaves a label unexplained, consult its legend or compare another chart made with the same settings.
+
+Start with the year convention and Wei position, then the palace labels, and only then the specific career or money question. The chart helps keep the categories clear; real contracts and account records still determine the practical choice.
+
+---
 
 ## 18. 2027流年十二宫排错方向，怎样反向自检？
 slug：`ziwei-2027-liunian-fanxiang-jiancha`
@@ -164,6 +229,8 @@ slug：`ziwei-2027-liunian-fanxiang-jiancha`
 英文描述：Catch a reversed palace sequence before interpreting a 2027 chart.
 英文正文：Getting the first annual cell right does not guarantee the rest of the sequence. Establish the year convention, lay out the twelve palaces, and verify a second natal to annual overlap in the opposite direction. Correct a mismatch before drawing conclusions.
 
+---
+
 ## 19. 出生时辰临界，命宫和身宫要一起复核吗？
 slug：`ziwei-minggong-shengong-shichen-bianjie`
 研究参考：2026-12-10 https://www.getkincode.com/zh-tw/blog/ziwei-shier-gong
@@ -172,6 +239,8 @@ slug：`ziwei-minggong-shengong-shichen-bianjie`
 英文标题：Recheck Both Life and Body Palaces Near a Birth Time Boundary
 英文描述：Compare candidate charts when the recorded birth time is approximate.
 英文正文：“Around five” is not a precise input near an hour boundary. Keep the source record, location, and time conversion settings visible. Compare the Life Palace, Body Palace, and main stars across candidate charts, and leave the time unresolved if evidence is insufficient.
+
+---
 
 ## 20. 空宫借对宫前，出生时辰为什么必须确认？
 slug：`ziwei-konggong-jie-duigong-shichen`
