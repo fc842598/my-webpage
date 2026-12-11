@@ -232,36 +232,81 @@ For a chart reading, verify the natal placement and the annual transformation be
 
 ---
 
-## 14. 巨门化忌遇租房维修争议，谁负责留证？
-slug：`ziwei-jumen-huaji-zufang-weixiu`
-研究参考：2026-12-10 https://classic-blog.udn.com/G_105238913868940081/192658146
-采用角度及查重：限定维修报修记录与费用凭据；区别合租押金及房屋改造稿。
-正文草稿：租客报修漏水，房东说先自己找人，后来却不同意费用。田宅相关的巨门化忌可作为核信息的提醒，不等于谁必然有错。保存报修时间、现场照片、报价、同意记录和发票，再按合同处理。
-英文标题：Repair Records for a Rental Dispute
-英文描述：Keep dated evidence when housing repair terms are unclear.
-英文正文：A tenant and landlord may remember a repair call differently. If a relevant Tian Zhai pattern includes Ju Men Ji, treat it as a reason to check records, not as a verdict. Keep photos, quotes, consent messages, and receipts alongside the lease.
+## 14. 2027官禄宫在亥，退休后还要怎么看？
+slug：`ziwei-2027-guanlu-hai-gong-tuixiu`
+研究参考：2026-12-11 https://www.meetziwei.com/2027/shiye
+采用角度及查重：同行提供2027流年宫位定位；本站聚焦退休、返聘与志愿工作，区别普通换岗、升职和求职稿。已核现有文章标题、索引、Feed、sitemap及搜索意图。
+正文草稿：退休后看到2027流年官禄宫在亥，很多人会问：没有固定职位，还用看官禄吗？要看，但先把“事业”还原成承担的事，而不是自动等同升迁。官禄宫说的是一段时间里怎样组织工作、负责任务及被评价；退休并不会让这些议题消失。
+
+### 先算宫位，再看个人原盘
+按这套流年排法，2027丁未年的命宫起在未，官禄宫落亥。亥是共同的流年位置，不代表每个人亥宫都有同样主星，也不代表都要回去上班。先核本命亥宫原来是什么宫、有哪些主星及三方四正，再看大限与流年四化落在哪里。若出生时辰或排法尚未核准，先不要从一张有疑问的盘推出退休安排。
+
+### 把职位换成实际任务
+一位退休教师每周带两次社区课程，这仍有备课、时间承诺和受众反馈；官禄可以帮助整理责任边界。另一位只想照顾家人，没有公开工作，则先看照护是否成为持续任务，再联看田宅、福德及财帛，不能把每项家务都说成事业机会。若有人邀约返聘，官禄看职责与工作量，迁移看通勤和地点，财帛看报酬及结算；三项不能互相代替。
+
+### 先谈能力和条件，再谈吉凶
+例如原盘亥宫的主星结构支持统筹，现实中也有带项目的经验，可以讨论短期顾问；若身体和时间只允许每月几小时，就把参与范围写进协议。再如受邀担任社团负责人，头衔听着体面，实际是否要签字、筹款、处理争议，仍需逐条问清。四化只能提示哪类事情值得关注，不能替代合同、健康和家庭安排。排盘时依次确认年盘位置、本命叠宫、当前大限，最后列出本人愿意承担的任务和不愿承担的责任。
+英文标题：How to Read the 2027 Career Palace After Retirement
+英文描述：The 2027 Career Palace can describe responsibilities after retirement, not only a paid job.
+英文正文：Retirement does not remove the question of responsibility from a Zi Wei Dou Shu chart. In one 2027 annual chart convention, the Career Palace falls in Hai. That shared position does not give everyone the same stars or the same career event. Check the natal palace underneath it, the current decade, and the relevant transformations before interpreting it.
+
+### A role can exist without a job title
+A retired teacher running two community classes still has preparation, a schedule, and people who rely on the work. A person caring for a parent may instead need to read the home, inner life, and money palaces alongside Career. Do not turn every household task into a prediction of paid work.
+
+### Separate responsibility, travel, and pay
+For a consulting offer, use Career to describe the role, Travel to check commute or location, and Wealth to discuss compensation and payment dates. A prestigious title can hide signing duties or a demanding schedule. Compare those practical terms with the person's available time and health. The reading order is annual placement, natal overlap, decade context, then the actual agreement.
 
 ---
 
 ## 15. 2027交友宫叠本命官禄，客户和同事为何要分开看？
 slug：`ziwei-2027-jiaoyou-die-guanlu-kehu-neibu`
-研究参考：2026-12-10 https://xingge.tw/zh-hant/notes/2027-liunian-jiaoyou
-采用角度及查重：限定交友叠官禄的关系分类；区别普通贵人运和客户转单稿。
-正文草稿：客户要求加功能，同事负责实现，两人都落在合作网络中，却各有权限。先确认流年交友叠到个人本命官禄，再分开记客户需求、内部排期与审批责任。不能把人脉机会直接看成可执行订单。
-英文标题：Clients and Coworkers in an Annual Friends Palace
-英文描述：Separate external requests from internal approval and delivery.
-英文正文：A client can ask for a feature while a coworker estimates the work. If the annual Friends Palace overlaps the natal Career Palace in this chart, use that overlap to ask who owns each step. Record customer approval and internal capacity separately.
+研究参考：2026-12-11 https://www.fatestar.top/blog/zi-wei-dou-shu-2027-annual-cycle-four-transformations
+采用角度及查重：采用年盘与本命叠宫的核对方法，聚焦客户和内部同事的权限分层；区别本站交友宫团队授权、客户介绍人两篇。已核标题、索引、Feed、sitemap及搜索意图。
+正文草稿：2027流年交友宫若恰好叠到个人本命官禄，合作关系会与工作职责交叉。这里的“若”很关键：每个人本命宫位不同，先排盘确认重叠，再解释，不应把这句话当作全体人的年度运势。即使重叠成立，交友宫也不能把客户、同事、上级和外包方合成一个“贵人”。
+
+### 先给每个人标注身份
+客户提出加功能，只说明外部有需求；同事说可以做，只说明团队可能有能力；主管批准预算，才可能进入排期。用交友宫看谁带来接触，用本命官禄看工作责任落在哪个岗位。若流年四化牵动此处，可以继续问沟通和交付是否顺畅，但不能凭一颗星推定订单已成。
+
+### 两个例子看权限差别
+设计师收到老客户转来的新项目，介绍人、签约客户和实际验收人是三个人。先分别记清谁有付款权、谁改需求、谁签收，再谈项目是否值得接。另一种情况是公司同事主动表示能帮客户改系统，却没有经理批准；即便交友宫显示资源活跃，官禄层的正式职责仍未落实。这时最实用的动作是补一份范围、工期和审批人的书面确认。
+
+### 盘面只提示检查顺序
+若本命官禄本身主星结构偏向协调，叠宫可提醒把内外沟通排进工作计划；若财帛宫的收款条件未明确，就不能把热络人脉算作收入。排盘先确认2027流年交友的位置，再核本命叠宫与大限，最后按客户需求、内部授权、交付和回款四栏核现实证据。
+英文标题：Clients and Coworkers in the 2027 Friends Palace
+英文描述：Separate client demand from internal approval when the annual Friends Palace overlaps natal Career.
+英文正文：If the 2027 annual Friends Palace overlaps your natal Career Palace, relationships and work responsibilities may intersect. Verify that overlap on your own chart first. It is not a universal forecast. A client, a coworker, a manager, and a contractor all have different authority.
+
+### Identify the decision maker
+A client can request a feature. A teammate can estimate it. A manager may still need to approve the budget. The Friends Palace helps identify the contact; natal Career helps frame your role. Neither proves that an order exists.
+
+### Check two common situations
+A designer receives a referral from an old client. The referrer, payer, and person accepting the work may be three different people. Write down each role. In another case a coworker promises a change before management approves it. Ask for scope, timing, and an authorized signoff. Read the annual position, natal overlap, and current decade, then check demand, approval, delivery, and payment against real records.
 
 ---
 
 ## 16. 2027交友宫叠本命子女，合作成果归谁？
 slug：`ziwei-2027-jiaoyou-die-zinv-chengguo`
-研究参考：2026-12-10 https://xingge.tw/zh-hant/notes/2027-liunian-jiaoyou
-采用角度及查重：把子女宫作作品或带教议题的条件性解释；区别亲子泛题及团队授权稿。
-正文草稿：两位创作者联名做课程，谁保留录播素材？先核流年交友与本命子女是否确实重叠，再看官禄与财帛如何连接合作产出。现实中约定素材使用、收益分配和撤下课程的条件。
-英文标题：Ownership of a Collaborative Course in Zi Wei Dou Shu
-英文描述：Read an annual Friends overlap as a question about shared output.
-英文正文：Two creators build a course together. If the annual Friends Palace overlaps the natal Children Palace in the individual's chart, the useful question may concern a shared product. Agree on recording rights, revenue shares, and removal terms before launch.
+研究参考：2026-12-11 https://www.fatestar.top/blog/zi-wei-dou-shu-2027-annual-cycle-four-transformations
+采用角度及查重：以年度宫位叠本命宫位的方法核对合作产出，限于联合课程素材权和撤稿条件；区别站内团队授权、客户转介及普通亲子问题。已核站内标题、索引、Feed、sitemap与搜索意图。
+正文草稿：两位创作者合作做线上课，课程卖得不错，后来一方想独立重剪视频。若2027流年交友宫叠到当事人的本命子女宫，可把“合作的人”与“产出的作品”放在同一张核对表里；先确认盘上确实如此，不能把子女宫一概解释成孩子，也不能把叠宫当成谁天然拥有版权。
+
+### 子女宫先看所问之事
+问真实子女时，按亲子议题读；问共同制作的课程、设计稿或带教成果时，才有条件讨论作品和培养出的结果。交友宫提示伙伴关系，官禄宫看职业责任，财帛宫看收入流向。三个层次共同出现，也仍然不能代替实际签署的授权条款。
+
+### 先拆作品，再拆收益
+例如两人联名录课，甲提供讲稿，乙拍摄剪辑，平台账号由公司持有。至少要写明讲稿、原始视频、剪辑成片和账号各归谁，双方能否单独改编。另一个例子是导师带新人制作报告：导师的修改意见、新人的原稿以及对外发布署名要分别确认。若只写“共同完成”，之后很难判断谁能撤下内容或再次销售。
+
+### 用四项记录收口
+排盘先找流年交友与本命子女是否重叠，再看官禄、财帛及四化是否把合作与成果连接起来。现实中依次核作品清单、使用许可、分成结算日和退出机制。盘面提醒把问题问细，具体权利仍由合同与适用规则决定；没有协议就先补协议，不用命盘给产权下结论。
+英文标题：Who Owns a Joint Course in the 2027 Annual Chart?
+英文描述：Use a Friends and Children Palace overlap to organize questions about shared creative output.
+英文正文：Two creators make an online course. One later wants to recut the recording. If the annual Friends Palace overlaps that person's natal Children Palace, the chart may prompt a question about people and their shared output. Verify the overlap first. Children can describe the subject of a question about children, or in a suitable context a project that people created and developed. The chart does not assign copyright.
+
+### Separate each asset
+One creator writes the script, another edits the video, and a company owns the hosting account. List the script, raw footage, final cut, and account separately. State who may reuse each item. In a mentoring project, also separate the trainee's draft from the mentor's edits and the published credit.
+
+### Connect the chart to a real agreement
+Check the annual Friends position, natal Children overlap, Career responsibilities, and Wealth terms. Then record the asset list, licenses, revenue dates, and exit process. If the agreement is missing, settle it directly with the partners; palace placement cannot determine legal ownership.
 
 ---
 
@@ -347,20 +392,50 @@ Start with the year convention, locate Wei, cross-check Hai and Mao, and then in
 
 ## 19. 出生时辰临界，命宫和身宫要一起复核吗？
 slug：`ziwei-minggong-shengong-shichen-bianjie`
-研究参考：2026-12-10 https://www.getkincode.com/zh-tw/blog/ziwei-shier-gong
-采用角度及查重：聚焦跨时辰时命身宫共同复算；区别旧校时事件举例稿。
-正文草稿：出生证明只写“清晨五点左右”，正好靠近时辰边界。先核记录出处、当地时间与校正设置，分别排候选盘，比对命宫、身宫和主星；不能仅凭性格叙述选择盘型。若仍无可靠时间，保留不确定性。
-英文标题：Recheck Both Life and Body Palaces Near a Birth Time Boundary
-英文描述：Compare candidate charts when the recorded birth time is approximate.
-英文正文：“Around five” is not a precise input near an hour boundary. Keep the source record, location, and time conversion settings visible. Compare the Life Palace, Body Palace, and main stars across candidate charts, and leave the time unresolved if evidence is insufficient.
+研究参考：2026-12-11 https://ziweihome.com/zh-hant/faq
+采用角度及查重：聚焦出生证明仅写约数时命宫与身宫同步复算的资料处理；区别本站两款软件盘不同、文昌文曲跨时辰与一般校时文。已核标题、索引、Feed、sitemap及搜索意图。
+正文草稿：出生证明上写“清晨五点左右”，家里人又记得天还没亮。这个时间恰好靠近时辰边界，直接输入五点得到一张盘，看似精确，实际把不确定的记录伪装成了精确数据。排紫微盘要先弄清“左右”可能横跨哪两个时辰，再同时复核命宫和身宫的位置。
+
+### 固定输入口径
+先保存出生记录的原样照片或文字，标明出生地、当地时区、记录是否经过夏令时及软件采用的换日、真太阳时设置。不要一边用医院时间排第一张，一边用长辈回忆加另一种校正排第二张，却把差异全部归给时辰。保持同一软件、同一设置，只改变候选时间，才能知道哪些宫位是时间造成的差别。
+
+### 命身宫要成对比较
+命宫用于建立本人的基本位置，身宫提示后续着力点；时辰跨界后，两者可能一起移动，不能只盯命宫主星。例如四点五十八与五点零二分别落在边界两侧时，记录命宫、身宫、主星、对宫和三方四正的变化。再如原始记录写的是“五点整”，但医院钟表可能有数分钟偏差，就应把两张盘并列保存，而不是只选符合性格描述的一张。
+
+### 用可核实资料缩小范围
+若有明确的医疗记录，可优先查原件及录入规则；若只有多年后的口述，事件核对也只能提供线索，不会把口述变成分钟级证据。排盘顺序是核记录、统一设置、列候选盘、比较命身宫及关键星曜，最后标注哪些判断对两盘都成立、哪些必须等时间确认。暂时无法确认时辰，就如实保留两种可能。
+英文标题：Recheck Life and Body Palaces at a Birth Time Boundary
+英文描述：Compare candidate Zi Wei Dou Shu charts when the recorded birth time is approximate.
+英文正文：A birth record that says “around five” may cross an hour boundary. Entering exactly 5:00 can make uncertain evidence look precise. Keep the original record, birth location, time zone, and the chart software's date and solar time settings. Hold those settings constant while comparing candidate times.
+
+### Compare both palaces
+The Life Palace and Body Palace can move together when the input crosses a boundary. Record both positions, their main stars, the opposite palace, and the connected palaces. For example, compare 4:58 and 5:02 with the same software. If a hospital clock may have been a few minutes off, save both charts rather than choosing the one that sounds more like the person.
+
+### Keep the uncertainty visible
+An original medical record carries more weight than a memory repeated years later. Life events may offer clues, but they do not turn a vague recollection into a minute-accurate time. Verify the record, standardize settings, compare both palaces, and label which interpretations survive in both candidate charts.
 
 ---
 
 ## 20. 空宫借对宫前，出生时辰为什么必须确认？
 slug：`ziwei-konggong-jie-duigong-shichen`
-研究参考：2026-12-10 https://www.getkincode.com/zh-tw/blog/ziwei-shier-gong
-采用角度及查重：限定出生时辰变化导致空宫与对宫关系重排；区别空宫借对宫总论。
-正文草稿：有人看到命宫没有主星，马上借对宫解释工作方向。若出生时辰未核实，命宫位置与对宫星曜可能一起变化。先确认时间，再排宫位、主星和三方四正；时间仍模糊时，只能并列候选盘，不能给单一断语。
-英文标题：Verify Birth Time Before Borrowing the Opposite Palace
-英文描述：A changed time can alter both an empty palace and its opposite reference.
-英文正文：An empty Life Palace may invite a look at the opposite palace, but that relationship depends on the chart being placed correctly. Verify the birth time and settings, inspect the main stars and connected palaces, and compare candidate charts if the time remains uncertain.
+研究参考：2026-12-11 https://tomingli.com/learn/ziwei-mingpan
+采用角度及查重：限定“命宫无主星且出生时辰只有约数”的双盘比较步骤；区别站内空宫借对宫总论与命身宫一起复算稿。已核标题、索引、Feed、sitemap及搜索意图。
+正文草稿：有人排出命宫无十四主星，就立刻借对宫主星解释职业方向。可出生时间只记得“下午三点前后”，这时借对宫的前提还未稳固：时辰变化可能改变命宫所在位置，也会改变它正对的宫位。先比较候选盘，再决定能否借，才不会把软件一次排盘的结果当作事实。
+
+### 空宫不是空白人生
+空宫只是该宫没有所用体系里的主星，仍需看对宫、三方四正及辅煞四化。借对宫也不是把对面的所有含义原封不动搬过来，而是提供一个观察线索。若本命命宫空宫，先问原盘的宫位定位是否可靠；若问职业，还需回到官禄、财帛及迁移，不能用借来的星曜替代整张盘。
+
+### 两张候选盘各做一遍
+例如两点五十五和三点零五分跨越时辰边界，用相同的出生地和排盘设置生成两盘。第一张命宫无主星、对宫见天府，第二张命宫位置移动且有主星；此时不能只保留第一张再讲天府型职业。另一个例子是两张盘命宫都无主星，但对宫的宫位和三方组合不同，也应把差异记录下来。这里是假设性的排盘示例，具体星曜须由实际命盘核对。
+
+### 只下证据允许的结论
+先查出生证明及时间转换口径，标出可能跨越的边界，再并列写出两盘的命宫、对宫、官禄与三方。只有两盘都支持的观察才可作为暂时结论；互相冲突的部分留待时间核实。排盘使用顺序是核时、定宫、看星、再借对宫，最后接实际职业问题，而不是先借星再反推时辰。
+英文标题：Check Birth Time Before Borrowing the Opposite Palace
+英文描述：An uncertain birth hour can change an empty Life Palace and its opposite reference.
+英文正文：An empty Life Palace means that it has no main star in the chosen Zi Wei Dou Shu system. It does not mean an empty life. Readers often consult the opposite palace, but the palace positions must be reliable first. If a birth time is recorded only as “around three,” compare candidate charts on both sides of the hour boundary.
+
+### Run the same check twice
+Use the same birthplace and chart settings for 2:55 and 3:05. One candidate may have an empty Life Palace with a particular opposite star, while the other may move the Life Palace or change its connected structure. These are illustrative possibilities, not claims about a real chart. Record the Life, opposite, Career, Wealth, and Travel palaces in each candidate.
+
+### Match the conclusion to the evidence
+Check the original time record and conversion convention. Keep observations shared by both charts provisional, and leave conflicting claims unresolved. The reading order is birth time, palace placement, main stars, opposite palace, then the actual career question.
