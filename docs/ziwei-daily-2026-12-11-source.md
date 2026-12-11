@@ -90,12 +90,40 @@ slug：`ziwei-huangong-you-offer-yu-zhizhao`
 
 ## 06. 换岗要跨假期交接，官禄迁移财帛先看哪宫？
 slug：`ziwei-huangong-jiaqi-jiaojie-shunxu`
-研究参考：2026-12-10 https://www.etuvi.vn/kien-thuc/van-han/co-nen-doi-viec/
-采用角度及查重：限定节假日跨单位交接的时间风险；区别泛换岗与试用期稿。
-正文草稿：旧岗位月底结束，新岗位假期后报到，中间的保险与工资可能断档。官禄先核职责，迁移核通勤或搬迁，财帛核空窗现金。盘面只帮助排问题，具体以书面离职日、入职日和社保记录为准。
-英文标题：A Holiday Gap Between Two Jobs in Zi Wei Dou Shu
-英文描述：Check role, travel, and cash timing during a job handover.
-英文正文：A holiday between jobs can interrupt pay or coverage. Use Career for the new role, Travel for the location change, and Wealth for the cash gap. Confirm the last and first workdays in writing; the chart cannot supply those dates.
+研究参考：2026-12-11 https://www.meetziwei.com/2027/shiye
+采用角度及查重：限定假期跨单位交接的职责、地点和现金时间差；区别站内泛换岗、offer选择和试用期稿。已查中英索引、Feed、sitemap及既有文章，未见相同问题与例子。
+正文草稿：旧岗位周五结束，新岗位却要等长假后报到。有人只看官禄宫，便说新工作有机会，忽略两周没有工资、搬家和交接责任仍悬着。紫微斗数在这里要先把问题拆开：工作内容归官禄，环境变化看迁移，钱何时进出看财帛；三者不是一句“适合换”就能替代的。
+
+### 官禄先核职责，不代替入职日期
+
+先用本命官禄宫看长期工作方式，再看大限与流年是否把职业责任推到眼前。主星、辅曜和四化要放在实际宫位里读，不能只见化权便说一定升职。比如原单位要求假前完成客户资料交接，新单位的书面通知却写假后第一周才到岗，两件事分别对应旧责任收尾和新责任开始。把项目负责人、资料移交清单、最终批准人写在纸上，才能知道官禄宫讨论的是哪一份工作。
+
+### 迁移看地点变化，别把休假当搬迁
+
+如果新岗位仍在同城，只是多坐一趟地铁，迁移宫的重点可能是通勤节奏；若要从成都搬到杭州，住宿、报到地点和到岗交通就成了另一组问题。看迁移宫时仍要合本命与流年，也核官禄的三方四正，不能因为宫里有一颗“动”的星就断定必须搬家。例如长假期间没有搬家公司，实际到岗可能晚于合同日期，此时先向新单位确认能否远程办理手续，再安排交通。
+
+### 财帛把应得收入与到账日分开
+
+财帛宫反映资源和收支压力的提问方向，不是银行流水。旧单位的末月工资、报销和年终奖金可能在不同日期到，新单位首月工资也可能按入职天数折算。若财帛遇化忌，更应检查短期现金缺口；若见化禄，也不能把尚未到账的款当作可用余额。列出房租、搬家押金和保险缴费日，预留假期空窗，再与人事确认社保与福利衔接。盘面提示要查什么，金额和权利以合同、工资单和当地记录为准。
+
+排盘时先确认出生资料与本命宫位，再看大限、流年落到官禄、迁移、财帛的具体结构。决定换岗时按职责、地点、现金三张清单核对书面日期；若日期仍未定，就先保留条件，不急着下结论。
+英文标题：Zi Wei Dou Shu and a Holiday Gap Between Jobs
+英文描述：Read Career, Travel and Wealth Palaces separately when a holiday falls between two jobs.
+英文正文：A person finishes one job on Friday but cannot report to the new employer until after a long holiday. A promising Career Palace reading does not answer who owns the final client handover, whether a move is needed, or how rent is paid before the first new paycheck. Those are three different questions.
+
+### Start with the work obligation
+
+Use the natal Career Palace for the longer work pattern, then examine the decade and annual layers for the current transition. Read the actual stars and transformations in their palaces. A sign of greater responsibility does not establish a promotion or an exact start date. If the old employer expects a client file before the holiday, identify the owner and approver in writing. Compare that obligation with the new employer's signed start instructions.
+
+### Separate travel from time off
+
+The Travel Palace becomes relevant when the job changes where or how the person works. A longer subway ride in the same city differs from moving between cities. Look at the real location, reporting rules, and transport options. If movers are unavailable during the holiday, ask whether onboarding can begin remotely. A chart pattern about movement cannot create a confirmed move by itself.
+
+### Map cash by payment date
+
+The Wealth Palace helps frame the resource question, but it is not a bank statement. Final salary, expense reimbursement, a possible bonus, and the first new paycheck may arrive on separate days. Even a favorable transformation is not cash already received. Put rent, deposits, and insurance dates on a short calendar, then confirm pay and coverage with both employers.
+
+For a reading, verify the birth data, then compare Career, Travel, and Wealth across natal, decade, and annual layers. For a decision, keep three written lists: work obligations, location changes, and cash dates. Wait for confirmed terms before treating the transition as settled.
 
 ---
 
