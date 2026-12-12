@@ -5,7 +5,7 @@
 | 顺序 | 状态 | slug | 候选搜索问题 | 分类 |
 |---|---|---|---|---|
 | 01 | 已发布 2026-12-12 09:12 https://yuetianai.com/articles/ziwei-2027-wei-die-qianyi-gong.html / https://yuetianai.com/articles/en/ziwei-2027-wei-die-qianyi-gong.html | ziwei-2027-wei-die-qianyi-gong | 2027流年命宫在未，叠到本命迁移宫意味着什么？ | 看盘方法 |
-| 02 | 待发布 | ziwei-2027-wei-die-tianzhai-zhufang | 2027未宫叠本命田宅，年度居住问题先核什么？ | 宫位组合 |
+| 02 | 已发布 2026-12-12 09:14 https://yuetianai.com/articles/ziwei-2027-wei-die-tianzhai-zhufang.html / https://yuetianai.com/articles/en/ziwei-2027-wei-die-tianzhai-zhufang.html | ziwei-2027-wei-die-tianzhai-zhufang | 2027未宫叠本命田宅，年度居住问题先核什么？ | 宫位组合 |
 | 03 | 待发布 | ziwei-hepan-liangren-shijian-koujing | 双人合盘出生时间口径不同，先统一哪几项？ | 看盘方法 |
 | 04 | 待发布 | ziwei-hepan-fuqi-konggong-duigong | 合盘一方夫妻宫空宫，怎样参考对宫而不代替本人？ | 宫位组合 |
 | 05 | 待发布 | ziwei-haiwai-chusheng-xialingshi-chongfu | 海外出生排两张盘不一致，夏令时先由谁扣？ | 看盘方法 |
