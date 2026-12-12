@@ -23,4 +23,4 @@
 | 17 | 待次日研究复核，未发布 | ziwei-2027-ziwei-zuoming-shouquan-fanwei | 紫微坐命的2027年，授权范围为何要单独记？ | 宫位组合 |
 | 18 | 待次日研究复核，未发布 | ziwei-2027-ziwei-zuoming-xiongdi-fangong | 紫微坐命的2027年，兄弟宫合作如何分摊返工？ | 宫位组合 |
 | 19 | 待次日研究复核，未发布 | ziwei-2027-guanlu-hai-gong-jianzhi-zhuzhi | 2027官禄宫在亥，兼职与主职如何分开读？ | 财运事业 |
-| 20 | 待发布 | ziwei-2027-guanlu-hai-yuancheng-shiqu | 2027官禄在亥，远程岗位的跨时区协作怎么看？ | 财运事业 |
+| 20 | 已发布 2026-12-12 09:07 https://yuetianai.com/articles/ziwei-2027-guanlu-hai-yuancheng-shiqu.html / https://yuetianai.com/articles/en/ziwei-2027-guanlu-hai-yuancheng-shiqu.html | ziwei-2027-guanlu-hai-yuancheng-shiqu | 2027官禄在亥，远程岗位的跨时区协作怎么看？ | 财运事业 |
