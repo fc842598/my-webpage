@@ -1022,13 +1022,40 @@ To read the chart, confirm birth data and time zone, inspect the year setting, l
 
 ## 15. 2027换岗但不换城市，迁移宫还能问什么？
 slug：`ziwei-2027-huangang-buhuan-chengshi-qianyi`
-研究参考：2026-12-11 https://www.shenjige.cn/details/Brn9rvadO.html
-采用角度及查重：限定同城换岗的外部工作环境；区别12/11跨假期交接顺序稿。
-正文草稿：不换城市也会换客户、通勤和协作环境。看官禄宫的职责变化后，再把迁移宫当外部条件问题，财帛宫用于核实际收入和成本。
-英文标题：Why Travel Palace Matters in a Same-City Job Change
-英文描述：Compare a new work environment without assuming relocation.
-英文正文：A same-city job change can still alter commute, clients and daily setting. Read the Career Palace for duties, Travel for outside conditions and Wealth for the real cost of the move.
+研究参考：2026-12-12 https://wiki.openfate.ai/zh-hant/insights/career-timing-2027
+采用角度及查重：只讨论同城换岗时的外部协作条件；区别已发的试用期成本和跨时区远程岗位。研究提供转职择时问题，本文独立讨论岗位环境，不沿用其案例。
+正文草稿：
+同城换岗没有搬家，迁移宫是不是就不用看？一位在城东工作的设计师准备转到城西团队，住址不变，却要换客户、通勤路线和审批人。官禄宫能整理职位与职责，迁移宫仍可帮助提出“外部环境怎样改变”的问题，不能把它缩成出国或搬迁的代名词。
 
+### 先分清岗位变化和环境变化
+
+先把旧岗位与新岗位的职责各写一列：交付什么、向谁汇报、谁可改需求、谁有最终签字权。这些问题先放在官禄宫的阅读范围。再列出团队位置、客户来源、通勤、现场会议和平台规则，作为迁移宫的现实参照。若只是同一公司内部换组，新上级审批流程可能比地址更值得问；若是换公司却在原办公楼，外部关系仍可能全部变动。
+
+### 不能看一个宫就断成适合跳槽
+
+排盘时把本命官禄与迁移先标出来，再看当前大限和2027流年在两宫如何叠合，核主星、四化、对宫及三方四正。例如官禄见化权的线索可以引导你问是否承担更多决策，迁移受忌时则要核外部沟通与交通成本；实际盘没有这组配置，就不能套用。反过来，迁移见化禄也不能推出新客户必然签约，还得看官禄能否承接工作、财帛能否形成收入。
+
+### 用两种同城情形对照
+
+第一种是从总部换到分部，工资不变，但每日通勤多四十分钟，现场会议也增加。评估时把月度车费、可用工作时间和加班补偿算清。第二种是改为同城远程团队，通勤少了，客户却在不同平台上反复改需求；此时应确认需求冻结、返工计费和响应时间。两种变化都牵涉迁移宫所提示的外部条件，但现实问题不相同，不能只写一句“有外出运”。
+
+### 排盘与决策的顺序
+
+先核出生资料与年度换年设置，再分别写本命、大限、流年的官禄、迁移和财帛；随后把岗位说明、合同、通勤和客户流程逐项填入。若新职责很清楚而外部条件含糊，就先找招聘方确认审批、出差和设备费用。命盘帮助找到要追问的环节，真正的选择仍由可核实的工作安排与个人承受能力决定。
+英文标题：Why the Travel Palace Matters in a Same-City Job Change
+英文描述：A Zi Wei Dou Shu job change can alter clients, commute and approvals even without relocation.
+英文正文：
+A same-city job change can still replace your clients, manager and daily working conditions. In Zi Wei Dou Shu, the Career Palace frames the duties. The Travel Palace can frame the outside environment; it is not limited to moving abroad.
+
+### Separate duties from external conditions
+
+List what each role delivers, who approves it and who can change the brief. Then compare commute, client contact, location and platform rules. An internal transfer may change approval more than distance. A new employer in the same building can still change every external relationship.
+
+### Read the actual chart
+
+Mark the natal, ten-year and 2027 annual Career and Travel Palaces. Check their stars, transformations, opposite palaces and surrounding structure. A responsibility signal can prompt questions about decision rights; it cannot prove promotion. A favorable Travel signal cannot guarantee a client contract. Bring the Wealth Palace into the comparison for real income and expenses.
+
+One role may add forty minutes of commuting each day. Another may remove the commute but introduce repeated client revisions. Compare travel costs, response hours, approval rights and paid rework. Confirm these in the offer and team process before making the decision.
 ---
 
 ## 16. 2027换工作增加薪资，试用期成本怎样算？
@@ -1068,35 +1095,114 @@ Write out two timelines: joining now with probation, or staying until a confirme
 
 ## 17. 紫微坐命的2027年，授权范围为何要单独记？
 slug：`ziwei-2027-ziwei-zuoming-shouquan-fanwei`
-研究参考：2026-12-11 https://www.fateclick.com.tw/ziwei/2027/ziwei
-采用角度及查重：限定紫微坐命者的团队角色与授权边界；区别12/11流年交友宫见紫微的临时授权稿，次日重点核盘型。
-正文草稿：命宫见紫微也不能把负责协调等同最终审批。把任务分配、预算签字和对外承诺分成三项，查相关宫位后再讨论年度工作安排。
-英文标题：A Clear Authority Scope for a Zi Wei Life Palace
-英文描述：Separate coordination, budget approval and public commitments.
-英文正文：For a chart with Zi Wei in the natal Life Palace, leadership language can hide different responsibilities. Define who assigns work, approves spending and makes commitments before interpreting the annual pattern.
+研究参考：2026-12-12 https://ziwei.com.tw/articles/2027-liunian-minggong-wei
+采用角度及查重：以本命紫微坐命为条件，聚焦2027工作授权边界；区别本站一般紫微星性及已发试用期成本稿。研究用于年度盘层核对，本文独立处理实际签字责任。
+正文草稿：
+“由你负责这个项目”听上去像授权，实际可能只允许协调进度，预算、合同和对外承诺仍由别人签字。若本命命宫见紫微，读盘时容易用“领导力”概括所有责任；到了2027年，更该把负责的范围拆开，别把命宫星曜直接写成升职结论。
 
+### 紫微坐命先看本命结构
+
+本命命宫见紫微，是讨论组织角色的一条线索，不等于任何年份都能决定资源分配。先看紫微是否与其他星曜同宫，三方四正的官禄、财帛、迁移如何支持，辅曜或煞曜怎样改变实际用法。若官禄有承担职责的线索，而财帛显示资源约束，读法可以是“要核实责任与预算是否匹配”，不是“必定掌权”。没有核盘，就不要对所有紫微坐命者给同一份2027预测。
+
+### 把授权拆成三张清单
+
+第一张写任务分配：能否安排人手、调整进度、指定复核人。第二张写财务权限：采购上限、报销、合同和付款由谁批准。第三张写对外承诺：客户范围、交期变更、公开表态由谁确认。例如项目经理能安排两名同事，却不能批准外包费用；协调权与预算权此时不在同一人手里。另一个例子是主管能签内部验收，却无权对客户延长交期，口头一句“你看着办”不能代替书面授权。
+
+### 年度变化要放回盘层
+
+核对2027流年命宫与本命命宫的叠合，再看流年官禄、财帛和迁移，标清生年、大限、流年四化分别落在哪一宫。若流年官禄牵动命宫，可把它当作需要确认岗位角色的提示；若财帛受压，则先查资源、预算和回款。这里的宫位与星曜是阅读线索，不替代任命书或合同。授权往往会随项目阶段变化，所以还应记录授权生效日和到期日。
+
+### 排盘后怎样行动
+
+先按出生资料确认本命紫微的实际位置，再标大限与2027流年层；对照工作清单逐项写“我负责什么、我能签什么、谁来兜底”。遇到职责扩大但权限未变，向上级要明确的审批矩阵，保留会议纪要。这样才把命盘提出的角色问题落实为可执行的安排。
+英文标题：Authority Scope for a Zi Wei Life Palace in 2027
+英文描述：Separate coordination, budget approval and client commitments before reading leadership signals.
+英文正文：
+"You own this project" can mean scheduling work without the power to approve a budget or promise a delivery date. If Zi Wei occupies the natal Life Palace, its leadership theme should prompt a specific question about authority. It does not guarantee a promotion in 2027.
+
+### Start with the natal chart
+
+Check the stars sharing the Life Palace and the surrounding Career, Wealth and Travel structure. A strong responsibility signal with limited resources calls for a discussion about scope and budget. It is not a universal forecast for everyone with Zi Wei in the Life Palace.
+
+### Make three authority lists
+
+Write down who assigns tasks, who approves spending, and who may make client commitments. A manager may assign two colleagues but lack authority to hire a contractor. A team lead may sign internal acceptance but need another person's approval to change a customer deadline. Put limits, approval names and effective dates in writing.
+
+Then label natal, ten-year and annual palaces and transformations in the actual 2027 chart. Compare any annual role signal with the job description, budget and decision matrix. If duties grow while approval rights do not, ask for a written escalation path before accepting the responsibility.
 ---
 
 ## 18. 紫微坐命的2027年，兄弟宫合作如何分摊返工？
 slug：`ziwei-2027-ziwei-zuoming-xiongdi-fangong`
-研究参考：2026-12-11 https://www.fateclick.com.tw/ziwei/2027/ziwei
-采用角度及查重：限定兄弟宫团队同辈协作与返工责任；区别既有共同审稿定版稿。
-正文草稿：合作者交出的版本需返工时，先明确原要求、改动原因与复核人。兄弟宫可以帮助定位同辈协作问题，不能替代项目记录。
-英文标题：Shared Rework in a Zi Wei Life Palace Chart
-英文描述：Use a peer-work question to clarify revision ownership.
-英文正文：A team revision dispute is easier to solve with a recorded brief and review owner. In a chart with Zi Wei in the Life Palace, examine the Siblings Palace for peer interaction without turning it into blame.
+研究参考：2026-12-12 https://ziwei.com.tw/articles/2027-liunian-minggong-wei
+采用角度及查重：以本命紫微坐命和团队同辈合作为条件，聚焦返工归责；区别已发的工作授权边界及一般兄弟宫解释。研究用于年度宫位核对，案例与流程另写。
+正文草稿：
+两名同事共同交一份方案，客户要求重做，谁来承担返工？若只说“紫微坐命适合带团队”，这个问题仍没有答案。兄弟宫在现代工作里可作为同辈协作的观察位，但不能直接给某位同事定责。需要把原需求、版本交接和复核记录摆出来，再读盘中的合作关系。
 
+### 本命命宫与兄弟宫各回答什么
+
+本命紫微坐命先看个人怎样协调与承担责任，还要看同宫星曜及三方四正，不可直接推成领导职位。兄弟宫涉及手足，也可借来梳理同辈合作问题；它的星曜和四化提示的是互动模式，不能证明某个具体人犯错。若兄弟宫见化忌，适合追问沟通或交接的卡点；若见化科，可追问评审记录是否足够清晰。两者都需按实际盘面核对，不能当作所有人的固定配置。
+
+### 把返工拆成可查的节点
+
+先记需求冻结日期、原稿负责人、评审人和客户变更时间。比如设计稿已按批准的简报完成，客户后来新增手机端版式，这属于需求变更，应先谈范围和费用。另一种情况是开发未按已经批准的接口文档交付，返工需要定位执行与验收环节。不能把两类原因都叫“团队不合”，也不能凭命盘指定谁赔钱。
+
+### 2027年度盘只加时间背景
+
+若讨论2027年的合作项目，先在个人盘标本命、大限与流年命宫，再看兄弟、官禄和财帛的相互关系。官禄对应交付责任，兄弟对应同辈协作，财帛对应返工成本或结算；迁移可补客户等外部条件。比如年度兄弟宫提示反复协调，而官禄显示职责扩张，现实中更应明确谁收集意见、谁能定版。年度宫位不会自动告诉你某次争执的责任人。
+
+### 排盘后怎样减少争议
+
+先核出生资料和盘层，记录涉及的主星、四化与三方四正；再在项目文档里写需求版本、变更单、复核人及费用归属。若记录缺失，先把事实补齐；若分工含糊，约定下一轮由谁提出修改、谁批准、何时算完成。用盘提问，用证据决定返工分摊。
+英文标题：Shared Rework in a Zi Wei Life Palace Chart
+英文描述：Use the Siblings Palace to frame peer collaboration, then assign rework from project records.
+英文正文：
+Two colleagues deliver a proposal and the client asks for a revision. A Zi Wei star in the natal Life Palace may raise a leadership question, but it cannot tell you who caused the rework. The Siblings Palace can frame peer collaboration; responsibility needs project evidence.
+
+### Read interaction, then inspect the record
+
+Check the actual natal stars and transformations in the Life and Siblings Palaces, together with Career and Wealth. An annual collaboration signal can prompt a closer look at handoffs. It cannot identify a guilty colleague. Keep natal, ten-year and 2027 annual layers separate.
+
+Record the approved brief, owner, reviewer and change date. If the client added a mobile layout after approval, discuss scope and fees. If delivery missed an already approved specification, inspect execution and review. These are different causes with different remedies.
+
+For the next round, state who gathers feedback, who approves the final version and when a change becomes billable. Use the chart to ask where coordination may fail; use the written record to share the cost fairly.
 ---
 
 ## 19. 2027官禄宫在亥，兼职与主职如何分开读？
 slug：`ziwei-2027-guanlu-hai-gong-jianzhi-zhuzhi`
-研究参考：2026-12-11 https://www.meetziwei.com/2027/shiye
-采用角度及查重：固定流年官禄位置后，聚焦双重工作角色；区别12/11退休后官禄宫稿。
-正文草稿：同一官禄宫不能自动告诉你哪份工作更重要。先列主职和兼职各自的合同、时间与收入，再结合盘内星曜和财帛宫判断问题所在。
-英文标题：Reading a Main Job and Side Work in the Annual Career Palace
-英文描述：Keep two work roles distinct when the 2027 Career Palace falls in Hai.
-英文正文：The annual Career Palace occupies a fixed position, while its chart contents vary. List the duties, time and pay for the main job and side work before using the palace pattern to frame a choice.
+研究参考：2026-12-12 https://ziwei.com.tw/articles/2027-liunian-minggong-wei
+采用角度及查重：在采用2027流年命宫在未、官禄在亥的盘式且个人核盘确认后，只讨论主职兼职两份工作；区别已发的跨时区远程岗位和试用期成本。研究用于宫位定位，工作案例独立构造。
+正文草稿：
+同一个人在公司任职，同时周末接咨询项目。看到2027流年官禄宫在亥，能不能断“兼职比主职更有前途”？不能。这个宫位说明年度事业问题落在哪里，不会替两份工作各生成一张职业结论。先把岗位、报酬、时间和合同分开，再用个人命盘看工作议题。
 
+### 先确认亥宫是哪个盘层
+
+本文讨论的是采用2027流年命宫在未的盘式，其命、财、官可按未、卯、亥核对。先确认自己的工具换年口径、出生资料与年度宫位；若工具显示不同，就以实际盘面标注差异。亥宫在流年层是官禄位置，不表示每个人亥宫星曜相同。还要看本命官禄和当前大限官禄，避免把一年主题当作长远职业定论。
+
+### 两份工作分别列账
+
+主职先记固定工时、岗位职责、绩效周期和竞业条款；兼职另记每单交付、付款节点、税费与客户获取成本。例如主职月薪稳定，兼职单价较高却隔两个月才结算，不能拿单价直接比较月收入。再如兼职合同要求周末即时响应，可能影响主职休息与绩效。财帛宫帮助提出“钱怎样到账”的问题，官禄宫帮助问“责任怎样承担”，两者都不能代替合同和现金流表。
+
+### 看星曜组合而非给工作贴标签
+
+若个人流年官禄见化权，可追问主职是否加管理任务，也要问兼职客户是否要求本人承担最终审核；这并不自动说明哪份工作更好。若财帛见化忌，则核兼职回款、垫资和主职扣款，而不是说“副业必亏”。迁移宫还能补外部客户与平台条件。具体星曜、四化和三方四正必须从本人盘读取，没有这组配置便不要套例子。
+
+### 排盘顺序与现实选择
+
+先核本命、大限和2027流年宫位，再写主职与兼职各自的工作时间、收入周期、违约风险和休息成本；最后把盘里的官禄、财帛、迁移线索逐项对应到可验证的问题。若兼职增长但合同限制未清，先查雇佣协议；若主职承担更多管理任务，则确认报酬与授权。命盘可以帮助排序问题，不能替你决定辞职。
+英文标题：Main Job and Side Work in the 2027 Career Palace
+英文描述：Keep duties, pay and timing separate when comparing two jobs in an annual Zi Wei Dou Shu chart.
+英文正文：
+Someone holds a full-time role and takes weekend consulting projects. If a chosen 2027 annual chart places the Career Palace in Hai, that does not show which job has the better future. It locates an annual work topic; the two contracts still need separate comparison.
+
+### Confirm the chart layer
+
+This example uses an annual Life Palace in Wei, with the Career position in Hai. Check the year boundary and your own chart first. The stars in Hai differ by person. Compare natal, ten-year and annual Career Palaces before treating a one-year signal as a career plan.
+
+### Compare the two roles
+
+For the main job, list fixed hours, duties, review cycle and contract restrictions. For side work, list each deliverable, payment date, tax and client cost. A high project fee paid two months later is not the same as reliable monthly cash. The Wealth Palace frames cash flow, while Career frames responsibility.
+
+Read the actual stars and transformations in Career, Wealth and Travel. A greater-responsibility signal may affect either role; a cash-flow concern calls for checking invoices and expenses. Compare real schedules and contracts before changing jobs.
 ---
 
 ## 20. 2027官禄在亥，远程岗位的跨时区协作怎么看？
