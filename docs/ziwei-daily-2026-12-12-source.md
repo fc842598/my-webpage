@@ -105,20 +105,71 @@ slug：`ziwei-career-palace-english-meaning`
 
 ## 10. 英文紫微盘的Wealth Palace，为什么不等于账户余额？
 slug：`ziwei-wealth-palace-not-bank-balance`
-研究参考：2026-12-11 https://www.daokeyi.com/en/ming/ziwei/zi-wei-dou-shu/
-采用角度及查重：限定财帛宫英文术语解释与现金流概念；区别12/11发票到账稿。
-正文草稿：财帛宫讲的是收入与资源处理方式，不是银行余额的替身。把合同收入、到款时间和固定支出分开核对，才不致把命盘标签误作财务数字。
-英文标题：Wealth Palace Is Not a Bank Balance
-英文描述：Explain a Zi Wei Dou Shu money palace through income and cash flow.
-英文正文：Wealth Palace is a chart category for money questions, not a live account balance. Compare expected income, payment timing and expenses before making a budget decision.
+研究参考：2026-12-12 https://mxziwei.com/knowledge/liunian/2027/hualu
+采用角度及查重：今天研究讨论太阴化禄落宫；本文只解释英文Wealth Palace标签与实际现金余额的区别，区别本站发票到账、儿童预存款及财帛宫总论。
+正文草稿：英文排盘写着 Wealth Palace，有人把它理解为“现在银行里有多少钱”。紫微斗数的财帛宫是观察收入、支出与资源处理的宫位，盘面无法读取实时账户。尤其看到2027太阴化禄，就把“禄”换算成具体金额，往往跳过了最关键的落宫与时间层次。
+
+### 先辨认标签对应的宫位
+
+不同英文工具可能把财帛宫译为 Wealth、Money 或 Finances。先对照十二宫位置和中文宫名，确认它指的是同一宫，再核本命、大限、流年三层。不能把英文页面上的年度 Wealth Palace 当成本命财帛宫，也不能把太阴化禄在别的宫位的解释硬搬到财帛宫。若个人盘的太阴在田宅，问题可能先落在居住、房屋或家庭资源，而不是工资直接增加。
+
+### 收入、应收与余额是三种数
+
+假设自由职业者已签一笔两万元项目，合同约定验收后六十天付款。签约金额是预期收入，验收后的款是应收账款，银行余额则要等到账后才能增加。另一个人有稳定工资，却每月要支付房租和贷款，财帛宫的阅读重点可能是固定支出与储蓄能力。两个案例都不能用一颗星或一个英文词算出账户数字。
+
+### 四化只提示问题方向
+
+2027丁年四化中的太阴化禄，仍须先看太阴实际落在哪个宫、牵动哪组宫位，再合财帛、官禄和迁移观察收入路径。例如财帛有资源信号，官禄却显示职责尚未落实，就该追问合同是否签定；若迁移牵动外部客户，则要看结算条款。化忌出现时也不等于必然破财，可能提醒回款、承诺或预算有阻力。盘面提供核对顺序，不提供财务报表。
+
+### 实际排盘怎么用
+
+先核出生资料与英文宫名，再把本命、大限和流年财帛位置分开；随后看主星、四化与命财官三方。最后另开一张真实收支表，记录到账日期、固定支出和可动用余额。做付款或投资决定时，以账户、合同和风险承受力为准，不能拿 Wealth Palace 的译名当成余额凭证。
+英文标题：Why Wealth Palace Is Not Your Bank Balance in Zi Wei Dou Shu
+英文描述：Understand the Wealth Palace as a chart question, then check income, receivables and cash separately.
+英文正文：A Zi Wei Dou Shu app may label a cell Wealth Palace. That label does not display the money in your bank account. It points to a category of questions about earning, spending and managing resources. Check whether the app means the natal, decade or annual palace before reading a transformation in that cell.
+
+### Three numbers a chart cannot merge
+
+Imagine a freelancer with a signed 20,000 contract that pays sixty days after approval. Contract value is expected income, an approved invoice is a receivable, and available cash changes only when the money arrives. A salaried worker with a mortgage faces a different cash question even if the same English label appears on the screen.
+
+### Read the chart, then read the records
+
+For 2027, a transformation such as Tai Yin Hua Lu still depends on where Tai Yin sits in the individual chart. A Home Palace placement raises different questions from a Wealth Palace placement. Compare the relevant palaces and work role, then open the actual budget: payment dates, recurring bills and usable cash. A chart can guide the questions; bank and contract records supply the amounts.
 
 ---
 
 ## 11. 2027太阴化禄落田宅，装修分期怎么核预算？
 slug：`ziwei-2027-taiyin-hualu-tianzhai-zhuangxiu`
-研究参考：2026-12-11 https://douya.co/articles/ziwei-2027-dingwei-sihua-yintongjiju
-采用角度及查重：必须先确认个人盘太阴确在田宅；讨论装修分期现金支出，区别一般财运稿。
-正文草稿：即便太阴化禄落田宅，也不能把预期收益当成装修款。先列材料、工期和分期付款节点，再核财帛宫能否承受支出。
+研究参考：2026-12-12 https://mxziwei.com/knowledge/liunian/2027/hualu
+采用角度及查重：限定个人盘太阴确在田宅，只讨论装修分期付款节点；区别本站远程工位、续租与房屋总论。结合今日研究的落宫原则，自拟装修案例。
+正文草稿：有人看见2027太阴化禄在田宅，就想趁“房子运好”先签装修合同。太阴化禄的落宫可以提醒关注居住条件与家庭资源，却不会替你支付首款。装修是否适合启动，要先看工程范围、家庭共识和未来几个月的现金流。
+
+### 先确认盘里确实是这个组合
+
+丁年太阴化禄是年干四化规则，落到田宅却不是每个人都一样。先核个人出生资料、所用换年口径及太阴在本命盘的位置，再把流年田宅与本命田宅分开。若太阴实际落财帛或官禄，问题重点会改变；不能因为搜索到“太阴化禄田宅”就套在自己的盘上。即便组合成立，仍要看田宅的对宫、三方和煞忌，避免单凭一个禄字断吉。
+
+### 把装修款拆成付款节点
+
+假设合同总价十二万元，签约付三成，水电验收付四成，完工再付三成。第一笔三万六必须是已经可用的现金，不能用年底可能拿到的奖金抵。水电阶段若追加防水、线路和材料费用，还可能提前占用备用金。另一个方案是先做必要维修，等报价和工期稳定后再扩展到全屋；两种方案的财务压力完全不同。
+
+### 田宅与财帛一起看
+
+田宅宫帮助区分是改善居住、处理产权，还是家人共同决定的支出；财帛宫则问付款是否压住日常生活。若官禄宫同时提示工作收入尚不稳定，就更要把施工期、回款日与分期日放在同一表格。比如夫妻共同承担费用，应先约定各自出资和超支审批，不能把盘上的家庭资源象意当成对方已经同意付款。
+
+### 最后核合同和排盘顺序
+
+先确认太阴实际落宫与2027流年层，再看田宅、财帛、官禄及四化的配合。现实上逐项核报价、材料规格、验收标准、增项上限和付款日期，并留出不可预见费用。若首笔款要动用生活备用金，就先缩小工程或延后签约；命盘提示的是该问什么，合同与账户决定能不能承担。
+英文标题：Tai Yin Hua Lu in the Home Palace: Budgeting a 2027 Renovation
+英文描述：Check the actual palace placement and payment milestones before starting a renovation.
+英文正文：Tai Yin Hua Lu in the Home Palace may draw attention to housing and family resources in a specific Zi Wei Dou Shu chart. It is not a promise that renovation money will appear. First verify that Tai Yin actually occupies the relevant palace in your chart and that your app uses the same 2027 year boundary.
+
+### Price the project in stages
+
+Suppose a renovation costs 120,000, with 30 percent due at signing, 40 percent after electrical and plumbing work, and the rest at completion. The first 36,000 must be available when the contract is signed. An expected year-end bonus cannot cover a bill due now. Keep a separate allowance for changes in materials or repairs discovered during work.
+
+### Compare the chart with the agreement
+
+The Home Palace frames the housing question; the Wealth Palace helps you ask whether payments strain everyday cash flow. The Career Palace may matter if income is unstable during construction. Read the natal and annual layers separately, then check the written scope, approval process for extra work, and each payment date. Family agreement and a real budget make the decision possible.
 英文标题：A Home Renovation Budget and Tai Yin Hua Lu
 英文描述：Separate a chart pattern from the cash needed for staged renovation.
 英文正文：If Tai Yin Hua Lu occupies the Home Palace in the actual chart, use it to frame a housing question. Price the renovation, schedule each payment, and check available cash separately.
