@@ -21,7 +21,7 @@
 | 15 | 已发布 2026-12-12 10:07 https://yuetianai.com/articles/ziwei-2027-huangang-buhuan-chengshi-qianyi.html / https://yuetianai.com/articles/en/ziwei-2027-huangang-buhuan-chengshi-qianyi.html | ziwei-2027-huangang-buhuan-chengshi-qianyi | 2027换岗但不换城市，迁移宫还能问什么？ | 财运事业 |
 | 16 | 已发布 2026-12-12 09:06 https://yuetianai.com/articles/ziwei-2027-huangong-shiyongqi-chengben.html / https://yuetianai.com/articles/en/ziwei-2027-huangong-shiyongqi-chengben.html | ziwei-2027-huangong-shiyongqi-chengben | 2027换工作增加薪资，试用期成本怎样算？ | 财运事业 |
 | 17 | 已发布 2026-12-12 10:07 https://yuetianai.com/articles/ziwei-2027-ziwei-zuoming-shouquan-fanwei.html / https://yuetianai.com/articles/en/ziwei-2027-ziwei-zuoming-shouquan-fanwei.html | ziwei-2027-ziwei-zuoming-shouquan-fanwei | 紫微坐命的2027年，授权范围为何要单独记？ | 宫位组合 |
-| 18 | 待发布 | ziwei-2027-ziwei-zuoming-xiongdi-fangong | 紫微坐命的2027年，兄弟宫合作如何分摊返工？ | 宫位组合 |
+| 18 | 已发布 2026-12-12 10:07 https://yuetianai.com/articles/ziwei-2027-ziwei-zuoming-xiongdi-fangong.html / https://yuetianai.com/articles/en/ziwei-2027-ziwei-zuoming-xiongdi-fangong.html | ziwei-2027-ziwei-zuoming-xiongdi-fangong | 紫微坐命的2027年，兄弟宫合作如何分摊返工？ | 宫位组合 |
 | 19 | 待发布 | ziwei-2027-guanlu-hai-gong-jianzhi-zhuzhi | 2027官禄宫在亥，兼职与主职如何分开读？ | 财运事业 |
 | 20 | 已发布 2026-12-12 09:07 https://yuetianai.com/articles/ziwei-2027-guanlu-hai-yuancheng-shiqu.html / https://yuetianai.com/articles/en/ziwei-2027-guanlu-hai-yuancheng-shiqu.html | ziwei-2027-guanlu-hai-yuancheng-shiqu | 2027官禄在亥，远程岗位的跨时区协作怎么看？ | 财运事业 |
 
