@@ -171,12 +171,36 @@ slug：`ziwei-2027-huangang-buhuan-chengshi-qianyi`
 
 ## 16. 2027换工作增加薪资，试用期成本怎样算？
 slug：`ziwei-2027-huangong-shiyongqi-chengben`
-研究参考：2026-12-11 https://www.shenjige.cn/details/Brn9rvadO.html
-采用角度及查重：聚焦试用期薪资、福利缺口和通勤成本；区别一般是否换工作稿。
-正文草稿：名义涨薪不等于到手改善。先核合同的试用期比例与福利，再列通勤和空窗支出，最后才用官禄、迁移、财帛三宫整理问题。
-英文标题：A Trial-Period Budget for a 2027 Job Offer
-英文描述：Put salary terms and transition costs beside a three-palace reading.
-英文正文：A higher advertised salary may shrink during probation. Compare written pay, benefits and commute costs first, then use Career, Travel and Wealth to organize the chart question.
+研究参考：2026-12-12 https://wiki.openfate.ai/zh-hant/insights/career-timing-2027
+采用角度及查重：只处理涨薪换岗的试用期现金流与宫位分工；区别本站一般转职择时、兼职结算和流月截止日文章。今天的同行讨论转职时机，本文独立展开成本核算，不沿用其结构。
+正文草稿：新公司写着月薪提高两成，合同却约定前三个月只发正式薪资的八成。看到2027流年官禄宫活跃，就直接说“换了更赚”，容易把职位变化和真实收入混为一谈。官禄宫回答工作职责怎么变，财帛宫才接着问收入能否落袋；试用期数字必须先从合同核实。
+
+### 先把两份工作的收入放在同一时间轴
+
+假设旧工作每月税前一万二，新岗位正式薪资一万五，试用期按八成发放，那么前三个月的名义工资仍是一万二。若新岗位少了餐补，每月又多出八百元通勤费，短期可支配金额反而下降。比较时要把奖金发放月份、社保缴纳基数和年假折算分别列出，不能用正式月薪乘十二个月来代替首年收入。具体金额以书面劳动条件及实际扣款为准。
+
+### 官禄、迁移、财帛分别看什么
+
+先确认个人盘的2027流年官禄宫与本命官禄宫各在何处，盘内主星与四化落点是否一致。官禄若显示职责扩张，讨论的是能否承担新项目；迁移宫若被牵动，要看新的团队、客户与通勤环境；财帛宫再核回款节奏和支出。比如官禄见化权而财帛受忌，可能是责任先增加、现金回报较慢的阅读线索，不能直接断成“职位一定升、钱一定少”。还须合看大限背景，不把一年宫位当成全部职业判断。
+
+### 用两个方案检验所谓涨薪
+
+方案甲是立刻入职并经历三个月试用期；方案乙是留任到年度奖金结算后再跳槽。前者要算试用期差额、离职空窗和新通勤，后者要算奖金是否真能拿到、入职机会是否仍在。若两份工作都需要出差，还应比较差旅报销与住宿垫资，不能把公司承担的费用算成个人收益。命盘适合帮你明确“职责、外部环境、钱”三个问题，不能替合同填数字。
+
+### 排盘时的顺序
+
+先核出生资料及流年换年口径，再标出本命、大限和2027流年的官禄、财帛、迁移三宫，最后把实际合同条款逐项放到时间轴。若盘面提示变化但合同细节未定，先向招聘方确认试用期比例、福利开始日期和转正标准；拿到可核实的数字后，才比较两个方案的净现金流与工作代价。
+英文标题：Zi Wei Dou Shu and the Real Cost of a 2027 Job Offer
+英文描述：Compare probation pay, benefits and commute costs before reading a raise as extra cash.
+英文正文：A job offer can advertise a higher salary while paying less during probation. Suppose the old role pays 12,000 a month and the new role promises 15,000 but pays 80 percent for the first three months. Before taxes and other differences, the initial pay is the same. A longer commute or lost meal allowance can make the short-term budget worse.
+
+### Give each palace a separate question
+
+In Zi Wei Dou Shu, the Career Palace describes the duties and position you are considering. The Travel Palace helps frame the new team, clients and commute as outside conditions. The Wealth Palace brings the discussion back to cash flow. A transformation associated with greater responsibility does not prove that the new contract pays more. Check the actual stars, palaces and annual layer in your own chart instead of applying a generic 2027 verdict.
+
+### Compare the first year, not only the headline salary
+
+Write out two timelines: joining now with probation, or staying until a confirmed bonus date. Add benefits, unpaid gaps, travel costs and any expenses you must advance. Ask the employer for the probation rate and conversion criteria in writing. Use the chart to organize the questions; use the contract and your budget to make the decision.
 
 ---
 
@@ -215,9 +239,33 @@ slug：`ziwei-2027-guanlu-hai-gong-jianzhi-zhuzhi`
 
 ## 20. 2027官禄在亥，远程岗位的跨时区协作怎么看？
 slug：`ziwei-2027-guanlu-hai-yuancheng-shiqu`
-研究参考：2026-12-11 https://www.meetziwei.com/2027/shiye
-采用角度及查重：只问远程岗位的协作时段和交付边界；区别同城换岗与退休官禄稿。
-正文草稿：远程职位的地点变化不大，工作时间却可能被跨时区会议改写。先核官禄宫角色和迁移宫外部环境，再把会议时段、交付期限和薪资条款写进现实核对表。
-英文标题：Cross-Time-Zone Work in a 2027 Career Reading
-英文描述：Check meeting hours and delivery terms alongside the annual palace.
-英文正文：Remote work can change the outside environment through time-zone demands. Read Career for duties and Travel for external conditions, then inspect the actual meeting schedule and contract.
+研究参考：2026-12-12 https://ziwei.com.tw/articles/2027-liunian-minggong-wei
+采用角度及查重：以个人盘确认2027命在未、官禄在亥为前提，只讨论远程岗位跨时区的可用时段与交付权责；区别本站同城换岗、退休官禄和兼职结算文章。同行用于核三宫定位，正文另写具体协作问题。
+正文草稿：一份远程工作不用搬家，却要求每周三次在北京时间夜里十一点与海外团队开会。有人见2027流年官禄宫在亥，就只问“职位顺不顺”。对这份工作，更具体的问题是：会议何时结束、谁有权改截止时间、夜间协作是否计入工时。远程不等于外部环境没有变化。
+
+### 先核盘层，不把亥宫当个人结论
+
+若所用流年排法把2027命宫置于未，命、财、官三方可顺着未、卯、亥核对。亥是这一套流年宫位的官禄位置，并不说明每个人的亥宫有同一组星曜。先确认出生资料、换年设置及本命宫位，再看流年官禄与本命官禄如何叠合。只写“官禄在亥”不能推断一定适合海外远程岗位，也不能替代对项目职责的了解。
+
+### 官禄看交付，迁移看外部条件
+
+官禄宫可帮助梳理工作角色：你负责写方案、作决定，还是等别人批准后执行？迁移宫不只用于搬迁，也可用来整理外部客户、平台和跨地区团队对工作的影响。比如产品经理在国内办公，却要按北美客户的工作日下午开需求会；这里改变的是沟通环境与时段，不是住所。若官禄的职责扩张与迁移的外部要求同时突出，现实中更该核对授权和响应时间，而非把“动”误读成要出国。
+
+### 把跨时区成本写进约定
+
+先用本地时间列出固定会议、紧急值班和异步交付三个时段，再把对方时区与夏令时切换日期标明。假设周一晚上审稿、周二上午必须交终稿，留给本人修改的有效时间可能远少于表面上的一天。另一种情形是会议虽在夜间，但次日可以调休；两者对生活的影响不同。合同或团队约定应写清超时响应、调休、审批人及争议时使用哪个时间戳，不能靠一句“弹性办公”解决。
+
+### 怎样用这张盘做决定
+
+先定位本命、大限与2027流年的官禄、迁移、财帛，再看星曜和四化是否把注意力引向职责、外部协作或收入。随后核真实排班、薪资与健康承受度。若团队给不出固定重叠时段和升级路径，就先要求明确岗位条件；盘上任何组合都不能保证长期熬夜会被补偿。
+英文标题：Zi Wei Dou Shu: A Remote Job Across Time Zones in 2027
+英文描述：Read the annual Career Palace alongside meeting hours, ownership and real work conditions.
+英文正文：A remote job may leave your home address unchanged while moving your meetings to 11 p.m. Beijing time. If your charting method puts the 2027 annual Life Palace in Wei, the annual Career position lies in Hai within that palace layout. This location is a map coordinate, not a personal forecast. Your natal chart and the stars in that cell still matter.
+
+### Career duties and outside conditions
+
+Use the Career Palace to ask what you actually deliver and who approves changes. Use the Travel Palace to examine clients, platforms and colleagues outside your local setting. A product manager can work from home yet spend evenings with a North American team. The outside condition is the collaboration schedule, not necessarily a physical move.
+
+### Make the schedule testable
+
+Convert recurring meetings and deadlines into your local time, including daylight saving changes. Record who can change a due date, whether late meetings count as work, and when time off is available. Compare the annual layer with the natal and decade layers, then check the written offer and your capacity to keep that schedule. A chart can frame the question, but only the actual agreement tells you what the job requires.
