@@ -14,7 +14,7 @@
 | 08 | 待次日研究复核，未发布 | ziwei-shifanpan-xugou-shengri-shezhi | 示范命盘的虚构生日，为什么仍要标清排盘设置？ | 看盘方法 |
 | 09 | 待次日研究复核，未发布 | ziwei-career-palace-english-meaning | 英文紫微盘的Career Palace，能直接等同职业结果吗？ | 看盘方法 |
 | 10 | 已发布 2026-12-12 09:08 https://yuetianai.com/articles/ziwei-wealth-palace-not-bank-balance.html / https://yuetianai.com/articles/en/ziwei-wealth-palace-not-bank-balance.html | ziwei-wealth-palace-not-bank-balance | 英文紫微盘的Wealth Palace，为什么不等于账户余额？ | 财运事业 |
-| 11 | 待发布 | ziwei-2027-taiyin-hualu-tianzhai-zhuangxiu | 2027太阴化禄落田宅，装修分期怎么核预算？ | 四化 |
+| 11 | 已发布 2026-12-12 09:08 https://yuetianai.com/articles/ziwei-2027-taiyin-hualu-tianzhai-zhuangxiu.html / https://yuetianai.com/articles/en/ziwei-2027-taiyin-hualu-tianzhai-zhuangxiu.html | ziwei-2027-taiyin-hualu-tianzhai-zhuangxiu | 2027太阴化禄落田宅，装修分期怎么核预算？ | 四化 |
 | 12 | 待次日研究复核，未发布 | ziwei-2027-jumen-huaji-fuqi-yueding | 2027巨门化忌落夫妻宫，重要约定怎样复述？ | 四化 |
 | 13 | 待次日研究复核，未发布 | ziwei-2027-liunian-benming-gongming-fenceng | 2027流年盘与本命盘宫名重叠，如何避免读错层？ | 看盘方法 |
 | 14 | 待次日研究复核，未发布 | ziwei-2027-huannian-koujing-biaozhu | 两站2027换年日不同，文章日期应按哪种口径？ | 看盘方法 |
