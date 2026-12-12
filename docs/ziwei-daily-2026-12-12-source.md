@@ -8,99 +8,733 @@
 slug：`ziwei-2027-wei-die-qianyi-gong`
 研究参考：2026-12-11 https://www.fatestar.top/blog/zi-wei-dou-shu-2027-annual-cycle-four-transformations
 采用角度及查重：只讨论未宫原为迁移时如何区分年度关注与实际搬动；区别现有流年命宫排列教程。次日须核宫位映射与站内搜索意图。
-正文草稿：流年命宫重挂在未，若未宫原是本命迁移宫，年度问题容易落到外部环境。先核两层宫名，再看官禄和财帛是否支持换地点的成本；不能仅凭叠宫断定搬家。
-英文标题：Zi Wei Dou Shu: When the Annual Life Palace Overlaps Travel
-英文描述：Separate annual emphasis on outside environments from a real relocation decision.
-英文正文：If the annual Life Palace overlays the natal Travel Palace, the outside world may become a useful question to examine. Compare the Career and Wealth Palaces with the actual move budget before treating the chart as a reason to relocate.
+出处（天纪听课笔记）：命宫第5条、迁移宫第1/4/5条、大运流年批断第5/11条；观点占比：约85%，自补为现实场景与步骤引申。
+正文草稿：
+拿到一张2027流年盘，先别急着找答案。把它想成两张透明地图叠在一起：底下那张是本命盘，上面那张是这一年的盘。两张图在同一个宫格上重合，不等于上面的字改写了下面的字，它只是提醒你，这一年该把注意力放到哪一层。
 
+### 先分清哪一层在说话
+
+倪师在《天纪》里讲，看命宫一定要兼看财帛、官禄、迁移，本命盘是这样，走到大限流年也要按同样的次序看。未宫在流年盘上成了命宫，如果它在你的本命盘里原本是迁移宫，那么这一年被点亮的是本人与外部环境这条线，而不是凭空多出一个新命宫。
+
+迁移宫本来就有宫性。《天纪》里提到，流年落在迁移宫，代表驿马星会动。注意，动的是关注点和来往关系，不是一张搬家通知单。有人这一年频繁出差、接触外地客户，有人只是把工位换到靠窗，有人认真考虑换个城市。同一层叠宫，落点差别很大，就看现实条件怎么配合。
+
+### 这几类人最容易读错
+
+- 本命迁移宫有吉星、这一年又惦记换环境的人
+- 把叠宫当成命中注定要迁移的人
+- 只看上面那张盘、完全不翻本命盘的人
+- 已经有租约和预算，却拿流年结论压过合同的人
+
+第一类人确实容易动心。但《天纪》里也讲，有的人要到外地经营一圈，回来才会好；有的人出去留学，马上就要回本地发展。同样是迁移宫的象，结局一去一回，方向完全不同。所以先问自己：你说的动，具体是出差、换岗，还是搬家？
+
+### 别把叠宫当成搬家的指令
+
+看盘最忌讳的是把宫名直接翻译成事件。未宫在本命是迁移，只说明你处理外部、远方、外人这件事有既定的底色；流年命宫盖上去，说明这一年这件事被推到前面。它不替你签租约，也不替你算押金。倪师讲以果决行，意思是先看清楚盘上的果，再决定怎么走，而不是把盘上的字当成已经发生的结果。
+
+还有一层要注意：看流年不能跳过十年大限。《天纪》里说得很明白，先批十年，再以十年为主、一年为辅。如果这十年的大限本身走得稳，某一年的叠宫只是让外部机会变多；如果大限已经提示财务吃紧，那这一年的换地方就先按成本算，别按心情算。
+
+### 常见误区，先把这三句放一边
+
+第一种误区是把宫名当事件。迁移宫讲的是外部往来与来往对象，不是一张搬家合同。宫名告诉你这一年该看哪一层，不告诉你已经发生了什么。把叠宫直接翻译成动作，等于把提醒写成指令，后面再怎么细读都会偏。
+
+第二种误区是拿别人的结果当自己的答案。朋友在同样的年份换了城市，不等于你的盘也指向换城市。别人的经历只能说明一种落点，你自己的四宫骨架才是判断依据。看盘看的是本人的命宫与财帛、官禄、迁移，不是看别人讲得热闹。
+
+第三种误区是只盯着流年那一张盘。流年命宫在未，你不查本命未宫原本是什么，读到的就只是一个宫名。倪师看命宫一定兼看财帛、官禄、迁移，这里用的是同一套次序。把本命那一层补上，你才知道这一年被点亮的是哪条线，也才知道该拿哪些现实条件来对照。
+
+
+把这三条放一边再看盘，你会发现叠宫其实只做了一件事：把外部这条线推到眼前。它不替你决定搬不搬，也不替你挑哪一天动身。倪师讲以果决行，先看清盘上的果，再拿合同、预算和工作安排去决定行，顺序清楚了，这张流年盘才真正有用。
+### 回到自己的盘，按三步看
+
+1. 写下本命命宫、迁移宫和未宫各是什么，再写流年命宫落在哪一格。这一步给你一张清楚的两层对照表，避免把宫名串层。
+2. 把财帛、官禄两宫一起摆出来，对照真实的搬家预算和工作安排。这一步让盘上的关注点落到可核对的数字上。
+3. 只对外部往来下结论，不对是否搬家下结论，等合同和预算都定了再回来复看。这一步把选择权留在自己手里。
+
+流年命宫叠本命迁移宫，值得认真看，但认真看的意思是分层、对照、再决定。把两张地图都摊开，你才知道自己要往哪里走。
+英文标题：Zi Wei Dou Shu: Annual Life Palace Over the Natal Travel Palace
+英文描述：An annual overlap with the natal Travel Palace raises outside-world questions, not an automatic relocation.
+英文正文：
+Lay two maps on top of each other. The natal chart is the map underneath; the annual chart is the sheet you place over it. When the same cell lights up in both, the upper sheet does not rewrite the lower one. It simply tells you which part of your life deserves attention this year.
+
+### Keep the two layers separate
+
+In Zi Wei Dou Shu, the Life Palace is never read alone. The teaching behind these charts asks you to check Wealth, Career, and Travel together, and the same order applies to a ten-year period and an annual chart. If the 2027 annual Life Palace lands in Wei and Wei was your natal Travel Palace, the theme is your relationship with the outside world, not a brand-new personality.
+
+The Travel Palace has its own job. When an annual cycle touches it, movement is activated. That may mean more travel, new clients in another city, or a serious thought about relocating. It is not a moving notice. The same chart position can show up as a business trip for one person and a lease decision for another. The chart sets the topic; your circumstances set the form.
+
+### Who tends to misread it
+
+- People whose natal Travel Palace looks strong and who already want a change of scene
+- People who treat the overlap as a fixed instruction to move
+- People who read only the annual chart and never open the natal one
+- People who let a chart conclusion override an existing contract and budget
+
+Charts can describe a person who goes away and comes back better, or someone who studies abroad and returns home to work. Both fit a Travel Palace emphasis. Before asking what the overlap means, define what you mean by movement: a trip, a role change, or a change of address.
+
+### Do not turn a palace name into an event
+
+A natal Travel Palace describes how you handle outside places, people, and opportunities. The annual Life Palace over it puts that subject in the foreground. It does not sign a lease or calculate a deposit. The useful idea behind these charts is to look at the result shown in the chart and then decide what action makes sense, rather than treating a word on a diagram as something that has already happened.
+
+The ten-year period comes first. A strong decade with a busy annual Travel Palace usually means more outside options. A decade under financial pressure turns the same question into a cost calculation. Read the long cycle before you read the year.
+
+### Three steps for your own chart
+
+1. Write down your natal Life Palace, natal Travel Palace, and the Wei cell. Then mark where the annual Life Palace sits. This gives you a clean two-layer reference and prevents mixed palace names.
+2. Put the Wealth and Career Palaces next to the same cell and compare them with your real moving budget and work schedule. This turns a theme into numbers you can check.
+3. Draw conclusions about outside contact, not about whether you must move. Revisit the chart after the contract and budget are settled. This keeps the decision with you.
+
+An annual Life Palace over a natal Travel Palace is worth careful attention. Careful means separating layers, comparing them, and then choosing.
 ---
 
 ## 2. 2027未宫叠本命田宅，年度居住问题先核什么？
 slug：`ziwei-2027-wei-die-tianzhai-zhufang`
 研究参考：2026-12-11 https://www.fatestar.top/blog/zi-wei-dou-shu-2027-annual-cycle-four-transformations
 采用角度及查重：限定未宫原为田宅及续租期限，区别既有合租退押金稿。次日复核盘型。
-正文草稿：年度命宫落到原田宅宫，不等于必然搬迁。把租约到期、室友安排、可用预算列为现实条件，再分辨流年与本命所说的同一宫位。
-英文标题：An Annual Life Palace Over a Natal Home Palace
-英文描述：Read a housing question across two chart layers and actual lease terms.
-英文正文：An annual palace overlay can make housing a timely topic without predicting a move. Check the natal role of the cell, the lease deadline, and available cash before making a housing plan.
+出处（天纪听课笔记）：田宅宫第1/6/8条、命宫第1条、大运流年批断第3/17条；观点占比：约85%，自补为租约与预算步骤。
+正文草稿：
+续租通知贴在门上，你翻开2027流年盘，发现命宫落在未宫，而那一格在你的本命盘里是田宅宫。很多人第一反应是：这是不是要搬？先别急。田宅宫讲的是你和房子、产业、居住环境的长期关系，它不负责替你决定续租还是退租。
 
+### 田宅宫说的是关系，不是动作
+
+倪师讲十二宫各有宫性，田宅宫看的是祖业、自置的产业，也用来看居住的吉凶。《天纪》里提到，田宅宫有财星，表示有祖业；武曲进入田宅，产业和禄会慢慢增长。这些话讲的是积累和归属，不是搬家时间表。
+
+把流年命宫盖上本命田宅，等于这一年把居住这件事推到眼前。它可能是房东涨租、室友换人、家人提议同住，也可能是你终于开始认真看待自己的居住条件。盘上出现的是议题，不是答案。
+
+### 先对号入座，再谈结论
+
+- 租约快到期、正在纠结续签的人
+- 家里有人提议换房、自己还没表态的人
+- 看到田宅宫就认定要买卖房产的人
+- 只看流年那一格、忘了本命田宅原本有什么星的人
+
+这几类人的共同点，是把一个宫位当成一句话。田宅宫的好坏要放回全盘看，还要看大限。《天纪》里讲，十年大运上看三方四正，小流年只看对宫和本宫。也就是说，年度的居住议题要放在十年的居住条件下判断，而不是单独抽出来放大。
+
+### 现实条件比宫名更具体
+
+看田宅，先问三个现实问题：租约什么时候到期，退租要承担什么，搬家之后每月支出变多少。这三个问题都有书面答案，盘没有。倪师讲以果决行，盘上给的果是这一年居住议题会靠前，行怎么走要看你手里的合同和数字。
+
+如果本命田宅宫的结构本来就稳，流年把议题推上来，多半是提醒你重新整理居住安排；如果本命田宅宫有明显的结构问题，这一年的重点就不是换不换，而是把权责写清楚。《天纪》里也提醒，田宅涉及是非时，别急着用自己的名义立资产。放到今天，就是签字之前先看清楚合同主体。
+
+### 常见误区，先把这三句放一边
+
+第一种误区是把田宅宫当成房产交易的开关。田宅宫讲的是祖业、自置产业和居住环境，一次续租、一次换室友也在这条线上。看到流年叠宫就谈买卖，是把宫位收窄成了一个动作。
+
+第二种误区是跳过本命只看流年。同样是未宫，本命是田宅还是别的宫，读法完全不同。倪师讲十二宫各有宫性，命宫要看三方四正，看流年也要回到本命那一层。本命田宅的结构没写清，流年的提醒就没有着落。
+
+第三种误区是用盘上的象替代合同。租金、押金、违约条款都是白纸黑字，盘里没有。所谓以果决行，是先看清楚今年居住议题被推到前面这个果，再拿合同和数字决定行怎么走。把顺序倒过来，先定搬家再找盘上的理由，看盘就失去了意义。
+
+
+三句话放完再看未宫，你会发现流年只把居住议题送到眼前。它不问你买不买房，也不替你挑房东。倪师讲以果决行，果是这一年居住这件事会靠前，行写在租约和支出表上。把盘和合同各归各位，续租还是搬家就不再是玄学问题，而是一道可以算清的题。
+### 按三步核完再决定
+
+1. 标出本命田宅宫的星曜和三方四正，再标流年命宫是否落在同一格。这一步让你知道谈论的是本命底色还是年度议题。
+2. 写下租约到期日、押金条款和三个月的实际居住支出。这一步把盘上的议题变成可核对的数字。
+3. 只对居住议题下结论，先不写搬或不搬；等合同和数字都摆齐，再决定要不要动。这一步避免把一年的提醒变成长期的承诺。
+
+流年命宫叠本命田宅，最好的用法是把它当成一次居住体检。宫位告诉你哪里该看，合同和数字告诉你怎么走。
+英文标题：Annual Life Palace Over the Natal Home Palace in Zi Wei Dou Shu
+英文描述：A housing topic can be timely without predicting a move; check the lease and the chart layer.
+英文正文：
+A renewal notice is on the door. You open the 2027 annual chart and find the annual Life Palace in Wei, which in your natal chart is the Home Palace. The first thought is often: does this mean I should move? Slow down. The Home Palace describes your long-term relationship with housing and property. It does not sign a lease for you.
+
+### A palace describes a relationship, not an action
+
+Each of the twelve palaces has a job. The Home Palace covers inherited property, what you acquire yourself, and the quality of your living environment. In this tradition, wealth stars in the Home Palace point to family assets, and a star such as Wu Qu there suggests property can grow gradually. These are statements about accumulation and belonging, not a moving schedule.
+
+When the annual Life Palace overlays the natal Home Palace, housing becomes this year's subject. It may arrive as a rent increase, a roommate change, a relative suggesting you live together, or simply the moment you start taking your living conditions seriously. The chart raises the topic; it does not supply the answer.
+
+### Match your situation first
+
+- A lease is about to expire and you are torn between renewing and leaving
+- Someone in the family proposes a change of home and you have not responded
+- You see the Home Palace and jump straight to buying or selling property
+- You read only the annual cell and ignore what sits in the natal Home Palace
+
+All four groups turn a palace into a sentence. The Home Palace has to be read in the full chart and through the ten-year period. A long cycle is read with its surrounding palaces; an annual chart is read against the natal cell and its opposite. A yearly housing topic belongs inside a decade of housing conditions, not on a pedestal by itself.
+
+### Real conditions are more specific than a palace name
+
+Ask three practical questions: when does the lease end, what does leaving cost, and how much will housing cost each month afterwards. Each has a written answer. The chart does not. The useful approach is to notice that housing will be prominent and then let the contract and the numbers decide the action.
+
+If the natal Home Palace is structurally steady, the annual emphasis usually asks you to tidy up your living arrangements. If the natal Home Palace shows real strain, the year's task is to make responsibilities explicit rather than to change address. When property matters become disputed, the old advice was to be careful whose name goes on an asset. Today, that means reading the contract parties before you sign.
+
+### Three steps before deciding
+
+1. Mark the stars in the natal Home Palace and its surrounding structure, then note whether the annual Life Palace falls in the same cell. This tells you whether you are reading a natal baseline or an annual topic.
+2. Write down the renewal date, deposit terms, and three months of real housing costs. This converts a theme into figures you can verify.
+3. Draw a conclusion about the housing topic only, not about moving yet. Decide after the contract and figures are on the table. This stops a one-year reminder from becoming a long-term commitment.
+
+Treat this overlap as a housing check-up. The palace tells you what to examine; the contract and the numbers tell you what to do.
 ---
 
 ## 3. 双人合盘出生时间口径不同，先统一哪几项？
 slug：`ziwei-hepan-liangren-shijian-koujing`
 研究参考：2026-12-11 https://zhizhou.app/zh-tw/method/ziwei-hepan
 采用角度及查重：只处理两盘时间与历法口径一致性，区别一般合盘判断页。
-正文草稿：两人分别在不同工具排盘时，先记录出生地、时区、夏令时和换日设置。只有输入口径对齐，夫妻宫与命宫的交叉比较才有共同基准。
-英文标题：Match Birth Time Settings Before Comparing Two Zi Wei Charts
-英文描述：Align chart inputs before a relationship comparison.
-英文正文：Two accurate birth records can yield incompatible charts when apps use different time settings. Record place, time zone and date rules for both people, then compare palace placements under one consistent method.
+出处（天纪听课笔记）：紫薇斗数总论第13条、命宫第2条、夫妻宫第1/26条、大运流年批断第11条；观点占比：约85%，自补为输入核对清单。
+正文草稿：
+两个人各自排盘，一个人出生记录写的是晚上十一点零五分，另一个人写的是同一天的十点五分。两张盘看起来都很整齐，可命宫差了一格。先别问谁更准，先问两边输入的是不是同一套口径。
 
+### 合盘之前先做口径对齐
+
+倪师讲过以果决行，看盘是为了看清盘上的果，再决定怎么做。看两个人的盘，第一步不是比较星曜，而是把出生地、时区、夏令时、换日规则和历法换算口径全部摆在同一张纸上。口径不同的两张盘，就像用公里和英里量同一段路，数字没法直接比。
+
+《天纪》里提到用发旋等外在信息辅助定生时，也提到出生时间靠近时辰边界时要格外小心。这些说法的共同点，是提醒你时间记录本身有误差空间。两个人各自用不同工具排盘时，误差会叠加。
+
+### 最容易出问题的四类输入
+
+- 出生地写成省份，没有写到城市或时区
+- 夏令时由软件自动处理，有人又手工扣了一次
+- 农历、阳历和换日规则在两边设置不同
+- 临近时辰边界，只记了大约几点
+
+这四类问题里，最隐蔽的是第二类。一方软件自动扣除夏令时，另一方要求手动处理，结果同一张出生证明排出两个命宫。这时候讨论夫妻宫好不好没有意义，因为两个人比较的根本不是同一个基准。
+
+### 对齐之后再谈夫妻宫
+
+合盘关心的是两个人怎么相处，落在盘上常看夫妻宫、命宫和福德宫。《天纪》里讲，夫妻宫不能光看一个宫，看婚姻一定要兼看福德宫；夫妻宫很好、福德宫太弱，一样散。这句话用在合盘上尤其要紧：先把两张盘的输入对齐，再看宫位；先看宫位，再看双方的关系结构，而不是拿一颗星给关系打分。
+
+还有一点要记住：宫位属于各自本人。另一人的命宫再亮，也不能填进你的空宫；另一人的夫妻宫再好，也不替你回答你自己的问题。盘能给出的是两个人各自的底色和互动方式，不是一张合格证书。
+
+### 常见误区，先把这三句放一边
+
+第一种误区是以为出生记录写得清楚，两盘就一定一样。记录清楚只是第一步，工具怎么用这份记录同样关键。夏令时、换日规则和历法口径不同，同一份记录会排出不同结果。先对齐工具，再谈星曜。
+
+第二种误区是选那张看起来更顺的盘。顺不顺是读的人的感受，不是校时的证据。倪师讲过以果决行，盘上的果是线索；为了喜欢的解释去改输入，是把结论放在证据前面，后面所有比较都会跟着错。
+
+第三种误区是合盘时把两人的盘揉成一张。你先看的是自己的命宫与夫妻宫，对方看的是他的命宫与夫妻宫。两份记录并列，才谈得上比较。福德宫也不能省，《天纪》里讲夫妻宫不能光看一个宫，看婚姻要兼看福德宫，两个人都是如此。
+
+
+把这三条排掉，两张盘才有可比性可言。口径一致之后，命宫、夫妻宫和福德宫各写一行，差异就摆在纸上，不需要靠猜。倪师讲以果决行，先看清楚果再谈怎么做；合盘里的果，是两个人各自的底色和互动方式，怎么做仍然是两个人的事。
+### 三步做完再比较
+
+1. 各写一份原始出生记录，保留原始文字，不改格式。这一步给你一个不会被软件设置污染的起点。
+2. 列出两边工具的时区、夏令时、换日和历法设置，逐项对齐后再重排。这一步让两张盘使用同一把尺子。
+3. 先看本命命宫和夫妻宫，再看福德宫，最后才谈两人的互动。这一步把比较建立在结构上，而不是印象上。
+
+合盘真正要统一的不是两个人的性格，而是两盘的输入口径。口径一致了，后面的比较才有意义。
+英文标题：Match Birth Time Settings Before Comparing Two Zi Wei Charts
+英文描述：Align time zone, daylight saving, and date rules before a two-person chart comparison.
+英文正文：
+Two people each generate a chart. One birth record says 23:05, another says 22:05 on the same day. Both diagrams look tidy, yet the Life Palace sits in a different cell. Before asking which chart is right, ask whether both inputs used the same rules.
+
+### Align inputs before comparing stars
+
+The purpose of reading a chart is to see the pattern it shows and then decide what to do. With two charts, the first step is not comparing stars. Put birthplace, time zone, daylight saving, date-boundary rule, and calendar convention on one sheet. Two charts built with different inputs are like measuring one road in kilometers and miles; the numbers cannot be compared directly.
+
+Traditional notes also remind us that birth time near an hour boundary needs extra care, and that external clues can help check a rough time. The shared lesson is that a time record carries a margin of error. When two people use different tools, that margin can grow.
+
+### Four input mismatches to catch
+
+- A birthplace recorded only as a province, with no city or time zone
+- Daylight saving handled automatically by one app and manually by the other
+- Different lunar, solar, or date-boundary settings on the two sides
+- Only an approximate hour recorded close to a palace boundary
+
+The second item is the quietest. One app removes daylight saving automatically while another expects you to do it by hand. The same certificate then produces two Life Palaces. Discussing the quality of the Relationship Palace at that point is pointless, because the two charts are not built on the same baseline.
+
+### Only then discuss the Relationship Palace
+
+A two-person comparison often looks at the Relationship Palace, the Life Palace, and the Fortune Palace. The old teaching says the Relationship Palace cannot be read alone: if the relationship looks fine but the Fortune Palace is weak, the connection still breaks down. That applies even more to two charts. Align the inputs, then read the palaces, then talk about how two people interact, rather than scoring a relationship from one star.
+
+Each palace also belongs to its own chart. A bright Life Palace in the other person's chart does not fill an empty cell in yours. A well-arranged Relationship Palace does not answer your question for you. A chart can show two people's baseline tendencies and the way they interact. It is not a certificate of compatibility.
+
+### Three steps before comparing
+
+1. Write out each original birth record exactly as recorded, without correcting the wording. This gives you a starting point untouched by software settings.
+2. List both tools' time zone, daylight saving, date-boundary, and calendar settings, then align them and regenerate. This gives both charts one measuring stick.
+3. Read the natal Life Palace and Relationship Palace first, the Fortune Palace next, and only then discuss interaction. This builds the comparison on structure rather than first impressions.
+
+What two people need to unify is not their personalities but their chart inputs. Once the inputs match, the comparison means something.
 ---
 
 ## 4. 合盘一方夫妻宫空宫，怎样参考对宫而不代替本人？
 slug：`ziwei-hepan-fuqi-konggong-duigong`
 研究参考：2026-12-11 https://zhizhou.app/zh-tw/method/ziwei-hepan
 采用角度及查重：限定双盘中一方夫妻宫无主星；区别本站空宫借对宫的单人读盘稿。
-正文草稿：空宫不表示没有关系需求。先标出本人夫妻宫和对宫，再核另一人的命宫；借对宫是理解结构的辅助，不能把另一人的性格直接填进空宫。
-英文标题：An Empty Relationship Palace in a Two-Person Chart
-英文描述：Use the opposite palace as context without merging two people into one chart.
-英文正文：An empty Relationship Palace still belongs to the person's own chart. Read its opposite palace for context, then compare the second chart separately. Avoid turning either placement into a compatibility score.
+出处（天纪听课笔记）：子女宫第5条、夫妻宫第1条、四化星之化忌第11/16条；观点占比：约85%，自补为两盘分列的操作步骤。
+正文草稿：
+合盘里有一方夫妻宫没有主星，另一个人却很会表达。于是有人把对方的性格填进这个空宫，得出一个很顺的解读。看着顺，方法却站不住：空宫还是本人的宫位，借对宫只是为了看清结构。
 
+### 空宫不等于没人
+
+《天纪》里讲，宫位空的时候要看对面；子女宫空就看对宫，对宫若是化忌，力道很重。这条方法用在合盘上要先加一句限定：你借的是本人盘里的对宫，不是另一个人的盘。空宫说明的是这一格的星曜布局，而不是说这个人对关系没有需求。
+
+倪师也提醒，夫妻宫不能光看一个宫，看婚姻一定要兼看福德宫。落在合盘上，这一条更重要。看对方的夫妻宫、福德宫，是为了理解他怎么处理关系；看自己的命宫和夫妻宫，是为了理解自己。两边分开看，才谈得上合起来看。
+
+### 这几种情况最容易被拼错
+
+- 一方夫妻宫空宫，就把另一方的命宫主星搬过去
+- 只看对宫星曜，忘了对宫属于同一张盘
+- 见到空宫就下关系很弱的结论
+- 只看一方盘，另一方的盘随手翻翻
+
+第一类最常见，也最隐蔽。因为填进去之后故事很完整，读者容易满意。但完整不等于准确。借对宫解决的是本盘这一格如何定位的问题，它不提供另一个人的性格材料。
+
+### 先分盘，再分层
+
+看空的夫妻宫，先在本盘上标出它的对宫，再看对宫有没有化忌来冲。《天纪》里讲，化忌在本宫和在对宫不一样，对冲更凶；这条讲的是力量来源，不是关系判决书。对宫有化忌，提醒你这一段关系里容易卡在沟通与预期上，要把约定说清楚，而不是提前写结局。
+
+接着看第二张盘。对方命宫、夫妻宫、福德宫各是什么，单独记下来。两份记录并列摆好，你才比较两人对关系的期待差在哪里。合盘的价值在于看清差异，而不是把两张盘拼成一张更漂亮的盘。
+
+### 常见误区，先把这三句放一边
+
+第一种误区是把借对宫当成搬星。对宫的星站在对面，作用方式不同于坐在命宫里。《天纪》里讲化忌在本宫和在对宫不一样，对冲更重。位置变了，力量来源就变了，直接照搬描述会失真。
+
+第二种误区是见到空宫就写关系很弱。空宫只说这一格没有主星，不代表本人对关系没有期待。看婚姻要兼看福德宫，福德宫的结构往往比一颗星更能说明关系能不能走得稳。先把两宫都记下来，再谈强弱。
+
+第三种误区是只看一方的盘。合盘的价值在比较差异，不是把两张盘拼成一张漂亮的图。另一人的命宫再好，也不能替你回答夫妻宫的问题。倪师讲命宫讲本人，这条在合盘里同样成立：先各归各位，再合起来看。
+
+
+这一节说的三件事，归根到底是一件事：每张盘只说自己那一格。对宫属于本盘，另一人的盘属于另一人，福德宫补足关系的另一半。把这三件事写清楚，空宫读起来反而不空。倪师讲命宫讲本人，合盘讲两个人，先分清楚对象，比较才有意义。
+### 三步核完再说合
+
+1. 把第一人的夫妻宫、对宫、福德宫分别写出，注明哪颗星属于本盘。这一步防止把对宫和另一人的盘混在一起。
+2. 把第二人的命宫、夫妻宫、福德宫单独写出，不做补充和美化。这一步保留两份独立记录。
+3. 最后才比较两人的期待与沟通方式，把差异写成需要说明的事项。这一步让结论落在可以执行的对话上。
+
+空宫借对宫是一把工具，不是一张空白支票。两张盘各归各位，合盘才有意义。
+英文标题：An Empty Relationship Palace in a Two-Person Zi Wei Comparison
+英文描述：Borrow from the opposite palace in the same chart; never fill one person's empty cell with the other person's stars.
+英文正文：
+In a two-person comparison, one chart has no major star in the Relationship Palace. The other person is articulate and expressive. It is tempting to copy that personality into the empty cell and produce a smooth reading. The result feels tidy, but the method does not hold: an empty palace still belongs to its own chart, and the opposite palace is only a way to read structure.
+
+### An empty palace is not an empty person
+
+The old rule says that when a palace has no star, look at the palace opposite it. If the opposite palace carries a negative transformation, its force is stronger. In a two-person reading, add one condition: the palace you borrow from belongs to the same chart. An empty cell describes star placement, not a lack of need for connection.
+
+The teaching also says the Relationship Palace cannot be read alone; the Fortune Palace has to be checked as well. A good relationship cell with a weak fortune cell still points to strain. In a comparison, that applies on both sides. Read the other person's Relationship and Fortune Palaces to understand how they handle connection. Read your own Life and Relationship Palaces to understand yourself. Keep the two lists apart before you put them together.
+
+### Where charts get mixed up
+
+- Copying the other person's Life Palace stars into an empty Relationship Palace
+- Reading the opposite palace as if it belonged to the other chart
+- Treating an empty palace as proof that relationships are weak
+- Reading one chart carefully and the other casually
+
+The first mistake is the most seductive because the story becomes complete. Complete is not the same as accurate. Borrowing the opposite palace answers a question about placement in one chart. It supplies no information about another person's character.
+
+### Separate charts, then compare layers
+
+For the first person, write down the Relationship Palace, its opposite palace, and the Fortune Palace, marking which stars belong to that chart. If the opposite palace is affected by a negative transformation, the reminder is about communication and expectations. Put agreements in words rather than writing an ending in advance.
+
+Then open the second chart on its own. Record that person's Life, Relationship, and Fortune Palaces separately, without embellishment. Lay the two records side by side. Now you can see where expectations differ. That is the value of a two-person reading: it clarifies difference, not produces a prettier combined chart.
+
+### Three steps before drawing conclusions
+
+1. For person one, list the Relationship Palace, opposite palace, and Fortune Palace, noting which chart each star comes from. This prevents mixing the opposite palace with the other person's chart.
+2. For person two, list the Life, Relationship, and Fortune Palaces on their own, with no additions. This preserves two independent records.
+3. Only then compare expectations and communication styles, and write the differences as points to discuss. This turns the conclusion into a conversation you can actually have.
+
+Borrowing from the opposite palace is a tool, not a blank cheque. Once each chart stays in its own place, a two-person reading becomes useful.
 ---
 
 ## 5. 海外出生排两张盘不一致，夏令时先由谁扣？
 slug：`ziwei-haiwai-chusheng-xialingshi-chongfu`
 研究参考：2026-12-11 https://ziweihome.com/zh-hant/faq
 采用角度及查重：聚焦海外时间记录被手动和软件重复扣夏令时的排错；区别泛真太阳时介绍。
-正文草稿：出生证明上的当地钟表时间先原样留存。逐一查看软件是否自动处理夏令时，避免手动扣过一次后再次转换；再比较候选命宫及身宫。
-英文标题：Avoid Double Daylight Saving Adjustment in Zi Wei Charts
-英文描述：Check who applied the clock change before comparing birth charts.
-英文正文：Keep the original clock time from the birth record. Find out whether the chart tool adjusts daylight saving automatically before changing the input yourself, then compare the resulting palace positions.
+出处（天纪听课笔记）：紫薇斗数总论第13条、命宫第5条、大运流年批断第11条；观点占比：约85%，自补为夏令时设置核对步骤。
+正文草稿：
+出生证明上写着当地时间，软件里也要填时间。有人怕漏了夏令时，先手工扣掉一小时，软件又自动扣了一次。两张盘就此差了一格。问题不在星曜，而在同一次调整被做了两遍。
 
+### 先保存原始记录
+
+倪师讲过，出生时间是看盘的根基，靠近时辰边界更要小心。《天纪》里也提到用外在特征辅助定生时，说明时间记录本来就可能含糊。既然如此，第一步不是修正，而是原样保存：把出生证明上的年月日和钟表时间照抄下来，连写着夏令时还是标准时间都要记。
+
+这个动作看着笨，却能挡住后面大多数错误。一旦原始记录被改过，你再也不知道哪一步是现场信息，哪一步是自己的换算。
+
+### 谁在扣夏令时，先查清楚
+
+- 软件自动处理夏令时，使用者又手动扣了一小时
+- 出生证明上的时间已经是夏令时，软件按标准时间再扣
+- 出生地跨时区，记录的是当地时间，软件按另一个时区排
+- 同一份记录先后输进两个工具，设置一个开一个关
+
+这四类情况里，最常见的就是重复扣。判断方法很简单：在任何手动调整之前，先看工具的设置说明，确认它是否已经处理夏令时。若工具自动处理，输入就保持原始钟表时间；若工具不处理，再由你手工换算，并且只做一次。
+
+《天纪》里讲，看命宫一定要兼看财帛、官禄、迁移。换到校时这一步，意思是不要靠一颗星合不合心意来判断输入对不对。要看命宫、身宫和三方四正的整体变化，才知道哪一组时间更站得住。
+
+### 比对两张候选盘
+
+时间未定时，保留两张候选盘，不要急着删掉一张。把两张盘的命宫、身宫、主星和三方四正分别写成两列，逐行比较。差别集中的地方，往往就是时间换算造成的位置变化。哪一张看起来更顺，不能当证据；更顺只是读的人更喜欢。
+
+倪师讲以果决行，盘上的果是线索，不是替你改输入的理由。如果手里还有更可靠的时间记录，例如医院原始记录或家人当时记下的时间，先补上这条证据，再回来比盘。补不到，就老实标注两个候选，不要装作已经确定。
+
+### 常见误区，先把这三句放一边
+
+第一种误区是以为手工扣一次再让软件扣一次更保险。重复换算正是差一格的原因。夏令时只有一个规则，处理一次就够。多扣一次不会更准，只会把盘推向另一个宫。
+
+第二种误区是拿星曜是否合心意来判断输入。我喜欢这颗星，就认定这个时间对，这是先有结论再找理由。《天纪》里讲看命宫要兼看财帛、官禄、迁移，校时也要看整体结构，不能靠一颗星做决定。
+
+第三种误区是把候选盘强行合并。时间记录含糊时，两张候选盘各有一套自洽的结构，拼不出第三张正确的盘。老实标注候选，比装作已经确定更有用。倪师讲以果决行，盘上的果是线索；线索不全的时候，诚实地承认不全，本身就是一种准确。
+
+
+夏令时的功课看着琐碎，却是整张盘能不能用的前提。原始记录、工具设置、候选盘，三样东西写齐，后面的解读才站得住。倪师讲以果决行，盘上的果是线索，线索的可靠性取决于输入。把这一小时查清楚，比多读十颗星更能改变结论。
+### 三步排掉重复换算
+
+1. 原样抄录出生证明的日期、时刻和出生地，另起一行记下是否标注夏令时。这一步保住现场信息。
+2. 查清工具是否自动处理夏令时，再决定要不要手工调整，且只调整一次。这一步排除最常见的双扣。
+3. 用同一套设置排两张候选盘，比较命宫、身宫和三方四正，仍不确定就都标注为候选。这一步把判断留在一个可复核的范围里。
+
+夏令时只是一次时间换算，却能把盘推向不同的宫。先查谁扣了这一小时，再谈星曜。
+英文标题：Avoid Double Daylight Saving Adjustment in Zi Wei Charts
+英文描述：Keep the original clock time and check who applies daylight saving before comparing charts.
+英文正文：
+A birth certificate gives local clock time. A chart tool also asks for a time. Worried about missing daylight saving, someone subtracts an hour by hand, and the tool subtracts it again. The two charts now differ by a palace. The stars are not the problem; the same correction was applied twice.
+
+### Preserve the original record first
+
+Birth time is the foundation of a chart, and a time close to an hour boundary needs special care. Traditional notes also mention using outward clues to check a rough birth time, which tells us the record itself can be imprecise. So the first move is not correction but preservation: copy the date and clock time exactly, including whether the document says daylight or standard time.
+
+This looks clumsy, but it prevents most later errors. Once the original has been edited, you can no longer tell which part came from the record and which part came from your own conversion.
+
+### Find out who adjusts the clock
+
+- The app handles daylight saving automatically and the user subtracts an hour anyway
+- The certificate already shows daylight time and the app subtracts again
+- The birthplace is in one time zone while the tool uses another
+- The same record is entered into two tools with different settings
+
+The first case is the most common. Before any manual adjustment, read the tool's setting and find out whether it already handles daylight saving. If it does, enter the original clock time. If it does not, convert once, by hand, and only once.
+
+A chart is never judged by one star. The Life Palace is read together with Wealth, Career, and Travel. Applied to time checking, that means you should not decide which input is right because one star flatters you. Compare the whole structure: Life Palace, Body Palace, main stars, and the surrounding palaces.
+
+### Compare two candidate charts
+
+When the time is uncertain, keep both candidate charts. Do not delete one early. Write the Life Palace, Body Palace, main stars, and surrounding palaces of each in two columns and compare row by row. The place where they diverge is usually where the time conversion changed a position. A chart that reads more smoothly is not evidence; it only means you prefer that story.
+
+The point of reading is to see the pattern and then decide. A chart result is a clue, not permission to rewrite the input. If a more reliable record turns up, add it before comparing again. If not, mark both charts as candidates. Do not pretend the question is settled.
+
+### Three steps to remove a double conversion
+
+1. Copy the certificate's date, clock time, and birthplace exactly, and note separately whether daylight time is indicated. This preserves the source information.
+2. Check whether the tool adjusts daylight saving automatically, then decide whether a manual change is needed, and make it only once. This removes the most common double subtraction.
+3. Generate two candidate charts with the same settings, compare Life Palace, Body Palace, and the surrounding palaces, and keep both labelled if the time is still unclear. This keeps the judgement within a verifiable range.
+
+Daylight saving is a single clock adjustment, but it can move a chart into another palace. Find out who subtracted the hour before you discuss any star.
 ---
 
 ## 6. 农历闰月录入紫微盘，跨站差异怎么排查？
 slug：`ziwei-runyue-kuazhan-paipan-hedui`
 研究参考：2026-12-11 https://ziweihome.com/zh-hant/faq
 采用角度及查重：只核闰月标记和公农历输入转换，区别晚子时及真太阳时旧稿。
-正文草稿：同一个农历月名可能包含普通月和闰月。先查原始日期有没有闰字、工具是否已自动换算，再比较两站显示的公历日期与宫位；不要凭解释喜好选盘。
-英文标题：Check Leap-Month Input Across Zi Wei Dou Shu Apps
-英文描述：Compare calendar conversion before interpreting different palace layouts.
-英文正文：A lunar month and its leap counterpart are different inputs. Preserve the source date, verify each app's calendar conversion, and compare displayed dates before reading any star placement.
+出处（天纪听课笔记）：紫薇斗数总论第9条、命宫第2/5条、大运流年批断第11条；观点占比：约85%，自补为跨站变量排查步骤。
+正文草稿：
+农历生日写在纸上，旁边没有标注闰几月。两个排盘工具一个把日期算在前一个月，一个算在后一个月，命宫差了不止一格。这不是软件坏掉，而是闰月这种历法输入必须先说清楚。
 
+### 闰月不是多出来的一个月
+
+倪师在《天纪》里讲过一句很直接的话：闰月生人，做下月论。比如农历四月恰逢闰四月，就排到五月去。这是传统排盘对闰月的处理口径。今天不同工具可能在界面上让你选闰月，也可能默认按其中一种处理，差别就出在这个选项上。
+
+《天纪》里讲命宫看的是本人的先天，也是看盘的起点。起点差了，后面财帛、官禄、迁移全部跟着变。所以遇到闰月生日，先别问哪张盘好看，先问这张盘按哪条口径处理了闰月。
+
+### 先把输入写在纸上
+
+- 出生证明写的是公历还是农历，照原样记
+- 农历日期有没有写闰月，若没有，向家人核实
+- 工具是否提供闰月选项，默认怎么处理
+- 两张盘排出来后，命宫和身宫落在哪
+
+这四项里，第二项最难补。很多家庭只记得农历生日，不记得是否闰月。补不到就别猜，把两种口径各排一张，明确标成候选。倪师讲以果决行，盘上的果是线索；在输入未定时，把候选并列，比硬选一张更诚实。
+
+### 跨站差异怎么排查
+
+先固定其他变量：出生地、时区和时辰设置都保持一致，只改闰月口径，再看两张盘的差别。这样你才知道差在哪里。若两站连时区设置都不同，就一次只改一个变量，逐项收敛，不要同时改三四个开关。
+
+《天纪》里讲，看命宫一定要兼看财帛、官禄、迁移。换到核对排盘差异这件事上，意思是别只盯命宫一格：把三方四正一起写下来比较。若两种口径下命宫、身宫和三方四正全部错位，说明这是输入层面的差别，不是解读层面的分歧，没必要硬拼成一种说法。
+
+### 常见误区，先把这三句放一边
+
+第一种误区是默认工具一定处理对了闰月。工具的默认选项不是证据，它只是设置。农历生日没写闰月，就得先向家人核实或保留两种口径。把默认值当成事实，是最省事也最容易错的一步。
+
+第二种误区是一次改四个开关。时区、夏令时、时辰与闰月一起改，排出来的盘不同，你也不知道是哪一项造成的。一次只改一个变量，差异才有出处。这也是跨站排查最笨却最有效的办法。
+
+第三种误区是挑那张结构更漂亮的盘。漂亮是审美，不是校验。《天纪》里讲命宫一定要兼看财帛、官禄、迁移，两张候选盘要按同样的顺序逐宫对照。若四宫全部错位，说明输入不同，不是解读分歧，没必要硬拼成一种说法。
+
+
+闰月这件事，难的不是规则，而是承认自己不知道。规则很清楚，难点在于家庭记录常常缺那一栏。保留两张候选、注明各自口径，看似不够果断，其实是把判断建立在证据上。倪师讲以果决行，果在盘上，行在核对之后；假装确定，才是真正的含糊。
+### 三步把闰月问题关掉
+
+1. 原样记录农历或公历日期，注明是否闰月，缺就如实标未确认。这一步把证据和猜测分开。
+2. 两站只改闰月这一个变量，其他设置全部对齐，再排两张候选盘。这一步定位差异来源。
+3. 比较命宫、身宫和三方四正，仍不确定就保留两张候选并标注口径。这一步让后面的解读建立在明确的输入上。
+
+闰月只是一个历法选项，却能改写整张盘。先把它写清楚，再看星曜。
+英文标题：Leap Month Input and Chart Differences in Zi Wei Dou Shu
+英文描述：A lunar leap month changes chart input; isolate that setting before comparing two tools.
+英文正文：
+A lunar birthday is written down without saying whether it fell in a leap month. One chart tool places the date in the earlier month, another in the following month, and the Life Palace shifts. The tool is not broken. The calendar input has to be settled first.
+
+### A leap month is not an extra month you can ignore
+
+A traditional rule says a person born in a leap month is treated as belonging to the following month. If someone is born in the fourth lunar month and that year has a leap fourth month, the chart uses the fifth month. Modern tools may offer a leap-month option, or may silently assume one convention. That single setting is where the difference begins.
+
+The Life Palace describes the person and is the starting point of a chart. Once the starting point moves, Wealth, Career, and Travel move with it. So with a leap-month birthday, the first question is not which chart reads better. It is which convention the tool applied.
+
+### Put the inputs on paper
+
+- Whether the certificate gives a lunar or solar date, copied exactly
+- Whether a leap month is marked; if not, ask the family to check
+- Whether the tool offers a leap-month option and what it does by default
+- Which cells hold the Life Palace and Body Palace in each chart
+
+The second item is the hardest to recover. Many families remember a lunar birthday but not whether it was a leap month. If that detail cannot be confirmed, do not guess. Generate both versions and label them as candidates. A chart shows a pattern; it does not authorize you to invent missing evidence.
+
+### Isolate the difference between two tools
+
+Freeze every other variable: birthplace, time zone, and hour setting. Change only the leap-month convention and compare. Then you know what caused the shift. If two tools also differ in time-zone handling, change one switch at a time instead of four.
+
+A chart is never read from a single palace. The Life Palace is checked with Wealth, Career, and Travel. Applied here, that means writing down the full surrounding structure, not just one cell. If both the Life and Body Palaces and their surrounding palaces move under the two conventions, you are looking at an input difference, not an interpretation disagreement. There is nothing to merge.
+
+### Three steps to close the question
+
+1. Record the lunar or solar date exactly and note whether it is a leap month; mark it unconfirmed if no one knows. This separates evidence from guesswork.
+2. Change only the leap-month setting across both tools, keep every other setting identical, and generate two candidate charts. This locates the source of the difference.
+3. Compare the Life Palace, Body Palace, and surrounding structure; if still unsure, keep both candidates with their convention labelled. This lets later interpretation rest on explicit input.
+
+A leap month is one calendar option, but it can rewrite the whole chart. Settle it before discussing stars.
 ---
 
 ## 7. 命宫空宫借对宫后，三方四正还要看哪些宫？
 slug：`ziwei-minggong-konggong-jie-duigong-sanfang`
 研究参考：2026-12-11 https://tomingli.com/learn/ziwei-mingpan
 采用角度及查重：聚焦借对宫之后的三方四正核对顺序；需与12/11已发空宫时辰稿区别。
-正文草稿：借对宫主星只是第一步。再把财帛、官禄、迁移的宫位和四化放回同一张盘，检查支持与牵制；不能把对宫的单颗星当成整个命宫。
-英文标题：What to Read After Borrowing the Opposite Palace
-英文描述：Place an empty Life Palace back in its wider palace network.
-英文正文：Borrowing the opposite palace gives context to an empty Life Palace. Continue through Wealth, Career and Travel, and note how transformations affect the pattern before writing a personal interpretation.
+出处（天纪听课笔记）：命宫第5/8/9条、子女宫第5条、财帛宫第4条、官禄宫第2条、迁移宫第5条；观点占比：约85%，自补为三方四正书写顺序。
+正文草稿：
+命宫空宫，有人借了对宫的星，看完就说已经把盘读完了。其实借对宫只回答了一件事：这一格在本盘里怎么定位。真正要看的还是三方四正，以及财帛、官禄、迁移怎么配合。
 
+### 借对宫是定位，不是结论
+
+《天纪》里讲，一个人的命宫在这里，一定要看三方四正；子女宫空的时候要看对面。两句话合在一起，次序就清楚了：先看本宫有没有主星，空则看对宫定位，再回到三方四正看结构。借对宫不是把对宫的星搬进命宫，也不是拿它当性格总结。
+
+倪师讲命宫讲本人的先天，看命宫一定要兼看财帛、官禄、迁移。这四个宫是本命的骨架。空宫的人更需要这层骨架，因为单看一格信息少，容易凭一颗星下重话。
+
+### 空宫的人常遇到这几类误读
+
+- 把对宫的星当成自己的主星，直接写性格结论
+- 只看命宫与对宫，跳过财帛、官禄、迁移
+- 见到空宫就说这个人没有主见
+- 把流年盘的空宫和本命盘的空宫混为一谈
+
+第一类最常见。对宫的星确实有参考力，但它站在对面，作用方式和坐在命宫里不一样。《天纪》里讲，化忌在本宫和在对宫不同，对冲更重。同一颗星的位置变了，力量来源就变了，不能照搬描述。
+
+### 三方四正要看哪几层
+
+先把命宫所在的三方四正画出来，写下每一格的星曜和四化。接着看财帛宫：它说的是你怎么处理钱与资源，《天纪》里讲今年流年落在财帛，注意力就在财帛上。再看官禄宫：官禄是三方四正之一，官星入官禄最好，科甲星和化权星在里面才谈得上结构。最后看迁移宫：迁移为本命之一，身宫在迁移，后天容易往外发展。
+
+四层摆完，你会看到空宫并不是空白。它可能是对宫有重星、三方有科权禄，也可能是几格都淡。前者和后者给出的行动建议完全不同。空宫只是入口，结构才是答案。
+
+### 常见误区，先把这三句放一边
+
+第一种误区是把借对宫当成读盘结束。对宫只回答定位问题，三方四正才回答结构问题。命宫空而三方有科权禄会到，和命宫空而三方都淡，是两种完全不同的盘。少看几格，就把结构问题写成了性格问题。
+
+第二种误区是见到空宫就说没有主见。《天纪》里讲命宫看本人的天性与行为模式，但这句话要放在全盘里用。行为模式由四宫骨架共同支撑，一格空不能顶替整个人的描述。
+
+第三种误区是把本命空宫与流年空宫混写。本命空宫是长期底色，流年空宫是这一年哪一格没有主星。两层同名，对象不同。倪师讲批流年先批十年，再看一年；写的时候把本命、大限、流年分开标注，就不会串层。
+
+
+空宫最考验读盘的人是不是有耐心。急着给出性格结论的人，往往少看了几格；愿意把三方四正、财帛、官禄、迁移逐格写完的人，反而能从空宫里读出结构。倪师讲命宫看先天，但先天不是一颗星说了算。补完结构再开口，空宫才真的说得清楚。
+### 三步把空宫读完整
+
+1. 写出命宫、对宫和三方四正各格的星曜，注明哪一格是借来看的。这一步防止把对宫当成命宫。
+2. 分别写财帛、官禄、迁移三宫的重点，再对照自己真实的收入、岗位和来往环境。这一步把结构落到现实。
+3. 只在结构写完之后才归纳性格与倾向，并注明是倾向而非定论。这一步让结论有据可查。
+
+命宫空宫不是读盘的终点，是提醒你多看几格。把三方四正补齐，空宫才说得出话。
+英文标题：After Borrowing the Opposite Palace: What to Check Next in Zi Wei Dou Shu
+英文描述：An empty Life Palace is a starting point; the surrounding palaces still decide the reading.
+英文正文：
+The Life Palace has no major star. Someone borrows the opposite palace, reads that star, and declares the chart complete. Borrowing the opposite palace answers one question only: how this cell is positioned in the natal chart. The real reading still depends on the surrounding palaces and on how Wealth, Career, and Travel line up.
+
+### Borrowing is positioning, not a conclusion
+
+The teaching says a Life Palace must be read with its surrounding structure, and that when a palace is empty you look across to the opposite one. Put those rules in order: check whether the palace holds a major star; if it is empty, use the opposite palace to position it; then return to the surrounding structure. Borrowing does not move a star into the Life Palace and does not turn it into a personality label.
+
+The Life Palace describes a person's natural baseline, and it is checked with Wealth, Career, and Travel. Those four cells are the frame of a natal chart. A chart with an empty Life Palace needs that frame even more, because a single cell carries little information and makes heavy conclusions tempting.
+
+### Common misreadings
+
+- Treating the opposite palace's star as a natal Life Palace star
+- Reading only the Life and opposite palaces and skipping the other three
+- Claiming an empty palace means the person has no opinions
+- Mixing an annual empty palace with a natal one
+
+The first mistake is the most frequent. The opposite star is useful, but it sits across the chart and works differently from a star inside the cell. A negative transformation in the opposite palace, for example, carries more weight than one in the palace itself. The same star in a different position has a different source of force; the description cannot be copied unchanged.
+
+### What the surrounding structure adds
+
+Draw the Life Palace's surrounding structure and write down every star and transformation in those cells. Then look at Wealth, which describes how you handle money and resources. Next look at Career, one of the core cells where authority and recognition matter. Finally look at Travel, part of the natal frame that often points to development away from home.
+
+With all four written out, an empty palace no longer looks blank. One chart may have a strong opposite palace and useful transformations in the surrounding cells; another may look quiet across all of them. Those two charts call for different actions. The empty cell is the doorway; the structure is the answer.
+
+### Three steps to finish the reading
+
+1. List the Life Palace, opposite palace, and surrounding cells, marking which cell is being used for reference. This stops the opposite palace from being mistaken for the Life Palace.
+2. Write the key points of Wealth, Career, and Travel separately, then compare them with your real income, role, and environment. This grounds the structure in facts.
+3. Only after that, summarise tendencies, and label them as tendencies rather than fixed verdicts. This keeps every conclusion traceable.
+
+An empty Life Palace is not the end of a reading. It is a prompt to look at more cells.
 ---
 
 ## 8. 示范命盘的虚构生日，为什么仍要标清排盘设置？
 slug：`ziwei-shifanpan-xugou-shengri-shezhi`
 研究参考：2026-12-11 https://tomingli.com/learn/ziwei-mingpan
 采用角度及查重：讨论教学案例可复算条件，区别看盘入门总论；示例须本站独立计算。
-正文草稿：虚构人物也需要明确日期、地点、时间与算法口径，否则读者无法复核宫位。选定设置后只用一张一致的盘演示，不把不同软件的结果拼接。
-英文标题：Make a Sample Zi Wei Chart Reproducible
-英文描述：A fictional case still needs clear birth inputs and chart settings.
-英文正文：A teaching chart is useful when readers can reproduce its inputs. Specify the fictional date, place and time convention, then use one consistent chart for each example.
+出处（天纪听课笔记）：紫薇斗数总论第13条、命宫第2/3条、大运流年批断第3条；观点占比：约85%，自补为示范盘使用步骤。
+正文草稿：
+文章里放了一张示范命盘，生日写的是某年某月某日，看着像真有其人。读者照着排盘，却怎么也对不上星曜。原因常常很简单：那是虚构的生日，文章没有把排盘设置写清楚。
 
+### 示范盘不是真实命例
+
+倪师讲命宫看本人的先天，看盘先定命宫，再看财帛、官禄、迁移。《天纪》里也提到用外在特征辅助定生时，说明时间输入本身就是需要交代的一环。示范盘用的是假设时间，它的作用是演示方法，不是证明某个结论在真人身上成立。
+
+很多人把示范盘当成真实案例，于是拿自己的盘去比对星曜位置，比不上就怀疑自己排错。其实差的往往不是排盘技术，而是文章没告诉你这张盘用了哪一年、哪个时辰、哪种历法口径。
+
+### 一张示范盘至少要交代这几项
+
+- 生日是虚构示例，不是可核验的真实记录
+- 采用的历法、时区和是否处理夏令时
+- 时辰边界怎么取，是否使用真太阳时
+- 盘上要演示的是哪一步方法，而不是什么人生结论
+
+《天纪》里讲，看命宫一定要兼看财帛、官禄、迁移；看十年大运也要看三方四正，小流年则看对宫和本宫。示范盘如果只摆一颗星讲性格，读者学到的就是挑星，而不是方法。写清楚设置，是为了让读者能重复同样的步骤。
+
+### 读者拿到示范盘该怎么做
+
+第一，别急着找相同的星。把示范盘的命宫、身宫和三方四正抄下来，看它示范的判断顺序。第二，用自己的出生记录重新排一张盘，按同样的顺序抄一遍。第三，比较两张表的结构差异，而不是比较结论是否一样。倪师讲以果决行，看盘是为了看清果再决定行动，不是为了让自己的盘符合文章里的故事。
+
+如果示范盘用了农历闰月，还要写清按哪条口径处理。《天纪》里讲闰月生人做下月论，但工具默认选项未必一致。读者不知道这一层，看到的盘自然对不上。示范盘交代设置，本质上是在交代证据边界：哪些是假设，哪些是方法，哪些才是可以带回自己盘上用的东西。
+
+### 常见误区，先把这三句放一边
+
+第一种误区是把示范盘当真实命例。虚构生日的作用是演示方法，不是证明某个结论在真人身上成立。读者拿自己的盘去比对，比不上就以为自己排错，其实只是两套不同的输入。
+
+第二种误区是只抄示范盘的结论。你抄到的应该是一条判断顺序：先看命宫，再看财帛、官禄、迁移，再看大限与流年。结论属于那张假设的盘，顺序才属于方法。
+
+第三种误区是忽略示范盘没写的那部分。历法、时区、夏令时、闰月口径，任何一项不明，这张盘都不可复现。《天纪》里讲闰月生人做下月论，工具默认却未必一致。示范盘把设置写清楚，读者才知道哪些是假设、哪些可以带回自己的盘上用。
+
+
+示范盘的价值不在它讲了什么结论，而在它让人练一遍方法。设置写清楚，读者才能重复同一条路径；设置含糊，读者就只能猜。倪师讲以果决行，盘上的果是给看盘人的线索，不是替读者改输入的理由。把假设标成假设，方法才能被真正学走。
+### 三步用对示范盘
+
+1. 先把示范盘的生日标为虚构，并抄下它的历法、时区和时辰设置。这一步防止把演示当成真实命例。
+2. 按同样设置排自己的盘，逐格写出命宫、身宫和三方四正。这一步把演示转成自己的材料。
+3. 只比较结构和方法，不比较结论；把需要进一步核对的输入单独记下。这一步让示范盘服务于学习，而不是替你下结论。
+
+一张标清设置的示范盘才有教学价值。生日可以虚构，方法不能含糊。
+英文标题：Why a Sample Zi Wei Chart Must State Its Birth Settings
+英文描述：A sample chart with an invented birthday is useful only when its settings are explicit.
+英文正文：
+An article shows a sample chart. The birthday looks like a real date, and a reader tries to reproduce it, only to find different stars. The reason is usually simple: the birthday was invented, and the article never stated the chart settings.
+
+### A sample is not a real case
+
+The Life Palace describes a person's natural baseline, and it is read with Wealth, Career, and Travel. Birth time is part of that foundation. Traditional notes also mention checking a rough birth time against outward clues, which tells us the time input is always something to account for. A sample chart uses an assumed time. Its job is to demonstrate method, not to prove that a conclusion happened to a real person.
+
+Readers often treat a sample as a real case, then compare their own chart against it. When the stars do not match, they assume they made a mistake. Usually the difference is not skill but an unstated year, hour, or calendar convention.
+
+### What a sample chart should declare
+
+- The birthday is an invented example, not a verifiable record
+- The calendar, time zone, and daylight-saving setting used
+- How the hour boundary was handled and whether true solar time was applied
+- Which step of the method the chart demonstrates, not which life verdict it proves
+
+A Life Palace is read with Wealth, Career, and Travel. A ten-year period is read with its surrounding palaces; an annual chart is read against the natal and opposite cells. A sample chart that shows one star and jumps to a personality claim teaches star-picking, not method. Stating the settings lets the reader repeat the same steps.
+
+### How to use a sample chart
+
+First, do not hunt for matching stars. Copy the sample's Life Palace, Body Palace, and surrounding structure, and watch the order of judgement. Second, generate your own chart from your own record and copy the same cells in the same order. Third, compare structure and method rather than checking whether the conclusion matches. The point of reading is to see the pattern and then decide, not to make your chart fit the article's story.
+
+If the sample uses a lunar leap month, that convention should be stated too. A traditional rule treats a leap-month birthday as the following month, but tool defaults differ. Without that note, the reader's chart will not line up. Declaring settings is really declaring the boundary of the example: what is assumed, what is method, and what can be carried back to your own chart.
+
+### Three steps
+
+1. Label the sample birthday as invented and copy its calendar, time zone, and hour settings. This prevents a demonstration from becoming a fake case.
+2. Generate your own chart with the same settings and list the Life Palace, Body Palace, and surrounding cells. This turns the demonstration into your material.
+3. Compare structure and method only, and record any input that still needs checking. This makes the sample serve learning instead of giving you a verdict.
+
+A sample chart is worth studying when its settings are explicit. The birthday can be invented; the method cannot be vague.
 ---
 
 ## 9. 英文紫微盘的Career Palace，能直接等同职业结果吗？
 slug：`ziwei-career-palace-english-meaning`
 研究参考：2026-12-11 https://www.daokeyi.com/en/ming/ziwei/zi-wei-dou-shu/
 采用角度及查重：为英语读者解释官禄宫是工作角色的观察位，不是职业保证；区别基础术语表。
-正文草稿：官禄宫更适合问工作方式与角色承担。职业决定仍要合看迁移和财帛，以及职位说明与收入合同；英语标签不应压缩成“事业成功”。
-英文标题：What Career Palace Means in a Zi Wei Dou Shu Chart
-英文描述：Use the palace as a work question, not a guaranteed career outcome.
-英文正文：Career Palace helps frame duties, work style and role changes. It cannot promise a promotion. Read it beside Travel and Wealth, then check the actual job description and compensation.
+出处（天纪听课笔记）：官禄宫第1/2/5/11/14条、命宫第5条、大运流年批断第3/7条；观点占比：约85%，自补为中英译名说明。
+正文草稿：
+英文版排盘上写着 Career Palace，很多人直接把它读成职业结果：升职、加薪、换工作。其实这个译名对应的是官禄宫，它讲的是事业这条线怎么读，不是一个职位承诺。
 
+### 官禄宫管的是结构，不是职位
+
+倪师讲官禄宫是三方四正之一，也是本命之一。官星入官禄宫最好，官禄宫最喜权星进来，一是化权，二是紫微加七杀。没有权，当官就无从谈起。《天纪》里这些话讲的是结构条件：有没有权、有没有科、财星和权星怎么配合。
+
+把 Career Palace 译成职业宫没有错，错在把它当成结果栏。官禄宫有煞星，当官不易；科在官禄，适合考公家机关；化权在官禄，容易走到主管位置。这是读盘的条件，不是给每个人写好的岗位。
+
+### 英文读者最容易踩的四种理解
+
+- 把 Career Palace 当成一份工作 offer
+- 看到官禄宫有财星，就认定会自己做老板
+- 只看官禄宫，不看命宫和财帛宫
+- 把流年官禄与本命官禄混成同一层
+
+第一类问题最大。盘上的官禄说的是你处理事业、职责、名声的那条线。《天纪》里讲命宫一定要兼看财帛、官禄、迁移，四宫合起来才叫本命骨架。缺了财帛，你不知道资源怎么来；缺了迁移，你不知道外部环境怎么配合。
+
+### 怎么把 Career Palace 读对
+
+先看官禄宫本宫有什么星，是官星、科甲星还是权星。再看三方四正有没有配合，化权和化禄是不是会到。《天纪》里讲大运上看三方四正，小流年只看对宫和本宫。所以问今年事业，先问十年大限走哪一宫，再看这一年的官禄落点。
+
+接着把本命和流年分开写。本命官禄是你的事业底色，流年官禄是这一年的事业议题。有人本命适合专业技术，流年遇到权力议题，表现为带项目而不是换行业；有人本命结构偏管理，流年落到财帛，表现为谈薪酬而不是争头衔。分层写清楚，才不会把两种读法搅在一起。
+
+### 常见误区，先把这三句放一边
+
+第一种误区是把英文译名当成结论栏。Career Palace 对应官禄宫，读的是事业线结构：有没有官星、有没有权、科甲星配不配合。它不是岗位通知书，也不替你回答要不要换工作。
+
+第二种误区是只看官禄一宫。命宫、财帛、官禄、迁移合起来才是本命骨架。缺了财帛，你不知道资源从哪来；缺了迁移，你不知道外部环境怎么配合。倪师讲命宫一定要兼看三宫，英文盘上的读法没有例外。
+
+第三种误区是把流年官禄写成长期命格。今年官禄落点说的是这一年的事业议题，本命官禄才是底色。《天纪》里讲看流年先批十年，大限为主、流年为辅。先把十年写下来，再写今年，头衔的变化才不会被当成一生的事。
+
+
+Career Palace 这三个词看着简单，背后是整个官禄宫的结构。官星、权星、科甲星怎么配，财帛与迁移怎么呼应，十年大限走在哪里，都比一个英文译名更重要。倪师讲命宫一定要兼看三宫，读英文盘也一样。把译名还原成宫位，事业问题才有得谈。
+### 三步回到自己的盘
+
+1. 在盘上找到官禄宫，写出宫干、主星和四化，不写岗位结论。这一步把译名还原成宫位。
+2. 把命宫、财帛、迁移一起写出，再看官禄宫和它们的关系。这一步让事业话题回到本命骨架。
+3. 先写十年大限，再写流年官禄，把今年的事业议题单列。这一步把长期结构和年度重心分开。
+
+Career Palace 值得认真读，但它读的是事业结构。真正的结果，还是要看你手里有哪些现实条件。
+英文标题：What Career Palace Actually Means in a Zi Wei Dou Shu Chart
+英文描述：Career Palace points to the structure of work and authority, not a guaranteed job outcome.
+英文正文：
+An English chart labels a cell Career Palace. Many readers turn that into an outcome: a promotion, a raise, a new job. The translation points to the Career Palace, which describes how the career thread of a chart is read. It is not a position offer.
+
+### The Career Palace describes structure, not rank
+
+The Career Palace is one of the core cells of a natal chart. In this tradition, an official star is best placed there, and authority stars matter most: either a transformation of authority or a combination such as Zi Wei with Qi Sha. Without authority, the idea of holding office does not apply. These are structural conditions, not job titles.
+
+Translating the cell as Career Palace is fine. The mistake is treating it as a result column. Affliction in the Career Palace makes official work harder; a scholarly transformation suits examinations and technical credentials; an authority transformation tends toward supervisory roles. These are reading conditions, not a scripted career.
+
+### Four misreadings to avoid
+
+- Treating Career Palace as a written offer
+- Assuming a wealth star there means the person must run a business
+- Reading the Career Palace without the Life and Wealth Palaces
+- Mixing the annual Career Palace with the natal one
+
+The first is the biggest. The Career Palace describes how you handle work, responsibility, and standing. The Life Palace is read together with Wealth, Career, and Travel; those four make up the frame of a natal chart. Without Wealth, you cannot tell where resources come from. Without Travel, you cannot tell how the outside environment supports the path.
+
+### Read the Career Palace correctly
+
+Start with the stars in the cell itself: an official star, a scholarly star, or an authority star. Then look at the surrounding structure and whether authority or wealth transformations join it. A ten-year period is read with its surrounding palaces; a single year is read against the natal and opposite cells. So a question about this year's work starts with the decade the chart is in, then the annual Career Palace.
+
+Keep natal and annual readings separate in writing. The natal Career Palace is your baseline; the annual one is this year's career topic. Someone with a technical baseline may meet an authority theme in a year and lead a project rather than change industries. Someone with a management baseline may meet a wealth theme and discuss pay rather than title. Written separately, the two readings stay clear.
+
+### Three steps back to your chart
+
+1. Locate the Career Palace and write its stem, major stars, and transformations, without naming a job. This restores the translation to a palace.
+2. Write the Life, Wealth, and Travel Palaces alongside it and look at the relationships. This returns the career question to the natal frame.
+3. Write the ten-year period first, then the annual Career Palace, and list this year's career topic on its own. This separates long-term structure from yearly emphasis.
+
+Career Palace deserves careful reading. What it reads is structure. The actual result still depends on the conditions in your hands.
 ---
 
 ## 10. 英文紫微盘的Wealth Palace，为什么不等于账户余额？
@@ -180,33 +814,243 @@ The Home Palace frames the housing question; the Wealth Palace helps you ask whe
 slug：`ziwei-2027-jumen-huaji-fuqi-yueding`
 研究参考：2026-12-11 https://douya.co/articles/ziwei-2027-dingwei-sihua-yintongjiju
 采用角度及查重：确认个人盘落宫后，只谈伴侣生活约定的文字复核；区别合同交货稿。
-正文草稿：意见分歧未必来自感情本身，也可能是同一句话理解不同。把时间、金额和谁负责写清，双方分别复述，再看命盘中关系宫位与沟通星曜。
-英文标题：Clarify Shared Plans With Ju Men Hua Ji
-英文描述：Check the actual placement, then put relationship agreements in plain terms.
-英文正文：If Ju Men Hua Ji falls in the Relationship Palace, treat communication as a question to examine. Write down the amount, date and owner of each shared task, and confirm that both people understand it.
+出处（天纪听课笔记）：巨门星第1/2/3条、四化星之化忌第1/2/5/9/16条、夫妻宫第1/4/21条；观点占比：约85%，自补为约定复述步骤。
+正文草稿：
+夫妻两人为了一笔装修款争执，事后都说自己讲过。你翻开2027流年盘，看到巨门化忌落在夫妻宫。这不是让人提前担心吵架，而是提醒一件很具体的事：重要约定要复述一遍，落到纸上。
 
+### 巨门讲的是口舌，化忌讲的是卡点
+
+倪师讲巨门本身是主力星，也是凶星，代表口舌、是非、官司；庙旺时灾去掉大半，变成能言善道。《天纪》里讲巨门加化忌，口舌的分量加重。化忌代表想不开，也代表停滞、纠纷、破耗；本宫与对宫不一样，对冲更重。
+
+把这两层放到夫妻宫，说的是沟通环节容易卡住，不是婚姻一定出问题。夫妻宫不能光看一个宫，看婚姻一定要兼看福德宫。《天纪》里讲夫妻宫很好、福德宫太弱，一样散。所以看到巨门化忌，先别写结局，先看沟通在哪里卡。
+
+### 哪几种约定最容易说不清
+
+- 谁付款、付多少、什么时候付
+- 谁负责对接施工、谁验收
+- 一方出差时，另一方能不能改方案
+- 家里长辈参与意见时，最终由谁拍板
+
+这四类都属于约定模糊。巨门的属性是口舌，庙旺的人能讲，落陷的人容易讲成误会；化忌加上去，重点就不是会不会讲，而是讲完有没有同一份记录。倪师讲要告诉他想开，念头不对会影响做法。落到关系里，想不开往往是因为双方记得的版本不一样。
+
+### 把约定复述一遍
+
+复述不是质问。做法很简单：谈完之后，用自己的话说一遍你听到的内容，请对方确认或更正。比如我听到的是本周先付定金，验收后付尾款，任何方案改动两个人都同意才算，你看对不对。这一步把巨门的口舌转成可核对的文字。
+
+再看全盘。夫妻宫有巨门化忌，同时看福德宫是不是稳，看本命夫妻宫的星曜结构，再看十年大限走到哪里。《天纪》里讲大限走福德也代表夫妻，遇对宫化忌来冲，结婚会更难。这是讲力量来源，不是给关系判生死。知道卡点在哪，才有地方用力。
+
+### 常见误区，先把这三句放一边
+
+第一种误区是把巨门化忌读成关系判决书。巨门讲的是口舌，化忌讲的是卡点。两者合起来提醒沟通容易打结，不是提前写散场。《天纪》里讲夫妻宫不能光看一个宫，看婚姻要兼看福德宫，先把两宫都摆出来。
+
+第二种误区是以为讲清楚就等于双方听懂。讲的人觉得自己说完了，听的人记下的是另一版。巨门庙旺能言善道，庙旺不代表两侧版本一致。复述一遍、请对方更正，比再讲三遍有用。
+
+第三种误区是把流年卡点写成长期宿命。2027的落点是这一年的议题，本命夫妻宫与十年大限才是长期结构。倪师讲想不开会影响做法，知道卡在哪，就把约定写清楚；把一年的提醒当成一生的结论，反而什么都不做。
+
+
+巨门化忌落夫妻宫，最实用的读法不是担心，而是把话再说一遍。约定写成两句清楚的条款，双方各存一份，口舌就有了出口。倪师讲要告诉他想开，念头对了，做法才会跟着对。盘上提醒的卡点，靠一次复述就能化开大半，不必等它变成真正的争执。
+### 三步把话说实
+
+1. 列出本次约定里最容易含糊的三件事，逐件写成一句话。这一步把口舌变成条款。
+2. 谈完复述一次，让对方确认或更正，再写成双方各存一份的文字。这一步给两个人同一份版本。
+3. 同时看夫妻宫、福德宫和十年大限，只把沟通卡点当作今年要处理的议题。这一步避免把一年的提醒写成长期断言。
+
+巨门化忌落夫妻宫，最实用的读法是把话再说一遍。约定说实了，盘上的卡点就有了出口。
+英文标题：Ju Men Affliction in the Relationship Palace: Restate the Agreement
+英文描述：A communication knot in a relationship chart is handled by restating terms in writing.
+英文正文：
+Two people argued about who said what regarding a renovation payment. Both insist they were clear. You open the 2027 annual chart and see Ju Men with a negative transformation in the Relationship Palace. This is not a prompt to fear a fight. It points to one practical action: restate important agreements and put them in writing.
+
+### Ju Men is speech; the transformation is the knot
+
+Ju Men is a major star, but it is an afflictive one associated with disputes and arguments. In a strong position its force turns into articulate speech; the old notes say much of the trouble is removed. When a negative transformation joins it, the weight of the dispute grows. Such a transformation represents a stuck point and, in traditional wording, stagnation and friction. Its effect in the opposing palace is heavier than in the palace itself.
+
+Placed in the Relationship Palace, this describes a communication knot. It is not a verdict on the relationship. The Relationship Palace cannot be read alone; the Fortune Palace must be checked too. A good relationship cell with a weak fortune cell still points to strain. So do not write an ending. Find where the conversation snags.
+
+### Which agreements get muddled
+
+- Who pays, how much, and by when
+- Who handles the contractor and who signs off
+- Whether the other person can change a plan while one is away
+- Who makes the final call when relatives join the discussion
+
+All four are ambiguous agreements. Ju Men governs speech: in a strong position a person can argue well; in a weak position the same words turn into misunderstanding. With a negative transformation added, the issue is not eloquence but whether both sides hold the same record. The teaching says a wrong turn of thought changes the action. In a relationship, that often means the two people remember different versions.
+
+### Restate the agreement
+
+Restating is not cross-examination. After a conversation, say in your own words what you heard and ask for confirmation or correction. For example: I heard that the deposit goes out this week, the balance is paid after inspection, and any plan change needs both of us to agree. Is that right? This turns Ju Men's speech into something verifiable.
+
+Then look at the whole chart. Check the Relationship Palace, the Fortune Palace, and the natal relationship structure, along with the ten-year period. A decade through the Fortune Palace also relates to partnership; an opposing negative transformation makes commitment harder. That describes where force comes from, not a life sentence. Knowing the knot is where you can work.
+
+### Three steps to make words solid
+
+1. List the three points most likely to be misunderstood and write each as one sentence. This converts speech into terms.
+2. Restate them once after the discussion, ask for confirmation, and keep one copy each. This gives both people one version.
+3. Read the Relationship and Fortune Palaces together with the decade, and treat the knot as this year's topic only. This avoids turning an annual reminder into a fixed prediction.
+
+Ju Men's affliction in the Relationship Palace is most useful as a prompt to say it again. When the agreement is solid, the knot has an exit.
 ---
 
 ## 13. 2027流年盘与本命盘宫名重叠，如何避免读错层？
 slug：`ziwei-2027-liunian-benming-gongming-fenceng`
 研究参考：2026-12-11 https://www.huidinglaoshi.com/article-3068
 采用角度及查重：从一格两种宫名切入，区别12/11三层同宫家庭开支稿。
-正文草稿：同一宫格可以写本命夫妻宫，也能在年度层标成官禄宫。读盘先注明问的是哪一年、哪一层，之后再解释星曜，避免把原盘宫名当年度结果。
-英文标题：Keep Natal and Annual Palace Labels Separate
-英文描述：Read two labels on one cell without merging chart layers.
-英文正文：One chart cell may carry a natal label and a different annual label. Name the layer and year first, then interpret its stars in the context of the question.
+出处（天纪听课笔记）：命宫第1/5/8条、迁移宫第4条、财帛宫第3条、大运流年批断第3/5/7/11/17条；观点占比：约85%，自补为三层对照表。
+正文草稿：
+同一张纸上写着命宫、财帛宫、官禄宫，你分不清哪一行是本命、哪一行是2027流年。宫名一模一样，读错一层就会得出相反的结论。分层不是细节，是看盘的地基。
 
+### 宫名相同，对象不同
+
+倪师讲十二宫各有宫性，命宫讲本人，看命宫一定要兼看财帛、官禄、迁移。这是本命盘的四宫骨架。《天纪》里讲，看命宫要看三方四正，看十年大运也要看三方四正；批八字先批十年，再以十年为主、一年一年的小流年为辅。
+
+流年盘上的命宫，名字和本命命宫一样，说的却是这一年的重心。流年财帛宫说的是今年注意力在财上，不是本命财帛突然变了。若把两层宫名混着读，就会把年度议题写成长期命格，或者反过来，把长期底色当成一年的小事。
+
+### 最容易串层的四种读法
+
+- 用流年命宫的星写性格，不注明那是哪一年
+- 看到流年官禄就写换工作，忘了本命官禄的结构
+- 把流年财帛和本命财帛合算成同一笔账
+- 跳过十年大限，直接拿流年下结论
+
+第四类尤其常见。《天纪》里讲，看小流年要先看十年大运，大运为主、流年为辅。十年都走财星，某个小流年遇到空劫，可能是这十年里某一年赔钱，但十年合计仍然是赚的。不先写十年，就把这一年说成了命运的全部。
+
+### 用表格把层分开
+
+做两张表。第一张写本命：命宫、身宫、财帛、官禄、迁移，各写主星和四化。第二张写十年大限：大限落在哪一宫，三方四正是什么。第三张才写2027流年：命宫落在哪一格，对宫是什么，是否和本命某一宫同名。
+
+《天纪》里讲批流年时，宫位代表当年最想问、最严重的事。今年流年落在事业宫，就是来问事业；明年落田宅，就问财产。这句话的前提，是你知道这张流年盘盖在哪一层本命之上。流年落在事业，而本命事业宫本身有官星，是一个读法；本命事业宫空，又是另一个读法。
+
+### 常见误区，先把这三句放一边
+
+第一种误区是以为同名宫位说的是同一件事。本命官禄是事业底色，流年官禄是今年的事业议题。名字一样，层级不同。不写坐标，读出来的句子就会在两个层级之间来回漂移。
+
+第二种误区是跳过十年大限。倪师讲批八字先批十年，十年为主、一年为辅。十年走财星、某一年遇到空劫，说的是十年里有一段赔钱，不是十年白走。少写十年，就把一年的波动写成了整个命运。
+
+第三种误区是发现冲突就挑好听的那一层。两张盘写出来不一致时，先检查输入和分层，再谈结论。《天纪》里讲小流年只看对宫和本宫，大限要看三方四正。方法不同、范围不同，本来就不该拿一句话互相抵消。
+
+
+把三层写清楚之后，同名宫位就不再打架。本命归本命，大限归大限，流年归流年；一行一句，谁也不替谁说话。倪师讲批八字先批十年，十年为主、一年为辅，这条次序在纸上落实了，读错层的机会就少了一大半。盘没有变，变的是你写它的方式。
+### 三步不再读错层
+
+1. 每写一条结论，前面注明本命、大限还是流年。这一步让宫名带上坐标。
+2. 把本命骨架、十年大限和2027流年排成三行，逐宫对照。这一步让同名的宫各归各位。
+3. 先写十年结论，再写年度议题，发现冲突时以大限为主。这一步把年度变化放回长期结构。
+
+宫名重叠不是麻烦，是盘的设计。把层分开，同一句话才知道该放在哪一行。
+英文标题：Avoid Mixing Annual and Natal Palace Names in Zi Wei Dou Shu
+英文描述：The same palace name on two chart layers means two different questions; label every layer.
+英文正文：
+A page lists the Life, Wealth, and Career Palaces. You cannot tell which line is natal and which is the 2027 annual chart. The names are identical, and reading the wrong layer can reverse the conclusion. Layering is not a detail; it is the foundation of chart reading.
+
+### Same palace name, different subject
+
+Each of the twelve palaces has a job. The Life Palace describes the person, and it is read with Wealth, Career, and Travel. That is the natal frame. The teaching says to read a Life Palace with its surrounding structure and to do the same for a ten-year period; a decade comes first, and a single year supports it.
+
+An annual Life Palace carries the same name as the natal one but describes this year's emphasis. An annual Wealth Palace means attention turns to money this year, not that the natal Wealth Palace has changed. Mix the layers and you either promote a yearly topic into a lifetime pattern or reduce a lifetime baseline to a small event.
+
+### Four ways to mix layers
+
+- Writing personality from the annual Life Palace without naming the year
+- Reading an annual Career Palace as a job change while ignoring the natal Career structure
+- Adding annual and natal Wealth Palaces into one account
+- Skipping the ten-year period and judging directly from one year
+
+The last is the most common. A decade is read before a single year. If ten years carry a wealth theme and one year meets an emptiness star, that year may lose money while the decade still gains overall. Without writing the decade first, you turn one year into the whole story.
+
+### Use a table to separate layers
+
+Make three lists. First the natal chart: Life, Body, Wealth, Career, and Travel, each with major stars and transformations. Second the ten-year period: which cell it occupies and what its surrounding structure holds. Third the 2027 annual chart: where the annual Life Palace falls, what sits opposite, and whether it shares a name with a natal palace.
+
+In annual reading, a palace points to the question that matters most that year. If the year lands in Career, the question is work; if in Home, it is property. But that statement only works when you know which natal layer the annual sheet covers. An annual Career Palace over a natal Career Palace with official stars reads one way. Over an empty natal Career Palace it reads another.
+
+### Three steps to stop mixing layers
+
+1. Label every conclusion as natal, decade, or annual. This gives each palace name a coordinate.
+2. Put the natal frame, the ten-year period, and the 2027 annual chart in three rows and compare cell by cell. This returns identical names to their own layers.
+3. Write the decade's conclusion first, then the annual topic; when they conflict, let the decade lead. This returns yearly change to a long-term structure.
+
+Overlapping palace names are not a flaw in the system. They are the design. Once the layers are separate, each sentence knows which row it belongs to.
 ---
 
 ## 14. 两站2027换年日不同，文章日期应按哪种口径？
 slug：`ziwei-2027-huannian-koujing-biaozhu`
 研究参考：2026-12-11 https://www.huidinglaoshi.com/article-3068
 采用角度及查重：只讨论立春和农历新年的换年口径标注；须核本站实际算法，区别泛流年排法。
-正文草稿：年初读盘差异有时来自换年规则。记录两站采用的边界，再用本站实际排盘口径计算，不把别站日期直接搬进解释。
-英文标题：State the Year-Boundary Rule in a Zi Wei Reading
-英文描述：Explain why two annual charts may change years on different dates.
-英文正文：Different chart methods can use different year boundaries. Record the rule each app applies and check the site's own calculation before interpreting a date near the transition.
+出处（天纪听课笔记）：紫薇斗数总论第13条、四化星之化忌第16条、大运流年批断第8/10/11条；观点占比：约85%，自补为换年口径写法。
+正文草稿：
+同一份出生资料，两款工具给出的换年日差了一天。文章里写着2027年某月某日，你不知道该按哪边算。换年日不是小设置，它决定流年从哪一格开始，先看哪一层。
 
+### 换年日决定年度盘从哪里起
+
+倪师讲批流年时，宫位代表当年最想问、最严重的事；《天纪》里也讲节令，春夏秋冬各有分界，交节前后是容易被忽略的节点。不同工具按立春或按农历正月换年，就会把同一天分到不同的年度盘上。
+
+若你的问题正好卡在交界那天，先看哪张盘，结论可能完全不一样。更麻烦的是文章日期：作者写2027年，指的是工具里的年度，还是公历自然年？不写清楚，读者按自己的工具一对照，就会以为文章错了。
+
+### 这几类情况最容易混
+
+- 出生或提问日期靠近换年交界
+- 一款工具按立春换年，另一款按农历正月
+- 文章写2027，却没说是哪一套历法口径
+- 把流年换日和四化落宫当成两件无关的事
+
+《天纪》里讲化忌在本宫和在对宫不一样，对冲更重。换年日选错，年度盘整体挪一格，四化落宫也跟着变。看起来只是差一天，实际上讨论的对象已经换了。
+
+### 文章该怎么写才不误导
+
+写日期的规矩很简单：先说清口径，再写日期。比如本文按立春换年，2027年指的是某一时段；如果你用的工具按农历正月换年，交界那几天请按自己工具的年度盘核对。作者不必替读者统一工具，但要把自己用的是哪一把尺子写出来。
+
+倪师讲以果决行，盘上的果是给看盘的人用的线索，不是替读者改设置的理由。读者手里若有两种结果，第一步不是挑顺眼的，而是把出生记录、时区、历法和换年设置逐项列出来。输入一致之后再比星曜，才谈得上差异。
+
+### 常见误区，先把这三句放一边
+
+第一种误区是把工具默认当成历法事实。按立春换年和按农历正月换年，是两套不同的年度起点。工具默认哪一个，只说明它选了哪把尺子，不代表另一把错。文章与读者用的尺子不同，交界日的结论自然不同。
+
+第二种误区是只看日期不看落宫。换年日一变，整张年度盘跟着挪格，四化落点也变。《天纪》里讲化忌在对宫比在本宫力量更重，落点挪一格，讨论的对象就换了。差一天看着小，读的却是另一件事。
+
+第三种误区是挑顺眼的那张盘。倪师讲以果决行，盘上的果是线索，不是改设置的理由。输入不一致就先列输入：出生记录、时区、历法、换年口径。对齐之后再比星曜，差异才有意义。
+
+
+换年日这件事，说到底是在问你用的是哪一把尺子。作者的尺子写在文章里，读者的尺子写在工具设置里，两把尺子摆在一起，交界那几天的差异就不再让人困惑。倪师讲以果决行，果是这一年的盘，行是先核对口径。尺子说清楚了，日期才有意义。把这句写在文章开头，读者不用替作者猜历法，也不用替工具找理由。交界那几天的疑问，到这里就停住了。
+### 三步处理换年差异
+
+1. 写明文章采用的换年口径，并注明交界日期附近可能和某些工具不同。这一步把作者的尺子摆出来。
+2. 读者按自己工具确认年度起点，若落在交界日，保留两张候选年度盘。这一步不让一天之差变成结论之争。
+3. 分别写出两张盘的命宫和四化落点，仍不确定就标成候选，不硬选。这一步把判断留在一个可复核的范围。
+
+换年日差一天，看着小，换的却是整张年度盘。先写清口径，再说日期。
+英文标题：Which Year Boundary Should an Article Use in Zi Wei Dou Shu?
+英文描述：Two tools can switch annual charts on different dates; state the convention before giving a date.
+英文正文：
+The same birth data produces two annual charts whose year boundary differs by a day. An article names a date in 2027, and you cannot tell which convention it follows. The year boundary is not a minor setting. It decides where the annual chart begins and which layer you read first.
+
+### The year boundary starts the annual chart
+
+In annual reading, a palace points to the question that matters most that year. Traditional notes also mark seasonal divisions and caution around the turn between them. Tools that switch the year at the spring solar term and tools that switch at the first lunar month will place the same calendar day in different annual charts.
+
+If your question sits right on that boundary, the chart you open first can give a different answer. Articles add a second problem: when a writer says 2027, do they mean the tool's year or the ordinary calendar year? Without a stated convention, readers comparing their own tool will think the article is wrong.
+
+### Where the confusion starts
+
+- A birth or question date close to the year boundary
+- One tool switching at the spring solar term, another at the first lunar month
+- An article naming 2027 without saying which convention it uses
+- Treating the year boundary and transformation placements as unrelated
+
+The teaching says a negative transformation in the opposing palace carries more force than one in the palace itself. If the year boundary is chosen differently, the annual chart shifts a cell and the transformations move with it. A one-day difference changes the subject being discussed.
+
+### How an article should write dates
+
+State the convention first, then the date. For example: this article switches the year at the spring solar term, so 2027 refers to that span; if your tool switches at the first lunar month, check the boundary days against your own annual chart. A writer does not have to unify every tool, but should name the measuring stick being used.
+
+The point of reading a chart is to see the pattern and then decide, not to rewrite someone else's settings. When readers hold two results, the first step is not to pick the flattering one. List the birth record, time zone, calendar, and year-boundary setting, then compare stars only after the inputs match.
+
+### Three steps for boundary days
+
+1. State the article's year-boundary convention and note that boundary days may differ in some tools. This puts the writer's measuring stick on the table.
+2. Confirm your own tool's year start; if the date falls on the boundary, keep both annual charts as candidates. This stops one day from becoming an argument.
+3. Write the Life Palace and transformation placements for each chart, and keep both labelled if still unsure. This keeps the judgement open to review.
+
+A one-day shift in the year boundary looks small, but it replaces the entire annual chart. State the convention before you state the date.
 ---
 
 ## 15. 2027换岗但不换城市，迁移宫还能问什么？
