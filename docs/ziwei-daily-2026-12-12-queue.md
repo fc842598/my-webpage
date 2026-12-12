@@ -8,7 +8,7 @@
 | 02 | 已发布 2026-12-12 09:14 https://yuetianai.com/articles/ziwei-2027-wei-die-tianzhai-zhufang.html / https://yuetianai.com/articles/en/ziwei-2027-wei-die-tianzhai-zhufang.html | ziwei-2027-wei-die-tianzhai-zhufang | 2027未宫叠本命田宅，年度居住问题先核什么？ | 宫位组合 |
 | 03 | 已发布 2026-12-12 09:14 https://yuetianai.com/articles/ziwei-hepan-liangren-shijian-koujing.html / https://yuetianai.com/articles/en/ziwei-hepan-liangren-shijian-koujing.html | ziwei-hepan-liangren-shijian-koujing | 双人合盘出生时间口径不同，先统一哪几项？ | 看盘方法 |
 | 04 | 已发布 2026-12-12 09:14 https://yuetianai.com/articles/ziwei-hepan-fuqi-konggong-duigong.html / https://yuetianai.com/articles/en/ziwei-hepan-fuqi-konggong-duigong.html | ziwei-hepan-fuqi-konggong-duigong | 合盘一方夫妻宫空宫，怎样参考对宫而不代替本人？ | 宫位组合 |
-| 05 | 待发布 | ziwei-haiwai-chusheng-xialingshi-chongfu | 海外出生排两张盘不一致，夏令时先由谁扣？ | 看盘方法 |
+| 05 | 已发布 2026-12-12 09:14 https://yuetianai.com/articles/ziwei-haiwai-chusheng-xialingshi-chongfu.html / https://yuetianai.com/articles/en/ziwei-haiwai-chusheng-xialingshi-chongfu.html | ziwei-haiwai-chusheng-xialingshi-chongfu | 海外出生排两张盘不一致，夏令时先由谁扣？ | 看盘方法 |
 | 06 | 待发布 | ziwei-runyue-kuazhan-paipan-hedui | 农历闰月录入紫微盘，跨站差异怎么排查？ | 看盘方法 |
 | 07 | 待发布 | ziwei-minggong-konggong-jie-duigong-sanfang | 命宫空宫借对宫后，三方四正还要看哪些宫？ | 宫位组合 |
 | 08 | 待发布 | ziwei-shifanpan-xugou-shengri-shezhi | 示范命盘的虚构生日，为什么仍要标清排盘设置？ | 看盘方法 |
