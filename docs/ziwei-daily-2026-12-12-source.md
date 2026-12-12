@@ -974,83 +974,50 @@ Overlapping palace names are not a flaw in the system. They are the design. Once
 
 ## 14. 两站2027换年日不同，文章日期应按哪种口径？
 slug：`ziwei-2027-huannian-koujing-biaozhu`
-研究参考：2026-12-11 https://www.huidinglaoshi.com/article-3068
-采用角度及查重：只讨论立春和农历新年的换年口径标注；须核本站实际算法，区别泛流年排法。
-出处（天纪听课笔记）：紫薇斗数总论第13条、四化星之化忌第16条、大运流年批断第8/10/11条；观点占比：约85%，自补为换年口径写法。
+研究参考：2026-12-12 https://yii.report/products/ziwei-bazi-year-boundary
+采用角度及查重：只解释跨工具阅读2027流年文章时，怎样记录年度起点与盘层；区别本站一般流年入门与出生时区校验。研究讨论年度边界，本文独立写读者核对流程，不沿用其句式或结构。
 正文草稿：
-同一份出生资料，两款工具给出的换年日差了一天。文章里写着2027年某月某日，你不知道该按哪边算。换年日不是小设置，它决定流年从哪一格开始，先看哪一层。
+两款排盘工具对同一个公历日期显示不同的流年标签，读者拿着一篇“2027流年”文章对照，常以为其中一款算错了。先别比较吉凶：要确认文章的“2027”指公历日期、农历年份，还是工具选定的流年盘。年度标签与文章发布日期是两件事；2026年发表的文章也可以讨论2027年的盘。
 
-### 换年日决定年度盘从哪里起
+### 先记下两个起点
 
-倪师讲批流年时，宫位代表当年最想问、最严重的事；《天纪》里也讲节令，春夏秋冬各有分界，交节前后是容易被忽略的节点。不同工具按立春或按农历正月换年，就会把同一天分到不同的年度盘上。
+常见设置有按立春交节和按农历正月初一切换年度，具体还要看工具说明及其采用的时区。两种起点之间的日期尤其容易出现不同标签。不能只凭页面标题推断某站实际采用哪一种口径，也不能把“2027年”自动当作公历元旦到年末。若文章没有交代口径，先标为未知，再向作者或工具说明核对。
 
-若你的问题正好卡在交界那天，先看哪张盘，结论可能完全不一样。更麻烦的是文章日期：作者写2027年，指的是工具里的年度，还是公历自然年？不写清楚，读者按自己的工具一对照，就会以为文章错了。
+比如有人在交界期间查询转职，甲工具已显示新年度，乙工具仍显示上一年度。这首先是年度选择差异；只有把同一出生资料、时区、换年选项和查看日期对齐，比较星曜与宫位才有意义。另一个例子是文章发表于12月，却预告下一年的财帛宫：发表日说明何时写成，不说明读者的流年盘何时换年。
 
-### 这几类情况最容易混
+### 核对盘层，别只核对年份数字
 
-- 出生或提问日期靠近换年交界
-- 一款工具按立春换年，另一款按农历正月
-- 文章写2027，却没说是哪一套历法口径
-- 把流年换日和四化落宫当成两件无关的事
+紫微斗数还分本命、大限与流年。同一句“官禄宫有变化”，若没标明是哪一层，读者可能把本命事业结构当作年度事件。对照文章时先在自己的盘上标出本命官禄、当前大限官禄、所选年度官禄，再看主星、四化及三方四正。若不同工具的年度起点不同，交界期应分别保存两张候选盘及设置截图，不急着择一作断语。
 
-《天纪》里讲化忌在本宫和在对宫不一样，对冲更重。换年日选错，年度盘整体挪一格，四化落宫也跟着变。看起来只是差一天，实际上讨论的对象已经换了。
+例如本命官禄见化权，强调长期承担职责；某年度财帛见化忌，则提醒核对当年的收支压力。两句话谈的是不同层次，不能因为都写“2027”就混成“今年必升职又必破财”。现实中的合同、预算和工作安排仍要单独查证。
 
-### 文章该怎么写才不误导
+### 文章日期怎样写清楚
 
-写日期的规矩很简单：先说清口径，再写日期。比如本文按立春换年，2027年指的是某一时段；如果你用的工具按农历正月换年，交界那几天请按自己工具的年度盘核对。作者不必替读者统一工具，但要把自己用的是哪一把尺子写出来。
+发布说明最好分开写三项：文章发布日期、讨论的公历时间范围、所用工具的流年换年规则。若站点的计算规则尚未核实，就明写“以读者工具显示的流年盘为准，交界日请核对设置”，不要代替站点声称使用立春或春节。涉及四化时还要注明是生年、大限还是流年四化；只写某星化禄而不写层次，跨站比较仍会错位。
 
-倪师讲以果决行，盘上的果是给看盘的人用的线索，不是替读者改设置的理由。读者手里若有两种结果，第一步不是挑顺眼的，而是把出生记录、时区、历法和换年设置逐项列出来。输入一致之后再比星曜，才谈得上差异。
+### 排盘核对顺序
 
-### 常见误区，先把这三句放一边
-
-第一种误区是把工具默认当成历法事实。按立春换年和按农历正月换年，是两套不同的年度起点。工具默认哪一个，只说明它选了哪把尺子，不代表另一把错。文章与读者用的尺子不同，交界日的结论自然不同。
-
-第二种误区是只看日期不看落宫。换年日一变，整张年度盘跟着挪格，四化落点也变。《天纪》里讲化忌在对宫比在本宫力量更重，落点挪一格，讨论的对象就换了。差一天看着小，读的却是另一件事。
-
-第三种误区是挑顺眼的那张盘。倪师讲以果决行，盘上的果是线索，不是改设置的理由。输入不一致就先列输入：出生记录、时区、历法、换年口径。对齐之后再比星曜，差异才有意义。
-
-
-换年日这件事，说到底是在问你用的是哪一把尺子。作者的尺子写在文章里，读者的尺子写在工具设置里，两把尺子摆在一起，交界那几天的差异就不再让人困惑。倪师讲以果决行，果是这一年的盘，行是先核对口径。尺子说清楚了，日期才有意义。把这句写在文章开头，读者不用替作者猜历法，也不用替工具找理由。交界那几天的疑问，到这里就停住了。
-### 三步处理换年差异
-
-1. 写明文章采用的换年口径，并注明交界日期附近可能和某些工具不同。这一步把作者的尺子摆出来。
-2. 读者按自己工具确认年度起点，若落在交界日，保留两张候选年度盘。这一步不让一天之差变成结论之争。
-3. 分别写出两张盘的命宫和四化落点，仍不确定就标成候选，不硬选。这一步把判断留在一个可复核的范围。
-
-换年日差一天，看着小，换的却是整张年度盘。先写清口径，再说日期。
-英文标题：Which Year Boundary Should an Article Use in Zi Wei Dou Shu?
-英文描述：Two tools can switch annual charts on different dates; state the convention before giving a date.
+先保存原始出生日期、时间、地点与时区；再确认两站的历法输入和流年换年设置；接着记录查询日期对应的年度标签，分别标本命、大限、流年宫位；最后才比较星曜和四化。如果差异仍在，就写出不确定项，不凭较顺眼的一张盘定结论。这样读2027文章时，能知道每句话到底对应哪张盘。
+英文标题：How to Label a 2027 Year Boundary in Zi Wei Dou Shu
+英文描述：Two charts may use different annual boundaries. Record the convention and chart layer before comparing a 2027 reading.
 英文正文：
-The same birth data produces two annual charts whose year boundary differs by a day. An article names a date in 2027, and you cannot tell which convention it follows. The year boundary is not a minor setting. It decides where the annual chart begins and which layer you read first.
+Two Zi Wei Dou Shu tools can assign different annual labels to the same calendar date. That does not tell you which chart is wrong. An article's publication date, its calendar period, and the annual chart it discusses are separate facts.
 
-### The year boundary starts the annual chart
+### Record the year rule first
 
-In annual reading, a palace points to the question that matters most that year. Traditional notes also mark seasonal divisions and caution around the turn between them. Tools that switch the year at the spring solar term and tools that switch at the first lunar month will place the same calendar day in different annual charts.
+Some tools switch at the spring solar term; others use the first day of the lunar year. Check each tool's documentation and time zone instead of inferring its rule from a page title. For a date near a boundary, save both settings and the annual label shown by each tool.
 
-If your question sits right on that boundary, the chart you open first can give a different answer. Articles add a second problem: when a writer says 2027, do they mean the tool's year or the ordinary calendar year? Without a stated convention, readers comparing their own tool will think the article is wrong.
+A job decision near the boundary may appear under a new annual chart in one tool and the previous chart in another. Align the birth record, location, time zone, selected year rule and query date before comparing stars. An article published in December about the following year is a different issue: publication date does not set the chart boundary.
 
-### Where the confusion starts
+### Keep chart layers separate
 
-- A birth or question date close to the year boundary
-- One tool switching at the spring solar term, another at the first lunar month
-- An article naming 2027 without saying which convention it uses
-- Treating the year boundary and transformation placements as unrelated
+Label natal, ten-year and annual palaces before drawing a conclusion. A natal Career Palace describes a longer-term work pattern; an annual Wealth Palace can frame a current cash-flow question. They do not become the same claim because an article labels both as 2027. Check the stars and transformations in the actual chart, along with the opposite palace and surrounding structure.
 
-The teaching says a negative transformation in the opposing palace carries more force than one in the palace itself. If the year boundary is chosen differently, the annual chart shifts a cell and the transformations move with it. A one-day difference changes the subject being discussed.
+### Write dates so readers can check them
 
-### How an article should write dates
+An article should state when it was published, which calendar period it discusses, and which annual boundary its chart uses. If that last rule has not been verified, say so and ask readers to check their tool's setting. Mark whether a transformation belongs to the natal, decade or annual layer. Keep both candidate charts for a boundary date if the settings cannot be reconciled.
 
-State the convention first, then the date. For example: this article switches the year at the spring solar term, so 2027 refers to that span; if your tool switches at the first lunar month, check the boundary days against your own annual chart. A writer does not have to unify every tool, but should name the measuring stick being used.
-
-The point of reading a chart is to see the pattern and then decide, not to rewrite someone else's settings. When readers hold two results, the first step is not to pick the flattering one. List the birth record, time zone, calendar, and year-boundary setting, then compare stars only after the inputs match.
-
-### Three steps for boundary days
-
-1. State the article's year-boundary convention and note that boundary days may differ in some tools. This puts the writer's measuring stick on the table.
-2. Confirm your own tool's year start; if the date falls on the boundary, keep both annual charts as candidates. This stops one day from becoming an argument.
-3. Write the Life Palace and transformation placements for each chart, and keep both labelled if still unsure. This keeps the judgement open to review.
-
-A one-day shift in the year boundary looks small, but it replaces the entire annual chart. State the convention before you state the date.
+To read the chart, confirm birth data and time zone, inspect the year setting, label each layer, and only then compare palace and star placements. Keep uncertain settings visible instead of choosing the more appealing result.
 ---
 
 ## 15. 2027换岗但不换城市，迁移宫还能问什么？

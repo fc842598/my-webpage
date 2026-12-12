@@ -17,7 +17,7 @@
 | 11 | 已发布 2026-12-12 09:08 https://yuetianai.com/articles/ziwei-2027-taiyin-hualu-tianzhai-zhuangxiu.html / https://yuetianai.com/articles/en/ziwei-2027-taiyin-hualu-tianzhai-zhuangxiu.html | ziwei-2027-taiyin-hualu-tianzhai-zhuangxiu | 2027太阴化禄落田宅，装修分期怎么核预算？ | 四化 |
 | 12 | 已发布 2026-12-12 09:16 https://yuetianai.com/articles/ziwei-2027-jumen-huaji-fuqi-yueding.html / https://yuetianai.com/articles/en/ziwei-2027-jumen-huaji-fuqi-yueding.html | ziwei-2027-jumen-huaji-fuqi-yueding | 2027巨门化忌落夫妻宫，重要约定怎样复述？ | 四化 |
 | 13 | 已发布 2026-12-12 09:16 https://yuetianai.com/articles/ziwei-2027-liunian-benming-gongming-fenceng.html / https://yuetianai.com/articles/en/ziwei-2027-liunian-benming-gongming-fenceng.html | ziwei-2027-liunian-benming-gongming-fenceng | 2027流年盘与本命盘宫名重叠，如何避免读错层？ | 看盘方法 |
-| 14 | 待发布 | ziwei-2027-huannian-koujing-biaozhu | 两站2027换年日不同，文章日期应按哪种口径？ | 看盘方法 |
+| 14 | 已发布 2026-12-12 10:04 https://yuetianai.com/articles/ziwei-2027-huannian-koujing-biaozhu.html / https://yuetianai.com/articles/en/ziwei-2027-huannian-koujing-biaozhu.html | ziwei-2027-huannian-koujing-biaozhu | 两站2027换年日不同，文章日期应按哪种口径？ | 看盘方法 |
 | 15 | 待次日研究复核，未发布 | ziwei-2027-huangang-buhuan-chengshi-qianyi | 2027换岗但不换城市，迁移宫还能问什么？ | 财运事业 |
 | 16 | 已发布 2026-12-12 09:06 https://yuetianai.com/articles/ziwei-2027-huangong-shiyongqi-chengben.html / https://yuetianai.com/articles/en/ziwei-2027-huangong-shiyongqi-chengben.html | ziwei-2027-huangong-shiyongqi-chengben | 2027换工作增加薪资，试用期成本怎样算？ | 财运事业 |
 | 17 | 待次日研究复核，未发布 | ziwei-2027-ziwei-zuoming-shouquan-fanwei | 紫微坐命的2027年，授权范围为何要单独记？ | 宫位组合 |
