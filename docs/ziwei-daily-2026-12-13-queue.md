@@ -15,7 +15,7 @@
 | 09 | 待次日研究复核，未发布 | ziwei-2027-jumen-huaji-bu-tong-gongwei | 巨门化忌不同宫位怎样读？ | 四化 |
 | 10 | 待次日研究复核，未发布 | ziwei-shengnian-liunian-sihua-tongming-biaoji | 生年流年四化同名怎样标？ | 四化 |
 | 11 | 已发布 2026-12-13 09:01 https://yuetianai.com/articles/ziwei-daxian-qisui-wuxingju-shengri.html / https://yuetianai.com/articles/en/ziwei-daxian-qisui-wuxingju-shengri.html | ziwei-daxian-qisui-wuxingju-shengri | 两个紫微排盘工具的大限起岁不同，先核哪一步？ | 看盘方法 |
-| 12 | 待次日研究复核，未发布 | ziwei-daxian-shunni-xianglin-lianggong | 怎样用相邻两宫核大限顺逆？ | 看盘方法 |
+| 12 | 已发布 2026-12-13 09:03 https://yuetianai.com/articles/ziwei-daxian-shunni-xianglin-lianggong.html / https://yuetianai.com/articles/en/ziwei-daxian-shunni-xianglin-lianggong.html | ziwei-daxian-shunni-xianglin-lianggong | 大限顺逆排反了，怎样用前两限的宫位发现？ | 看盘方法 |
 | 13 | 待次日研究复核，未发布 | ziwei-lichun-jiaojie-fenzhong-buqueding | 交节分钟出生怎样保留不确定？ | 看盘方法 |
 | 14 | 待次日研究复核，未发布 | ziwei-fumu-paipan-lishi-shiqu-qushi | 长辈旧时区不明怎样留记录？ | 看盘方法 |
 | 15 | 待次日研究复核，未发布 | ziwei-2027-taiyin-hualu-fude-xiuxi | 太阴禄落福德为何先问休息？ | 四化 |
