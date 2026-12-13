@@ -10,7 +10,7 @@
 | 06 | 已发布 2026-12-13 09:14 https://yuetianai.com/articles/ziwei-zhidao-shengxiao-buzhidao-shichen.html / https://yuetianai.com/articles/en/ziwei-zhidao-shengxiao-buzhidao-shichen.html | ziwei-zhidao-shengxiao-buzhidao-shichen | 只知生肖不知时辰能读什么？ | 看盘方法 |
 | 07 | 已发布 2026-12-13 09:14 https://yuetianai.com/articles/ziwei-mianshi-kua-liuyue-jiexian.html / https://yuetianai.com/articles/en/ziwei-mianshi-kua-liuyue-jiexian.html | ziwei-mianshi-kua-liuyue-jiexian | 面试跨流月比较哪一步？ | 财运事业 |
 | 08 | 已发布 2026-12-13 09:14 https://yuetianai.com/articles/ziwei-guanlu-daiban-zhengshi-gangwei.html / https://yuetianai.com/articles/en/ziwei-guanlu-daiban-zhengshi-gangwei.html | ziwei-guanlu-daiban-zhengshi-gangwei | 官禄怎样区别代班和任命？ | 财运事业 |
-| 09 | 待发布 | ziwei-2027-jumen-huaji-bu-tong-gongwei | 巨门化忌不同宫位怎样读？ | 四化 |
+| 09 | 已发布 2026-12-13 09:14 https://yuetianai.com/articles/ziwei-2027-jumen-huaji-bu-tong-gongwei.html / https://yuetianai.com/articles/en/ziwei-2027-jumen-huaji-bu-tong-gongwei.html | ziwei-2027-jumen-huaji-bu-tong-gongwei | 巨门化忌不同宫位怎样读？ | 四化 |
 | 10 | 待发布 | ziwei-shengnian-liunian-sihua-tongming-biaoji | 生年流年四化同名怎样标？ | 四化 |
 | 13 | 待发布 | ziwei-lichun-jiaojie-fenzhong-buqueding | 交节分钟出生怎样保留不确定？ | 看盘方法 |
 | 14 | 待发布 | ziwei-fumu-paipan-lishi-shiqu-qushi | 长辈旧时区不明怎样留记录？ | 看盘方法 |
