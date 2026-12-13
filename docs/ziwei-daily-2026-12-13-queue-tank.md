@@ -1,0 +1,17 @@
+# 2026-12-13 紫微文章候选队列（坦克补发批次）
+
+| 顺序 | 状态 | slug | 候选搜索问题 | 分类 |
+|---|---|---|---|---|
+| 01 | 已发布 2026-12-13 09:12 https://yuetianai.com/articles/ziwei-2027-fuqi-ziwe-qisha-juece-fengong.html / https://yuetianai.com/articles/en/ziwei-2027-fuqi-ziwe-qisha-juece-fengong.html | ziwei-2027-fuqi-ziwe-qisha-juece-fengong | 紫微七杀夫妻宫怎样分工？ | 宫位组合 |
+| 02 | 待发布 | ziwei-fuqi-qiangxing-paiban-xiangchu | 工作排班怎样牵动夫妻宫？ | 宫位组合 |
+| 03 | 待发布 | ziwei-fuqi-benming-daxian-liunian-butong | 三层夫妻宫不同先信哪层？ | 看盘方法 |
+| 04 | 待发布 | ziwei-2027-chunjieqian-fuqi-huannian-koujing | 春节前感情盘怎样标年界？ | 看盘方法 |
+| 05 | 待发布 | ziwei-2027-shengxiao-xiaoyun-butong | 生肖提示与小运为何不同？ | 看盘方法 |
+| 06 | 待发布 | ziwei-zhidao-shengxiao-buzhidao-shichen | 只知生肖不知时辰能读什么？ | 看盘方法 |
+| 07 | 待发布 | ziwei-mianshi-kua-liuyue-jiexian | 面试跨流月比较哪一步？ | 财运事业 |
+| 08 | 待发布 | ziwei-guanlu-daiban-zhengshi-gangwei | 官禄怎样区别代班和任命？ | 财运事业 |
+| 09 | 待发布 | ziwei-2027-jumen-huaji-bu-tong-gongwei | 巨门化忌不同宫位怎样读？ | 四化 |
+| 10 | 待发布 | ziwei-shengnian-liunian-sihua-tongming-biaoji | 生年流年四化同名怎样标？ | 四化 |
+| 13 | 待发布 | ziwei-lichun-jiaojie-fenzhong-buqueding | 交节分钟出生怎样保留不确定？ | 看盘方法 |
+| 14 | 待发布 | ziwei-fumu-paipan-lishi-shiqu-qushi | 长辈旧时区不明怎样留记录？ | 看盘方法 |
+| 15 | 待发布 | ziwei-2027-taiyin-hualu-fude-xiuxi | 太阴禄落福德为何先问休息？ | 四化 |
