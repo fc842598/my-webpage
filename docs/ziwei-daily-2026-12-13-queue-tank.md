@@ -5,7 +5,7 @@
 | 01 | 已发布 2026-12-13 09:12 https://yuetianai.com/articles/ziwei-2027-fuqi-ziwe-qisha-juece-fengong.html / https://yuetianai.com/articles/en/ziwei-2027-fuqi-ziwe-qisha-juece-fengong.html | ziwei-2027-fuqi-ziwe-qisha-juece-fengong | 紫微七杀夫妻宫怎样分工？ | 宫位组合 |
 | 02 | 已发布 2026-12-13 09:13 https://yuetianai.com/articles/ziwei-fuqi-qiangxing-paiban-xiangchu.html / https://yuetianai.com/articles/en/ziwei-fuqi-qiangxing-paiban-xiangchu.html | ziwei-fuqi-qiangxing-paiban-xiangchu | 工作排班怎样牵动夫妻宫？ | 宫位组合 |
 | 03 | 已发布 2026-12-13 09:13 https://yuetianai.com/articles/ziwei-fuqi-benming-daxian-liunian-butong.html / https://yuetianai.com/articles/en/ziwei-fuqi-benming-daxian-liunian-butong.html | ziwei-fuqi-benming-daxian-liunian-butong | 三层夫妻宫不同先信哪层？ | 看盘方法 |
-| 04 | 待发布 | ziwei-2027-chunjieqian-fuqi-huannian-koujing | 春节前感情盘怎样标年界？ | 看盘方法 |
+| 04 | 已发布 2026-12-13 09:13 https://yuetianai.com/articles/ziwei-2027-chunjieqian-fuqi-huannian-koujing.html / https://yuetianai.com/articles/en/ziwei-2027-chunjieqian-fuqi-huannian-koujing.html | ziwei-2027-chunjieqian-fuqi-huannian-koujing | 春节前感情盘怎样标年界？ | 看盘方法 |
 | 05 | 待发布 | ziwei-2027-shengxiao-xiaoyun-butong | 生肖提示与小运为何不同？ | 看盘方法 |
 | 06 | 待发布 | ziwei-zhidao-shengxiao-buzhidao-shichen | 只知生肖不知时辰能读什么？ | 看盘方法 |
 | 07 | 待发布 | ziwei-mianshi-kua-liuyue-jiexian | 面试跨流月比较哪一步？ | 财运事业 |
