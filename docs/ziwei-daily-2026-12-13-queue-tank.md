@@ -14,4 +14,4 @@
 | 10 | 已发布 2026-12-13 09:14 https://yuetianai.com/articles/ziwei-shengnian-liunian-sihua-tongming-biaoji.html / https://yuetianai.com/articles/en/ziwei-shengnian-liunian-sihua-tongming-biaoji.html | ziwei-shengnian-liunian-sihua-tongming-biaoji | 生年流年四化同名怎样标？ | 四化 |
 | 13 | 已发布 2026-12-13 09:15 https://yuetianai.com/articles/ziwei-lichun-jiaojie-fenzhong-buqueding.html / https://yuetianai.com/articles/en/ziwei-lichun-jiaojie-fenzhong-buqueding.html | ziwei-lichun-jiaojie-fenzhong-buqueding | 交节分钟出生怎样保留不确定？ | 看盘方法 |
 | 14 | 已发布 2026-12-13 09:15 https://yuetianai.com/articles/ziwei-fumu-paipan-lishi-shiqu-qushi.html / https://yuetianai.com/articles/en/ziwei-fumu-paipan-lishi-shiqu-qushi.html | ziwei-fumu-paipan-lishi-shiqu-qushi | 长辈旧时区不明怎样留记录？ | 看盘方法 |
-| 15 | 待发布 | ziwei-2027-taiyin-hualu-fude-xiuxi | 太阴禄落福德为何先问休息？ | 四化 |
+| 15 | 已发布 2026-12-13 09:15 https://yuetianai.com/articles/ziwei-2027-taiyin-hualu-fude-xiuxi.html / https://yuetianai.com/articles/en/ziwei-2027-taiyin-hualu-fude-xiuxi.html | ziwei-2027-taiyin-hualu-fude-xiuxi | 太阴禄落福德为何先问休息？ | 四化 |
