@@ -22,5 +22,5 @@
 | 16 | 已发布 2026-12-13 10:06 https://yuetianai.com/articles/ziwei-2027-taiyin-hualu-zinv-zhaohu.html / https://yuetianai.com/articles/en/ziwei-2027-taiyin-hualu-zinv-zhaohu.html | ziwei-2027-taiyin-hualu-zinv-zhaohu | 太阴化禄落子女宫，照护分工怎样看得更具体？ | 四化 |
 | 17 | 已发布 2026-12-13 10:06 https://yuetianai.com/articles/ziwei-2027-taiyin-hualu-jiaoyou-hezuo.html / https://yuetianai.com/articles/en/ziwei-2027-taiyin-hualu-jiaoyou-hezuo.html | ziwei-2027-taiyin-hualu-jiaoyou-hezuo | 太阴化禄落交友宫，合作支持怎样与人情债分开？ | 四化 |
 | 18 | 已发布 2026-12-13 10:08 https://yuetianai.com/articles/ziwei-2027-wei-mao-hai-caibo-shougong.html / https://yuetianai.com/articles/en/ziwei-2027-wei-mao-hai-caibo-shougong.html | ziwei-2027-wei-mao-hai-caibo-shougong | 2027流年财帛在卯，怎样手工核对个人财务问题？ | 看盘方法 |
-| 19 | 待发布 | ziwei-2027-hai-guanlu-benming-duizhao | 2027流年官禄在亥，为何还要对照本命宫？ | 看盘方法 |
+| 19 | 已发布 2026-12-13 10:08 https://yuetianai.com/articles/ziwei-2027-hai-guanlu-benming-duizhao.html / https://yuetianai.com/articles/en/ziwei-2027-hai-guanlu-benming-duizhao.html | ziwei-2027-hai-guanlu-benming-duizhao | 2027流年官禄在亥，为何还要对照本命宫？ | 看盘方法 |
 | 20 | 待发布 | ziwei-laonian-chusheng-nianfen-shuru-fanwei | 长辈出生年份无法输入，怎样判断是界面还是排盘范围？ | 看盘方法 |
