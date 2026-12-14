@@ -4,7 +4,7 @@
 
 | 顺序 | 状态 | slug | 候选搜索问题 | 分类 |
 |---|---|---|---|---|
-| 01 | 待次日研究复核，未发布 | ziwei-minggong-tong-daxian-qigong-butong | 命宫相同而大限起宫不同怎样核对？ | 看盘方法 |
+| 01 | 已发布 2026-12-14 09:07 https://yuetianai.com/articles/ziwei-minggong-tong-daxian-qigong-butong.html / https://yuetianai.com/articles/en/ziwei-minggong-tong-daxian-qigong-butong.html | ziwei-minggong-tong-daxian-qigong-butong | 命宫相同而大限起宫不同怎样核对？ | 看盘方法 |
 | 02 | 待次日研究复核，未发布 | ziwei-paipan-gongju-guize-buxianshi-liudang | 工具不显示规则怎样留存命盘？ | 看盘方法 |
 | 03 | 待次日研究复核，未发布 | ziwei-bazi-niangan-butong-san-shezhi | 紫微八字年干不同先问什么？ | 看盘方法 |
 | 04 | 待次日研究复核，未发布 | ziwei-tongziliao-liangci-paipan-banben | 同资料两次排盘变了怎样追踪？ | 看盘方法 |
