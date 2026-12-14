@@ -9,6 +9,10 @@ import { normalizeEnglishZiweiTerms } from "./english-ziwei-terminology.mjs";
 const site = "https://yuetianai.com";
 const defaultImage = `${site}/images/home2/triad-tian-bg.webp`;
 
+// 免责声明块：与 _add_disclaimer_1213.py 的 CN / EN 逐字一致，模板内置，保证新生成页面自带声明。
+const DISCLAIMER_CN = '<div data-ziwei-disclaimer="1" style="margin:18px 0;padding:12px 16px;background:#f7f7f8;border-left:4px solid #bbb;color:#666;font-size:13px;line-height:1.7;">免责声明：本文所谈紫微斗数内容属传统命理文化知识介绍，仅供参考，请勿迷信；命盘解读不构成对现实人生的确定性预测，重要决定请结合实际情况独立判断。</div>';
+const DISCLAIMER_EN = '<div data-ziwei-disclaimer="1" style="margin:18px 0;padding:12px 16px;background:#f7f7f8;border-left:4px solid #bbb;color:#666;font-size:13px;line-height:1.7;">Disclaimer: The Zi Wei Dou Shu content on this page is an introduction to traditional Chinese metaphysics culture, for entertainment and reference only. It is not a determination of real-world outcomes. Please make important decisions based on your own judgment.</div>';
+
 const args = parseArgs(process.argv.slice(2));
 const root = path.resolve(args["output-root"] || process.cwd());
 const productionRoot = comparablePath(root) === comparablePath(process.cwd());
@@ -604,6 +608,7 @@ ${sideLinksHtml(article)}
       </aside>
     </div>
 ${bottomChartCtaHtml()}
+    ${DISCLAIMER_CN}
   </main>
   <footer class="site-footer"><div class="container site-footer__legal"><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">粤ICP备2026055337号-1</a>　<span>© 2026 阅天AI Copyright, All Rights Reserved. Powered By 阅天工作室</span>　</div></footer>
 </body>
@@ -701,6 +706,7 @@ function englishPage(article, time) {
         <a class="card-link" href="../../pages/mingbook-onepage.html">Open your chart →</a>
       </aside>
     </div>
+    ${DISCLAIMER_EN}
   </main>
   <footer class="site-footer"><div class="container site-footer__legal"><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">Yue ICP 2026055337-1</a>　<span>© 2026 YuetianAI. All Rights Reserved. Powered By Yuetian Studio</span>　</div></footer>
 </body>
@@ -2246,7 +2252,22 @@ function parseArticleFile(file, relBase = "articles") {
   const description = pickMeta(html, "description") || "";
   const section = pickJsonField(html, "articleSection") || "紫微斗数";
   const published = pickJsonField(html, "datePublished") || "2026-06-24";
-  return { file, rel, url, headline, description, section, published };
+  const noindex = hasNoindexMeta(html);
+  return { file, rel, url, headline, description, section, published, noindex };
+}
+
+// 解析 <meta name="robots" content="...">，含 noindex 指令即为不可索引页，不得写入任何 sitemap。
+function hasNoindexMeta(html) {
+  const tags = [...String(html).matchAll(/<meta\s+[^>]*name\s*=\s*["']robots["'][^>]*>/gi)].map((m) => m[0]);
+  return tags.some((tag) => {
+    const content = tag.match(/content\s*=\s*["']([^"']*)["']/i)?.[1] || "";
+    return /(^|[\s,])noindex([\s,]|$)/i.test(content);
+  });
+}
+
+// sitemap 只收录可索引页；noindex 页保留文件本身与 meta 不动，仅排除出 sitemap。
+function indexableArticles(articles) {
+  return articles.filter((article) => !article.noindex);
 }
 
 function articleFileNames(relativeDir) {
@@ -2417,6 +2438,7 @@ ${externalCards}
 ${groups}
       </div>
     </section>
+    ${DISCLAIMER_CN}
   </main>
 </body>
 </html>
@@ -2441,9 +2463,14 @@ function regenerateFeedsAndSitemaps(changedArticles) {
   writeFileSync(path.join(root, "feed.xml"), zhFeed(zhArticles), "utf8");
   writeFileSync(path.join(root, "articles", "en", "feed.xml"), normalizeEnglishZiweiTerms(enFeed(enArticles)), "utf8");
   writeFileSync(path.join(root, "articles", "en", "index.html"), normalizeEnglishZiweiTerms(enIndex(enArticles)), "utf8");
-  writeFileSync(path.join(root, "sitemap.xml"), mainSitemap(zhArticles), "utf8");
-  writeFileSync(path.join(root, "sitemap-articles.xml"), articlesSitemap(zhArticles), "utf8");
-  writeFileSync(path.join(root, "sitemap-en.xml"), enSitemap(enArticles), "utf8");
+  // sitemap 只收录可索引页：noindex 页（<meta name="robots" content="noindex...">）一律排除，
+  // 页面文件本身与 meta 保持不动。索引页/Feed 仍按原全量生成，不改变站内导航。
+  const zhIndexable = indexableArticles(zhArticles);
+  const enIndexable = indexableArticles(enArticles);
+  writeFileSync(path.join(root, "sitemap.xml"), mainSitemap(zhIndexable), "utf8");
+  writeFileSync(path.join(root, "sitemap-articles.xml"), articlesSitemap(zhIndexable), "utf8");
+  writeFileSync(path.join(root, "sitemap-en.xml"), enSitemap(enIndexable), "utf8");
+  console.log(`Sitemaps written: zh ${zhIndexable.length}/${zhArticles.length} indexable, en ${enIndexable.length}/${enArticles.length} indexable (noindex excluded: zh ${zhArticles.length - zhIndexable.length}, en ${enArticles.length - enIndexable.length}).`);
 }
 
 function regenerateTopicHubs(articles, changedArticles) {
@@ -2558,6 +2585,7 @@ ${cards}
         </details>
       </div>
     </section>
+    ${DISCLAIMER_CN}
   </main>
 </body>
 </html>
@@ -2779,6 +2807,7 @@ ${cards}
         </details>
       </div>
     </section>
+    ${DISCLAIMER_EN}
   </main>
 </body>
 </html>
