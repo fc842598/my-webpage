@@ -18,7 +18,7 @@
 | 12 | 待次日研究复核，未发布 | ziwei-jumenji-tianzhai-hezu-weixiu | 巨门忌田宅怎样核合租维修？ | 四化 |
 | 13 | 待次日研究复核，未发布 | ziwei-zinv-daixuesheng-fumu-jiaoyou | 子女宫带学生还要看哪两宫？ | 宫位组合 |
 | 14 | 待次日研究复核，未发布 | ziwei-zinv-qinzi-huodong-banjia-tianzhai | 搬家后亲子活动为何看田宅？ | 宫位组合 |
-| 15 | 待次日研究复核，未发布 | ziwei-jie-guan-shouya-jiaban-huifu | 疾厄官禄受压怎样区分加班恢复？ | 宫位组合 |
+| 15 | 已发布 2026-12-14 09:10 https://yuetianai.com/articles/ziwei-jie-jiaoyou-guanlu-yeban-jiaojie-xiuxi.html / https://yuetianai.com/articles/en/ziwei-jie-jiaoyou-guanlu-yeban-jiaojie-xiuxi.html | ziwei-jie-jiaoyou-guanlu-yeban-jiaojie-xiuxi | 团队轮值夜班，疾厄与交友宫怎样分开看？ | 宫位组合 |
 | 16 | 待次日研究复核，未发布 | ziwei-jie-gong-lunban-jiating-xiuxi | 轮班家庭怎样安排共同休息？ | 宫位组合 |
 | 17 | 待次日研究复核，未发布 | ziwei-caibo-konggong-niandu-yusuan-duigong | 财帛空宫怎样做年度预算？ | 财运事业 |
 | 18 | 待次日研究复核，未发布 | ziwei-caibo-zhuxing-jianzhi-shouru-danlie | 财帛主星怎样看兼职收入？ | 财运事业 |
