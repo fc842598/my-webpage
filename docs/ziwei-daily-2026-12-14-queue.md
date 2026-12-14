@@ -8,7 +8,7 @@
 | 02 | 待次日研究复核，未发布 | ziwei-paipan-gongju-guize-buxianshi-liudang | 工具不显示规则怎样留存命盘？ | 看盘方法 |
 | 03 | 待次日研究复核，未发布 | ziwei-bazi-niangan-butong-san-shezhi | 紫微八字年干不同先问什么？ | 看盘方法 |
 | 04 | 待次日研究复核，未发布 | ziwei-tongziliao-liangci-paipan-banben | 同资料两次排盘变了怎样追踪？ | 看盘方法 |
-| 05 | 待次日研究复核，未发布 | ziwei-goufang-nianfen-tianzhai-caibo-fengong | 购房年份田宅财帛各看什么？ | 宫位组合 |
+| 05 | 已发布 2026-12-14 09:09 https://yuetianai.com/articles/ziwei-2027-liunianming-die-qianyi-qianzheng-zuyue.html / https://yuetianai.com/articles/en/ziwei-2027-liunianming-die-qianyi-qianzheng-zuyue.html | ziwei-2027-liunianming-die-qianyi-qianzheng-zuyue | 2027流年命宫叠迁移，签证与租约先核哪个？ | 看盘方法 |
 | 06 | 待次日研究复核，未发布 | ziwei-huan-gongzuo-tongshi-banjia-liangjueding | 换工作又搬家先拆哪两个决定？ | 宫位组合 |
 | 07 | 待次日研究复核，未发布 | ziwei-jumenji-fuqi-gongtong-zhichu | 巨门忌落夫妻怎样谈共同支出？ | 四化 |
 | 08 | 待次日研究复核，未发布 | ziwei-2027-jumenji-taiyinlu-yusuan-fenceng | 巨门忌与太阴禄怎样分层谈预算？ | 四化 |

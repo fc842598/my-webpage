@@ -44,3 +44,44 @@ Compare the birth year stem's yin or yang classification, sex field, direction s
 Write down the first, second and third decade palaces with their age labels. If the first palace matches but the second moves in the opposite direction, inspect the direction setting. If every palace is offset by one position, inspect where the first cycle was placed. A saved screenshot without its settings may not settle the difference; keep both versions visible until you can reproduce them.
 
 Only after the calculation agrees should you read the natal Life Palace and its supporting palaces, followed by the relevant decade. For a career question, compare Career and Wealth with an actual job offer. For a relationship question, check the Relationship Palace alongside real communication. A compact record of the original inputs, first palace, direction and second palace makes the reading reproducible.
+
+---
+
+## 5. 2027流年命宫叠本命迁移，外派签证和租约先核哪个？
+slug：`ziwei-2027-liunianming-die-qianyi-qianzheng-zuyue`
+研究参考：2026-12-14 https://horosastrology.com/zh-TW/blog/post/how-to-build-2027-zwds-year-chart；https://tuvidaiviet.com/learn/di-nuoc-ngoai-dinh-cu-cung-thien-di
+采用角度及查重：只讨论个人盘中2027流年命宫未位恰好叠本命迁移宫时，外派签证和现住租约两种期限怎样分开；本站已有泛论异地发展、迁移宫和2027流年命宫的页面，未见把这一叠宫条件与两项法律文书期限并排核对的文章。
+正文草稿：
+准备外派的人看到“2027流年命宫在未”，又发现自己本命未位是迁移宫，容易把它读成“今年一定出国”。流年命宫的坐标属于年度盘，本命迁移宫是个人底盘；两层重合，只表示迁动议题值得认真核，不是签证获批或工作落地的保证。真正要做决定，还得把手续和现住租约摆在桌面上。
+
+### 先确认两层宫名没有混写
+
+在自己的本命盘上找到地支未，写下它原来的宫名。再按所用排盘工具的年度口径标出2027流年命宫；若未位确实叠本命迁移，才使用本文的组合。另一位同事的未位可能是本命兄弟宫，不能照搬同一段解释。保存出生时辰、排盘版本和换年规则，尤其在年界附近做申请时，不要把旧年度截图和新年度宫名拼成一张盘。
+
+### 签证和工作许可是一条时间线
+
+先列雇主的正式外派通知、签证或工作许可的申请条件、预计审理时间和不得提前上岗的限制。迁移宫可以提醒你问外部环境与适应，官禄宫核岗位和雇佣关系，财帛宫核补贴与成本；星曜和四化仍要按本人盘实际落宫读。比如公司口头说三月报到，但许可预计四月才出，应该调整报到计划，而不能依据“迁移宫动”提前订不可退的机票。另一个人可能许可已批，却没有确认境外岗位合同；这时先补合同。
+
+### 旧租约是另一条时间线
+
+再看现住租约的退租通知期、押金、转租限制和搬离日期。田宅宫对应居住安排，不能把它并入迁移宫一句“会动”。例如租约六月到期，外派审批可能拖到八月：先问能否短租续住、押金如何处理，别用尚未批准的出行计划直接解除住房。若雇主提供住宿，也要核入住日期和费用承担；新住处不等于旧租约自动终止。
+
+把两条时间线并排后，再看大限背景、流年迁移与官禄、田宅、财帛的实际组合，区分“想走”“能走”和“走后住哪里”。排盘的使用顺序是先确认本命未位，再标年度命宫，随后核星曜四化，最后把签证、雇佣合同和租约的书面期限逐项对照。任何一份关键文件未定，都应保留备选方案。
+英文标题：2027 Annual Life Palace on Natal Travel: Visa and Lease Timing
+英文描述：Check the personal palace overlap, then put overseas work permission and the current lease on separate timelines.
+英文正文：
+In a 2027 Zi Wei Dou Shu chart, the annual Life Palace is placed at Wei under the method used here. If Wei is your natal Travel Palace, the two layers overlap. That is a reason to examine a possible move carefully; it is not a promise of a visa, job or new home.
+
+### Verify the overlap on your own chart
+
+Find the Wei branch on the natal chart and write down its original palace name. Then add the annual Life Palace as a separate label. Another person's Wei branch may correspond to a different natal palace, so the same annual coordinate cannot give everyone the same story. Save the birth details, chart version and year boundary before comparing screenshots.
+
+### Put immigration and employment on one timeline
+
+List the employer's written assignment, visa or work permit requirements, expected processing dates and the date work may legally begin. Travel frames the outside environment, Career the role and Wealth the allowance and costs. The stars and transformations still depend on the actual chart. If a company proposes a March start but permission may arrive in April, ask to amend the start date. A moving palace cannot justify buying a nonrefundable flight before approval. If permission is granted but the overseas contract is unsigned, resolve the contract first.
+
+### Put the present home on another timeline
+
+Write down the notice period, deposit, sublet restrictions and final date under the current lease. Property concerns the home arrangement, which does not disappear when Travel becomes prominent. A lease ending in June and an assignment decision expected in August create a real gap. Ask about an extension or temporary housing before ending the tenancy. Employer housing also needs a confirmed move-in date and clear cost terms.
+
+Read the natal palace first, then the annual overlay, the relevant stars and transformations, and the decade background. Finally compare the written immigration, employment and housing dates. Keeping a backup housing plan is sensible while any key approval remains pending.
