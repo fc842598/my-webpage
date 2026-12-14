@@ -5,12 +5,15 @@ const site = 'https://yuetianai.com';
 const escape = value => String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const hubs = { '看盘方法': 'ziwei-learning-path-all.html', '大限流年': 'ziwei-cycles.html', '宫位组合': 'ziwei-palaces-all.html', '辅煞曜': 'ziwei-helper-malice-stars.html', '四化': 'ziwei-four-transformations.html', '主星细读': 'ziwei-main-stars.html', '财运事业': 'ziwei-money-career.html', '特定命例': 'ziwei-case-patterns.html' };
 
-function metadata(root, rel) {
+export function metadata(root, rel) {
   const html = readFileSync(path.join(root, rel), 'utf8');
   const objects = [...html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map(m => JSON.parse(m[1]));
   const article = objects.find(o => o['@type'] === 'Article');
   if (!article?.datePublished || !article.mainEntityOfPage) throw new Error(`Incomplete article metadata: ${rel}`);
-  return { ...article, rel };
+  // noindex 页面不得进入任何 sitemap（与 publish-local-article-batch.mjs 的 hasNoindexMeta 同规则）
+  const noindex = [...html.matchAll(/<meta\s+[^>]*name\s*=\s*["']robots["'][^>]*>/gi)]
+    .some(m => /noindex/i.test((m[0].match(/content\s*=\s*["']([^"']*)["']/i) || [])[1] || ''));
+  return { ...article, rel, noindex };
 }
 
 export function addToIndex(html, article, category, en, hub = false) {
@@ -48,9 +51,14 @@ export function addToIndex(html, article, category, en, hub = false) {
   return html;
 }
 
-function addToSitemap(xml, entries, modified) {
+export function addToSitemap(xml, entries, modified) {
   for (const article of entries) {
     const url = article.mainEntityOfPage;
+    // 唯一拦截点：noindex 页面绝不写入 sitemap（历史 1473 篇中文 + 135 篇英文就是这样漏回主 sitemap 的）
+    if (article.noindex) {
+      console.warn(`[skip] noindex 页面不写入 sitemap: ${url}`);
+      continue;
+    }
     if (xml.includes(`<loc>${url}</loc>`)) throw new Error(`Sitemap already contains ${url}`);
     xml = xml.replace('</urlset>', `  <url><loc>${url}</loc><lastmod>${article.dateModified}</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>\n</urlset>`);
   }
