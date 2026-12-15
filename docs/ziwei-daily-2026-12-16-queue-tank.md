@@ -18,4 +18,4 @@
 | 12 | 已发布 2026-12-16 04:14 https://yuetianai.com/articles/ziwei-zifu-guanlu-liangguanxing.html / https://yuetianai.com/articles/en/ziwei-zifu-guanlu-liangguanxing.html | ziwei-zifu-guanlu-liangguanxing | 紫微天府进官禄为何说是两颗官星？ | 特定命例 |
 | 13 | 已发布 2026-12-16 04:14 https://yuetianai.com/articles/ziwei-shengong-yingxiang-zuizhong.html / https://yuetianai.com/articles/en/ziwei-shengong-yingxiang-zuizhong.html | ziwei-shengong-yingxiang-zuizhong | 身宫怎样看影响你最深的人？ | 看盘方法 |
 | 14 | 已发布 2026-12-16 04:15 https://yuetianai.com/articles/ziwei-liunian-buhao-dushu-jinde.html / https://yuetianai.com/articles/en/ziwei-liunian-buhao-dushu-jinde.html | ziwei-liunian-buhao-dushu-jinde | 流年不好为什么要去读书？ | 大限流年 |
-| 15 | 待发布 | ziwei-minghao-buruxianhao-keyulu | 命好不如限好到底是什么意思？ | 大限流年 |
+| 15 | 已发布 2026-12-16 04:15 https://yuetianai.com/articles/ziwei-minghao-buruxianhao-keyulu.html / https://yuetianai.com/articles/en/ziwei-minghao-buruxianhao-keyulu.html | ziwei-minghao-buruxianhao-keyulu | 命好不如限好到底是什么意思？ | 大限流年 |
