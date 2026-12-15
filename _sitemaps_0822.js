@@ -2,16 +2,34 @@ const fs = require('fs');
 const path = require('path');
 
 const base = 'https://yuetianai.com';
-const today = '2026-11-05';
+// 根因修复 2026-12-16：lastmod 曾写死 '2026-11-05'，重建后把 sitemap 时间戳回退到旧日期，
+// 让 Google 误以为内容变旧。改为取当天日期（YYYY-MM-DD），与发文流水线一致。
+const today = new Date().toLocaleDateString('sv-SE');
 
 // Scan all article HTML files
 const cnDir = 'articles';
 const enDir = 'articles/en';
 
-const cnFiles = fs.readdirSync(cnDir).filter(f => f.endsWith('.html') && f !== 'index.html');
-const enFiles = fs.existsSync(enDir) ? fs.readdirSync(enDir).filter(f => f.endsWith('.html') && f !== 'index.html') : [];
+const allCnFiles = fs.readdirSync(cnDir).filter(f => f.endsWith('.html') && f !== 'index.html');
+const allEnFiles = fs.existsSync(enDir) ? fs.readdirSync(enDir).filter(f => f.endsWith('.html') && f !== 'index.html') : [];
 
-console.log(`CN articles: ${cnFiles.length}, EN articles: ${enFiles.length}`);
+// 根因修复（2026-12-16 二狗）：本脚本曾无 noindex 过滤，12-15 全量重建把 1473 中文+135 英文
+// noindex 页写回 sitemap（sitemap-articles 3125→4615）。规则与 scripts/publish-local-article-batch.mjs
+// 的 hasNoindexMeta 逐字一致：读 <meta name="robots" content="...noindex..."> 即排除，
+// 页面文件与 meta 一律不动，只排除出 sitemap。
+function hasNoindexMeta(html) {
+  const tags = [...String(html).matchAll(/<meta\s+[^>]*name\s*=\s*["']robots["'][^>]*>/gi)].map((m) => m[0]);
+  return tags.some((tag) => {
+    const content = tag.match(/content\s*=\s*["']([^"']*)["']/i)?.[1] || "";
+    return /(^|[\s,])noindex([\s,]|$)/i.test(content);
+  });
+}
+function indexable(files, dir) {
+  return files.filter(f => !hasNoindexMeta(fs.readFileSync(path.join(dir, f), 'utf8')));
+}
+const cnFiles = indexable(allCnFiles, cnDir);
+const enFiles = indexable(allEnFiles, enDir);
+console.log(`CN articles: ${cnFiles.length}/${allCnFiles.length} indexable (noindex excluded: ${allCnFiles.length - cnFiles.length}), EN articles: ${enFiles.length}/${allEnFiles.length} indexable (noindex excluded: ${allEnFiles.length - enFiles.length})`);
 
 // Generate sitemap.xml (main, includes everything)
 let mainUrls = [];
