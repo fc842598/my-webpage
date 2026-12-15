@@ -1,0 +1,21 @@
+# 2026-12-16 紫微文章候选队列（坦克批次）
+
+15 篇取自当天选题，已按 12-16 写作SOP与观点库复核、查重、扩写为中英正式稿，见 `docs/ziwei-daily-2026-12-16-source-tank.md`。与官方队列分开，避免并发写冲突。全部 slug 已核对全站无重名。
+
+| 顺序 | 状态 | slug | 候选搜索问题 | 分类 |
+|---|---|---|---|---|
+| 01 | 已发布 2026-12-16 04:11 https://yuetianai.com/articles/ziwei-minggong-fazhan-moshi-yindao.html / https://yuetianai.com/articles/en/ziwei-minggong-fazhan-moshi-yindao.html | ziwei-minggong-fazhan-moshi-yindao | 命宫怎样看一个人的发展模式？ | 宫位组合 |
+| 02 | 待发布 | ziwei-qianyi-jixing-waidi-fazhan | 迁移宫吉星多一定要去外地吗？ | 宫位组合 |
+| 03 | 待发布 | ziwei-huaji-xiangbukai-niantou | 化忌为什么先要说开念头？ | 四化 |
+| 04 | 待发布 | ziwei-huake-caiyi-mingqi | 化科进命为何利考试和才艺？ | 四化 |
+| 05 | 待发布 | ziwei-caibo-lucun-shoucai-shougong | 禄存在财帛为何又会赚又会守？ | 财运事业 |
+| 06 | 待发布 | ziwei-guanlu-huaquan-dangguan-youquan | 官禄宫化权为什么说当官要有权？ | 财运事业 |
+| 07 | 待发布 | ziwei-pojun-caibo-zoutianxia | 破军在财帛为什么适合走天下？ | 财运事业 |
+| 08 | 待发布 | ziwei-minggong-tanlang-shengsha-daquan | 命坐贪狼为何说有生杀大权？ | 主星细读 |
+| 09 | 待发布 | ziwei-tianji-huake-kaoshi | 天机化科为什么利读书考试？ | 主星细读 |
+| 10 | 待发布 | ziwei-qisha-qingyang-wuding-quan | 官禄七杀加擎羊为何难走公职？ | 主星细读 |
+| 11 | 待发布 | ziwei-nvming-wuqu-huaji-guanlu | 女命官禄武曲化忌就不走公职吗？ | 特定命例 |
+| 12 | 待发布 | ziwei-zifu-guanlu-liangguanxing | 紫微天府进官禄为何说是两颗官星？ | 特定命例 |
+| 13 | 待发布 | ziwei-shengong-yingxiang-zuizhong | 身宫怎样看影响你最深的人？ | 看盘方法 |
+| 14 | 待发布 | ziwei-liunian-buhao-dushu-jinde | 流年不好为什么要去读书？ | 大限流年 |
+| 15 | 待发布 | ziwei-minghao-buruxianhao-keyulu | 命好不如限好到底是什么意思？ | 大限流年 |
