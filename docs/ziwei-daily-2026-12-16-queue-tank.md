@@ -9,7 +9,7 @@
 | 03 | 已发布 2026-12-16 04:12 https://yuetianai.com/articles/ziwei-huaji-xiangbukai-niantou.html / https://yuetianai.com/articles/en/ziwei-huaji-xiangbukai-niantou.html | ziwei-huaji-xiangbukai-niantou | 化忌为什么先要说开念头？ | 四化 |
 | 04 | 已发布 2026-12-16 04:12 https://yuetianai.com/articles/ziwei-huake-caiyi-mingqi.html / https://yuetianai.com/articles/en/ziwei-huake-caiyi-mingqi.html | ziwei-huake-caiyi-mingqi | 化科进命为何利考试和才艺？ | 四化 |
 | 05 | 已发布 2026-12-16 04:13 https://yuetianai.com/articles/ziwei-caibo-lucun-shoucai-shougong.html / https://yuetianai.com/articles/en/ziwei-caibo-lucun-shoucai-shougong.html | ziwei-caibo-lucun-shoucai-shougong | 禄存在财帛为何又会赚又会守？ | 财运事业 |
-| 06 | 待发布 | ziwei-guanlu-huaquan-dangguan-youquan | 官禄宫化权为什么说当官要有权？ | 财运事业 |
+| 06 | 已发布 2026-12-16 04:13 https://yuetianai.com/articles/ziwei-guanlu-huaquan-dangguan-youquan.html / https://yuetianai.com/articles/en/ziwei-guanlu-huaquan-dangguan-youquan.html | ziwei-guanlu-huaquan-dangguan-youquan | 官禄宫化权为什么说当官要有权？ | 财运事业 |
 | 07 | 待发布 | ziwei-pojun-caibo-zoutianxia | 破军在财帛为什么适合走天下？ | 财运事业 |
 | 08 | 待发布 | ziwei-minggong-tanlang-shengsha-daquan | 命坐贪狼为何说有生杀大权？ | 主星细读 |
 | 09 | 待发布 | ziwei-tianji-huake-kaoshi | 天机化科为什么利读书考试？ | 主星细读 |
