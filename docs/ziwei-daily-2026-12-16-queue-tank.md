@@ -13,7 +13,7 @@
 | 07 | 已发布 2026-12-16 04:13 https://yuetianai.com/articles/ziwei-pojun-caibo-zoutianxia.html / https://yuetianai.com/articles/en/ziwei-pojun-caibo-zoutianxia.html | ziwei-pojun-caibo-zoutianxia | 破军在财帛为什么适合走天下？ | 财运事业 |
 | 08 | 已发布 2026-12-16 04:13 https://yuetianai.com/articles/ziwei-minggong-tanlang-shengsha-daquan.html / https://yuetianai.com/articles/en/ziwei-minggong-tanlang-shengsha-daquan.html | ziwei-minggong-tanlang-shengsha-daquan | 命坐贪狼为何说有生杀大权？ | 主星细读 |
 | 09 | 已发布 2026-12-16 04:13 https://yuetianai.com/articles/ziwei-tianji-huake-kaoshi.html / https://yuetianai.com/articles/en/ziwei-tianji-huake-kaoshi.html | ziwei-tianji-huake-kaoshi | 天机化科为什么利读书考试？ | 主星细读 |
-| 10 | 待发布 | ziwei-qisha-qingyang-wuding-quan | 官禄七杀加擎羊为何难走公职？ | 主星细读 |
+| 10 | 已发布 2026-12-16 04:14 https://yuetianai.com/articles/ziwei-qisha-qingyang-wuding-quan.html / https://yuetianai.com/articles/en/ziwei-qisha-qingyang-wuding-quan.html | ziwei-qisha-qingyang-wuding-quan | 官禄七杀加擎羊为何难走公职？ | 主星细读 |
 | 11 | 待发布 | ziwei-nvming-wuqu-huaji-guanlu | 女命官禄武曲化忌就不走公职吗？ | 特定命例 |
 | 12 | 待发布 | ziwei-zifu-guanlu-liangguanxing | 紫微天府进官禄为何说是两颗官星？ | 特定命例 |
 | 13 | 待发布 | ziwei-shengong-yingxiang-zuizhong | 身宫怎样看影响你最深的人？ | 看盘方法 |
