@@ -6,7 +6,7 @@
 |---|---|---|---|---|
 | 01 | 已发布 2026-12-16 04:11 https://yuetianai.com/articles/ziwei-minggong-fazhan-moshi-yindao.html / https://yuetianai.com/articles/en/ziwei-minggong-fazhan-moshi-yindao.html | ziwei-minggong-fazhan-moshi-yindao | 命宫怎样看一个人的发展模式？ | 宫位组合 |
 | 02 | 已发布 2026-12-16 04:12 https://yuetianai.com/articles/ziwei-qianyi-jixing-waidi-fazhan.html / https://yuetianai.com/articles/en/ziwei-qianyi-jixing-waidi-fazhan.html | ziwei-qianyi-jixing-waidi-fazhan | 迁移宫吉星多一定要去外地吗？ | 宫位组合 |
-| 03 | 待发布 | ziwei-huaji-xiangbukai-niantou | 化忌为什么先要说开念头？ | 四化 |
+| 03 | 已发布 2026-12-16 04:12 https://yuetianai.com/articles/ziwei-huaji-xiangbukai-niantou.html / https://yuetianai.com/articles/en/ziwei-huaji-xiangbukai-niantou.html | ziwei-huaji-xiangbukai-niantou | 化忌为什么先要说开念头？ | 四化 |
 | 04 | 待发布 | ziwei-huake-caiyi-mingqi | 化科进命为何利考试和才艺？ | 四化 |
 | 05 | 待发布 | ziwei-caibo-lucun-shoucai-shougong | 禄存在财帛为何又会赚又会守？ | 财运事业 |
 | 06 | 待发布 | ziwei-guanlu-huaquan-dangguan-youquan | 官禄宫化权为什么说当官要有权？ | 财运事业 |
