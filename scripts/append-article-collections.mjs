@@ -3,7 +3,7 @@ import path from 'node:path';
 
 const site = 'https://yuetianai.com';
 const escape = value => String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const hubs = { '看盘方法': 'ziwei-learning-path-all.html', '大限流年': 'ziwei-cycles-all.html', '宫位组合': 'ziwei-palaces-all.html', '辅煞曜': 'ziwei-helper-malice-stars-all.html', '四化': 'ziwei-four-transformations-all.html', '主星细读': 'ziwei-main-stars-all.html', '财运事业': 'ziwei-money-career.html', '特定命例': 'ziwei-case-patterns.html' };
+const hubs = { '看盘方法': 'ziwei-learning-path-all.html', '大限流年': 'ziwei-cycles-all.html', '宫位组合': 'ziwei-palaces-all.html', '辅煞曜': 'ziwei-helper-malice-stars-all.html', '四化': 'ziwei-four-transformations-all.html', '主星细读': 'ziwei-main-stars-all.html', '财运事业': 'ziwei-money-career.html', '特定命例': 'ziwei-case-patterns-all.html' };
 
 export function metadata(root, rel) {
   const html = readFileSync(path.join(root, rel), 'utf8');
