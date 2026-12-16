@@ -13,6 +13,11 @@ const defaultImage = `${site}/images/home2/triad-tian-bg.webp`;
 const DISCLAIMER_CN = '<div data-ziwei-disclaimer="1" style="margin:18px 0;padding:12px 16px;background:#f7f7f8;border-left:4px solid #bbb;color:#666;font-size:13px;line-height:1.7;">免责声明：本文所谈紫微斗数内容属传统命理文化知识介绍，仅供参考，请勿迷信；命盘解读不构成对现实人生的确定性预测，重要决定请结合实际情况独立判断。</div>';
 const DISCLAIMER_EN = '<div data-ziwei-disclaimer="1" style="margin:18px 0;padding:12px 16px;background:#f7f7f8;border-left:4px solid #bbb;color:#666;font-size:13px;line-height:1.7;">Disclaimer: The Zi Wei Dou Shu content on this page is an introduction to traditional Chinese metaphysics culture, for entertainment and reference only. It is not a determination of real-world outcomes. Please make important decisions based on your own judgment.</div>';
 
+// 编辑型支柱页守卫（必须在 --rebuild 顶层调用之前初始化）：
+// 带此标记的专题页由人工编辑维护，发文流水线不得用自动卡片清单覆盖。
+// 根因：12-11 重构的 palaces / learning-path 支柱页在 12-12、12-13 发文时被 topicHubPage 全量重写回 800KB 清单页。
+const EDITORIAL_PILLAR_MARKER = "<!-- editorial-pillar:v1 -->";
+
 const args = parseArgs(process.argv.slice(2));
 const root = path.resolve(args["output-root"] || process.cwd());
 const productionRoot = comparablePath(root) === comparablePath(process.cwd());
@@ -2478,7 +2483,12 @@ function regenerateTopicHubs(articles, changedArticles) {
     ? topicHubs.filter((hub) => changedArticles.some((article) => articleMatchesHub(article, hub)))
     : topicHubs;
   for (const hub of hubs) {
-    writeFileSync(path.join(root, "articles", hub.file), topicHubPage(hub, articles), "utf8");
+    const target = path.join(root, "articles", hub.file);
+    if (existsSync(target) && readFileSync(target, "utf8").includes(EDITORIAL_PILLAR_MARKER)) {
+      console.log(`[preserve] editorial pillar skipped: articles/${hub.file}`);
+      continue;
+    }
+    writeFileSync(target, topicHubPage(hub, articles), "utf8");
   }
 }
 
