@@ -35,10 +35,25 @@ body.active #sound{top:calc(max(12px,env(safe-area-inset-top)) + 54px)}
 #skins [aria-pressed=true]:before{content:"✓";display:grid;place-items:center;color:white;text-shadow:0 1px 3px #000;font-size:17px;box-shadow:0 0 0 3px white,0 0 14px var(--skin);transform:scale(1.06)}
 @media(max-height:650px){#hero{height:27dvh}#skins{margin:1vh 0}#info{font-size:12px;line-height:1.5;margin-bottom:1.5vh}#record{margin-top:14px}}
 @media(max-height:480px) and (orientation:landscape){#lobby{display:grid;grid-template-columns:36vw 52vw;grid-template-rows:auto auto auto auto auto auto;align-content:center;justify-items:center}#hero{grid-column:1;grid-row:1/7;width:34vw;height:65vh}#brand,h1,#skins,#play,#info,#record{grid-column:2}#skins button{width:min(6vw,39px);height:min(6vw,39px)}#play{width:38vw;height:39px;font-size:18px}#record{font-size:11px}}
+#stats{display:inline-flex;flex-direction:column;gap:4px;width:min(184px,calc(100vw - 149px));padding:8px 11px;font-variant-numeric:tabular-nums}
+#scoreline,#goldline{display:flex;align-items:center;justify-content:space-between}
+#goldline{color:#ffe686;line-height:19px}
+#medals{display:flex;gap:4px}
+#medals i{display:grid;place-items:center;font:900 11px system-ui;width:16px;height:16px;border-radius:50%;background:#112f46;box-shadow:inset 0 0 0 1px #7391ad66;color:#68859c}
+#medals .lit{background:linear-gradient(150deg,#fffbc0,#ffcc39 60%,#f48d19);box-shadow:inset 0 0 0 1px #fff39a,0 1px 3px #ed910355;color:#a4580a}
+#track{height:5px;background:#2b4960;overflow:hidden;border-radius:8px}
+#track div{height:100%;background:linear-gradient(90deg,#f28e24,#ffef94);border-radius:inherit;transition:width .14s}
+#goal{font-size:11px;line-height:16px;white-space:nowrap}
+body.active #sound{top:calc(max(12px,env(safe-area-inset-top)) + 103px)}
+#pause{top:103px}
+#msg{top:32%;font-size:clamp(14px,4vw,20px);text-shadow:0 2px 6px #000,0 0 6px #000}
+#info em{color:#ffdf74;font-style:normal}
+@media(max-width:345px){#stats{padding-inline:7px}#stats b{font-size:15px}#medals{gap:2px}#medals i{width:14px;height:14px}}
+@media(max-height:530px){#msg{top:16%;left:26%;width:48%;font-size:14px}#info{font-size:11px}}
 </style>
 <canvas id="ocean"></canvas>
-<div id="hud" hidden><div id="stats"></div><button id="pause">Ⅱ 暂停</button><aside id="rank"></aside><canvas id="map" width="200" height="200"></canvas><div id="msg"></div><div id="stick"><div id="knob"></div></div><button id="dash"><span><i>⚡</i>冲刺</span></button></div>
-<div id="lobby"><div id="brand">小豆丁</div><h1 id="title">深海大乱斗</h1><div id="hero"><canvas id="pet" width="580" height="566"></canvas></div><div id="skins" role="group" aria-label="选择小豆丁的颜色"></div><p id="info">让对手撞上你的身体，吃掉它留下的能量<br>左手转向 · 右手冲刺 · 36 只电脑豆丁同场</p><button id="play">进入战场</button><div id="record"></div></div>
+<div id="hud" hidden><div id="stats"><div id="scoreline"></div><div id="goldline">免死金牌 <span id="medals"></span></div><div id="track"><div id="progress"></div></div><div id="goal"></div></div><button id="pause">Ⅱ 暂停</button><aside id="rank"></aside><canvas id="map" width="200" height="200"></canvas><div id="msg"></div><div id="stick"><div id="knob"></div></div><button id="dash"><span><i>⚡</i>冲刺</span></button></div>
+<div id="lobby"><div id="brand">小豆丁</div><h1 id="title">深海大乱斗</h1><div id="hero"><canvas id="pet" width="580" height="566"></canvas></div><div id="skins" role="group" aria-label="选择小豆丁的颜色"></div><p id="info"><em>开局 5 枚免死金牌 · 长大还能再赚</em><br>左手转向，右手冲刺，让对手撞上你的尾巴</p><button id="play">进入战场</button><div id="record"></div></div>
 <button id="sound">音效 开</button>
 <script>
 const $=id=>document.getElementById(id),c=$('ocean').getContext('2d'),m=$('map').getContext('2d'),pi=Math.PI,tau=2*pi,R=Math.random,clamp=(a,l,h)=>Math.min(h,Math.max(l,a)),D=(a,b)=>(a.x-b.x)**2+(a.y-b.y)**2,world=4400
@@ -106,7 +121,33 @@ let s={id,x,y,a,len,name:id?names[id-1]:'小豆丁',col:id?(id-1)%colors.length:
 for(let j=0;j<len/7;j++)s.path.push({x:x-j*7*Math.cos(a),y:y-j*7*Math.sin(a)})
 return s}
 function pellet(x=20+R()*4360,y=20+R()*4360,col=Math.floor(R()*8),v=3){food.push({x:clamp(x,8,4392),y:clamp(y,8,4392),col,v})}
-function init(){time=0;power=1;food=[];fx=[];snakes=[me=spawn(0,2200,2200,0)]
+const maxGold=5
+let gold,used,earned,lastGoal,nextGoal,gap,difficulty
+const medalIcons=Array.from({length:maxGold},()=>{
+  const coin=document.createElement('i');coin.textContent='★';$('medals').append(coin);return coin
+})
+function rewardGrowth(){
+  while(me.len>=nextGoal){
+    lastGoal=nextGoal
+    nextGoal+=gap
+    gap=Math.min(1800,gap+200)
+    if(gold<maxGold){
+      gold++;earned++
+      message(lastGoal+' 米 · 免死金牌 +1')
+    }else{
+      power=1;me.empty=false
+      message(lastGoal+' 米 · 金牌已满，体力回满')
+    }
+    burst(me,7,18);beep(980,.065)
+  }
+}
+function protect(){
+  // Cancel the knockout before scoring or spawning loot, keeping the entire trail.
+  gold--;used++;me.dead=null;me.safe=3
+  burst(me,7,24);beep(310,.09)
+  message('金牌护身 · 长度保留 · 还剩 '+gold+' 枚')
+}
+function init(){gold=maxGold;used=earned=difficulty=0;lastGoal=180;nextGoal=400;gap=500;time=0;power=1;food=[];fx=[];snakes=[me=spawn(0,2200,2200,0)]
 for(let i=1;i<=36;i++){let a=i*2.4,r=i<=6?290+R()*300:680+R()*1240;snakes.push(spawn(i,2200+Math.cos(a)*r,2200+Math.sin(a)*r,a+pi/2))}
 for(let i=0;i<1900;i++)pellet()
 for(let j=0;j<12;j++)pellet(2270+j*31,2200+Math.sin(j*.8)*12,j%8)
@@ -120,7 +161,7 @@ best=d/f.v;goal=a}
 let danger=125**2
 for(let b of snakes){if(b===s||b.safe>0||b.dead)continue
 let d=D(s,b)
-if(d<420**2&&d>150**2&&R()<.24){let a=Math.atan2(b.y+Math.sin(b.a)*140-s.y,b.x+Math.cos(b.a)*140-s.x);if(Math.cos(a-s.a)>.25){goal=a;s.burst=.65}}
+if(d<420**2&&d>150**2&&R()<.24+(b===me?.23*difficulty:0)){let a=Math.atan2(b.y+Math.sin(b.a)*140-s.y,b.x+Math.cos(b.a)*140-s.x);if(Math.cos(a-s.a)>.25){goal=a;s.burst=.65}}
 for(let j=0;j<b.path.length;j+=3){let p=b.path[j],u=D(p,s);if(u>=danger)continue
 let a=Math.atan2(p.y-s.y,p.x-s.x);if(Math.cos(a-s.a)<.15)continue
 danger=u;avoid=Math.sin(a-s.a)>0?-1:1}}
@@ -130,7 +171,7 @@ s.target=goal;s.think=.13+R()*.14}
 function message(txt){$('msg').textContent=txt;notice=2}
 function burst(p,col,n){for(let i=0;i<n;i++){let a=R()*tau,v=40+R()*135;fx.push({x:p.x,y:p.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,t:.55,col})}}
 function update(dt){
-time+=dt;notice-=dt;if(notice<0)$('msg').textContent=''
+time+=dt;difficulty=clamp((me.len-400)/2600,0,1);notice-=dt;if(notice<0)$('msg').textContent=''
 let dx=+(keys.ArrowRight||keys.d||false)-+(keys.ArrowLeft||keys.a||false),dy=+(keys.ArrowDown||keys.s||false)-+(keys.ArrowUp||keys.w||false)
 if(dx||dy)aim=Math.atan2(dy,dx)
 for(let s of snakes){
@@ -138,7 +179,7 @@ s.safe-=dt;s.r=Math.min(34,15+Math.sqrt(s.len)*.23)
 if(s.id){s.think-=dt;if(s.think<=0)brain(s);s.burst=(s.burst||0)-dt;s.fast=s.burst>0}
 else {s.target=aim??s.a;s.fast=(boost||keys[' '])&&power>0&&!s.empty;power=clamp(power+dt*(s.fast?-.38:.19),0,1);if(!power)s.empty=true;if(power>.35)s.empty=false}
 let da=s.target-s.a,turn=dt*(s.id?3.65:6.2);s.a+=clamp(Math.atan2(Math.sin(da),Math.cos(da)),-turn,turn)
-let speed=(s.id?133:150)*(s.fast?1.83:1)
+let speed=(s.id?133+14*difficulty:150)*(s.fast?1.83:1)
 s.x+=Math.cos(s.a)*speed*dt;s.y+=Math.sin(s.a)*speed*dt
 if(s.x<s.r||s.x>world-s.r||s.y<s.r||s.y>world-s.r){s.x=clamp(s.x,s.r,world-s.r);s.y=clamp(s.y,s.r,world-s.r);s.a=Math.atan2(2200-s.y,2200-s.x);s.target=s.a;if(!s.id)aim=null}
 let p=s.path[0],dist=Math.sqrt(D(s,p))
@@ -148,13 +189,16 @@ for(let j=food.length-1;j>=0;j--){let f=food[j];if(Math.abs(s.x-f.x)>85||Math.ab
 let d=D(s,f);if(d<(s.r+11)**2){s.len+=f.v;if(!s.id){beep(f.v>3?800:480+R()*180);burst(f,f.col,4)}food[j]=food[food.length-1];food.pop()}
 else if(d<(s.r+50)**2){f.x+=(s.x-f.x)*dt*6;f.y+=(s.y-f.y)*dt*6}}
 }
+rewardGrowth()
 for(let s of snakes){if(s.safe>0||s.dead)continue
 for(let b of snakes){if(b===s||b.safe>0)continue
 if(D(s,b)<(s.r+b.r-3)**2){if(s.len<b.len||s.len===b.len&&s.id>b.id)s.dead=b;continue}
 for(let j=3;j<b.path.length;j+=2){if(D(s,b.path[j])<(s.r+b.r-5)**2){s.dead=b;break}}
 if(s.dead)break}}
+const saved=!!me.dead&&gold>0
+if(saved)protect()
 for(let s of snakes){if(!s.dead)continue
-s.dead.kills++;if(s.dead===me){message('击败 '+s.name+'   × '+me.kills);beep(880,.1)}
+s.dead.kills++;if(s.dead===me&&!saved){message('击败 '+s.name+'   × '+me.kills);beep(880,.1)}
 for(let j=0;j<s.path.length;j+=2){let p=s.path[j];pellet(p.x+R()*20-10,p.y+R()*20-10,s.col,10)}
 burst(s,s.col,21)}
 if(me.dead){end();return}
@@ -164,7 +208,11 @@ if(food.length>3000)food.splice(0,food.length-3000)
 for(let p of fx){p.t-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt}fx=fx.filter(p=>p.t>0)}
 function ui(){
 let list=snakes.slice().sort((a,b)=>b.len-a.len)
-$('stats').innerHTML='长度 <b>'+me.len+'</b>　击杀 <b>'+me.kills+'</b>'
+$('scoreline').innerHTML='<span>长度 <b>'+me.len+'</b></span><span>击杀 <b>'+me.kills+'</b></span>'
+medalIcons.forEach((el,i)=>el.classList.toggle('lit',i<gold))
+$('medals').setAttribute('aria-label','剩余 '+gold+' 枚')
+$('progress').style.width=(100*clamp((me.len-lastGoal)/(nextGoal-lastGoal),0,1))+'%'
+$('goal').textContent=nextGoal+' 米 · '+(gold===maxGold?'满牌奖励体力':'奖励金牌 +1')
 $('rank').innerHTML='<div style="color:#ffe592">排行榜 <span>#'+(list.indexOf(me)+1)+'</span></div>'+list.slice(0,5).map((s,i)=>'<div style="color:'+accents[s.col]+'"><span>'+(i+1)+' '+s.name+'</span><span>'+s.len+'</span></div>').join('')
 m.clearRect(0,0,200,200)
 for(let s of [...snakes,me]){m.beginPath();m.fillStyle=s.id?accents[s.col]:'white';m.arc(s.x/22,s.y/22,s.id?3.6:8,0,tau);m.fill()}
@@ -180,15 +228,22 @@ if(s.col===4||s.col===5){
   c.beginPath();c.moveTo(x,y);for(let j=0;j<s.path.length-5;j+=2)c.lineTo(s.path[j].x,s.path[j].y);c.stroke()
 }
 if(s.fast||s.safe>0){c.strokeStyle=accents[s.col]+(s.fast?'70':'40');c.lineCap='round';c.lineJoin='round';c.lineWidth=r*2.6;c.beginPath();c.moveTo(x,y);for(let p of s.path)c.lineTo(p.x,p.y);c.stroke()}
-for(let j=s.path.length-1;j>=0;j-=2){let p=s.path[j],u=r*(.48+.52*Math.min(1,(s.path.length-j)/7));c.drawImage(balls[s.col],p.x-u,p.y-u,u*2,u*2)
+for(let j=s.path.length-1;j>=0;j-=2){let p=s.path[j]
+if(show&&(Math.abs(p.x-me.x)>w/(2*scale)+r||Math.abs(p.y-me.y)>h/(2*scale)+r))continue
+let u=r*(.48+.52*Math.min(1,(s.path.length-j)/7));c.drawImage(balls[s.col],p.x-u,p.y-u,u*2,u*2)
 if(j%8<2){dot(p.x,p.y,u*.39,'#ffffff66');dot(p.x,p.y,u*.22,colors[s.col])}}
+if(!s.id&&s.safe>0){
+  const radius=r*2.45+4,ang=-pi/2
+  c.lineWidth=4;c.strokeStyle='#fff4b74d';c.beginPath();c.arc(x,y,radius,0,tau);c.stroke()
+  c.strokeStyle='#ffe16c';c.beginPath();c.arc(x,y,radius,ang,ang+tau*s.safe/(used?3:1.8));c.stroke()
+}
 c.translate(x,y);c.rotate(s.a)
 c.rotate(-2.05)
 c.shadowColor=s.id?accents[s.col]:'#ffffff';c.shadowBlur=s.id?5:10
 let size=r*(s.id?4.2:4.55)
 c.drawImage(heads[s.col]||pet,-size/2,-size*.488,size,size*.976)
 c.restore()
-if(show){c.font='bold 20px system-ui';c.textAlign='center';c.lineWidth=5;c.strokeStyle='#021331';let txt=(s.id?'':'▼ ')+s.name+(s.safe>0?' · 护盾':'');c.strokeText(txt,x,y-r*2.2-9);c.fillStyle=s.id?accents[s.col]:'#fff281';c.fillText(txt,x,y-r*2.2-9)}}
+if(show){c.font='bold 20px system-ui';c.textAlign='center';c.lineWidth=5;c.strokeStyle='#021331';let txt=(s.id?'':'▼ ')+s.name+(s.safe>0?' · 护盾'+(s.id?'':' '+Math.ceil(s.safe)+'秒'):'');c.strokeText(txt,x,y-r*2.2-9);c.fillStyle=s.id?accents[s.col]:'#fff281';c.fillText(txt,x,y-r*2.2-9)}}
 function draw(t){
 let demo=mode==='intro'||mode==='end',x=demo?2200:me.x,y=demo?2200:me.y
 scale=demo?Math.min(w/650,h/700):clamp(Math.min(w,h)/775,.46,1.18)*Math.max(.63,1-Math.max(0,me.len-180)/4200)
@@ -211,8 +266,8 @@ for(let p of fx){c.globalAlpha=clamp(p.t*2,0,1);c.drawImage(orbs[p.col],p.x-12,p
 if(mode==='run'&&aim!==null){c.save();c.translate(x,y);c.rotate(aim);c.beginPath();c.moveTo(48,-8);c.lineTo(61,0);c.lineTo(48,8);c.strokeStyle='#fff9';c.lineWidth=4;c.stroke();c.restore()}}
 function resetInput(){touch=null;aim=null;keys={};boost=false;$('knob').style.transform='';$('stick').style.left='';$('stick').style.top=''}
 function screen(state,title,desc,label){mode=state;$('skins').hidden=state==='pause';resetInput();$('hud').hidden=true;$('lobby').hidden=false;document.body.classList.remove('active');$('title').textContent=title;$('info').innerHTML=desc;$('play').textContent=label}
-function end(){best=Math.max(best,me.len);try{localStorage.deepSeaBest=best}catch{}$('record').textContent='最长纪录  '+best+' 米';screen('end','本局战绩','长度 '+me.len+' 米　 ·　击杀 '+me.kills+' 条<br>被 '+me.dead.name+' 淘汰了','再战一局');beep(135)}
-function pause(){if(mode==='run')screen('pause','休息一下','当前长度 '+me.len+' 米　 ·　击杀 '+me.kills+' 条','继续对战')}
+function end(){best=Math.max(best,me.len);try{localStorage.deepSeaBest=best}catch{}$('record').textContent='最长纪录  '+best+' 米';screen('end','本局战绩','长度 '+me.len+' 米　 ·　击杀 '+me.kills+' 条<br>金牌复活 '+used+' 次 · 成长奖励 '+earned+' 枚','再战一局');beep(135)}
+function pause(){if(mode==='run')screen('pause','休息一下','剩余 '+gold+' 枚金牌 · 复活后长度不减<br>下一目标 '+nextGoal+' 米 · '+(gold===maxGold?'体力回满':'免死金牌 +1'),'继续对战')}
 function play(){if(mode!=='pause')init();mode='run';$('hud').hidden=false;$('lobby').hidden=true;document.body.classList.add('active');beep(420);ui()}
 $('play').onclick=play;$('pause').onclick=pause;$('sound').onclick=()=>{sound=!sound;$('sound').textContent='音效 '+(sound?'开':'关');beep(550)}
 let ox,oy
