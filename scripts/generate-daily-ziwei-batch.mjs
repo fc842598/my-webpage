@@ -3,7 +3,7 @@ import { pathToFileURL } from "node:url";
 import { writeFile } from "node:fs/promises";
 import { dailyArticleSourceText } from "./daily-article-source.mjs";
 import { validateSeedBatch } from "./validate-daily-ziwei-seed.mjs";
-import { assertProductionBatchSize, validateProductionSchedule } from "./daily-article-batch-policy.mjs";
+import { DAILY_ARTICLES, assertProductionBatchSize, validateProductionSchedule } from "./daily-article-batch-policy.mjs";
 
 function fail(message) {
   console.error(message);
@@ -76,7 +76,7 @@ const seedPath = path.resolve(seedArg);
 const { articles } = await import(`${pathToFileURL(seedPath).href}?t=${Date.now()}`);
 if (!Array.isArray(articles) || !articles.length) fail("Seed file did not export articles");
 const expectedCount = Number(args["expected-count"] || articles.length);
-if (testMode && expectedCount >= 10) fail("Test mode is restricted to batches smaller than the 10-article production minimum");
+if (testMode && articles.length >= DAILY_ARTICLES) fail("Test mode requires fewer articles than the production quota");
 if (!testMode) {
   try {
     assertProductionBatchSize(expectedCount);

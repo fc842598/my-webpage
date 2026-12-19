@@ -64,7 +64,7 @@
 
 ## 每日文章发布节奏
 
-定时自动化 `ai` 每天恰好发布 20 篇新的中文紫微文章及 20 篇英文改写（共 40 个 HTML）；达到配额后只核验，不再新增。先完成当天同行检索交接，再按 [docs/daily-20-article-operations.md](docs/daily-20-article-operations.md) 在最新 `origin/master` 的干净隔离工作树中逐篇调用正式发布器。选题主来源是同行调研，写作要求见 [docs/article-research-driven-sop.md](docs/article-research-driven-sop.md)。发布前后均运行当天研究检查和文章数量检查；推送后逐篇核验线上中英文页、SEO 和集合资源。超额时不得删除旧文或回填日期凑数。
+自北京时间 2026-12-20 起，定时自动化 `ai` 每天恰好发布 5 篇新的中文紫微文章及 5 篇英文改写（共 10 个 HTML）；达到配额后只核验，不再新增。先完成当天同行检索交接，再按 [docs/daily-20-article-operations.md](docs/daily-20-article-operations.md) 在最新 `origin/master` 的干净隔离工作树中逐篇调用正式发布器。每日稿先选关键词，用内置浏览器搜索，阅读并比较靠前的自然结果，再查《天纪》同步文稿，独立写作。出处只记在工作说明，正文禁用书名、作者和来源称呼。所有批次合计达到 5 篇即停发，写作要求见 [docs/article-research-driven-sop.md](docs/article-research-driven-sop.md)。发布前后均运行当天研究检查和文章数量检查；推送后逐篇核验线上中英文页、SEO 和集合资源。超额时不得删除旧文或回填日期凑数。
 
 ## 快速定位
 

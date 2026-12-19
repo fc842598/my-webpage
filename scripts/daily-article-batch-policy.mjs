@@ -1,12 +1,12 @@
-export const MIN_PRODUCTION_ARTICLES = 10;
-export const MAX_PRODUCTION_ARTICLES = 30;
+export const DAILY_ARTICLES = 5;
+export const FIVE_ARTICLE_START = "2026-12-20";
 export const FIRST_RELEASE_MINUTE = 9 * 60 + 10;
 export const LAST_RELEASE_MINUTE = 22 * 60 + 50;
 
 export function assertProductionBatchSize(value, label = "Article batch") {
   const count = Number(value);
-  if (!Number.isInteger(count) || count < MIN_PRODUCTION_ARTICLES || count > MAX_PRODUCTION_ARTICLES) {
-    throw new Error(`${label} must contain ${MIN_PRODUCTION_ARTICLES}-${MAX_PRODUCTION_ARTICLES} articles; got ${value}`);
+  if (count !== DAILY_ARTICLES) {
+    throw new Error(`${label} must contain exactly ${DAILY_ARTICLES} articles; got ${value}`);
   }
   return count;
 }
@@ -33,7 +33,7 @@ export function validateProductionSchedule(times, { recovery = false } = {}) {
     else if (minute < 18 * 60 + 30) windows[1] += 1;
     else windows[2] += 1;
   });
-  const minimumPerWindow = recovery ? 0 : count >= 25 ? 4 : count >= 16 ? 3 : 2;
+  const minimumPerWindow = recovery ? 0 : 1;
   if (!recovery && windows.some((windowCount) => windowCount < minimumPerWindow)) {
     throw new Error(`Release times must cover morning, afternoon, and evening: ${windows.join(",")}`);
   }

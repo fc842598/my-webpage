@@ -4,6 +4,8 @@ import path from "node:path";
 import { assertProductionPublishWindow } from "./article-publish-time-gate.mjs";
 import { appendArticleCollections } from "./append-article-collections.mjs";
 import { assertReadyPeerResearch } from "./check-daily-peer-research.mjs";
+import { assertDailyCapacity } from "./check-daily-article-quota.mjs";
+import { FIVE_ARTICLE_START } from "./daily-article-batch-policy.mjs";
 import { normalizeEnglishZiweiTerms } from "./english-ziwei-terminology.mjs";
 
 const site = "https://yuetianai.com";
@@ -143,12 +145,12 @@ if (args.rebuild) {
 }
 
 if (!queuePath || !sourcePath || !count) {
-  fail("Usage: node scripts/publish-local-article-batch.mjs --queue <发布队列.md> --source <稿件.md> --count 20 --category <大类>");
+  fail("Usage: node scripts/publish-local-article-batch.mjs --queue <发布队列.md> --source <稿件.md> --count 1 --order NN --category <大类>");
 }
 if (!existsSync(queuePath)) fail(`Queue not found: ${queuePath}`);
 if (!existsSync(sourcePath)) fail(`Source not found: ${sourcePath}`);
 
-const dailyQueueDate = path.basename(queuePath).match(/^ziwei-daily-(\d{4}-\d{2}-\d{2})-queue\.md$/)?.[1];
+const dailyQueueDate = path.basename(queuePath).match(/^ziwei-daily-(\d{4}-\d{2}-\d{2})-queue(?:-[\w-]+)?\.md$/i)?.[1];
 if (productionRoot && dailyQueueDate) {
   if (dailyQueueDate !== publishDate) fail("Daily publishing must use today's research and today's queue.");
   assertReadyPeerResearch({ date: publishDate, directory: args["peer-research-directory"] });
@@ -200,6 +202,18 @@ try {
   });
 } catch (error) {
   fail(error.message || String(error));
+}
+
+if (productionRoot && publishDate >= FIVE_ARTICLE_START) {
+  if (!repairExisting) assertDailyCapacity(publishDate);
+  if (dailyQueueDate) {
+    for (const article of articles) {
+      const copy = [article.title, article.body, article.enTitle, article.enDescription, article.enBody].join("\n");
+      if (/天[纪紀]|倪[师師]|倪海[厦廈]|文稿[里裡]|[讲講][义義][里裡]|他[说說]/u.test(copy)) {
+        fail(`Remove source references from public copy: ${article.slug}`);
+      }
+    }
+  }
 }
 
 mkdirSync(path.join(root, "articles"), { recursive: true });

@@ -1,6 +1,7 @@
 import { execFileSync } from "node:child_process";
 import { writeFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
+import { DAILY_ARTICLES, FIVE_ARTICLE_START } from "./daily-article-batch-policy.mjs";
 
 const SITE = "https://yuetianai.com/";
 const COLLECTIONS = ["articles/index.html", "articles/en/index.html", "feed.xml", "articles/en/feed.xml", "sitemap.xml", "sitemap-en.xml", "sitemap-articles.xml"];
@@ -9,7 +10,7 @@ export function shanghaiDate(value = new Date()) {
   return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Shanghai", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(value));
 }
 
-export function assessQuota(records, date, target = 20) {
+export function assessQuota(records, date, target = date < FIVE_ARTICLE_START ? 20 : DAILY_ARTICLES) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || new Date(`${date}T00:00:00Z`).toISOString().slice(0, 10) !== date) throw new Error("Invalid date");
   if (!Number.isInteger(target) || target < 1 || target > 30) throw new Error("Invalid daily target");
   const unique = new Map();
@@ -71,6 +72,16 @@ async function verifyPage(expected) {
     const actual = parsePage(await fetchText(expected.file));
     return Boolean(actual.article && expected.article && actual.title === expected.title && actual.canonical === SITE + expected.file && actual.article.headline === expected.article.headline && actual.article.datePublished === expected.article.datePublished);
   } catch { return false; }
+}
+
+export function assertDailyCapacity(date) {
+  const inventory = readDailyInventory(date, "HEAD");
+  if (inventory.revision !== remoteRevision()) throw new Error("Sync the publishing worktree with origin/master before adding an article");
+  if (git(["status", "--porcelain", "--untracked-files=all", "--", "articles"]).trim()) {
+    throw new Error("Commit the previous article before generating another pair");
+  }
+  const quota = assessQuota(inventory.articles, date);
+  if (!quota.remainingToPublish) throw new Error(`Daily article limit reached for ${date}: ${quota.published}/${quota.target}`);
 }
 
 function remoteRevision() {

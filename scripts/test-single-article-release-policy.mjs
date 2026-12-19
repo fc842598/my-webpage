@@ -14,7 +14,7 @@ for (const [name, source] of Object.entries(files)) {
 
 assert.doesNotMatch(files.publisher, /assertProductionBatchSize/, "publisher must accept one selected article");
 assert.doesNotMatch(files.release, /pathToFileURL|args\.docx|--docx/, "release must not load a seed or DOCX");
-assert.match(files.release, /assertProductionBatchSize\(queueCount, "Daily publishing plan"\)/, "daily plan still requires 10-30 slots");
+assert.match(files.release, /assertProductionBatchSize\(queueCount, "Daily publishing plan"\)/, "check the full daily plan before releasing a single pair");
 assert.match(files.release, /"--count", "1"/, "release must publish one article at a time");
 assert.doesNotMatch(files.generator, /Missing --docx|review-manifest/, "generation must allow direct editorial content");
 
