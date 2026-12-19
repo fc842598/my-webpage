@@ -1,6 +1,9 @@
 import { paintGarden } from './garden.js';
-import { buildTrack, routes, drawingArea } from './track.js?v=2';
+import { buildTrack, routes, drawingArea } from './track.js?v=3';
 import { paintTiles, skins, themes } from './pieces.js?v=2';
+
+import { Shop, gearInfo } from './shop.js?v=3';
+import { mechanismCanReach, paintMechanisms } from './mechanisms.js?v=3';
 
 const $ = id => document.getElementById(id);
 const field = $('field'), action = $('action'), hand = $('hand');
@@ -13,9 +16,29 @@ let mode = 'ready', frame = 0, last = 0, elapsed = 0, paused = false;
 let lifted = 0, hits = 0, lifts = [], celebration = [], sound = true, audio;
 const step = 93, standTime = 250;
 const tabs = [...document.querySelectorAll('nav button')];
-let variant=0, points=[], history=[], topY, bottomY, activePointer=null;
+let variant=0, points=loadLayout(), history=[], topY, bottomY, activePointer=null;
 const missing=new Set();
 let level=1, gap=false, noticeTimer;
+let selectedGear=null, effect=null, slow=false;
+const shop=new Shop(id=>{
+  selectedGear=id;
+  if(variant!==1) tabs[1].click();
+  else if(mode!=='ready') reset();
+  controls();
+  notice('点骨牌装上'+gearInfo(id).name);
+});
+points=points.map(([x,y,id])=>[x,y,shop.owns(id)?id:null]);
+function loadLayout(){
+  try {
+    const value=JSON.parse(localStorage.getItem('domino-layout-v1'));
+    if(Array.isArray(value)) return value.filter(p=>Array.isArray(p) &&
+      Number.isFinite(p[0]) && Number.isFinite(p[1]) && p[0]>=0 && p[0]<=1 && p[1]>=0 && p[1]<=1).slice(0,100);
+  } catch {}
+  return [];
+}
+function saveLayout(){
+  try {localStorage.setItem('domino-layout-v1',JSON.stringify(points));} catch {}
+}
 const editing=()=>variant===1 && mode==='ready';
 function notice(text) {
   clearTimeout(noticeTimer);
@@ -72,13 +95,18 @@ function resize() {
   const header=document.querySelector('header').getBoundingClientRect();
   nav.style.top=(header.bottom+6)+'px';
   const navBottom=nav.getBoundingClientRect().bottom;
-  $('tools').style.top=(h<=540 && w>540 ? header.bottom+6 : navBottom+7)+'px';
-  $('notice').style.top=(navBottom+8)+'px';
-  const top = Math.max(h*.204,navBottom+8);
+  const wide=w>=720 && h<=540;
+  const economy=$('economy');
+  economy.style.top=(wide?header.bottom+6:navBottom+7)+'px';
+  const economyBottom=economy.getBoundingClientRect().bottom;
+  const controlsBottom=wide?Math.max(navBottom,economyBottom):economyBottom;
+  $('tools').style.top=(wide?header.bottom+6:controlsBottom+6)+'px';
+  $('notice').style.top=(controlsBottom+(variant===1 && !wide?49:7))+'px';
+  const top = Math.max(h*.204,controlsBottom+8);
   const bottom = document.querySelector('footer').getBoundingClientRect().top;
   paintGarden(garden,w,h,top);
   topY=top; bottomY=bottom;
-  if(variant===1 && (h>540 || w<=540)) topY=Math.max(topY,navBottom+49);
+  if(variant===1 && !wide) topY=Math.max(topY,controlsBottom+48);
   const before=COUNT;
   rebuild();
   if(before!==COUNT && mode!=='ready') { reset(); return; }
@@ -131,11 +159,13 @@ function controls() {
   $('tools').hidden=!editing();
   $('undo').disabled=!history.length;
   $('clear').disabled=!COUNT;
+  $('install').textContent=selectedGear ? gearInfo(selectedGear).icon+' '+gearInfo(selectedGear).name : '摆机关';
+  $('install').dataset.selected=String(!!selectedGear);
   $('route').hidden=custom;
   $('routeLabel').textContent=challenge ? '下一关' : '换路线';
   action.style.marginLeft=custom ? '23%' : '';
   $('hint').textContent=gap ? '隔得太远啦，点一下继续' : down ? '点一下，立一块' :
-    custom ? (COUNT ? '已摆 '+COUNT+' 块 · 点或拖动继续摆' : '点一下摆一块，拖动画路线') :
+    custom ? (selectedGear ? '点木牌安装 · 再点机关按钮退出' : COUNT ? '已摆 '+COUNT+' 块 · 点或拖动继续摆' : '点一下摆一块，拖动画路线') :
     '第 '+level+' 关 · 点亮圆圈补齐木牌';
   $('hint').hidden=!(down || gap || editing() || missing.size);
   hand.toggleAttribute('hidden',mode!=='ready' || variant!==0);
@@ -154,6 +184,7 @@ function draw() {
     });
   }
   const first = paintTiles(ctx,track,faces,angles,mode==='down',missing);
+  if(variant===1) paintMechanisms(ctx,track,effect,mode==='ready'?0:hits);
   if(missing.size) {
     for(const i of missing) {
       const {x,y}=target(i);
@@ -189,14 +220,34 @@ function schedule() {
 function tick(now) {
   frame = 0;
   if (paused) return;
-  elapsed += last ? Math.min(72,now-last) : 0;
-  last = now;
+  const delta=last ? Math.min(72,now-last)*(slow?.42:1) : 0;
+  last=now;
+  if(effect) {
+    effect.time+=delta;
+    if(effect.time<effect.duration){
+      draw();
+      schedule();
+      return;
+    }
+    const stopped=track.blocks[effect.index].breakAfter && !effect.reaches;
+    effect=null;
+    if(stopped) {gap=paused=true;controls();draw();return;}
+  } else elapsed+=delta;
   if (mode==='falling') {
     const n = Math.floor(elapsed/step);
     if (n > hits) {
       hits=n;
       clickSound(hits);
-      if(track.blocks[n-1]?.breakAfter){
+      const block=track.blocks[n-1];
+      if(variant===1 && block?.gear){
+        elapsed=n*step;
+        effect={index:n-1,id:block.gear,time:0,duration:block.gear==='spring'?740:540,
+          reaches:n===COUNT || mechanismCanReach(track,n-1,block.gear)};
+        draw();
+        schedule();
+        return;
+      }
+      if(block?.breakAfter){
         elapsed=n*step;
         gap=paused=true;
         controls();
@@ -205,7 +256,10 @@ function tick(now) {
     if (elapsed >= step*COUNT) {
       mode='down';
       celebrate();
-      $('message').textContent = '全倒啦！点一下，立一块。';
+      const reward=COUNT+(variant===2?10:0);
+      shop.reward(reward);
+      notice('全倒啦！获得 '+reward+' 金币');
+      $('message').textContent = '全倒啦！获得 '+reward+' 金币。点一下，立一块。';
       controls();
     }
   }
@@ -230,6 +284,7 @@ function reset() {
   lifts=[];
   celebration=[];
   gap=paused=false;
+  effect=null;
   missing.clear();
   if(variant===2) startChallenge();
   controls();
@@ -241,6 +296,7 @@ function play(all) {
   if (!COUNT || missing.size) return;
   unlockSound();
   if (mode==='ready') {
+    selectedGear=null;
     mode='falling';
     clickSound(0);
   } else if (mode==='down') {
@@ -310,10 +366,19 @@ $('sound').addEventListener('click', () => {
   unlockSound();
   clickSound(0,true);
 });
+$('speed').addEventListener('click',()=>{
+  slow=!slow;
+  $('speed').textContent=slow?'0.4×':'1×';
+  $('speed').setAttribute('aria-pressed',String(slow));
+});
+$('install').addEventListener('click',()=>{
+  if(selectedGear){selectedGear=null;controls();return;}
+  shop.open();
+});
 document.addEventListener('visibilitychange', () => { last=0; });
 // A browser can suppress the first synthetic click following a long drag.
 // Handle touch release directly, while keeping native clicks for keyboard and mouse.
-for (const button of document.querySelectorAll('button:not(#field)')) {
+for (const button of document.querySelectorAll('button:not(#field):not(#shop button)')) {
   let lastTouch=-Infinity;
   button.addEventListener('pointerup',e=>{
     if(e.pointerType!=='touch' || !e.isPrimary || button.disabled) return;
@@ -358,6 +423,7 @@ function saveUndo(){
   if(history.length>100) history.shift();
 }
 function updateDrawing(){
+  saveLayout();
   rebuild();
   controls();
   draw();
@@ -374,6 +440,21 @@ $('clear').addEventListener('click',()=>{
 let strokeStarted=false;
 function place(e,first){
   if(!editing() || activePointer!==e.pointerId) return;
+  if(first && selectedGear){
+    const nearest=track.blocks.map((b,i)=>{
+      const p=track.project(b.x,b.z,track.size*.4);
+      return {i,d:Math.hypot(e.clientX-p.x,e.clientY-p.y)};
+    }).sort((a,b)=>a.d-b.d)[0];
+    if(nearest && nearest.d<=Math.max(26,track.size*.7)){
+      saveUndo();
+      const [x,y,id]=points[nearest.i];
+      points[nearest.i]=[x,y,id===selectedGear?null:selectedGear];
+      updateDrawing();
+      clickSound(nearest.i,true);
+      return;
+    }
+  }
+  if(selectedGear && !first) return;
   const a=drawingArea(w,topY,bottomY);
   const x=Math.max(0,Math.min(a.w,e.clientX-a.left));
   const y=Math.max(0,Math.min(a.h,e.clientY-a.y));
@@ -388,7 +469,7 @@ function place(e,first){
   if(!strokeStarted){ saveUndo(); strokeStarted=true; }
   for(let i=1;i<=count && points.length<100;i++){
     const u=first ? 1 : i*spacing/distance;
-    points.push([(x-dx*(1-u))/a.w,(y-dy*(1-u))/a.h]);
+    points.push([(x-dx*(1-u))/a.w,(y-dy*(1-u))/a.h,selectedGear]);
   }
   updateDrawing();
   clickSound(points.length,true);

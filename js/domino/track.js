@@ -25,7 +25,7 @@ export function buildTrack(width, height, top, bottom, route, custom = null) {
     const area = drawingArea(width,top,bottom);
     const {left,y,w,h,size} = area;
     const project = (x,z,height=0) => ({x,y:-z*.88-height*.475});
-    const world = ([u,v]) => ({x:left+u*w,z:-(y+v*h)/.88});
+    const world = ([u,v,gear]) => ({x:left+u*w,z:-(y+v*h)/.88,gear});
     if (custom) return assemble(custom.map(world),size,project,false,true);
     const points=[];
     let length=0;
