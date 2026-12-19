@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#77d9fa">
+  <title>多米诺乐园 · 阅天AI</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='7' y='1' width='18' height='30' rx='4' fill='%23f65a44'/%3E%3Cpath d='M10 16H22' stroke='white'/%3E%3Cg fill='white'%3E%3Ccircle cx='16' cy='9' r='3'/%3E%3Ccircle cx='13' cy='21' r='2'/%3E%3Ccircle cx='19' cy='26' r='2'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../css/domino.css">
+  <script type="module" src="../js/domino/game.js"></script>
+</head>
+<body>
+  <main>
+    <button id="field" aria-label="推倒第一块多米诺骨牌" aria-describedby="instructions">
+      <canvas id="garden" aria-hidden="true"></canvas>
+      <canvas id="tiles" aria-hidden="true"></canvas>
+      <svg id="hand" hidden viewBox="0 0 74 80" aria-hidden="true">
+        <g fill="none" stroke="#fff" stroke-linecap="round" stroke-width="4.5">
+          <path d="M12 14 5 10M21 9 20 3M30 11 34 5"/>
+        </g>
+        <path d="M31 71C25 68 14 55 8 48C2 40 11 35 17 39L25 45 15 23C11 14 22 10 26 19L34 34C33 28 41 26 45 31C45 26 54 26 56 31C61 27 66 31 68 38C72 50 71 55 68 62L68 68Q57 79 36 77Z" fill="#ffdfb2" stroke="#753e26" stroke-width="3.6" stroke-linejoin="round"/>
+        <path d="M28 63 10 46Q7 39 15 41L30 52 18 22Q17 16 23 19L34 39Q36 29 43 33L46 37Q47 28 54 33L57 37Q63 28 66 42L66 53Q51 71 28 63" fill="#fffdf3"/>
+      </svg>
+    </button>
+    <header>
+      <button class="round" id="sound" aria-label="音效" aria-pressed="true" title="音效">
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <path fill="currentColor" d="M3 12Q3 10 5 10H9L16 4Q19 2 19 6V26Q19 30 16 28L9 22H5Q3 22 3 20Z"/>
+          <g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+            <path class="on" d="M23 11Q27 16 23 21M26.5 6Q35 16 26.5 26"/>
+            <path class="off" d="M23 12L30 20M30 12L23 20"/>
+          </g>
+        </svg>
+      </button>
+      <h1 aria-label="多米诺乐园">
+        <svg viewBox="-14 -10 354 96" aria-hidden="true">
+          <defs>
+            <g id="word" fill="none" stroke-linejoin="round" stroke-linecap="round">
+              <g id="domino">
+                <path transform="translate(3 15) rotate(-9 28 26)" d="M21 1Q15 9 6 12M19 5H48Q36 22 7 27M21 14L26 17M32 23Q24 32 13 36M30 28H53Q44 49 9 55M25 40L32 44"/>
+                <path transform="translate(69 7) rotate(-4 28 26)" d="M28 3V54M4 25H52M7 7L15 15M48 6L41 15M26 27Q18 41 3 49M30 27Q38 41 53 48"/>
+                <path transform="translate(134 4) rotate(3 28 26)" d="M5 4L11 10M2 23H10V50L18 43M20 11H55M28 3V17M47 3V17M20 26H55M37 20Q32 35 20 42M30 54V36H52V54M31 52H51"/>
+              </g>
+              <g id="park">
+                <path transform="translate(203 8) rotate(5 28 26)" d="M48 3Q32 7 10 8L7 27H53M29 16V48Q29 56 20 53M14 36L4 48M43 36L53 48"/>
+                <path transform="translate(268 15) rotate(9 28 26)" d="M4 54V3H53V54M5 52H52M19 14H39M15 25H43M23 26Q23 37 15 41M34 26V39Q34 43 43 40"/>
+              </g>
+            </g>
+          </defs>
+          <use href="#word" y="4" stroke="#fffdf0" stroke-width="24"/>
+          <use href="#word" stroke="#fffdf0" stroke-width="24"/>
+          <use href="#word" y="4" stroke="#80391b" stroke-width="17"/>
+          <use href="#word" stroke="#80391b" stroke-width="17"/>
+          <use href="#domino" stroke="#ff822b" stroke-width="11"/>
+          <use href="#park" stroke="#109ebc" stroke-width="11"/>
+          <use href="#domino" y="-2" stroke="#ffdb44" stroke-width="9"/>
+          <use href="#park" y="-2" stroke="#57eeeb" stroke-width="9"/>
+        </svg>
+      </h1>
+      <button class="round" id="reset" aria-label="重新摆好" title="重新摆好">
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <path fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" d="M7 11A11 11 0 1 1 6 21"/>
+          <path fill="currentColor" d="M3 4Q3 2 5 4L14 13Q16 15 13 15H4Q3 15 3 14Z"/>
+        </svg>
+      </button>
+    </header>
+    <div id="instructions" class="sr">点屏幕推倒木牌。倒下后，每点一次扶起一块，也可以按全部立起。</div>
+    <div id="message" role="status" class="sr"></div>
+    <footer>
+      <div id="hint" hidden>点一下，立一块</div>
+      <button class="tool" id="route" title="换路线">
+        <span class="round">
+          <svg viewBox="0 0 48 48" aria-hidden="true">
+            <path d="M10 39H30C42 39 42 25 30 25H17C5 25 5 11 17 11H33" stroke="#2770ae" stroke-width="7" fill="none" stroke-linecap="round"/>
+            <path d="M10 37H30C42 37 42 23 30 23H17C5 23 5 9 17 9H32" stroke="#55c4ff" stroke-width="4" fill="none"/>
+            <path fill="#2682c6" d="M28 4Q28 0 31 2L42 9Q45 11 42 13L31 20Q28 22 28 18Z"/>
+            <circle cx="10" cy="38" r="7" fill="#e55034"/><circle cx="10" cy="37" r="5.6" fill="#ff7754"/><circle cx="9" cy="35" r="2.3" fill="#fff"/>
+          </svg>
+        </span>
+        换路线
+      </button>
+      <button id="action">
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <path class="push" fill="currentColor" d="M6 5Q6 0 11 3L28 13Q33 16 28 19L11 29Q6 32 6 27Z"/>
+          <path class="lift" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" d="M5 16 16 5 27 16M16 7V27"/>
+        </svg>
+        <span>推一下</span>
+      </button>
+      <button class="tool" id="color" title="换颜色">
+        <span class="round">
+          <svg viewBox="0 0 48 48" aria-hidden="true">
+            <path fill="#ffcd73" stroke="#c77832" stroke-width="2.2" d="M44 24C44 35 36 35 31 33Q25 31 26 39C27 48 3 44 3 24A20.5 20.5 0 0 1 44 24Z"/>
+            <circle fill="#ff5346" cx="12" cy="21" r="5"/><circle fill="#ff9d00" cx="22" cy="12" r="5"/>
+            <circle fill="#42b773" cx="34" cy="16" r="5"/><circle fill="#4499f4" cx="34" cy="27" r="4.4"/>
+            <circle fill="#fff8e0" stroke="#c77832" stroke-width="1.5" cx="16" cy="33" r="4"/>
+          </svg>
+        </span>
+        换颜色
+      </button>
+    </footer>
+    <noscript>请打开浏览器的 JavaScript 功能来玩多米诺。</noscript>
+  </main>
+</body>
+</html>
