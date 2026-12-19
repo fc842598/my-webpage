@@ -1,7 +1,14 @@
 export const mechanisms = [
-  {id:'hammer',name:'大锤机关',icon:'🔨',price:20,reach:1.9,description:'锤子摆下，敲倒前方的骨牌。'},
-  {id:'ball',name:'滚珠机关',icon:'🔴',price:45,reach:3.5,description:'小球沿地面滚动，接通较远的路线。'},
-  {id:'spring',name:'弹簧飞球',icon:'🌀',price:80,reach:5.5,description:'弹射小球飞越更大的空隙。'}
+  {id:'hammer',name:'大锤机关',icon:'🔨',price:20,reach:1.9,duration:540,description:'锤子摆下，敲倒前方的骨牌。'},
+  {id:'ball',name:'滚珠机关',icon:'🔴',price:45,reach:3.5,duration:540,description:'小球沿地面滚动，接通较远的路线。'},
+  {id:'spring',name:'弹簧飞球',icon:'🌀',price:80,reach:5.5,duration:740,description:'弹射小球飞越更大的空隙。'},
+  {id:'seesaw',name:'跷跷板',icon:'⚖️',price:120,reach:6.3,duration:840,description:'踩下木板一端，把小球从另一端弹起。'},
+  {id:'car',name:'冲锋小汽车',icon:'🚗',price:180,reach:7.2,duration:920,description:'小汽车沿地面加速，冲到下一块骨牌。'},
+  {id:'cannon',name:'玩具球炮',icon:'🟢',price:260,reach:8.4,duration:1000,description:'发射绿色软球，划出高高的弧线。'},
+  {id:'boulder',name:'巨型滚石',icon:'⚫',price:380,reach:9.8,duration:1150,description:'大石球滚动，把远处的骨牌撞倒。'},
+  {id:'rocket',name:'小火箭',icon:'🚀',price:550,reach:12,duration:1100,description:'小火箭冲过长距离，撞向下一块骨牌。'},
+  {id:'rainbow',name:'彩虹光束',icon:'🌈',price:800,reach:16,duration:1050,description:'开彩虹光束，远距离触发下一块骨牌。'},
+  {id:'portal',name:'魔法传送门',icon:'✨',price:1200,reach:Infinity,duration:1250,description:'打开传送门，任意距离都能接通！'}
 ];
 export const gearInfo = id => mechanisms.find(item=>item.id===id);
 const key='domino-playground-player-v1';
@@ -60,6 +67,7 @@ export class Shop {
   open(){
     if(this.dialog.open) return;
     this.message.textContent='';
+    this.list.scrollTop=0;
     this.render();
     this.dialog.showModal();
   }
@@ -67,6 +75,7 @@ export class Shop {
     document.getElementById('coins').textContent=this.data.coins;
     document.getElementById('wallet').setAttribute('aria-label','金币：'+this.data.coins);
     document.getElementById('shopCoins').textContent=this.data.coins;
+    document.getElementById('shopProgress').textContent=this.data.owned.length+'/'+mechanisms.length+' 已解锁';
     for(const item of mechanisms){
       const button=this.buttons.get(item.id);
       const owned=this.owns(item.id);

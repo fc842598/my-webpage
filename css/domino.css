@@ -276,3 +276,31 @@ dialog::backdrop {background:#274e5999;}
 
 #speed {justify-content:center;min-width:45px;padding-inline:9px;}
 #speed[aria-pressed=true]{color:#15516b;background:#abf0ff;}
+
+
+#shop[open] {
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+}
+#shopItems {
+  flex:0 1 auto;
+  min-height:0;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  padding:2px 3px 4px;
+  touch-action:pan-y;
+  scrollbar-color:#d9a35c #fff2cf;
+}
+#shopItems .shop-item {touch-action:pan-y;}
+#shopProgress {margin-left:auto;font-size:13px;color:#81511d;white-space:nowrap;}
+#shopMessage {flex-shrink:0;}
+.shop-head,.shop-balance,.shop-help {flex-shrink:0;}
+@media(max-height:440px){
+  #shop {padding:10px 12px;}
+  .shop-head h2 {font-size:22px;}
+  #shopClose {width:36px;height:36px;}
+  .shop-help {margin-bottom:6px;font-size:12px;}
+  .shop-balance {margin:5px 0;}
+  #shopMessage {margin:5px 0 0;}
+}

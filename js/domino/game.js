@@ -2,8 +2,8 @@ import { paintGarden } from './garden.js';
 import { buildTrack, routes, drawingArea } from './track.js?v=3';
 import { paintTiles, skins, themes } from './pieces.js?v=2';
 
-import { Shop, gearInfo } from './shop.js?v=3';
-import { mechanismCanReach, paintMechanisms } from './mechanisms.js?v=3';
+import { Shop, gearInfo } from './shop.js?v=4';
+import { mechanismCanReach, paintMechanisms } from './mechanisms.js?v=4';
 
 const $ = id => document.getElementById(id);
 const field = $('field'), action = $('action'), hand = $('hand');
@@ -241,7 +241,7 @@ function tick(now) {
       const block=track.blocks[n-1];
       if(variant===1 && block?.gear){
         elapsed=n*step;
-        effect={index:n-1,id:block.gear,time:0,duration:block.gear==='spring'?740:540,
+        effect={index:n-1,id:block.gear,time:0,duration:gearInfo(block.gear).duration,
           reaches:n===COUNT || mechanismCanReach(track,n-1,block.gear)};
         draw();
         schedule();
