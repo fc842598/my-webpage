@@ -50,14 +50,38 @@ body.active #sound{top:calc(max(12px,env(safe-area-inset-top)) + 103px)}
 #info em{color:#ffdf74;font-style:normal}
 @media(max-width:345px){#stats{padding-inline:7px}#stats b{font-size:15px}#medals{gap:2px}#medals i{width:14px;height:14px}}
 @media(max-height:530px){#msg{top:16%;left:26%;width:48%;font-size:14px}#info{font-size:11px}}
+#route{color:#fff;display:flex;justify-content:space-between;font-size:12px}
+#route span{color:var(--accent,#56f8e4)}
+#goal{font-size:11px;letter-spacing:0}
+#pause{top:124px}body.active #sound{top:calc(max(12px,env(safe-area-inset-top)) + 124px)}
+#bonus{position:absolute;top:166px;left:0;font-size:13px;line-height:1.85;text-shadow:0 2px 4px #000;color:#fff39a}
+#alert{position:absolute;top:61%;width:100%;text-align:center;font-size:15px;color:#ffd4c3;text-shadow:0 2px 5px #530400}
+#alert:not(:empty) span{border:1px solid #ff967d;background:#721c23df;border-radius:18px;padding:5px 12px}
+#msg{top:34%;z-index:2}
+@media(max-height:550px){#msg{top:11%;left:29%;width:42%;font-size:14px}#bonus{top:4px;left:205px}#alert{top:69%}#stick{width:100px;height:100px}}
 </style>
 <canvas id="ocean"></canvas>
-<div id="hud" hidden><div id="stats"><div id="scoreline"></div><div id="goldline">免死金牌 <span id="medals"></span></div><div id="track"><div id="progress"></div></div><div id="goal"></div></div><button id="pause">Ⅱ 暂停</button><aside id="rank"></aside><canvas id="map" width="200" height="200"></canvas><div id="msg"></div><div id="stick"><div id="knob"></div></div><button id="dash"><span><i>⚡</i>冲刺</span></button></div>
-<div id="lobby"><div id="brand">小豆丁</div><h1 id="title">深海大乱斗</h1><div id="hero"><canvas id="pet" width="580" height="566"></canvas></div><div id="skins" role="group" aria-label="选择小豆丁的颜色"></div><p id="info"><em>开局 5 枚免死金牌 · 长大还能再赚</em><br>左手转向，右手冲刺，让对手撞上你的尾巴</p><button id="play">进入战场</button><div id="record"></div></div>
+<div id="hud" hidden><div id="stats"><div id="route"></div><div id="scoreline"></div><div id="goldline">免死金牌 <span id="medals"></span></div><div id="track"><div id="progress"></div></div><div id="goal"></div></div><button id="pause">Ⅱ 暂停</button><aside id="rank"></aside><canvas id="map" width="200" height="200"></canvas><div id="msg"></div><div id="bonus"></div><div id="alert"></div><div id="stick"><div id="knob"></div></div><button id="dash"><span><i>⚡</i>冲刺</span></button></div>
+<div id="lobby"><div id="brand">小豆丁</div><h1 id="title">深海大乱斗</h1><div id="hero"><canvas id="pet" width="580" height="566"></canvas></div><div id="skins" role="group" aria-label="选择小豆丁的颜色"></div><p id="info"><em>三海闯关 · 长到目标就能找巨化药水</em><br>左手转向，右手冲刺，别撞红色边界</p><button id="play">进入战场</button><div id="record"></div></div>
 <button id="sound">音效 开</button>
 <script>
-const $=id=>document.getElementById(id),c=$('ocean').getContext('2d'),m=$('map').getContext('2d'),pi=Math.PI,tau=2*pi,R=Math.random,clamp=(a,l,h)=>Math.min(h,Math.max(l,a)),D=(a,b)=>(a.x-b.x)**2+(a.y-b.y)**2,world=4400
-let w,h,scale,ratio,me,snakes=[],food=[],fx=[],mode='intro',time=0,power=1,boost=false,aim=null,touch=null,keys={},best=0,audio,sound=true,notice=0,clock=0
+const $=id=>document.getElementById(id),c=$('ocean').getContext('2d'),m=$('map').getContext('2d'),pi=Math.PI,tau=2*pi,R=Math.random,clamp=(a,l,h)=>Math.min(h,Math.max(l,a)),D=(a,b)=>(a.x-b.x)**2+(a.y-b.y)**2
+const stages=[
+  {name:'珊瑚海',size:10000,need:420,palette:['#115377','#082944','#021023'],accent:'#56f8e4'},
+  {name:'熔岩海',size:14000,need:720,palette:['#72332e','#3b1525','#160e20'],accent:'#ffba61'},
+  {name:'星云海',size:18000,need:1020,palette:['#472f83','#211d51','#080d2b'],accent:'#e2aaff'}
+]
+let level=0,world=stages[0].size,target=600,levelStart=180,checkpoint=null
+let prize=null,items=[],itemClock=0,haste=0,magnet=0,winTime=0,won=false,wallLock=0,patrolClock=0
+const wall={name:'边界',kills:0}
+const powers=[
+ {name:'无敌',icon:'🛡️',color:'#68ecff'},
+ {name:'加速',icon:'⚡',color:'#ffde59'},
+ {name:'磁力',icon:'🧲',color:'#ff78c5'},
+ {name:'大餐',icon:'🍗',color:'#ffab58'},
+ {name:'巨化药水',icon:'🧪',color:'#fff279'}
+]
+let w,h,scale,ratio,me,snakes=[],fx=[],mode='intro',time=0,power=1,boost=false,aim=null,touch=null,keys={},best=0,audio,sound=true,notice=0,clock=0
 try{best=+localStorage.deepSeaBest||0}catch{}
 $('record').textContent='最长纪录  '+best+' 米'
 function resize(){w=innerWidth;h=innerHeight;ratio=Math.min(devicePixelRatio,2);$('ocean').width=w*ratio;$('ocean').height=h*ratio}
@@ -115,12 +139,59 @@ const balls=colors.map(col=>sprite(86,p=>{let g=p.createRadialGradient(33,22,1,4
 const tile=sprite(256,p=>{p.fillStyle='#ffffff08';for(let x=0;x<256;x+=64)for(let y=0;y<256;y+=64){p.beginPath();p.moveTo(x+32,y);p.lineTo(x+64,y+16);p.lineTo(x+64,y+48);p.lineTo(x+32,y+64);p.lineTo(x,y+48);p.lineTo(x,y+16);p.closePath();p.strokeStyle='#64dcff12';p.stroke()}for(let i=0;i<56;i++)p.fillRect(R()*256,R()*256,1.8,1.8)})
 const pattern=c.createPattern(tile,'repeat')
 
-function spawn(id,x=250+R()*3900,y=250+R()*3900,a=R()*tau){
+function spawn(id,x=300+R()*(world-600),y=300+R()*(world-600),a=R()*tau){
 let len=id?105+Math.floor(R()*235):180
 let s={id,x,y,a,len,name:id?names[id-1]:'小豆丁',col:id?(id-1)%colors.length:choice,kills:0,path:[],safe:1.8,think:0,target:a,r:15,fast:false}
 for(let j=0;j<len/7;j++)s.path.push({x:x-j*7*Math.cos(a),y:y-j*7*Math.sin(a)})
 return s}
-function pellet(x=20+R()*4360,y=20+R()*4360,col=Math.floor(R()*8),v=3){food.push({x:clamp(x,8,4392),y:clamp(y,8,4392),col,v})}
+// Chunk the map so a moving snake only visits nearby food.
+const cellSize=360
+let cells=new Map()
+function bucket(x,y){return Math.floor(x/cellSize)*100+Math.floor(y/cellSize)}
+function pellet(x,y,col=Math.floor(R()*8),v=3,kind=0){
+  x=clamp(x,22,world-22);y=clamp(y,22,world-22)
+  const key=bucket(x,y)
+  if(!cells.has(key))cells.set(key,[])
+  cells.get(key).push({x,y,col,v,kind})
+}
+function nearby(x,y,rx,ry,visit){
+  const right=Math.floor((x+rx)/cellSize),bottom=Math.floor((y+ry)/cellSize)
+  for(let i=Math.max(0,Math.floor((x-rx)/cellSize));i<=right;i++)
+    for(let j=Math.max(0,Math.floor((y-ry)/cellSize));j<=bottom;j++){
+      const list=cells.get(i*100+j)
+      if(list)visit(list)
+    }
+}
+function seedCell(x,y){
+  let roll=R(),kind=roll<.08?1:roll<.15?2:roll<.19?3:0
+  pellet(x+R()*Math.min(world-x,cellSize),y+R()*Math.min(world-y,cellSize),Math.floor(R()*8),[3,6,9,15][kind],kind)
+}
+function placePower(type,a,d){
+  return {type,x:clamp(me.x+Math.cos(a)*d,100,world-100),y:clamp(me.y+Math.sin(a)*d,100,world-100),life:22}
+}
+function powerups(dt){
+  haste=Math.max(0,haste-dt);magnet=Math.max(0,magnet-dt);itemClock-=dt
+  if(itemClock<=0){
+    items.push(placePower(Math.floor(R()*4),me.a+(R()-.5)*2.2,205+R()*120))
+    itemClock=4+R()*4
+  }
+  for(let i=items.length-1;i>=0;i--){
+    let f=items[i];f.life-=dt
+    if(f.life<=0){items.splice(i,1);continue}
+    if(D(me,f)>(me.r+28)**2)continue
+    items.splice(i,1);burst(f,7,14);beep(720)
+    if(f.type===0){me.safe=me.shieldTime=7;me.invincible=true}
+    if(f.type===1)haste=6
+    if(f.type===2)magnet=9
+    if(f.type===3)me.len+=65
+    message(['无敌 7 秒','加速 6 秒','磁力吸食 9 秒','大餐 · 长度 +65 米'][f.type])
+  }
+  if(!prize&&me.len>=target){
+    prize=placePower(4,me.a+(R()-.5)*1.2,245)
+    message('巨化药水出现了！跟着金色箭头走')
+  }
+  if(prize&&D(me,prize)<(me.r+35)**2)beginClear()
+}
 const maxGold=5
 let gold,used,earned,lastGoal,nextGoal,gap,difficulty
 const medalIcons=Array.from({length:maxGold},()=>{
@@ -143,21 +214,40 @@ function rewardGrowth(){
 }
 function protect(){
   // Cancel the knockout before scoring or spawning loot, keeping the entire trail.
-  gold--;used++;me.dead=null;me.safe=3
+  const edge=me.dead===wall
+  gold--;used++;me.dead=null;me.safe=me.shieldTime=3;me.invincible=false
   burst(me,7,24);beep(310,.09)
-  message('金牌护身 · 长度保留 · 还剩 '+gold+' 枚')
+  message((edge?'撞到边界':'金牌护身')+' · 复活成功 · 剩 '+gold+' 枚')
 }
-function init(){gold=maxGold;used=earned=difficulty=0;lastGoal=180;nextGoal=400;gap=500;time=0;power=1;food=[];fx=[];snakes=[me=spawn(0,2200,2200,0)]
-for(let i=1;i<=36;i++){let a=i*2.4,r=i<=6?290+R()*300:680+R()*1240;snakes.push(spawn(i,2200+Math.cos(a)*r,2200+Math.sin(a)*r,a+pi/2))}
-for(let i=0;i<1900;i++)pellet()
-for(let j=0;j<12;j++)pellet(2270+j*31,2200+Math.sin(j*.8)*12,j%8)
-notice=0;$('msg').textContent='';resetInput()}
+function init(stage=0,carry=null){
+  level=stage;checkpoint=carry;world=stages[level].size;let mid=world/2
+  gold=maxGold;used=earned=difficulty=0;time=0;power=1;fx=[];cells.clear()
+  prize=null;items=[];patrolClock=3;haste=magnet=wallLock=0;itemClock=3;won=false;winTime=0
+  snakes=[me=spawn(0,mid,mid,0)]
+  if(carry){
+    me.len=carry.len;me.kills=carry.kills
+    for(let j=me.path.length;j<Math.ceil(me.len/7);j++)me.path.push({x:mid-7*j,y:mid})
+  }
+  levelStart=lastGoal=me.len;target=levelStart+stages[level].need;nextGoal=lastGoal+220;gap=500
+  for(let i=1;i<=36;i++){
+    let a=i*2.4,r=i<=6?310+R()*285:i<=22?750+R()*1550:2350+R()*(mid-2800)
+    snakes.push(spawn(i,mid+Math.cos(a)*r,mid+Math.sin(a)*r,a+pi/2))
+  }
+  for(let x=0;x<world;x+=cellSize)for(let y=0;y<world;y+=cellSize){
+    const count=Math.ceil(Math.min(world-x,cellSize)*Math.min(world-y,cellSize)/10200)
+    for(let j=0;j<count;j++)seedCell(x,y)
+  }
+  for(let j=0;j<12;j++)pellet(mid+70+j*31,mid+Math.sin(j*.8)*12,j%8)
+  items.push(placePower(Math.floor(R()*4),R()<.5?-.56:.56,275))
+  document.documentElement.style.setProperty('--accent',stages[level].accent)
+  notice=0;$('msg').textContent='';resetInput()
+}
 function brain(s){
 let best=Infinity,goal=s.a+.5-R(),avoid=0
-for(let f of food){let dx=f.x-s.x,dy=f.y-s.y;if(Math.abs(dx)>620||Math.abs(dy)>620)continue
+nearby(s.x,s.y,620,620,list=>{for(let f of list){let dx=f.x-s.x,dy=f.y-s.y;if(Math.abs(dx)>620||Math.abs(dy)>620)continue
 let d=dx*dx+dy*dy;if(d>best*f.v)continue
 let a=Math.atan2(dy,dx);if(Math.cos(a-s.a)<-.2)continue
-best=d/f.v;goal=a}
+best=d/f.v;goal=a}})
 let danger=125**2
 for(let b of snakes){if(b===s||b.safe>0||b.dead)continue
 let d=D(s,b)
@@ -166,57 +256,101 @@ for(let j=0;j<b.path.length;j+=3){let p=b.path[j],u=D(p,s);if(u>=danger)continue
 let a=Math.atan2(p.y-s.y,p.x-s.x);if(Math.cos(a-s.a)<.15)continue
 danger=u;avoid=Math.sin(a-s.a)>0?-1:1}}
 if(avoid&&R()<.88)goal=s.a+avoid*1.45
-if(s.x<140||s.y<140||s.x>4260||s.y>4260)goal=Math.atan2(2200-s.y,2200-s.x)
+if(s.x<140||s.y<140||s.x>world-140||s.y>world-140)goal=Math.atan2(world/2-s.y,world/2-s.x)
 s.target=goal;s.think=.13+R()*.14}
 function message(txt){$('msg').textContent=txt;notice=2}
 function burst(p,col,n){for(let i=0;i<n;i++){let a=R()*tau,v=40+R()*135;fx.push({x:p.x,y:p.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,t:.55,col})}}
 function update(dt){
-time+=dt;difficulty=clamp((me.len-400)/2600,0,1);notice-=dt;if(notice<0)$('msg').textContent=''
+time+=dt;wallLock=Math.max(0,wallLock-dt);difficulty=clamp(level*.26+(me.len-400)/3000,0,1);notice-=dt;if(notice<0)$('msg').textContent=''
 let dx=+(keys.ArrowRight||keys.d||false)-+(keys.ArrowLeft||keys.a||false),dy=+(keys.ArrowDown||keys.s||false)-+(keys.ArrowUp||keys.w||false)
 if(dx||dy)aim=Math.atan2(dy,dx)
 for(let s of snakes){
-s.safe-=dt;s.r=Math.min(34,15+Math.sqrt(s.len)*.23)
+s.safe-=dt;if(s.safe<=0)s.invincible=false;s.r=Math.min(34,15+Math.sqrt(s.len)*.23)
 if(s.id){s.think-=dt;if(s.think<=0)brain(s);s.burst=(s.burst||0)-dt;s.fast=s.burst>0}
-else {s.target=aim??s.a;s.fast=(boost||keys[' '])&&power>0&&!s.empty;power=clamp(power+dt*(s.fast?-.38:.19),0,1);if(!power)s.empty=true;if(power>.35)s.empty=false}
+else {s.target=wallLock>0?s.a:aim??s.a;s.fast=haste>0||((boost||keys[' '])&&power>0&&!s.empty);power=clamp(power+dt*(s.fast&&!haste?-.38:.19),0,1);if(!power)s.empty=true;if(power>.35)s.empty=false}
 let da=s.target-s.a,turn=dt*(s.id?3.65:6.2);s.a+=clamp(Math.atan2(Math.sin(da),Math.cos(da)),-turn,turn)
 let speed=(s.id?133+14*difficulty:150)*(s.fast?1.83:1)
 s.x+=Math.cos(s.a)*speed*dt;s.y+=Math.sin(s.a)*speed*dt
-if(s.x<s.r||s.x>world-s.r||s.y<s.r||s.y>world-s.r){s.x=clamp(s.x,s.r,world-s.r);s.y=clamp(s.y,s.r,world-s.r);s.a=Math.atan2(2200-s.y,2200-s.x);s.target=s.a;if(!s.id)aim=null}
+if(s.x<s.r||s.x>world-s.r||s.y<s.r||s.y>world-s.r){
+  if(s.safe<=0)s.dead=wall
+  s.x=clamp(s.x,s.r,world-s.r);s.y=clamp(s.y,s.r,world-s.r)
+  s.a=s.target=Math.atan2(world/2-s.y,world/2-s.x)
+  if(!s.id){wallLock=.55;aim=null}
+  if(s.dead)continue
+}
 let p=s.path[0],dist=Math.sqrt(D(s,p))
 while(dist>=7){p={x:p.x+7*(s.x-p.x)/dist,y:p.y+7*(s.y-p.y)/dist};s.path.unshift(p);dist-=7}
 if(s.path.length>Math.ceil(s.len/7))s.path.length=Math.ceil(s.len/7)
-for(let j=food.length-1;j>=0;j--){let f=food[j];if(Math.abs(s.x-f.x)>85||Math.abs(s.y-f.y)>85)continue
-let d=D(s,f);if(d<(s.r+11)**2){s.len+=f.v;if(!s.id){beep(f.v>3?800:480+R()*180);burst(f,f.col,4)}food[j]=food[food.length-1];food.pop()}
-else if(d<(s.r+50)**2){f.x+=(s.x-f.x)*dt*6;f.y+=(s.y-f.y)*dt*6}}
+const pull=!s.id&&magnet>0?240:s.r+50
+nearby(s.x,s.y,pull+75,pull+75,food=>{
+for(let j=food.length-1;j>=0;j--){let f=food[j];if(Math.abs(s.x-f.x)>pull||Math.abs(s.y-f.y)>pull)continue
+let d=D(s,f);if(d<(s.r+(f.kind?16:11))**2){s.len+=f.v;if(!s.id){beep(f.v>3?800:480+R()*180);burst(f,f.col,4)}food[j]=food[food.length-1];food.pop()}
+else if(d<pull**2){f.x+=(s.x-f.x)*dt*8;f.y+=(s.y-f.y)*dt*8
+const home=cells.get(bucket(f.x,f.y))
+if(home&&home!==food){food[j]=food[food.length-1];food.pop();home.push(f)}}}
+})
 }
-rewardGrowth()
+if(!me.dead){rewardGrowth();powerups(dt);if(mode==='clear')return}
+patrolClock-=dt
+if(patrolClock<=0){
+  patrolClock=2
+  // Keep roaming rivals within reach even at the far edges of large maps.
+  const near=snakes.filter(s=>D(me,s)<1250**2)
+  if(near.length<6){
+    const far=snakes.find(s=>s.id&&!s.dead&&D(me,s)>(s.len+3400)**2)
+    if(far){
+      const angle=me.a+(R()-.5)*2.7
+      const x=clamp(me.x+Math.cos(angle)*1250,450,world-450)
+      const y=clamp(me.y+Math.sin(angle)*1250,450,world-450)
+      if(Math.hypot(x-me.x,y-me.y)>1050){
+        const newcomer=spawn(far.id,x,y,angle+pi)
+        newcomer.len=far.len;newcomer.kills=far.kills;snakes[far.id]=newcomer
+      }
+    }
+  }
+  nearby(me.x,me.y,900,900,list=>{
+    if(list.length&&list.length<9){
+      let f=list[0];seedCell(Math.floor(f.x/cellSize)*cellSize,Math.floor(f.y/cellSize)*cellSize)
+    }
+  })
+}
 for(let s of snakes){if(s.safe>0||s.dead)continue
-for(let b of snakes){if(b===s||b.safe>0)continue
-if(D(s,b)<(s.r+b.r-3)**2){if(s.len<b.len||s.len===b.len&&s.id>b.id)s.dead=b;continue}
+for(let b of snakes){if(b===s||b.safe>0&&!b.invincible||b.dead===wall)continue
+if(D(s,b)<(s.r+b.r-3)**2){if(b.invincible||s.len<b.len||s.len===b.len&&s.id>b.id)s.dead=b;continue}
 for(let j=3;j<b.path.length;j+=2){if(D(s,b.path[j])<(s.r+b.r-5)**2){s.dead=b;break}}
 if(s.dead)break}}
 const saved=!!me.dead&&gold>0
 if(saved)protect()
 for(let s of snakes){if(!s.dead)continue
-s.dead.kills++;if(s.dead===me&&!saved){message('击败 '+s.name+'   × '+me.kills);beep(880,.1)}
+if(s.dead!==wall)s.dead.kills++;if(s.dead===me&&!saved){message('击败 '+s.name+'   × '+me.kills);beep(880,.1)}
 for(let j=0;j<s.path.length;j+=2){let p=s.path[j];pellet(p.x+R()*20-10,p.y+R()*20-10,s.col,10)}
 burst(s,s.col,21)}
 if(me.dead){end();return}
-for(let i=1;i<snakes.length;i++)if(snakes[i].dead){let b=spawn(i);if(D(b,me)<350**2)b=spawn(i,me.x>2200?600:3800);snakes[i]=b}
-while(food.length<1900)pellet()
-if(food.length>3000)food.splice(0,food.length-3000)
+for(let i=1;i<snakes.length;i++)if(snakes[i].dead){
+  const a=R()*tau,r=950+R()*1400
+  let b=spawn(i,clamp(me.x+Math.cos(a)*r,420,world-420),clamp(me.y+Math.sin(a)*r,420,world-420),a+pi)
+  if(D(b,me)<420**2)b=spawn(i,world/2,world/2)
+  snakes[i]=b
+}
 for(let p of fx){p.t-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt}fx=fx.filter(p=>p.t>0)}
 function ui(){
 let list=snakes.slice().sort((a,b)=>b.len-a.len)
 $('scoreline').innerHTML='<span>长度 <b>'+me.len+'</b></span><span>击杀 <b>'+me.kills+'</b></span>'
 medalIcons.forEach((el,i)=>el.classList.toggle('lit',i<gold))
 $('medals').setAttribute('aria-label','剩余 '+gold+' 枚')
-$('progress').style.width=(100*clamp((me.len-lastGoal)/(nextGoal-lastGoal),0,1))+'%'
-$('goal').textContent=nextGoal+' 米 · '+(gold===maxGold?'满牌奖励体力':'奖励金牌 +1')
+$('route').innerHTML='<span>'+ (level+1)+'/3　'+stages[level].name+'</span><span>'+ (prize?'找药水':target+' 米')+'</span>'
+$('progress').style.width=(100*clamp((me.len-levelStart)/(target-levelStart),0,1))+'%'
+$('goal').textContent=prize?'跟随金色箭头找药水':'再长 '+(target-me.len)+' 米出现巨化药水'
+$('bonus').innerHTML=[me.invincible?'🛡️ 无敌 '+Math.ceil(me.safe)+' 秒':'',haste?'⚡ 加速 '+Math.ceil(haste)+' 秒':'',magnet?'🧲 磁力 '+Math.ceil(magnet)+' 秒':''].filter(Boolean).join('<br>')
+const edge=Math.min(me.x,me.y,world-me.x,world-me.y)
+$('alert').innerHTML=edge<320?'<span>⚠ 红线危险 · 快转弯</span>':''
 $('rank').innerHTML='<div style="color:#ffe592">排行榜 <span>#'+(list.indexOf(me)+1)+'</span></div>'+list.slice(0,5).map((s,i)=>'<div style="color:'+accents[s.col]+'"><span>'+(i+1)+' '+s.name+'</span><span>'+s.len+'</span></div>').join('')
 m.clearRect(0,0,200,200)
-for(let s of [...snakes,me]){m.beginPath();m.fillStyle=s.id?accents[s.col]:'white';m.arc(s.x/22,s.y/22,s.id?3.6:8,0,tau);m.fill()}
-m.strokeStyle='#ffffff90';m.lineWidth=2;m.strokeRect((me.x-w/2/scale)/22,(me.y-h/2/scale)/22,w/scale/22,h/scale/22)
+const unit=200/world
+m.strokeStyle='#ff817d';m.lineWidth=3;m.strokeRect(1,1,198,198)
+for(let s of [...snakes,me]){m.beginPath();m.fillStyle=s.id?accents[s.col]:'white';m.arc(s.x*unit,s.y*unit,s.id?3.6:7,0,tau);m.fill()}
+m.strokeStyle='#ffffff90';m.lineWidth=2;m.strokeRect((me.x-w/2/scale)*unit,(me.y-h/2/scale)*unit,w/scale*unit,h/scale*unit)
+if(prize){m.beginPath();m.strokeStyle='#ffdf33';m.lineWidth=4;m.arc(prize.x*unit,prize.y*unit,9,0,tau);m.stroke()}
 $('dash').style.setProperty('--power',power*100+'%')}
 
 function dot(x,y,r,col){c.fillStyle=col;c.beginPath();c.arc(x,y,r,0,tau);c.fill()}
@@ -235,7 +369,7 @@ if(j%8<2){dot(p.x,p.y,u*.39,'#ffffff66');dot(p.x,p.y,u*.22,colors[s.col])}}
 if(!s.id&&s.safe>0){
   const radius=r*2.45+4,ang=-pi/2
   c.lineWidth=4;c.strokeStyle='#fff4b74d';c.beginPath();c.arc(x,y,radius,0,tau);c.stroke()
-  c.strokeStyle='#ffe16c';c.beginPath();c.arc(x,y,radius,ang,ang+tau*s.safe/(used?3:1.8));c.stroke()
+  c.strokeStyle='#ffe16c';c.beginPath();c.arc(x,y,radius,ang,ang+tau*s.safe/(s.shieldTime||1.8));c.stroke()
 }
 c.translate(x,y);c.rotate(s.a)
 c.rotate(-2.05)
@@ -243,18 +377,164 @@ c.shadowColor=s.id?accents[s.col]:'#ffffff';c.shadowBlur=s.id?5:10
 let size=r*(s.id?4.2:4.55)
 c.drawImage(heads[s.col]||pet,-size/2,-size*.488,size,size*.976)
 c.restore()
-if(show){c.font='bold 20px system-ui';c.textAlign='center';c.lineWidth=5;c.strokeStyle='#021331';let txt=(s.id?'':'▼ ')+s.name+(s.safe>0?' · 护盾'+(s.id?'':' '+Math.ceil(s.safe)+'秒'):'');c.strokeText(txt,x,y-r*2.2-9);c.fillStyle=s.id?accents[s.col]:'#fff281';c.fillText(txt,x,y-r*2.2-9)}}
+if(show){c.font='bold 20px system-ui';c.textAlign='center';c.lineWidth=5;c.strokeStyle='#021331';let txt=(s.id?'':'▼ ')+s.name+(s.safe>0?(s.invincible?' · 无敌':' · 护盾')+(s.id?'':' '+Math.ceil(s.safe)+'秒'):'');c.strokeText(txt,x,y-r*2.2-9);c.fillStyle=s.id?accents[s.col]:'#fff281';c.fillText(txt,x,y-r*2.2-9)}}
+// Cache illustrated pickups at device-independent sizes.
+function icon(text,color){
+  return sprite(100,p=>{
+    const halo=p.createRadialGradient(50,50,18,50,50,50)
+    halo.addColorStop(0,color+'88');halo.addColorStop(1,color+'00')
+    p.fillStyle=halo;p.fillRect(0,0,100,100)
+    p.font='54px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif'
+    p.textAlign='center';p.textBaseline='middle';p.fillText(text,50,53)
+  })
+}
+const treats=[null,icon('🍒','#ff5577'),icon('🍩','#ffba73'),icon('💎','#55eeff')]
+const icons=powers.map(p=>icon(p.icon,p.color))
+function label(txt,x,y,color,size=20){
+  c.font='900 '+size+'px system-ui';c.textAlign='center';c.lineJoin='round';c.lineWidth=5
+  c.strokeStyle='#061127';c.strokeText(txt,x,y);c.fillStyle=color;c.fillText(txt,x,y)
+}
+function drawPower(f,t){
+  const special=f.type===4,u=special?61:43,y=f.y+Math.sin(t*.003+f.x)*4
+  const info=powers[f.type]
+  c.save();c.translate(f.x,y)
+  dot(0,0,u*.69,'#080d29dd')
+  c.lineWidth=3;c.strokeStyle=info.color;c.beginPath();c.arc(0,0,u*.7,0,tau);c.stroke()
+  c.drawImage(icons[f.type],-u,-u,2*u,2*u)
+  label(info.name,0,u*.75+21,info.color,special?25:20)
+  if(special){c.rotate(t*.0015);for(let i=0;i<8;i++){c.rotate(pi/4);dot(0,u*.89,3,'#fff4ac')}}
+  c.restore()
+}
+function guide(){
+  const a=Math.atan2(prize.y-me.y,prize.x-me.x),d=Math.sqrt(D(me,prize))*scale
+  if(d<72)return
+  const r=Math.min(d-50,Math.min(w,h)*.32)
+  c.save();c.setTransform(ratio,0,0,ratio,w*ratio/2,h*ratio/2);c.rotate(a);c.translate(r,0)
+  c.fillStyle='#ffe774';c.strokeStyle='#6f420b';c.lineWidth=2;c.beginPath()
+  c.moveTo(13,0);c.lineTo(-7,10);c.lineTo(-3,0);c.lineTo(-7,-10);c.closePath();c.fill();c.stroke()
+  c.rotate(-a);if(d>Math.min(w,h)*.42)label('药水 '+Math.ceil(d/scale)+'米',0,26,'#fff29a',12)
+  c.restore()
+}
+function scenery(x,y,hw,hh,t){
+  c.save()
+  // Seascapes use different silhouettes as well as different palettes.
+  c.globalAlpha=.26
+  for(let i=Math.floor((x-hw-250)/720);i<=(x+hw+250)/720;i++){
+    for(let j=Math.floor((y-hh-250)/720);j<=(y+hh+250)/720;j++){
+      let n=Math.sin(i*85+j*719),u=i*720+350+n*180,v=j*720+300+Math.cos(i*4+j*11)*195
+      c.save();c.translate(u,v);c.rotate(n*.45);c.scale(.75+.27*n,.75+.27*n)
+      if(level===0){
+        let g=c.createLinearGradient(0,-85,0,15);g.addColorStop(0,'#88faff');g.addColorStop(1,'#266bd9')
+        c.fillStyle=g;c.beginPath();c.arc(0,0,82,pi,tau)
+        for(let k=0;k<4;k++)c.quadraticCurveTo(62-k*41,28,41-k*41,0)
+        c.fill();c.strokeStyle='#6eefff';c.lineWidth=5
+        for(let k=-3;k<=3;k++){let z=Math.sin(t*.001+k)*26;c.beginPath();c.moveTo(k*19,6);c.bezierCurveTo(k*14+z,63,k*22-z,102,k*18+z,156-6*k*k);c.stroke()}
+        dot(-33,-44,11,'#c8ffff');dot(-12,-58,5,'#fff')
+      }else if(level===1){
+        for(let b=0;b<3;b++){
+          c.rotate(2.09);c.fillStyle='#1a0b14';c.strokeStyle='#ff914a';c.lineWidth=5
+          c.beginPath();c.moveTo(15,17);c.lineTo(100,-50);c.lineTo(148,5);c.lineTo(94,100);c.lineTo(28,86);c.closePath();c.fill();c.stroke()
+          c.beginPath();c.moveTo(15,17);c.lineTo(76,24);c.lineTo(95,58);c.stroke()
+        }
+        dot(0,0,24,'#ff9447');dot(0,0,13,'#ffe185')
+      }else{
+        const g=c.createLinearGradient(0,-94,0,94);g.addColorStop(0,'#ffacfa');g.addColorStop(.55,'#8857ec');g.addColorStop(1,'#211363')
+        dot(0,0,94,g);c.strokeStyle='#e6bdff';c.lineWidth=12
+        c.beginPath();c.ellipse(0,0,161,35,-.24,-.9,pi+.9);c.stroke()
+        for(let k=1;k<=9;k++)dot(Math.sin(k*12)*183,Math.cos(k*7)*152,k%3+1,'#fff')
+      }
+      c.restore()
+    }
+  }
+  c.restore()
+  if(Math.min(x,y,world-x,world-y)>Math.max(hw,hh)+210)return
+  c.save()
+  for(let side=0;side<4;side++){
+    let g=c.createLinearGradient(0,0,0,180);g.addColorStop(0,'#ff2948b0');g.addColorStop(1,'#ff294800')
+    c.fillStyle=g;c.fillRect(0,0,world,180)
+    c.strokeStyle='#ffb299';c.lineWidth=10;c.setLineDash([24,15]);c.beginPath();c.moveTo(0,15);c.lineTo(world,15);c.stroke()
+    c.translate(world,0);c.rotate(pi/2)
+  }
+  c.restore()
+}
+const earth=sprite(600,p=>{
+  p.translate(300,300);p.beginPath();p.arc(0,0,270,0,tau);p.clip()
+  const sea=p.createRadialGradient(-100,-130,0,0,0,285)
+  sea.addColorStop(0,'#4ad6fa');sea.addColorStop(.68,'#1577dc');sea.addColorStop(1,'#00275c')
+  p.fillStyle=sea;p.fillRect(-300,-300,600,600)
+  const lands=[
+    'M-278 -118L-212 -202 -148 -198 -96 -165 -107 -126 -64 -110 -90 -77 -144 -63 -165 -11 -132 18 -182 -6 -213 -70Z',
+    'M-148 0L-89 12 -76 38 -20 58 -39 110 -78 136 -112 212 -135 189 -126 106 -168 58Z',
+    'M-79 -226L-21 -249 24 -231 -32 -176 -70 -182Z',
+    'M-10 -70L40 -80 89 -45 119 -5 146 -8 117 45 114 97 61 151 36 105 39 49 4 25 -38 13 -43 -34Z',
+    'M-12 -92L16 -141 59 -153 69 -198 114 -182 150 -213 254 -133 280 -99 222 -70 189 -29 164 -59 144 -7 104 -65 49 -97 27 -118Z',
+    'M168 113L216 87 247 147 210 178 156 164Z']
+  for(const path of lands){p.fillStyle='#91d779';p.fill(new Path2D(path))}
+  p.strokeStyle='#ffffff75';p.lineCap='round';p.lineWidth=12
+  for(let i=0;i<11;i++){let x=Math.sin(i*83)*200,y=i*42-213;p.beginPath();p.moveTo(x,y);p.quadraticCurveTo(x+60,y-19,x+118,y+10);p.stroke()}
+  const rim=p.createRadialGradient(0,0,178,0,0,270);rim.addColorStop(0,'#05216100');rim.addColorStop(.9,'#06235f88');rim.addColorStop(1,'#9aefff')
+  p.fillStyle=rim;p.fillRect(-300,-300,600,600)
+})
+function remember(){
+  best=Math.max(best,me.len);try{localStorage.deepSeaBest=best}catch{}
+  $('record').textContent='最长纪录  '+best+' 米'
+}
+function beginClear(){
+  remember();mode='clear';winTime=0;resetInput();$('hud').hidden=true;$('sound').hidden=true
+  beep(430,.08)
+}
+function advance(){
+  const next=(level+1)%3
+  const carry=next?{len:me.len,kills:me.kills}:null
+  init(next,carry);mode='run';$('hud').hidden=false;$('sound').hidden=false
+  message('第 '+(level+1)+' 关 · '+stages[level].name);ui()
+  if(document.hidden)pause()
+}
+function victory(dt){
+  winTime+=dt
+  const t=winTime,short=Math.min(w,h),lastLevel=level===2,finish=lastLevel?7.5:5.8
+  if(t>=finish){advance();draw(performance.now());return}
+  c.setTransform(ratio,0,0,ratio,0,0)
+  c.fillStyle='#030a21';c.fillRect(0,0,w,h)
+  for(let i=0;i<155;i++){
+    let a=i*2.4,r=((i*59+t*48)%Math.hypot(w,h))*.72
+    dot(w/2+Math.cos(a)*r,h/2+Math.sin(a)*r,i%3*.65+.4,i%2?'#fff':'#8bceff')
+  }
+  c.save();c.translate(w/2,h/2);c.rotate(t*.12)
+  const reveal=clamp((t-2.85)/.68,0,1),ease=reveal*reveal*(3-2*reveal)
+  const globe=short*(.96-.24*ease)
+  c.shadowColor='#4ab8ff';c.shadowBlur=40;c.drawImage(earth,-globe/2,-globe/2,globe,globe);c.restore()
+  let f=clamp(t/2.9,0,1),size=short*.19+Math.hypot(w,h)*1.77*f**2
+  size=size*(1-ease)+short*.56*ease
+  c.save();c.translate(w/2,h*.5-short*.098*ease);c.rotate(.18*Math.sin(t*3));c.shadowColor='#faffb3';c.shadowBlur=25
+  c.drawImage(heads[choice]||pet,-size/2,-size*.488,size,size*.976);c.restore()
+  if(t<3.24){label('巨化中',w/2,h*.82,'#fff6ad',short*.065);return}
+  if(!won){won=true;beep(880,.1)}
+  for(let i=0;i<80;i++){
+    c.save();c.translate((i*47.8)%w,(i*83+t*125)%(h+20)-10);c.rotate(t*3+i)
+    c.fillStyle=accents[i%7];c.fillRect(-2,-5,4,10);c.restore()
+  }
+  label(lastLevel?'三关全部通关':'第 '+(level+1)+' 关 · '+stages[level].name,w*.5,h*.5-short*.435,'#fff6bc',short*.054)
+  label(lastLevel?'谢剑心你好厉害':'通关！',w*.5,h*.5+short*.275,'#ffdc59',short*(lastLevel?.115:.155))
+  label('长度 '+me.len+' 米   ·   击杀 '+me.kills,w*.5,h*.5+short*.357,'white',short*.045)
+  label('即将传送到第 '+((level+1)%3+1)+' 关 · '+stages[(level+1)%3].name,w*.5,h*.5+short*.436,'#93f8ff',short*.042)
+}
 function draw(t){
-let demo=mode==='intro'||mode==='end',x=demo?2200:me.x,y=demo?2200:me.y
+let demo=mode==='intro'||mode==='end',x=demo?world/2:me.x,y=demo?world/2:me.y
 scale=demo?Math.min(w/650,h/700):clamp(Math.min(w,h)/775,.46,1.18)*Math.max(.63,1-Math.max(0,me.len-180)/4200)
 let hw=w/scale/2,hh=h/scale/2
 c.setTransform(ratio,0,0,ratio,0,0)
-let g=c.createRadialGradient(w*.42,h*.36,0,w*.5,h*.45,Math.hypot(w,h)*.68);g.addColorStop(0,'#114972');g.addColorStop(.58,'#082446');g.addColorStop(1,'#020d20');c.fillStyle=g;c.fillRect(0,0,w,h)
+let g=c.createRadialGradient(w*.42,h*.36,0,w*.5,h*.45,Math.hypot(w,h)*.68);const theme=stages[level].palette;g.addColorStop(0,theme[0]);g.addColorStop(.58,theme[1]);g.addColorStop(1,theme[2]);c.fillStyle=g;c.fillRect(0,0,w,h)
 c.translate(w/2,h/2);c.scale(scale,scale);c.translate(-x,-y)
-c.fillStyle=pattern;c.fillRect(0,0,world,world)
+c.fillStyle=pattern;c.fillRect(Math.max(0,x-hw),Math.max(0,y-hh),Math.min(world,x+hw)-Math.max(0,x-hw),Math.min(world,y+hh)-Math.max(0,y-hh))
+scenery(x,y,hw,hh,t)
 c.strokeStyle='#ff6685';c.lineWidth=7;c.strokeRect(0,0,world,world)
-for(let f of food){if(Math.abs(f.x-x)>hw+50||Math.abs(f.y-y)>hh+50)continue
-let u=(f.v>3?42:20)+2*Math.sin(f.x+t*.003);c.drawImage(orbs[f.col],f.x-u,f.y-u,u*2,u*2)}
+nearby(x,y,hw+55,hh+55,list=>{for(let f of list){
+  if(Math.abs(f.x-x)>hw+50||Math.abs(f.y-y)>hh+50)continue
+  const u=(f.kind?31:f.v>3?42:20)+2*Math.sin(f.x+t*.003)
+  c.drawImage(f.kind?treats[f.kind]:orbs[f.col],f.x-u,f.y-u,u*2,u*2)
+}})
+if(!demo){for(let f of items)drawPower(f,t);if(prize)drawPower(prize,t)}
 if(demo){
 for(let k of [-1,1]){let p=[],a=t*.00055+k
 for(let j=0;j<126;j++){let z=a-j*.022;p.push({x:x+k*(257+Math.sin(z*3)*49),y:y+k*(Math.cos(z)*455)})}
@@ -262,13 +542,14 @@ snake({id:2,...p[0],path:p,r:23,a:Math.atan2(p[0].y-p[1].y,p[0].x-p[1].x),col:k=
 return}
 for(let s of snakes)if(s.id&&Math.abs(s.x-x)<hw+s.len+80&&Math.abs(s.y-y)<hh+s.len+80)snake(s)
 snake(me)
+if(prize)guide()
 for(let p of fx){c.globalAlpha=clamp(p.t*2,0,1);c.drawImage(orbs[p.col],p.x-12,p.y-12,24,24)}c.globalAlpha=1
 if(mode==='run'&&aim!==null){c.save();c.translate(x,y);c.rotate(aim);c.beginPath();c.moveTo(48,-8);c.lineTo(61,0);c.lineTo(48,8);c.strokeStyle='#fff9';c.lineWidth=4;c.stroke();c.restore()}}
 function resetInput(){touch=null;aim=null;keys={};boost=false;$('knob').style.transform='';$('stick').style.left='';$('stick').style.top=''}
 function screen(state,title,desc,label){mode=state;$('skins').hidden=state==='pause';resetInput();$('hud').hidden=true;$('lobby').hidden=false;document.body.classList.remove('active');$('title').textContent=title;$('info').innerHTML=desc;$('play').textContent=label}
-function end(){best=Math.max(best,me.len);try{localStorage.deepSeaBest=best}catch{}$('record').textContent='最长纪录  '+best+' 米';screen('end','本局战绩','长度 '+me.len+' 米　 ·　击杀 '+me.kills+' 条<br>金牌复活 '+used+' 次 · 成长奖励 '+earned+' 枚','再战一局');beep(135)}
+function end(){remember();screen('end',me.dead===wall?'撞到边界了':'本关战绩','长度 '+me.len+' 米　 ·　击杀 '+me.kills+' 条<br>金牌复活 '+used+' 次 · 成长奖励 '+earned+' 枚','重试第 '+(level+1)+' 关');beep(135)}
 function pause(){if(mode==='run')screen('pause','休息一下','剩余 '+gold+' 枚金牌 · 复活后长度不减<br>下一目标 '+nextGoal+' 米 · '+(gold===maxGold?'体力回满':'免死金牌 +1'),'继续对战')}
-function play(){if(mode!=='pause')init();mode='run';$('hud').hidden=false;$('lobby').hidden=true;document.body.classList.add('active');beep(420);ui()}
+function play(){if(mode==='clear')return;if(mode!=='pause')init(level,checkpoint);mode='run';$('hud').hidden=false;$('lobby').hidden=true;document.body.classList.add('active');beep(420);ui()}
 $('play').onclick=play;$('pause').onclick=pause;$('sound').onclick=()=>{sound=!sound;$('sound').textContent='音效 '+(sound?'开':'关');beep(550)}
 let ox,oy
 $('ocean').onpointerdown=e=>{if(mode!=='run'||touch!==null)return;touch=e.pointerId;e.target.setPointerCapture(touch);ox=e.clientX;oy=e.clientY;let box=$('hud').getBoundingClientRect(),b=$('stick').getBoundingClientRect()
@@ -284,6 +565,7 @@ onkeyup=e=>keys[e.key]=false
 onblur=pause;document.onvisibilitychange=()=>{if(document.hidden)pause()}
 let last=0,acc=0
 function frame(t){let dt=Math.min(.08,(t-last)/1000);last=t
+if(mode==='clear'){if(!document.hidden)victory(dt);requestAnimationFrame(frame);return}
 if(mode==='run'){acc+=dt;while(acc>=1/60&&mode==='run'){update(1/60);acc-=1/60}if(t>clock){ui();clock=t+100}}
 draw(t);requestAnimationFrame(frame)}
 init();requestAnimationFrame(frame)
