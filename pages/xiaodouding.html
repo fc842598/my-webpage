@@ -36,11 +36,13 @@ body.active #sound{top:calc(max(12px,env(safe-area-inset-top)) + 54px)}
 @media(max-height:650px){#hero{height:27dvh}#skins{margin:1vh 0}#info{font-size:12px;line-height:1.5;margin-bottom:1.5vh}#record{margin-top:14px}}
 @media(max-height:480px) and (orientation:landscape){#lobby{display:grid;grid-template-columns:36vw 52vw;grid-template-rows:auto auto auto auto auto auto;align-content:center;justify-items:center}#hero{grid-column:1;grid-row:1/7;width:34vw;height:65vh}#brand,h1,#skins,#play,#info,#record{grid-column:2}#skins button{width:min(6vw,39px);height:min(6vw,39px)}#play{width:38vw;height:39px;font-size:18px}#record{font-size:11px}}
 #stats{display:inline-flex;flex-direction:column;gap:4px;width:min(184px,calc(100vw - 149px));padding:8px 11px;font-variant-numeric:tabular-nums}
-#scoreline,#goldline{display:flex;align-items:center;justify-content:space-between}
-#goldline{color:#ffe686;line-height:19px}
-#medals{display:flex;gap:4px}
-#medals i{display:grid;place-items:center;font:900 11px system-ui;width:16px;height:16px;border-radius:50%;background:#112f46;box-shadow:inset 0 0 0 1px #7391ad66;color:#68859c}
-#medals .lit{background:linear-gradient(150deg,#fffbc0,#ffcc39 60%,#f48d19);box-shadow:inset 0 0 0 1px #fff39a,0 1px 3px #ed910355;color:#a4580a}
+#scoreline{display:flex;align-items:center;justify-content:space-between}
+#lifeBox{position:absolute;bottom:calc(3vh + 30px);left:52%;transform:translateX(-50%);color:#e0f5ff;background:linear-gradient(#132f50ed,#081733ee);border:1px solid #c3edff55;border-radius:21px;padding:7px 14px;text-align:center;font-size:11px;box-shadow:inset 0 2px #ffffff16,0 5px 12px #00112e66;white-space:nowrap}
+#lifeBox strong{display:block;line-height:1.1;font-size:23px;color:#fff;font-variant-numeric:tabular-nums}
+#lifeBox i{font-style:normal;color:#ff526d;text-shadow:0 0 10px #ff355c88;font-size:25px;vertical-align:1px}
+#lifeBox small{font-size:13px;color:#ffd873}
+@media(max-width:365px){#lifeBox{bottom:0;padding:5px 9px;left:53%}#lifeBox strong{font-size:18px}}
+@media(max-height:530px){#lifeBox{bottom:3vh;left:44%}}
 #track{height:5px;background:#2b4960;overflow:hidden;border-radius:8px}
 #track div{height:100%;background:linear-gradient(90deg,#f28e24,#ffef94);border-radius:inherit;transition:width .14s}
 #goal{font-size:11px;line-height:16px;white-space:nowrap}
@@ -48,21 +50,21 @@ body.active #sound{top:calc(max(12px,env(safe-area-inset-top)) + 103px)}
 #pause{top:103px}
 #msg{top:32%;font-size:clamp(14px,4vw,20px);text-shadow:0 2px 6px #000,0 0 6px #000}
 #info em{color:#ffdf74;font-style:normal}
-@media(max-width:345px){#stats{padding-inline:7px}#stats b{font-size:15px}#medals{gap:2px}#medals i{width:14px;height:14px}}
+@media(max-width:345px){#stats{padding-inline:7px}#stats b{font-size:15px}}
 @media(max-height:530px){#msg{top:16%;left:26%;width:48%;font-size:14px}#info{font-size:11px}}
 #route{color:#fff;display:flex;justify-content:space-between;font-size:12px}
 #route span{color:var(--accent,#56f8e4)}
 #goal{font-size:11px;letter-spacing:0}
-#pause{top:124px}body.active #sound{top:calc(max(12px,env(safe-area-inset-top)) + 124px)}
-#bonus{position:absolute;top:166px;left:0;font-size:13px;line-height:1.85;text-shadow:0 2px 4px #000;color:#fff39a}
+#pause{top:100px}body.active #sound{top:calc(max(12px,env(safe-area-inset-top)) + 100px)}
+#bonus{position:absolute;top:142px;left:0;font-size:13px;line-height:1.85;text-shadow:0 2px 4px #000;color:#fff39a}
 #alert{position:absolute;top:61%;width:100%;text-align:center;font-size:15px;color:#ffd4c3;text-shadow:0 2px 5px #530400}
 #alert:not(:empty) span{border:1px solid #ff967d;background:#721c23df;border-radius:18px;padding:5px 12px}
 #msg{top:34%;z-index:2}
 @media(max-height:550px){#msg{top:11%;left:29%;width:42%;font-size:14px}#bonus{top:4px;left:205px}#alert{top:69%}#stick{width:100px;height:100px}}
 </style>
 <canvas id="ocean"></canvas>
-<div id="hud" hidden><div id="stats"><div id="route"></div><div id="scoreline"></div><div id="goldline">免死金牌 <span id="medals"></span></div><div id="track"><div id="progress"></div></div><div id="goal"></div></div><button id="pause">Ⅱ 暂停</button><aside id="rank"></aside><canvas id="map" width="200" height="200"></canvas><div id="msg"></div><div id="bonus"></div><div id="alert"></div><div id="stick"><div id="knob"></div></div><button id="dash"><span><i>⚡</i>冲刺</span></button></div>
-<div id="lobby"><div id="brand">小豆丁</div><h1 id="title">深海大乱斗</h1><div id="hero"><canvas id="pet" width="580" height="566"></canvas></div><div id="skins" role="group" aria-label="选择小豆丁的颜色"></div><p id="info"><em>三海闯关 · 长到目标就能找巨化药水</em><br>左手转向，右手冲刺，别撞红色边界</p><button id="play">进入战场</button><div id="record"></div></div>
+<div id="hud" hidden><div id="stats"><div id="route"></div><div id="scoreline"></div><div id="track"><div id="progress"></div></div><div id="goal"></div></div><button id="pause">Ⅱ 暂停</button><aside id="rank"></aside><canvas id="map" width="200" height="200"></canvas><div id="msg"></div><div id="bonus"></div><div id="alert"></div><div id="lifeBox"><strong><i>♥</i> <span id="lives">1</span></strong>剩余生命</div><div id="stick"><div id="knob"></div></div><button id="dash"><span><i>⚡</i>冲刺</span></button></div>
+<div id="lobby"><div id="brand">小豆丁</div><h1 id="title">深海大乱斗</h1><div id="hero"><canvas id="pet" width="580" height="566"></canvas></div><div id="skins" role="group" aria-label="选择小豆丁的颜色"></div><p id="info"><em>一条命闯三关 · 吃爱心果加一命</em><br>撞墙或撞蛇会丢命，抢到炸弹能炸掉三分之一</p><button id="play">进入战场</button><div id="record"></div></div>
 <button id="sound">音效 开</button>
 <script>
 const $=id=>document.getElementById(id),c=$('ocean').getContext('2d'),m=$('map').getContext('2d'),pi=Math.PI,tau=2*pi,R=Math.random,clamp=(a,l,h)=>Math.min(h,Math.max(l,a)),D=(a,b)=>(a.x-b.x)**2+(a.y-b.y)**2
@@ -72,14 +74,19 @@ const stages=[
   {name:'星云海',size:18000,need:1020,palette:['#472f83','#211d51','#080d2b'],accent:'#e2aaff'}
 ]
 let level=0,world=stages[0].size,target=600,levelStart=180,checkpoint=null
-let prize=null,items=[],itemClock=0,haste=0,magnet=0,winTime=0,won=false,wallLock=0,patrolClock=0
+let prize=null,items=[],itemClock=0,haste=0,magnet=0,winTime=0,won=false,patrolClock=0
 const wall={name:'边界',kills:0}
 const powers=[
- {name:'无敌',icon:'🛡️',color:'#68ecff'},
+ {name:'冰封',icon:'❄️',color:'#68ecff'},
  {name:'加速',icon:'⚡',color:'#ffde59'},
  {name:'磁力',icon:'🧲',color:'#ff78c5'},
  {name:'大餐',icon:'🍗',color:'#ffab58'},
- {name:'巨化药水',icon:'🧪',color:'#fff279'}
+ {name:'巨化药水',icon:'🧪',color:'#fff279'},
+ {name:'爱心果 +1',icon:'💖',color:'#ff628d'},
+ {name:'雷霆爆破',icon:'💣',color:'#ff9d51'},
+ {name:'双倍成长',icon:'🍄',color:'#94ff79'},
+ {name:'幸运盒',icon:'🎁',color:'#dba1ff'},
+ {name:'金币雨',icon:'💰',color:'#ffd556'}
 ]
 let w,h,scale,ratio,me,snakes=[],fx=[],mode='intro',time=0,power=1,boost=false,aim=null,touch=null,keys={},best=0,audio,sound=true,notice=0,clock=0
 try{best=+localStorage.deepSeaBest||0}catch{}
@@ -135,13 +142,51 @@ swatches.forEach((name,i)=>{
 selectSkin(choice)
 function sprite(n,draw){let a=document.createElement('canvas');a.width=a.height=n;draw(a.getContext('2d'),n);return a}
 const orbs=[...accents,'#ffd754'].map(col=>sprite(64,p=>{let g=p.createRadialGradient(32,32,0,32,32,32);for(let [u,k] of [[0,'white'],[.19,col],[.28,col],[.34,col+'70'],[1,col+'00']])g.addColorStop(u,k);p.fillStyle=g;p.fillRect(0,0,64,64)}))
-const balls=colors.map(col=>sprite(86,p=>{let g=p.createRadialGradient(33,22,1,43,43,42);g.addColorStop(0,'#ffffff');g.addColorStop(.32,col);g.addColorStop(.82,col);g.addColorStop(1,col);p.fillStyle=g;p.beginPath();p.arc(43,43,42,0,tau);p.fill();p.fillStyle='#05225932';p.beginPath();p.arc(43,43,42,0,pi);p.quadraticCurveTo(43,94,85,43);p.fill()}))
+// A reusable gold relief with a beveled rim and a raised five-point star.
+const coinArt=sprite(120,p=>{
+  p.translate(60,60)
+  function disk(y,r,fill){
+    p.fillStyle=fill;p.beginPath();p.arc(0,y,r,0,tau);p.fill()
+  }
+  const glow=p.createRadialGradient(0,0,29,0,0,60)
+  glow.addColorStop(0,'#ffba3a96');glow.addColorStop(1,'#ff9c0000');disk(0,60,glow)
+  disk(5,42,'#a74809')
+  let rim=p.createLinearGradient(-25,-39,26,41)
+  ;['#fff9cc','#ffdd49','#ff9e14','#ffec77'].forEach((v,i)=>rim.addColorStop(i/3,v))
+  disk(0,42,rim);disk(0,34,'#bd5b09')
+  let inner=p.createLinearGradient(0,-32,0,32);inner.addColorStop(0,'#ed8311');inner.addColorStop(1,'#ffd342');disk(2,31,inner)
+  p.lineJoin='round';p.lineWidth=3;p.strokeStyle='#d97600';p.fillStyle='#fff4a0'
+  p.beginPath()
+  for(let i=0;i<10;i++){let a=i*pi/5,r=i%2?13:26;p.lineTo(Math.sin(a)*r,1-Math.cos(a)*r)}
+  p.closePath();p.stroke();p.fill()
+  p.strokeStyle='#fffbd7';p.lineWidth=4;p.lineCap='round';p.beginPath();p.arc(0,0,38,3.52,4.65);p.stroke()
+})
+function paintCoin(f){
+  const elapsed=time-f.born,k=clamp(elapsed/.48,0,1),phase=elapsed*3+f.phase
+  const x=f.x+f.ox*(1-k)**3,y=f.y+f.oy*(1-k)**3-43*Math.sin(pi*k)+3*Math.sin(phase)
+  const r=27+4*(1-k),width=r*(.68+.32*Math.abs(Math.cos(phase*.7)))
+  c.drawImage(coinArt,x-width,y-r,width*2,r*2)
+  const flash=Math.max(0,Math.cos(phase))**10
+  if(flash>.03){
+    c.save();c.translate(x+10,y-14);c.scale(flash,flash);c.fillStyle='#fffde1'
+    c.beginPath();for(let i=0;i<8;i++){let a=i*pi/4,d=i%2?3:14;c.lineTo(Math.cos(a)*d,Math.sin(a)*d)}c.fill();c.restore()
+  }
+}
+function drawBlasts(){
+  for(const b of blasts){
+    const f=b.age/.8,r=(b.big?760:130)*(1-(1-f)**2)
+    c.save();c.globalAlpha=(1-f)**2
+    c.strokeStyle=b.big?'#ff9472':'#ffdd61';c.lineWidth=b.big?14:7;c.beginPath();c.arc(b.x,b.y,r,0,tau);c.stroke()
+    c.strokeStyle='#fff8b5';c.lineWidth=3;c.beginPath();c.arc(b.x,b.y,r*.87,0,tau);c.stroke()
+    c.restore()
+  }
+}
 const tile=sprite(256,p=>{p.fillStyle='#ffffff08';for(let x=0;x<256;x+=64)for(let y=0;y<256;y+=64){p.beginPath();p.moveTo(x+32,y);p.lineTo(x+64,y+16);p.lineTo(x+64,y+48);p.lineTo(x+32,y+64);p.lineTo(x,y+48);p.lineTo(x,y+16);p.closePath();p.strokeStyle='#64dcff12';p.stroke()}for(let i=0;i<56;i++)p.fillRect(R()*256,R()*256,1.8,1.8)})
 const pattern=c.createPattern(tile,'repeat')
 
 function spawn(id,x=300+R()*(world-600),y=300+R()*(world-600),a=R()*tau){
 let len=id?105+Math.floor(R()*235):180
-let s={id,x,y,a,len,name:id?names[id-1]:'小豆丁',col:id?(id-1)%colors.length:choice,kills:0,path:[],safe:1.8,think:0,target:a,r:15,fast:false}
+let s={id,x,y,a,len,name:id?names[id-1]:'小豆丁',col:id?(id-1)%colors.length:choice,kills:0,path:[],think:0,target:a,r:15,fast:false}
 for(let j=0;j<len/7;j++)s.path.push({x:x-j*7*Math.cos(a),y:y-j*7*Math.sin(a)})
 return s}
 // Chunk the map so a moving snake only visits nearby food.
@@ -169,66 +214,80 @@ function seedCell(x,y){
 function placePower(type,a,d){
   return {type,x:clamp(me.x+Math.cos(a)*d,100,world-100),y:clamp(me.y+Math.sin(a)*d,100,world-100),life:22}
 }
+let lives=1,difficulty=0,freeze=0,doubleUp=0,heartClock=0,bombClock=0,deathTime=0,blasts=[],collected=0
+const lootTable=[0,1,1,2,2,3,3,7,7,8,8,9]
+const pick=list=>list[Math.floor(R()*list.length)]
+function detonate(){
+  const pool=snakes.filter(s=>s.id&&!s.dead)
+  const n=Math.ceil(pool.length/3)
+  for(let i=0;i<n;i++){
+    const index=Math.floor(R()*pool.length),victim=pool[index]
+    const last=pool.pop()
+    if(index<pool.length)pool[index]=last
+    victim.dead=me;victim.bombed=true
+  }
+  blasts.push({x:me.x,y:me.y,age:0,big:true})
+  beep(95,.12)
+  return '雷霆爆破 · 击败 '+n+' 只豆丁'
+}
+function activate(type){
+  const mystery=type===8
+  if(mystery)type=pick([0,1,2,3,5,6,7,9])
+  let text
+  switch(type){
+    case 0:freeze=3; text='冰封对手 3 秒';break
+    case 1:haste=5;text='加速 5 秒';break
+    case 2:magnet=7;text='磁力吸食 7 秒';break
+    case 3:me.len+=55;text='大餐 · 长度 +55 米';break
+    case 5:lives++;text='爱心果 · 生命 +1';break
+    case 6:text=detonate();break
+    case 7:doubleUp=6;text='双倍成长 6 秒';break
+    case 9:
+      for(let i=0;i<15;i++){
+        const a=me.a+(R()-.5)*1.65,d=95+R()*275
+        dropCoin(me.x+Math.cos(a)*d,me.y+Math.sin(a)*d,7)
+      }
+      text='金币雨 · 快去收集！';break
+  }
+  message((mystery?'惊喜！':'')+text)
+}
 function powerups(dt){
-  haste=Math.max(0,haste-dt);magnet=Math.max(0,magnet-dt);itemClock-=dt
+  itemClock-=dt;heartClock-=dt;bombClock-=dt
   if(itemClock<=0){
-    items.push(placePower(Math.floor(R()*4),me.a+(R()-.5)*2.2,205+R()*120))
-    itemClock=4+R()*4
+    items.push(placePower(pick(lootTable),me.a+(R()-.5)*2.35,225+R()*120))
+    itemClock=4.2+R()*4
+  }
+  if(heartClock<=0){
+    items.push(placePower(5,me.a+(R()<.5?-1:1)*(.52+R()*.66),245+R()*85))
+    heartClock=24+R()*14+level*3
+  }
+  if(bombClock<=0){
+    items.push(placePower(6,me.a+(R()-.5)*1.85,280+R()*70))
+    bombClock=23+R()*16
   }
   for(let i=items.length-1;i>=0;i--){
     let f=items[i];f.life-=dt
     if(f.life<=0){items.splice(i,1);continue}
-    if(D(me,f)>(me.r+28)**2)continue
-    items.splice(i,1);burst(f,7,14);beep(720)
-    if(f.type===0){me.safe=me.shieldTime=7;me.invincible=true}
-    if(f.type===1)haste=6
-    if(f.type===2)magnet=9
-    if(f.type===3)me.len+=65
-    message(['无敌 7 秒','加速 6 秒','磁力吸食 9 秒','大餐 · 长度 +65 米'][f.type])
+    if(D(me,f)>(me.r+24)**2)continue
+    items.splice(i,1);burst(f,7,14);beep(720);activate(f.type)
   }
   if(!prize&&me.len>=target){
     prize=placePower(4,me.a+(R()-.5)*1.2,245)
     message('巨化药水出现了！跟着金色箭头走')
   }
-  if(prize&&D(me,prize)<(me.r+35)**2)beginClear()
-}
-const maxGold=5
-let gold,used,earned,lastGoal,nextGoal,gap,difficulty
-const medalIcons=Array.from({length:maxGold},()=>{
-  const coin=document.createElement('i');coin.textContent='★';$('medals').append(coin);return coin
-})
-function rewardGrowth(){
-  while(me.len>=nextGoal){
-    lastGoal=nextGoal
-    nextGoal+=gap
-    gap=Math.min(1800,gap+200)
-    if(gold<maxGold){
-      gold++;earned++
-      message(lastGoal+' 米 · 免死金牌 +1')
-    }else{
-      power=1;me.empty=false
-      message(lastGoal+' 米 · 金牌已满，体力回满')
-    }
-    burst(me,7,18);beep(980,.065)
-  }
-}
-function protect(){
-  // Cancel the knockout before scoring or spawning loot, keeping the entire trail.
-  const edge=me.dead===wall
-  gold--;used++;me.dead=null;me.safe=me.shieldTime=3;me.invincible=false
-  burst(me,7,24);beep(310,.09)
-  message((edge?'撞到边界':'金牌护身')+' · 复活成功 · 剩 '+gold+' 枚')
 }
 function init(stage=0,carry=null){
   level=stage;checkpoint=carry;world=stages[level].size;let mid=world/2
-  gold=maxGold;used=earned=difficulty=0;time=0;power=1;fx=[];cells.clear()
-  prize=null;items=[];patrolClock=3;haste=magnet=wallLock=0;itemClock=3;won=false;winTime=0
+  lives=carry?.lives??1;collected=carry?.collected??0
+  freeze=doubleUp=difficulty=deathTime=0;time=0;power=1;fx=[];blasts=[];cells.clear()
+  heartClock=8+R()*7;bombClock=5+R()*6
+  prize=null;items=[];patrolClock=3;haste=magnet=0;itemClock=3;won=false;winTime=0
   snakes=[me=spawn(0,mid,mid,0)]
   if(carry){
     me.len=carry.len;me.kills=carry.kills
     for(let j=me.path.length;j<Math.ceil(me.len/7);j++)me.path.push({x:mid-7*j,y:mid})
   }
-  levelStart=lastGoal=me.len;target=levelStart+stages[level].need;nextGoal=lastGoal+220;gap=500
+  levelStart=me.len;target=levelStart+stages[level].need
   for(let i=1;i<=36;i++){
     let a=i*2.4,r=i<=6?310+R()*285:i<=22?750+R()*1550:2350+R()*(mid-2800)
     snakes.push(spawn(i,mid+Math.cos(a)*r,mid+Math.sin(a)*r,a+pi/2))
@@ -238,7 +297,7 @@ function init(stage=0,carry=null){
     for(let j=0;j<count;j++)seedCell(x,y)
   }
   for(let j=0;j<12;j++)pellet(mid+70+j*31,mid+Math.sin(j*.8)*12,j%8)
-  items.push(placePower(Math.floor(R()*4),R()<.5?-.56:.56,275))
+  items.push(placePower(pick(lootTable),R()<.5?-.56:.56,275))
   document.documentElement.style.setProperty('--accent',stages[level].accent)
   notice=0;$('msg').textContent='';resetInput()
 }
@@ -249,34 +308,81 @@ let d=dx*dx+dy*dy;if(d>best*f.v)continue
 let a=Math.atan2(dy,dx);if(Math.cos(a-s.a)<-.2)continue
 best=d/f.v;goal=a}})
 let danger=125**2
-for(let b of snakes){if(b===s||b.safe>0||b.dead)continue
+for(let b of snakes){if(b===s||b.dead)continue
 let d=D(s,b)
-if(d<420**2&&d>150**2&&R()<.24+(b===me?.23*difficulty:0)){let a=Math.atan2(b.y+Math.sin(b.a)*140-s.y,b.x+Math.cos(b.a)*140-s.x);if(Math.cos(a-s.a)>.25){goal=a;s.burst=.65}}
+if(d<(b===me?550:420)**2&&d>150**2&&R()<(b===me?.36+.32*difficulty:.22)){let a=Math.atan2(b.y+Math.sin(b.a)*140-s.y,b.x+Math.cos(b.a)*140-s.x);if(Math.cos(a-s.a)>.25){goal=a;s.burst=.65}}
 for(let j=0;j<b.path.length;j+=3){let p=b.path[j],u=D(p,s);if(u>=danger)continue
 let a=Math.atan2(p.y-s.y,p.x-s.x);if(Math.cos(a-s.a)<.15)continue
 danger=u;avoid=Math.sin(a-s.a)>0?-1:1}}
-if(avoid&&R()<.88)goal=s.a+avoid*1.45
+if(avoid&&R()<.93)goal=s.a+avoid*1.45
 if(s.x<140||s.y<140||s.x>world-140||s.y>world-140)goal=Math.atan2(world/2-s.y,world/2-s.x)
-s.target=goal;s.think=.13+R()*.14}
+s.target=goal;s.think=.10+R()*.11}
 function message(txt){$('msg').textContent=txt;notice=2}
 function burst(p,col,n){for(let i=0;i<n;i++){let a=R()*tau,v=40+R()*135;fx.push({x:p.x,y:p.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,t:.55,col})}}
+function dropCoin(x,y,v=10){
+  const a=R()*tau,d=12+R()*29
+  const tx=clamp(x+Math.cos(a)*d,22,world-22),ty=clamp(y+Math.sin(a)*d,22,world-22)
+  pellet(tx,ty,7,v,4)
+  const f=cells.get(bucket(tx,ty)).at(-1)
+  f.ox=x-tx;f.oy=y-ty;f.born=time;f.phase=R()*tau
+}
+function loot(s){
+  // Spread coins along the actual trail, with room to see individual stars.
+  const step=Math.max(6,Math.ceil(s.path.length/40))
+  for(let j=0;j<s.path.length;j+=step)dropCoin(s.path[j].x,s.path[j].y)
+  burst(s,7,18)
+  blasts.push({x:s.x,y:s.y,age:0,big:false})
+}
+function moveEffects(dt){
+  for(let p of fx){p.t-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt}
+  fx=fx.filter(p=>p.t>0)
+  for(let p of blasts)p.age+=dt
+  blasts=blasts.filter(p=>p.age<.8)
+}
+function respawn(){
+  const old=me
+  let bestPos=null,bestClearance=-1
+  for(let i=0;i<28;i++){
+    const a=R()*tau,d=440+R()*650
+    const pos={x:clamp(old.x+Math.cos(a)*d,550,world-550),y:clamp(old.y+Math.sin(a)*d,550,world-550)}
+    let clear=Infinity
+    for(const s of snakes)if(s.id){
+      clear=Math.min(clear,D(s,pos))
+      for(let j=0;j<s.path.length;j+=5)clear=Math.min(clear,D(s.path[j],pos))
+    }
+    if(clear>bestClearance){bestClearance=clear;bestPos=pos}
+    if(clear>530**2)break
+  }
+  const {x,y}=bestPos,a=Math.atan2(world/2-y,world/2-x)
+  me=snakes[0]=spawn(0,x,y,a)
+  me.len=old.len;me.kills=old.kills
+  // Keep the existing trail length, curling the far end if close to an edge.
+  for(let j=me.path.length;j<Math.ceil(me.len/7);j++){
+    let u=j*7,dx=Math.min(400,u)+120*Math.sin(Math.max(0,u-400)/120),dy=120*(1-Math.cos(Math.max(0,u-400)/120))
+    me.path.push({x:x-dx*Math.cos(a)-dy*Math.sin(a),y:y-dx*Math.sin(a)+dy*Math.cos(a)})
+  }
+  resetInput();haste=magnet=freeze=doubleUp=0;power=1;mode='run'
+  message('重新出发 · 还剩 '+lives+' 条命');ui()
+}
 function update(dt){
-time+=dt;wallLock=Math.max(0,wallLock-dt);difficulty=clamp(level*.26+(me.len-400)/3000,0,1);notice-=dt;if(notice<0)$('msg').textContent=''
+time+=dt;freeze=Math.max(0,freeze-dt);doubleUp=Math.max(0,doubleUp-dt)
+haste=Math.max(0,haste-dt);magnet=Math.max(0,magnet-dt)
+difficulty=clamp(.16+level*.27+(me.len-180)/3600,0,1);notice-=dt;if(notice<0)$('msg').textContent=''
 let dx=+(keys.ArrowRight||keys.d||false)-+(keys.ArrowLeft||keys.a||false),dy=+(keys.ArrowDown||keys.s||false)-+(keys.ArrowUp||keys.w||false)
 if(dx||dy)aim=Math.atan2(dy,dx)
 for(let s of snakes){
-s.safe-=dt;if(s.safe<=0)s.invincible=false;s.r=Math.min(34,15+Math.sqrt(s.len)*.23)
+if(freeze>0&&s.id)continue
+s.r=Math.min(31,15+Math.sqrt(s.len)*.23)
 if(s.id){s.think-=dt;if(s.think<=0)brain(s);s.burst=(s.burst||0)-dt;s.fast=s.burst>0}
-else {s.target=wallLock>0?s.a:aim??s.a;s.fast=haste>0||((boost||keys[' '])&&power>0&&!s.empty);power=clamp(power+dt*(s.fast&&!haste?-.38:.19),0,1);if(!power)s.empty=true;if(power>.35)s.empty=false}
-let da=s.target-s.a,turn=dt*(s.id?3.65:6.2);s.a+=clamp(Math.atan2(Math.sin(da),Math.cos(da)),-turn,turn)
-let speed=(s.id?133+14*difficulty:150)*(s.fast?1.83:1)
+else {s.target=aim??s.a;s.fast=haste>0||((boost||keys[' '])&&power>0&&!s.empty);power=clamp(power+dt*(s.fast&&!haste?-.38:.19),0,1);if(!power)s.empty=true;if(power>.35)s.empty=false}
+let da=s.target-s.a,turn=dt*(s.id?4.1:6.5);s.a+=clamp(Math.atan2(Math.sin(da),Math.cos(da))*(1-Math.exp(-dt*20)),-turn,turn)
+let speed=(s.id?140+19*difficulty:150)*(s.fast?1.83:1)
+s.travel=(s.travel||0)+speed*dt
 s.x+=Math.cos(s.a)*speed*dt;s.y+=Math.sin(s.a)*speed*dt
 if(s.x<s.r||s.x>world-s.r||s.y<s.r||s.y>world-s.r){
-  if(s.safe<=0)s.dead=wall
+  s.dead=wall
   s.x=clamp(s.x,s.r,world-s.r);s.y=clamp(s.y,s.r,world-s.r)
-  s.a=s.target=Math.atan2(world/2-s.y,world/2-s.x)
-  if(!s.id){wallLock=.55;aim=null}
-  if(s.dead)continue
+  continue
 }
 let p=s.path[0],dist=Math.sqrt(D(s,p))
 while(dist>=7){p={x:p.x+7*(s.x-p.x)/dist,y:p.y+7*(s.y-p.y)/dist};s.path.unshift(p);dist-=7}
@@ -284,19 +390,20 @@ if(s.path.length>Math.ceil(s.len/7))s.path.length=Math.ceil(s.len/7)
 const pull=!s.id&&magnet>0?240:s.r+50
 nearby(s.x,s.y,pull+75,pull+75,food=>{
 for(let j=food.length-1;j>=0;j--){let f=food[j];if(Math.abs(s.x-f.x)>pull||Math.abs(s.y-f.y)>pull)continue
-let d=D(s,f);if(d<(s.r+(f.kind?16:11))**2){s.len+=f.v;if(!s.id){beep(f.v>3?800:480+R()*180);burst(f,f.col,4)}food[j]=food[food.length-1];food.pop()}
+if(f.kind===4&&time-f.born<.34)continue
+let d=D(s,f);if(d<(s.r+(f.kind?16:11))**2){s.len+=f.v*(!s.id&&doubleUp>0?2:1);if(!s.id){if(f.kind===4)collected++;beep(f.kind===4?1050:f.v>3?800:480+R()*180);burst(f,f.col,4)}food[j]=food[food.length-1];food.pop()}
 else if(d<pull**2){f.x+=(s.x-f.x)*dt*8;f.y+=(s.y-f.y)*dt*8
 const home=cells.get(bucket(f.x,f.y))
 if(home&&home!==food){food[j]=food[food.length-1];food.pop();home.push(f)}}}
 })
 }
-if(!me.dead){rewardGrowth();powerups(dt);if(mode==='clear')return}
+if(!me.dead)powerups(dt)
 patrolClock-=dt
 if(patrolClock<=0){
   patrolClock=2
   // Keep roaming rivals within reach even at the far edges of large maps.
   const near=snakes.filter(s=>D(me,s)<1250**2)
-  if(near.length<6){
+  if(near.length<8+level*2){
     const far=snakes.find(s=>s.id&&!s.dead&&D(me,s)>(s.len+3400)**2)
     if(far){
       const angle=me.a+(R()-.5)*2.7
@@ -314,34 +421,52 @@ if(patrolClock<=0){
     }
   })
 }
-for(let s of snakes){if(s.safe>0||s.dead)continue
-for(let b of snakes){if(b===s||b.safe>0&&!b.invincible||b.dead===wall)continue
-if(D(s,b)<(s.r+b.r-3)**2){if(b.invincible||s.len<b.len||s.len===b.len&&s.id>b.id)s.dead=b;continue}
-for(let j=3;j<b.path.length;j+=2){if(D(s,b.path[j])<(s.r+b.r-5)**2){s.dead=b;break}}
-if(s.dead)break}}
-const saved=!!me.dead&&gold>0
-if(saved)protect()
-for(let s of snakes){if(!s.dead)continue
-if(s.dead!==wall)s.dead.kills++;if(s.dead===me&&!saved){message('击败 '+s.name+'   × '+me.kills);beep(880,.1)}
-for(let j=0;j<s.path.length;j+=2){let p=s.path[j];pellet(p.x+R()*20-10,p.y+R()*20-10,s.col,10)}
-burst(s,s.col,21)}
-if(me.dead){end();return}
+// Resolve head-on contact symmetrically, before testing heads against trails.
+for(let i=0;i<snakes.length;i++){
+  const s=snakes[i];if(s.dead)continue
+  for(let j=i+1;j<snakes.length;j++){
+    const b=snakes[j]
+    if(!b.dead&&D(s,b)<(s.r+b.r)**2){s.dead=b;b.dead=s;break}
+  }
+}
+for(const s of snakes){
+  if(s.dead)continue
+  for(const b of snakes){
+    if(b===s||b.bombed||D(s,b)>(b.len+100)**2)continue
+    for(let j=2;j<b.path.length;j+=2){
+      if(D(s,b.path[j])<(s.r+b.r-2)**2){s.dead=b;break}
+    }
+    if(s.dead)break
+  }
+}
+for(const s of snakes){
+  if(!s.dead)continue
+  if(s.dead!==wall)s.dead.kills++
+  if(s.dead===me&&!s.bombed&&!me.dead){message('击败 '+s.name+'   × '+me.kills);beep(880,.1)}
+  loot(s)
+}
 for(let i=1;i<snakes.length;i++)if(snakes[i].dead){
   const a=R()*tau,r=950+R()*1400
   let b=spawn(i,clamp(me.x+Math.cos(a)*r,420,world-420),clamp(me.y+Math.sin(a)*r,420,world-420),a+pi)
   if(D(b,me)<420**2)b=spawn(i,world/2,world/2)
   snakes[i]=b
 }
-for(let p of fx){p.t-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt}fx=fx.filter(p=>p.t>0)}
+moveEffects(dt)
+if(me.dead){
+  lives--;deathTime=0;mode='down';resetInput();ui();beep(135)
+  message((me.dead===wall?'撞到边界':'撞上了'+me.dead.name)+' · '+(lives?'生命 −1':'生命耗尽'))
+  return
+}
+if(prize&&D(me,prize)<(me.r+35)**2)beginClear()
+}
 function ui(){
 let list=snakes.slice().sort((a,b)=>b.len-a.len)
 $('scoreline').innerHTML='<span>长度 <b>'+me.len+'</b></span><span>击杀 <b>'+me.kills+'</b></span>'
-medalIcons.forEach((el,i)=>el.classList.toggle('lit',i<gold))
-$('medals').setAttribute('aria-label','剩余 '+gold+' 枚')
+$('lives').textContent=lives
 $('route').innerHTML='<span>'+ (level+1)+'/3　'+stages[level].name+'</span><span>'+ (prize?'找药水':target+' 米')+'</span>'
 $('progress').style.width=(100*clamp((me.len-levelStart)/(target-levelStart),0,1))+'%'
 $('goal').textContent=prize?'跟随金色箭头找药水':'再长 '+(target-me.len)+' 米出现巨化药水'
-$('bonus').innerHTML=[me.invincible?'🛡️ 无敌 '+Math.ceil(me.safe)+' 秒':'',haste?'⚡ 加速 '+Math.ceil(haste)+' 秒':'',magnet?'🧲 磁力 '+Math.ceil(magnet)+' 秒':''].filter(Boolean).join('<br>')
+$('bonus').innerHTML=[freeze?'❄️ 冰封 '+Math.ceil(freeze)+' 秒':'',doubleUp?'🍄 双倍 '+Math.ceil(doubleUp)+' 秒':'',haste?'⚡ 加速 '+Math.ceil(haste)+' 秒':'',magnet?'🧲 磁力 '+Math.ceil(magnet)+' 秒':''].filter(Boolean).join('<br>')
 const edge=Math.min(me.x,me.y,world-me.x,world-me.y)
 $('alert').innerHTML=edge<320?'<span>⚠ 红线危险 · 快转弯</span>':''
 $('rank').innerHTML='<div style="color:#ffe592">排行榜 <span>#'+(list.indexOf(me)+1)+'</span></div>'+list.slice(0,5).map((s,i)=>'<div style="color:'+accents[s.col]+'"><span>'+(i+1)+' '+s.name+'</span><span>'+s.len+'</span></div>').join('')
@@ -357,28 +482,39 @@ function dot(x,y,r,col){c.fillStyle=col;c.beginPath();c.arc(x,y,r,0,tau);c.fill(
 function snake(s,show=true){
 let r=s.r,x=s.x,y=s.y
 c.save()
-if(s.col===4||s.col===5){
-  c.strokeStyle=accents[s.col]+'b0';c.lineWidth=r*2+.8/scale;c.lineJoin='round';c.lineCap='round'
-  c.beginPath();c.moveTo(x,y);for(let j=0;j<s.path.length-5;j+=2)c.lineTo(s.path[j].x,s.path[j].y);c.stroke()
+const trail=new Path2D()
+trail.moveTo(x,y)
+for(let j=0;j<s.path.length-1;j++){
+  const p=s.path[j],q=s.path[j+1]
+  trail.quadraticCurveTo(p.x,p.y,(p.x+q.x)/2,(p.y+q.y)/2)
 }
-if(s.fast||s.safe>0){c.strokeStyle=accents[s.col]+(s.fast?'70':'40');c.lineCap='round';c.lineJoin='round';c.lineWidth=r*2.6;c.beginPath();c.moveTo(x,y);for(let p of s.path)c.lineTo(p.x,p.y);c.stroke()}
-for(let j=s.path.length-1;j>=0;j-=2){let p=s.path[j]
-if(show&&(Math.abs(p.x-me.x)>w/(2*scale)+r||Math.abs(p.y-me.y)>h/(2*scale)+r))continue
-let u=r*(.48+.52*Math.min(1,(s.path.length-j)/7));c.drawImage(balls[s.col],p.x-u,p.y-u,u*2,u*2)
-if(j%8<2){dot(p.x,p.y,u*.39,'#ffffff66');dot(p.x,p.y,u*.22,colors[s.col])}}
-if(!s.id&&s.safe>0){
-  const radius=r*2.45+4,ang=-pi/2
-  c.lineWidth=4;c.strokeStyle='#fff4b74d';c.beginPath();c.arc(x,y,radius,0,tau);c.stroke()
-  c.strokeStyle='#ffe16c';c.beginPath();c.arc(x,y,radius,ang,ang+tau*s.safe/(s.shieldTime||1.8));c.stroke()
-}
+const tail=s.path.at(-1)
+const previous=s.path.at(-2)||tail
+const fraction=Math.min(1,Math.sqrt(D(s,s.path[0]))/7)
+trail.lineTo(tail.x+(previous.x-tail.x)*fraction,tail.y+(previous.y-tail.y)*fraction)
+c.lineCap='round';c.lineJoin='round'
+function ribbon(width,color){c.lineWidth=width;c.strokeStyle=color;c.stroke(trail)}
+if(s.fast)ribbon(r*2.65,accents[s.col]+'55')
+if(s.id&&freeze&&show)ribbon(r*2.52,'#9feaffbe')
+ribbon(r*2.04+1.3,accents[s.col]+'b8')
+ribbon(r*2,colors[s.col])
+// The continuous curved tube and the moving stripes share the same centerline.
+c.save();c.translate(0,r*.28);ribbon(r*1.37,'#05154435');c.restore()
+c.save();c.translate(0,-r*.33);ribbon(r*.84,'#ffffff1e');c.restore()
+const offset=(s.travel||0)%(r*2.06)
+c.setLineDash([r*.38,r*1.68]);c.lineDashOffset=-offset
+ribbon(r*.84,'#ffffff42')
+c.setLineDash([])
+c.save();c.translate(0,-r*.53);ribbon(r*.14,'#ffffff48');c.restore()
 c.translate(x,y);c.rotate(s.a)
 c.rotate(-2.05)
 c.shadowColor=s.id?accents[s.col]:'#ffffff';c.shadowBlur=s.id?5:10
-let size=r*(s.id?4.2:4.55)
+let size=r*(s.id?4.2:4.55)*(1+.16*clamp(((s.len||180)-180)/1850,0,1))
 c.drawImage(heads[s.col]||pet,-size/2,-size*.488,size,size*.976)
 c.restore()
-if(show){c.font='bold 20px system-ui';c.textAlign='center';c.lineWidth=5;c.strokeStyle='#021331';let txt=(s.id?'':'▼ ')+s.name+(s.safe>0?(s.invincible?' · 无敌':' · 护盾')+(s.id?'':' '+Math.ceil(s.safe)+'秒'):'');c.strokeText(txt,x,y-r*2.2-9);c.fillStyle=s.id?accents[s.col]:'#fff281';c.fillText(txt,x,y-r*2.2-9)}}
-// Cache illustrated pickups at device-independent sizes.
+if(show){c.font='bold 20px system-ui';c.textAlign='center';c.lineWidth=5;c.strokeStyle='#021331';let txt=(s.id?'':'▼ ')+s.name
+const labelY=y-size*.51-8
+c.strokeText(txt,x,labelY);c.fillStyle=s.id?accents[s.col]:'#fff281';c.fillText(txt,x,labelY)}}
 function icon(text,color){
   return sprite(100,p=>{
     const halo=p.createRadialGradient(50,50,18,50,50,50)
@@ -395,7 +531,7 @@ function label(txt,x,y,color,size=20){
   c.strokeStyle='#061127';c.strokeText(txt,x,y);c.fillStyle=color;c.fillText(txt,x,y)
 }
 function drawPower(f,t){
-  const special=f.type===4,u=special?61:43,y=f.y+Math.sin(t*.003+f.x)*4
+  const special=f.type===4||f.type===6||f.type===5,u=special?58:43,y=f.y+Math.sin(t*.003+f.x)*4
   const info=powers[f.type]
   c.save();c.translate(f.x,y)
   dot(0,0,u*.69,'#080d29dd')
@@ -485,7 +621,7 @@ function beginClear(){
 }
 function advance(){
   const next=(level+1)%3
-  const carry=next?{len:me.len,kills:me.kills}:null
+  const carry=next?{len:me.len,kills:me.kills,lives,collected}:null
   init(next,carry);mode='run';$('hud').hidden=false;$('sound').hidden=false
   message('第 '+(level+1)+' 关 · '+stages[level].name);ui()
   if(document.hidden)pause()
@@ -521,7 +657,7 @@ function victory(dt){
 }
 function draw(t){
 let demo=mode==='intro'||mode==='end',x=demo?world/2:me.x,y=demo?world/2:me.y
-scale=demo?Math.min(w/650,h/700):clamp(Math.min(w,h)/775,.46,1.18)*Math.max(.63,1-Math.max(0,me.len-180)/4200)
+scale=demo?Math.min(w/650,h/700):clamp(Math.min(w,h)/775,.46,1.18)*Math.max(.76,1-Math.max(0,me.len-180)/7100)
 let hw=w/scale/2,hh=h/scale/2
 c.setTransform(ratio,0,0,ratio,0,0)
 let g=c.createRadialGradient(w*.42,h*.36,0,w*.5,h*.45,Math.hypot(w,h)*.68);const theme=stages[level].palette;g.addColorStop(0,theme[0]);g.addColorStop(.58,theme[1]);g.addColorStop(1,theme[2]);c.fillStyle=g;c.fillRect(0,0,w,h)
@@ -531,25 +667,35 @@ scenery(x,y,hw,hh,t)
 c.strokeStyle='#ff6685';c.lineWidth=7;c.strokeRect(0,0,world,world)
 nearby(x,y,hw+55,hh+55,list=>{for(let f of list){
   if(Math.abs(f.x-x)>hw+50||Math.abs(f.y-y)>hh+50)continue
+  if(f.kind===4){paintCoin(f);continue}
   const u=(f.kind?31:f.v>3?42:20)+2*Math.sin(f.x+t*.003)
   c.drawImage(f.kind?treats[f.kind]:orbs[f.col],f.x-u,f.y-u,u*2,u*2)
 }})
-if(!demo){for(let f of items)drawPower(f,t);if(prize)drawPower(prize,t)}
+if(!demo){drawBlasts();for(let f of items)drawPower(f,t);if(prize)drawPower(prize,t)}
 if(demo){
 for(let k of [-1,1]){let p=[],a=t*.00055+k
 for(let j=0;j<126;j++){let z=a-j*.022;p.push({x:x+k*(257+Math.sin(z*3)*49),y:y+k*(Math.cos(z)*455)})}
 snake({id:2,...p[0],path:p,r:23,a:Math.atan2(p[0].y-p[1].y,p[0].x-p[1].x),col:k===1?0:3},false)}
 return}
 for(let s of snakes)if(s.id&&Math.abs(s.x-x)<hw+s.len+80&&Math.abs(s.y-y)<hh+s.len+80)snake(s)
-snake(me)
-if(prize)guide()
+if(!me.dead)snake(me)
+if(prize&&mode==='run')guide()
 for(let p of fx){c.globalAlpha=clamp(p.t*2,0,1);c.drawImage(orbs[p.col],p.x-12,p.y-12,24,24)}c.globalAlpha=1
 if(mode==='run'&&aim!==null){c.save();c.translate(x,y);c.rotate(aim);c.beginPath();c.moveTo(48,-8);c.lineTo(61,0);c.lineTo(48,8);c.strokeStyle='#fff9';c.lineWidth=4;c.stroke();c.restore()}}
 function resetInput(){touch=null;aim=null;keys={};boost=false;$('knob').style.transform='';$('stick').style.left='';$('stick').style.top=''}
 function screen(state,title,desc,label){mode=state;$('skins').hidden=state==='pause';resetInput();$('hud').hidden=true;$('lobby').hidden=false;document.body.classList.remove('active');$('title').textContent=title;$('info').innerHTML=desc;$('play').textContent=label}
-function end(){remember();screen('end',me.dead===wall?'撞到边界了':'本关战绩','长度 '+me.len+' 米　 ·　击杀 '+me.kills+' 条<br>金牌复活 '+used+' 次 · 成长奖励 '+earned+' 枚','重试第 '+(level+1)+' 关');beep(135)}
-function pause(){if(mode==='run')screen('pause','休息一下','剩余 '+gold+' 枚金牌 · 复活后长度不减<br>下一目标 '+nextGoal+' 米 · '+(gold===maxGold?'体力回满':'免死金牌 +1'),'继续对战')}
-function play(){if(mode==='clear')return;if(mode!=='pause')init(level,checkpoint);mode='run';$('hud').hidden=false;$('lobby').hidden=true;document.body.classList.add('active');beep(420);ui()}
+function end(){
+  remember()
+  screen('end',me.dead===wall?'撞到边界了':'撞到对手了','长度 '+me.len+' 米　 ·　击杀 '+me.kills+' 条<br>收集 '+collected+' 枚金币 · 生命耗尽','重试第 '+(level+1)+' 关')
+}
+function pause(){
+  if(mode==='run')screen('pause','休息一下','剩余 '+lives+' 条命 · 已收集 '+collected+' 枚金币<br>爱心果加命，炸弹能随机消灭三分之一对手','继续对战')
+}
+function play(){
+  if(mode==='clear'||mode==='down')return
+  if(mode!=='pause')init(level,checkpoint?{...checkpoint,lives:1}:null)
+  mode='run';$('hud').hidden=false;$('lobby').hidden=true;document.body.classList.add('active');beep(420);ui()
+}
 $('play').onclick=play;$('pause').onclick=pause;$('sound').onclick=()=>{sound=!sound;$('sound').textContent='音效 '+(sound?'开':'关');beep(550)}
 let ox,oy
 $('ocean').onpointerdown=e=>{if(mode!=='run'||touch!==null)return;touch=e.pointerId;e.target.setPointerCapture(touch);ox=e.clientX;oy=e.clientY;let box=$('hud').getBoundingClientRect(),b=$('stick').getBoundingClientRect()
@@ -566,6 +712,10 @@ onblur=pause;document.onvisibilitychange=()=>{if(document.hidden)pause()}
 let last=0,acc=0
 function frame(t){let dt=Math.min(.08,(t-last)/1000);last=t
 if(mode==='clear'){if(!document.hidden)victory(dt);requestAnimationFrame(frame);return}
+if(mode==='down'){
+  deathTime+=dt;time+=dt;moveEffects(dt)
+  if(deathTime>=1.05){if(lives>0)respawn();else end()}
+}
 if(mode==='run'){acc+=dt;while(acc>=1/60&&mode==='run'){update(1/60);acc-=1/60}if(t>clock){ui();clock=t+100}}
 draw(t);requestAnimationFrame(frame)}
 init();requestAnimationFrame(frame)
