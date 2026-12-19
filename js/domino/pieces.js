@@ -1,5 +1,3 @@
-import { COUNT } from './track.js';
-
 const colors = [
   ['#ff5146','#ff8a24','#ffc424','#96dc36','#25c980','#14caca','#2b9dfd','#6966ed','#b76aee','#fa659d'],
   ['#edae61','#f2be79','#e19a4c','#f4c481','#edb567','#e7a355','#f7c379'],
@@ -55,10 +53,11 @@ function smile(ctx) {
 }
 
 // Cache the grain, inset pips and face decoration once per colour change.
-export function skins(theme) {
+export function skins(theme,COUNT,previous=[]) {
   const palette = colors[theme];
   return Array.from({length:COUNT}, (_,i) => {
     const c = palette[Math.floor(i*palette.length/COUNT)];
+    if(previous[i]?.c===c && i<previous.length-1 && i<COUNT-1) return previous[i];
     const face = document.createElement('canvas');
     face.width = 144;
     face.height = 236;
@@ -201,7 +200,7 @@ function cast(ctx,shadow,edge) {
 
 function finish(ctx,track,won) {
   const {blocks,size,project} = track;
-  const b = blocks[COUNT-1];
+  const b = blocks[blocks.length-1];
   const x = b.x + (b.dx*.5 + Math.sign(b.dx)*.95) * size;
   const z = b.z + b.dz * size * .87;
   const base = project(x,z);
@@ -239,14 +238,16 @@ function finish(ctx,track,won) {
   ctx.restore();
 }
 
-export function paintTiles(ctx,track,faces,angles,won) {
+export function paintTiles(ctx,track,faces,angles,won,missing) {
+  const COUNT=track.blocks.length;
   const models = track.blocks.map((b,i) => geometry(track,b,angles[i]));
   const edge = track.size * .041;
-  finish(ctx,track,won);
-  for (const {shadow} of models) cast(ctx,shadow,edge);
+  if (!track.flat) finish(ctx,track,won);
+  models.forEach(({shadow},i)=>{ if(!missing?.has(i)) cast(ctx,shadow,edge); });
   for (let i = COUNT-1; i >= 0; i--) {
+    if(missing?.has(i)) continue;
     const p = models[i].points, skin = faces[i];
-    const bevel = edge * (1 - .4 * i / (COUNT-1));
+    const bevel = edge * (1 - .4 * i / Math.max(1,COUNT-1));
     const draw = (indices,kind,texture) =>
       panel(ctx,indices.map(j => p[j]),skin.c,kind,bevel,texture);
     draw([5,4,7,6],'face',skin.face);
@@ -256,5 +257,5 @@ export function paintTiles(ctx,track,faces,angles,won) {
     draw([4,5,1,0],'top');
     draw([0,1,2,3],'face',skin.face);
   }
-  return models[0].points;
+  return models[0]?.points;
 }

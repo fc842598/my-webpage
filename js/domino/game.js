@@ -1,18 +1,33 @@
 import { paintGarden } from './garden.js';
-import { buildTrack, COUNT } from './track.js';
-import { paintTiles, skins, themes } from './pieces.js';
+import { buildTrack, routes, drawingArea } from './track.js?v=2';
+import { paintTiles, skins, themes } from './pieces.js?v=2';
 
 const $ = id => document.getElementById(id);
 const field = $('field'), action = $('action'), hand = $('hand');
 const ctx = $('tiles').getContext('2d');
 const garden = $('garden').getContext('2d', {alpha:false});
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-const upright = Array(COUNT).fill(0);
-let w, h, track, route = 0, theme = 0, faces = skins(theme);
+let COUNT=21;
+let w, h, track, route = 0, theme = 0, faces = skins(theme,COUNT);
 let mode = 'ready', frame = 0, last = 0, elapsed = 0, paused = false;
 let lifted = 0, hits = 0, lifts = [], celebration = [], sound = true, audio;
 const step = 93, standTime = 250;
-const routes = ['彩虹弯道','大回弯','小直道'];
+const tabs = [...document.querySelectorAll('nav button')];
+let variant=0, points=[], history=[], topY, bottomY, activePointer=null;
+const missing=new Set();
+let level=1, gap=false, noticeTimer;
+const editing=()=>variant===1 && mode==='ready';
+function notice(text) {
+  clearTimeout(noticeTimer);
+  $('notice').textContent=text;
+  $('notice').hidden=false;
+  noticeTimer=setTimeout(()=>$('notice').hidden=true,1250);
+}
+function rebuild(){
+  track=buildTrack(w,h,topY,bottomY,route,variant===1 ? points : null);
+  COUNT=track.blocks.length;
+  faces=skins(theme,COUNT,faces);
+}
 
 function unlockSound() {
   if (!sound) return;
@@ -53,10 +68,22 @@ function resize() {
     c.canvas.height = Math.round(h*dpr);
     c.setTransform(dpr,0,0,dpr,0,0);
   }
-  const top = Math.max(h*.204,document.querySelector('header').getBoundingClientRect().bottom+h*.086);
+  const nav=document.querySelector('nav');
+  const header=document.querySelector('header').getBoundingClientRect();
+  nav.style.top=(header.bottom+6)+'px';
+  const navBottom=nav.getBoundingClientRect().bottom;
+  $('tools').style.top=(h<=540 && w>540 ? header.bottom+6 : navBottom+7)+'px';
+  $('notice').style.top=(navBottom+8)+'px';
+  const top = Math.max(h*.204,navBottom+8);
   const bottom = document.querySelector('footer').getBoundingClientRect().top;
   paintGarden(garden,w,h,top);
-  track = buildTrack(w,h,top,bottom,route);
+  topY=top; bottomY=bottom;
+  if(variant===1 && (h>540 || w<=540)) topY=Math.max(topY,navBottom+49);
+  const before=COUNT;
+  rebuild();
+  if(before!==COUNT && mode!=='ready') { reset(); return; }
+  if(variant===2 && mode==='ready' && missing.size && [...missing].some(i=>i>=COUNT)) startChallenge();
+  controls();
   draw();
 }
 
@@ -95,14 +122,29 @@ function controls() {
   if (label.textContent !== title) label.textContent = title;
   action.classList.toggle('up',up && !moving);
   action.classList.toggle('moving',moving && !paused);
-  $('hint').hidden = !down;
-  hand.toggleAttribute('hidden',mode!=='ready');
-  field.setAttribute('aria-label', down ? '扶起下一块木牌' : moving ? title : '推倒第一块多米诺骨牌');
+  const challenge=variant===2;
+  const custom=variant===1;
+  action.disabled=(editing() && !COUNT) || (challenge && missing.size>0);
+  if(challenge && missing.size) label.textContent='还差 '+missing.size+' 块';
+  if(editing()) label.textContent=COUNT ? '推一下' : '先摆牌';
+  if(gap) label.textContent='接着推';
+  $('tools').hidden=!editing();
+  $('undo').disabled=!history.length;
+  $('clear').disabled=!COUNT;
+  $('route').hidden=custom;
+  $('routeLabel').textContent=challenge ? '下一关' : '换路线';
+  action.style.marginLeft=custom ? '23%' : '';
+  $('hint').textContent=gap ? '隔得太远啦，点一下继续' : down ? '点一下，立一块' :
+    custom ? (COUNT ? '已摆 '+COUNT+' 块 · 点或拖动继续摆' : '点一下摆一块，拖动画路线') :
+    '第 '+level+' 关 · 点亮圆圈补齐木牌';
+  $('hint').hidden=!(down || gap || editing() || missing.size);
+  hand.toggleAttribute('hidden',mode!=='ready' || variant!==0);
+  field.setAttribute('aria-label', editing() ? '点一下摆一块，拖动画路线' : missing.size ? '补上缺口' : down ? '扶起下一块木牌' : moving ? title : '推倒第一块多米诺骨牌');
 }
 
 function draw() {
   ctx.clearRect(0,0,w,h);
-  let angles = upright;
+  let angles = Array(COUNT).fill(0);
   if (mode==='falling') angles = track.falling(elapsed/step);
   if (mode==='down' || mode==='rising') {
     angles = track.resting.map((a,i) => {
@@ -111,8 +153,25 @@ function draw() {
       return a * (1-t)**2 * (1-1.75*t);
     });
   }
-  const first = paintTiles(ctx,track,faces,angles,mode==='down');
-  if (mode==='ready') {
+  const first = paintTiles(ctx,track,faces,angles,mode==='down',missing);
+  if(missing.size) {
+    for(const i of missing) {
+      const {x,y}=target(i);
+      ctx.beginPath();
+      ctx.arc(x,y,targetRadius(),0,Math.PI*2);
+      ctx.fillStyle='#fffbd9';
+      ctx.fill();
+      ctx.lineWidth=3;
+      ctx.strokeStyle='#ed6b19';
+      ctx.stroke();
+      ctx.textAlign='center';
+      ctx.textBaseline='middle';
+      ctx.font='bold 23px sans-serif';
+      ctx.fillStyle='#cf5311';
+      ctx.fillText('+',x,y);
+    }
+  }
+  if (first && mode==='ready' && variant===0) {
     const x = (first[1].x+first[2].x)*.5, y = (first[1].y+first[2].y)*.5;
     const handWidth = Math.max(44,Math.min(84,w*.155,h*.105));
     const rightEdge = x+handWidth > w;
@@ -134,7 +193,15 @@ function tick(now) {
   last = now;
   if (mode==='falling') {
     const n = Math.floor(elapsed/step);
-    if (n > hits) { hits=n; clickSound(hits); }
+    if (n > hits) {
+      hits=n;
+      clickSound(hits);
+      if(track.blocks[n-1]?.breakAfter){
+        elapsed=n*step;
+        gap=paused=true;
+        controls();
+      }
+    }
     if (elapsed >= step*COUNT) {
       mode='down';
       celebrate();
@@ -162,13 +229,16 @@ function reset() {
   elapsed=last=hits=frame=lifted=0;
   lifts=[];
   celebration=[];
-  paused=false;
+  gap=paused=false;
+  missing.clear();
+  if(variant===2) startChallenge();
   controls();
   draw();
-  $('message').textContent = routes[route]+'，'+themes[theme]+'，已摆好。';
+  $('message').textContent = variant===1 ? '自己摆' : routes[route]+'，'+themes[theme]+'，已摆好。';
 }
 
 function play(all) {
+  if (!COUNT || missing.size) return;
   unlockSound();
   if (mode==='ready') {
     mode='falling';
@@ -182,6 +252,7 @@ function play(all) {
     if (lifts.length===COUNT) mode='rising';
     $('message').textContent = '已扶起'+lifts.length+'块，共'+COUNT+'块';
   } else {
+    gap=false;
     paused=!paused;
     last=0;
   }
@@ -189,7 +260,27 @@ function play(all) {
   schedule();
 }
 
-field.addEventListener('click', () => play(false));
+field.addEventListener('click', e => {
+  if (editing()) return;
+  if (missing.size) {
+    const nearest=[...missing].map(i=>{
+      const p=target(i);
+      return {i,d:Math.hypot(e.clientX-p.x,e.clientY-p.y)};
+    }).sort((a,b)=>a.d-b.d)[0];
+    if(e.detail && nearest.d>targetRadius()+11) return;
+    unlockSound();
+    missing.delete(nearest.i);
+    clickSound(nearest.i,true);
+    controls();
+    draw();
+    if(!missing.size) {
+      notice('补齐啦！');
+      play(true);
+    }
+    return;
+  }
+  play(false);
+});
 action.addEventListener('click', () => play(true));
 $('reset').addEventListener('click', () => {
   unlockSound();
@@ -199,14 +290,16 @@ $('reset').addEventListener('click', () => {
 $('route').addEventListener('click', () => {
   unlockSound();
   route=(route+1)%routes.length;
+  if(variant===2) level++;
+  rebuild();
   reset();
-  resize();
+  notice(routes[route]);
   clickSound(route,true);
 });
 $('color').addEventListener('click', () => {
   unlockSound();
   theme=(theme+1)%themes.length;
-  faces=skins(theme);
+  faces=skins(theme,COUNT);
   draw();
   clickSound(theme,true);
   $('message').textContent = themes[theme]+'色';
@@ -218,6 +311,98 @@ $('sound').addEventListener('click', () => {
   clickSound(0,true);
 });
 document.addEventListener('visibilitychange', () => { last=0; });
+// A browser can suppress the first synthetic click following a long drag.
+// Handle touch release directly, while keeping native clicks for keyboard and mouse.
+for (const button of document.querySelectorAll('button:not(#field)')) {
+  let lastTouch=-Infinity;
+  button.addEventListener('pointerup',e=>{
+    if(e.pointerType!=='touch' || !e.isPrimary || button.disabled) return;
+    const bounds=button.getBoundingClientRect();
+    if(e.clientX<bounds.left || e.clientX>bounds.right || e.clientY<bounds.top || e.clientY>bounds.bottom) return;
+    lastTouch=performance.now();
+    button.click();
+  });
+  button.addEventListener('click',e=>{
+    if(e.detail && performance.now()-lastTouch<500) e.stopImmediatePropagation();
+  },true);
+}
+
+function target(i) {
+  const b=track.blocks[i];
+  return track.project(b.x,b.z,track.size*.42);
+}
+function targetRadius(){ return Math.min(22,Math.max(14,track.size*.29)); }
+function startChallenge(){
+  missing.clear();
+  const candidates=Array.from({length:COUNT-2},(_,i)=>i+1);
+  while(candidates.length && missing.size<Math.min(8,level+2)){
+    const [i]=candidates.splice(Math.floor(Math.random()*candidates.length),1);
+    const p=target(i);
+    if([...missing].every(j=>Math.hypot(target(j).x-p.x,target(j).y-p.y)>targetRadius()*2+6)) missing.add(i);
+  }
+}
+tabs.forEach((tab,index)=>tab.addEventListener('click',()=>{
+  if(index===variant) return;
+  activePointer=null;
+  variant=index;
+  tabs.forEach((t,i)=>t.setAttribute('aria-pressed',String(i===index)));
+  $('notice').hidden=true;
+  missing.clear();
+  mode="ready";
+  resize();
+  reset();
+}));
+
+function saveUndo(){
+  history.push(points.slice());
+  if(history.length>100) history.shift();
+}
+function updateDrawing(){
+  rebuild();
+  controls();
+  draw();
+}
+$('undo').addEventListener('click',()=>{
+  if(history.length) points=history.pop();
+  updateDrawing();
+});
+$('clear').addEventListener('click',()=>{
+  saveUndo();
+  points=[];
+  updateDrawing();
+});
+let strokeStarted=false;
+function place(e,first){
+  if(!editing() || activePointer!==e.pointerId) return;
+  const a=drawingArea(w,topY,bottomY);
+  const x=Math.max(0,Math.min(a.w,e.clientX-a.left));
+  const y=Math.max(0,Math.min(a.h,e.clientY-a.y));
+  const lastPoint=points.at(-1);
+  const dx=lastPoint ? x-lastPoint[0]*a.w : 0;
+  const dy=lastPoint ? y-lastPoint[1]*a.h : 0;
+  const distance=Math.hypot(dx,dy/.88);
+  const spacing=a.size*.72;
+  const count=first ? 1 : Math.floor(distance/spacing);
+  if(!count || (first && lastPoint && distance<spacing*.48)) return;
+  if(points.length>=100){notice('已经摆满 100 块啦');return;}
+  if(!strokeStarted){ saveUndo(); strokeStarted=true; }
+  for(let i=1;i<=count && points.length<100;i++){
+    const u=first ? 1 : i*spacing/distance;
+    points.push([(x-dx*(1-u))/a.w,(y-dy*(1-u))/a.h]);
+  }
+  updateDrawing();
+  clickSound(points.length,true);
+}
+field.addEventListener('pointerdown',e=>{
+  if(!editing() || !e.isPrimary || e.button!==0 || e.clientY<topY || e.clientY>bottomY) return;
+  activePointer=e.pointerId;
+  strokeStarted=false;
+  field.setPointerCapture(activePointer);
+  unlockSound();
+  place(e,true);
+});
+field.addEventListener('pointermove',e=>place(e,false));
+field.addEventListener('lostpointercapture',()=>{activePointer=null;});
 new ResizeObserver(resize).observe(field);
 resize();
 reset();
