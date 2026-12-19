@@ -421,18 +421,21 @@ if(patrolClock<=0){
     }
   })
 }
-// Resolve head-on contact symmetrically, before testing heads against trails.
+// Longer snakes win head-on collisions. Player ID 0 wins equal-length duels.
 for(let i=0;i<snakes.length;i++){
   const s=snakes[i];if(s.dead)continue
   for(let j=i+1;j<snakes.length;j++){
     const b=snakes[j]
-    if(!b.dead&&D(s,b)<(s.r+b.r)**2){s.dead=b;b.dead=s;break}
+    if(!b.dead&&D(s,b)<(s.r+b.r)**2){
+      if(s.len<b.len||(s.len===b.len&&s.id>b.id)){s.dead=b;break}
+      b.dead=s
+    }
   }
 }
 for(const s of snakes){
   if(s.dead)continue
   for(const b of snakes){
-    if(b===s||b.bombed||D(s,b)>(b.len+100)**2)continue
+    if(b===s||b.dead===s||b.bombed||D(s,b)>(b.len+100)**2)continue
     for(let j=2;j<b.path.length;j+=2){
       if(D(s,b.path[j])<(s.r+b.r-2)**2){s.dead=b;break}
     }
