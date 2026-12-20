@@ -8,7 +8,7 @@
 | 02 | 已发布 2026-12-20 09:14 https://yuetianai.com/articles/ziwei-xiongdi-taiyin-luoxian.html / https://yuetianai.com/articles/en/ziwei-xiongdi-taiyin-luoxian.html | ziwei-xiongdi-taiyin-luoxian | 兄弟宫太阴落陷为什么兄弟助力有限？ | 宫位组合 |
 | 03 | 已发布 2026-12-20 09:14 https://yuetianai.com/articles/ziwei-jiee-tongpan-kanfa.html / https://yuetianai.com/articles/en/ziwei-jiee-tongpan-kanfa.html | ziwei-jiee-tongpan-kanfa | 疾厄宫为什么不能只看一颗星下结论？ | 看盘方法 |
 | 04 | 已发布 2026-12-20 09:14 https://yuetianai.com/articles/ziwei-puyi-huaji-hehuo.html / https://yuetianai.com/articles/en/ziwei-puyi-huaji-hehuo.html | ziwei-puyi-huaji-hehuo | 仆役宫化忌为什么合伙作保要先看清人？ | 宫位组合 |
-| 05 | 待发布 | ziwei-huake-minggong-kaoshi | 化科在命宫为什么利考试也利名声？ | 四化 |
+| 05 | 已发布 2026-12-20 09:15 https://yuetianai.com/articles/ziwei-huake-minggong-kaoshi.html / https://yuetianai.com/articles/en/ziwei-huake-minggong-kaoshi.html | ziwei-huake-minggong-kaoshi | 化科在命宫为什么利考试也利名声？ | 四化 |
 | 06 | 待发布 | ziwei-huaquan-minggong-zhujian | 化权在命宫为什么主见强却也容易孤立？ | 四化 |
 | 07 | 待发布 | ziwei-tiantong-zuoming-wenhou | 天同坐命为什么温厚反而是一种本事？ | 主星细读 |
 | 08 | 待发布 | ziwei-tianxiang-zuocai-fushou | 天相坐命为什么更适合做副手而不是一把手？ | 主星细读 |
