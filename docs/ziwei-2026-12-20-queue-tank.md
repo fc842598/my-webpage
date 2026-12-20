@@ -18,4 +18,4 @@
 | 12 | 已发布 2026-12-20 09:17 https://yuetianai.com/articles/ziwei-minggong-wu-kequanlu.html / https://yuetianai.com/articles/en/ziwei-minggong-wu-kequanlu.html | ziwei-minggong-wu-kequanlu | 命宫三方四正没有科权禄为什么适合领薪水？ | 看盘方法 |
 | 13 | 已发布 2026-12-20 09:17 https://yuetianai.com/articles/ziwei-taiyin-zishui-gui-e.html / https://yuetianai.com/articles/en/ziwei-taiyin-zishui-gui-e.html | ziwei-taiyin-zishui-gui-e | 太阴在子为什么叫水澄桂萼？ | 主星细读 |
 | 14 | 已发布 2026-12-20 09:18 https://yuetianai.com/articles/ziwei-daxian-fudegong-hunyin.html / https://yuetianai.com/articles/en/ziwei-daxian-fudegong-hunyin.html | ziwei-daxian-fudegong-hunyin | 大限走福德宫为什么突然想结婚？ | 看盘方法 |
-| 15 | 待发布 | ziwei-dayun-kequanlu-fali | 命好不如限好为什么大运比本命更该看？ | 大限流年 |
+| 15 | 已发布 2026-12-20 09:18 https://yuetianai.com/articles/ziwei-dayun-kequanlu-fali.html / https://yuetianai.com/articles/en/ziwei-dayun-kequanlu-fali.html | ziwei-dayun-kequanlu-fali | 命好不如限好为什么大运比本命更该看？ | 大限流年 |
