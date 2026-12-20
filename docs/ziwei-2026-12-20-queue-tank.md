@@ -15,7 +15,7 @@
 | 09 | 已发布 2026-12-20 09:16 https://yuetianai.com/articles/ziwei-jumen-miaowang-koucai.html / https://yuetianai.com/articles/en/ziwei-jumen-miaowang-koucai.html | ziwei-jumen-miaowang-koucai | 巨门入庙为什么是能言善道而不是口舌是非？ | 主星细读 |
 | 10 | 已发布 2026-12-20 09:16 https://yuetianai.com/articles/ziwei-zuoyou-dusun-gudan.html / https://yuetianai.com/articles/en/ziwei-zuoyou-dusun-gudan.html | ziwei-zuoyou-dusun-gudan | 左辅右弼单星独守为什么容易觉得孤单？ | 辅煞曜 |
 | 11 | 已发布 2026-12-20 09:17 https://yuetianai.com/articles/ziwei-lucun-caibo-licai.html / https://yuetianai.com/articles/en/ziwei-lucun-caibo-licai.html | ziwei-lucun-caibo-licai | 禄存在财帛宫为什么善理财又偏保守？ | 财运事业 |
-| 12 | 待发布 | ziwei-minggong-wu-kequanlu | 命宫三方四正没有科权禄为什么适合领薪水？ | 看盘方法 |
+| 12 | 已发布 2026-12-20 09:17 https://yuetianai.com/articles/ziwei-minggong-wu-kequanlu.html / https://yuetianai.com/articles/en/ziwei-minggong-wu-kequanlu.html | ziwei-minggong-wu-kequanlu | 命宫三方四正没有科权禄为什么适合领薪水？ | 看盘方法 |
 | 13 | 待发布 | ziwei-taiyin-zishui-gui-e | 太阴在子为什么叫水澄桂萼？ | 主星细读 |
 | 14 | 待发布 | ziwei-daxian-fudegong-hunyin | 大限走福德宫为什么突然想结婚？ | 看盘方法 |
 | 15 | 待发布 | ziwei-dayun-kequanlu-fali | 命好不如限好为什么大运比本命更该看？ | 大限流年 |
