@@ -3,16 +3,16 @@ function jstr(s){return String(s).replace(/\\/g,'\\\\').replace(/"/g,'\\"');}
 
 // cat meta: CN index section h2, tag label, topic listing page (or null), EN label
 const CAT={
- rumen:{sec:'看盘方法',tag:'看盘方法',topic:'ziwei-learning-path.html',enTag:'Reading Method'},
- kanpan:{sec:'看盘方法',tag:'看盘方法',topic:'ziwei-learning-path.html',enTag:'Reading Method'},
- faq:{sec:'看盘方法',tag:'看盘方法',topic:'ziwei-learning-path.html',enTag:'FAQ'},
+ rumen:{sec:'看盘方法',tag:'看盘方法',topic:'ziwei-learning-path-all.html',enTag:'Reading Method'},
+ kanpan:{sec:'看盘方法',tag:'看盘方法',topic:'ziwei-learning-path-all.html',enTag:'Reading Method'},
+ faq:{sec:'看盘方法',tag:'看盘方法',topic:'ziwei-learning-path-all.html',enTag:'FAQ'},
  sihua:{sec:'四化细读',tag:'四化细读',topic:'ziwei-sihua.html',enTag:'Four Transformations'},
- geju:{sec:'格局命例',tag:'格局命例',topic:'ziwei-case-patterns.html',enTag:'Patterns'},
- zhuxing:{sec:'主星',tag:'主星',topic:'ziwei-main-stars.html',enTag:'Major Stars'},
- liunian:{sec:'大限流年',tag:'大限流年',topic:'ziwei-cycles.html',enTag:'Cycles'},
- yingyong:{sec:'财运事业',tag:'财运事业',topic:'ziwei-money-career.html',enTag:'Wealth & Career'},
- fuzhu:{sec:'辅煞曜',tag:'辅煞曜',topic:'ziwei-helper-malice-stars.html',enTag:'Assistant & Malefic Stars'},
- gongwei:{sec:'十二宫细读',tag:'宫位组合',topic:'ziwei-palaces.html',enTag:'Twelve Palaces'},
+ geju:{sec:'格局命例',tag:'格局命例',topic:'ziwei-case-patterns-all.html',enTag:'Patterns'},
+ zhuxing:{sec:'主星',tag:'主星',topic:'ziwei-main-stars-all.html',enTag:'Major Stars'},
+ liunian:{sec:'大限流年',tag:'大限流年',topic:'ziwei-cycles-all.html',enTag:'Cycles'},
+ yingyong:{sec:'财运事业',tag:'财运事业',topic:'ziwei-money-career-all.html',enTag:'Wealth & Career'},
+ fuzhu:{sec:'辅煞曜',tag:'辅煞曜',topic:'ziwei-helper-malice-stars-all.html',enTag:'Assistant & Malefic Stars'},
+ gongwei:{sec:'十二宫细读',tag:'宫位组合',topic:'ziwei-palaces-all.html',enTag:'Twelve Palaces'},
  ganqing:{sec:'婚恋与关系',tag:'婚恋与关系',topic:null,enTag:'Love & Relationships'},
  liuqin:{sec:'六亲关系',tag:'六亲关系',topic:null,enTag:'Family & Relations'}
 };
