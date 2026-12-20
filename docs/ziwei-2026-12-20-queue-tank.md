@@ -5,7 +5,7 @@
 | 顺序 | 状态 | slug | 候选搜索问题 | 分类 |
 |---|---|---|---|---|
 | 01 | 已发布 2026-12-20 09:13 https://yuetianai.com/articles/ziwei-tianzhai-wuqu-zichan.html / https://yuetianai.com/articles/en/ziwei-tianzhai-wuqu-zichan.html | ziwei-tianzhai-wuqu-zichan | 田宅宫见武曲为什么产业会慢慢做厚？ | 宫位组合 |
-| 02 | 待发布 | ziwei-xiongdi-taiyin-luoxian | 兄弟宫太阴落陷为什么兄弟助力有限？ | 宫位组合 |
+| 02 | 已发布 2026-12-20 09:14 https://yuetianai.com/articles/ziwei-xiongdi-taiyin-luoxian.html / https://yuetianai.com/articles/en/ziwei-xiongdi-taiyin-luoxian.html | ziwei-xiongdi-taiyin-luoxian | 兄弟宫太阴落陷为什么兄弟助力有限？ | 宫位组合 |
 | 03 | 待发布 | ziwei-jiee-tongpan-kanfa | 疾厄宫为什么不能只看一颗星下结论？ | 看盘方法 |
 | 04 | 待发布 | ziwei-puyi-huaji-hehuo | 仆役宫化忌为什么合伙作保要先看清人？ | 宫位组合 |
 | 05 | 待发布 | ziwei-huake-minggong-kaoshi | 化科在命宫为什么利考试也利名声？ | 四化 |
