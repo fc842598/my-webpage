@@ -1,6 +1,7 @@
+import { setSound,knock,playTone,cheer } from './sound.js?v=1';
 import { Shop, gearInfo } from './shop.js?v=4';
-import { WIDTH,LIMIT,DIRS,TYPES,THEMES,coords,index,direction,lineCells,blank,starterWorld,templateWorld,challengeWorld,raceWorld,plan,pack,unpack,shareCode,readShare } from './world-model.js?v=1';
-import { WorldScene } from './world-scene.js?v=1';
+import { LIMIT,TYPES,THEMES,coords,forwardCell,direction,lineCells,blank,starterWorld,templateWorld,challengeWorld,raceWorld,plan,pack,unpack,shareCode,readShare } from './world-model.js?v=2';
+import { WorldScene } from './world-scene.js?v=2';
 
 const $=id=>document.getElementById(id);
 const all=selector=>[...document.querySelectorAll(selector)];
@@ -37,7 +38,7 @@ let sandbox;
 try{sandbox=state.auto?unpack(state.auto):starterWorld();}catch{sandbox=starterWorld();}
 let world=sandbox,mode='build',level=state.stage,tool='tile',brush='normal',dir=2,color=0;
 let landShape='block',landLevel=1,gear=null,mark='start',erase='tile',tempo=1,sound=true,history=[],imported=false;
-let scene,activeRun=null,frame=0,toastTimer=0,renderFrame=0,audio=null,celebFrame=0;
+let scene,activeRun=null,frame=0,toastTimer=0,renderFrame=0,celebFrame=0;
 const shop=new Shop(id=>{
   if(mode!=='build')switchMode('build');
   if(activeRun)stand();
@@ -49,46 +50,16 @@ function notice(text){
   $('toast').textContent=text;$('toast').hidden=false;
   toastTimer=setTimeout(()=>$('toast').hidden=true,2300);
 }
-function playTone(hz=400,duration=.055,volume=.035){
-  if(!sound)return;
-  try{
-    const Audio=window.AudioContext||window.webkitAudioContext;
-    if(!Audio)return;
-    if(!audio){audio=new Audio();audio.resume().catch(()=>{});}
-    if(audio.state==='suspended')audio.resume().catch(()=>{});
-    const time=audio.currentTime,osc=audio.createOscillator(),gain=audio.createGain();
-    osc.type='triangle';osc.frequency.setValueAtTime(hz,time);
-    osc.frequency.exponentialRampToValueAtTime(hz*.78,time+duration);
-    gain.gain.setValueAtTime(.001,time);gain.gain.linearRampToValueAtTime(volume,time+.005);
-    gain.gain.exponentialRampToValueAtTime(.001,time+duration);
-    osc.connect(gain).connect(audio.destination);osc.start(time);osc.stop(time+duration+.01);
-  }catch{}
-}
-function cheer(){
-  if(!sound||!audio||audio.state!=='running')return;
-  try{
-    const duration=.72,t=audio.currentTime;
-    const buffer=audio.createBuffer(1,Math.ceil(audio.sampleRate*duration),audio.sampleRate);
-    const samples=buffer.getChannelData(0);
-    for(let i=0;i<samples.length;i++){
-      const u=i/samples.length;
-      const envelope=Math.sin(Math.PI*u)**.8;
-      const clap=.4+.6*Math.max(0,Math.sin(u*Math.PI*9));
-      samples[i]=(Math.random()*2-1)*envelope*clap;
-    }
-    const source=audio.createBufferSource();source.buffer=buffer;
-    const filter=audio.createBiquadFilter();filter.type='bandpass';filter.frequency.value=1300;filter.Q.value=.7;
-    const gain=audio.createGain();gain.gain.value=.07;
-    source.connect(filter).connect(gain).connect(audio.destination);source.start(t);
-  }catch{}
-}
 function saveAuto(){
   if(mode==='build'&&!imported)state.auto=pack(sandbox);
   writeState();
 }
+function copyBoard(){
+  return {tiles:new Map([...world.tiles].map(([i,t])=>[i,{...t}])),land:new Map([...world.land].map(([i,t])=>[i,{...t}])),
+    starts:[...world.starts],goals:[...world.goals]};
+}
 function snapshot(){
-  history.push({tiles:new Map([...world.tiles].map(([i,t])=>[i,{...t}])),land:new Map([...world.land].map(([i,t])=>[i,{...t}])),
-    starts:[...world.starts],goals:[...world.goals]});
+  history.push(copyBoard());
   if(history.length>32)history.shift();
 }
 function scheduleDraw(){
@@ -172,7 +143,10 @@ function options(){
     option('清除标记',()=>{snapshot();world.starts=[];world.goals=[];saveAuto();scheduleDraw();});
   }else if(tool==='erase'){
     option('擦骨牌',()=>{erase='tile';options();refresh();},erase==='tile');
-    if(mode==='build')option('擦地形',()=>{erase='land';options();refresh();},erase==='land');
+    if(mode==='build'){
+      option('擦地形',()=>{erase='land';options();refresh();},erase==='land');
+      option('清除全部',clearBoard);
+    }
   }else{
     option('居中',()=>scene.fit());
     option('全地图',()=>scene.fit(true));
@@ -223,10 +197,12 @@ function applyCell(id,previous,single=false){
       const d=previous>=0?direction(previous,id):dir;
       world.tiles.set(id,{type:brush,dir:d,color:color,gear:null});
     }
-    if(previous>=0&&mode!=='challenge'&&!world.fixed.has(previous)){
+    if(previous>=0&&mode!=='challenge'&&stroke.tail===previous&&!world.fixed.has(previous)){
       const prior=world.tiles.get(previous);
       if(prior)prior.dir=direction(previous,id);
     }
+    stroke.following=false;
+    stroke.tail=hint?-1:id;
     if(!world.starts.length&&world.tiles.size===1)world.starts=[id];
     if(mode==='build')color=(color+1)%palette.length;
     return true;
@@ -249,7 +225,7 @@ function applyCell(id,previous,single=false){
       world.starts=world.starts.filter(x=>x!==id);
       world.goals=world.goals.filter(x=>x!==id);
     }
-    return removed;
+    return removed||stroke.before.goals.length!==world.goals.length;
   }
   if(tool==='marker'&&mode==='build'){
     const list=mark==='start'?world.starts:world.goals;
@@ -260,34 +236,60 @@ function applyCell(id,previous,single=false){
   }
   return false;
 }
-function changed(){
-  scheduleDraw();
-}
-function commitEdit(){
-  saveAuto();options();refresh();
-}
 const fingers=new Map();
-let gesture=null,stroke=false,lastCell=-1,pair=null;
+let gesture=null,stroke=null,pair=null;
 function finishStroke(){
-  if(stroke){commitEdit();stroke=false;}
-  lastCell=-1;
+  if(!stroke)return;
+  if(stroke.changed){
+    history.push(stroke.before);
+    if(history.length>32)history.shift();
+    saveAuto();options();refresh();
+  }
+  stroke=null;
 }
 function startStroke(){
-  if(!stroke){snapshot();stroke=true;}
+  if(activeRun?.done)stand();
+  if(!stroke)stroke={before:copyBoard(),changed:false,last:-1,tail:-1};
+}
+function recordChange(){
+  stroke.changed=true;
+  scheduleDraw();
+  knock(world.tiles.size,tool==='erase'?'erase':'place');
 }
 function drawTo(id,single=false){
-  if(id<0||(!single&&id===lastCell))return;
-  if(activeRun?.done)stand();
-  if(tool==='move'||activeRun?.running)return;
+  if(id<0||(!single&&id===stroke?.last)||tool==='move'||activeRun?.running)return;
   startStroke();
-  const cells=lastCell>=0&&lastCell!==id&&['tile','land','erase'].includes(tool)?lineCells(lastCell,id):[id];
-  let previous=lastCell,updated=false;
+  const last=stroke.last;
+  const cells=last>=0&&['tile','land'].includes(tool)?lineCells(last,id):[id];
+  let previous=last,updated=false;
   for(const cell of cells){
     if(cell===previous&&!single)continue;
-    if(applyCell(cell,previous,single)){updated=true;playTone(250+(world.tiles.size%9)*30,.04,.017);}
+    if(applyCell(cell,previous,single))updated=true;
+    else if(tool==='tile'){
+      // Only the open end touched at the start may turn. Never redirect a
+      // completed route when the finger crosses or retraces it.
+      const tile=world.tiles.get(cell);
+      const prior=world.tiles.get(previous);
+      stroke.following=previous<0||!!(stroke.following&&prior&&forwardCell(previous,prior)===cell);
+      stroke.tail=stroke.following&&tile&&!tile.gear&&!world.tiles.has(forwardCell(cell,tile))?cell:-1;
+    }
     previous=cell;
   }
-  lastCell=id;if(updated)changed();
+  stroke.last=id;
+  if(updated)recordChange();
+}
+function sweep(a,b,single=false){
+  startStroke();
+  stroke.targets??=scene.brushTargets(erase==='land');
+  let hits=stroke.targets(a,b);
+  if(single){
+    const exact=scene.pick(b.x,b.y,erase==='tile');
+    const layer=erase==='land'?world.land:world.tiles;
+    hits=layer.has(exact)||world.goals.includes(exact)?[{id:exact}]:hits.slice(0,1);
+  }
+  let changed=false;
+  for(const {id} of hits)if(applyCell(id,-1))changed=true;
+  if(changed)recordChange();
 }
 function pairData(){
   const [a,b]=[...fingers.values()];
@@ -299,7 +301,7 @@ function bindCanvas(){
     if(e.button!==0)return;
     e.preventDefault();cv.setPointerCapture(e.pointerId);
     fingers.set(e.pointerId,{x:e.clientX,y:e.clientY});
-    if(fingers.size===1){gesture={x:e.clientX,y:e.clientY,lastX:e.clientX,lastY:e.clientY,moved:false};lastCell=-1;}
+    if(fingers.size===1){gesture={x:e.clientX,y:e.clientY,lastX:e.clientX,lastY:e.clientY,moved:false};}
     if(fingers.size===2){finishStroke();gesture=null;pair=pairData();}
   });
   cv.addEventListener('pointermove',e=>{
@@ -321,31 +323,66 @@ function bindCanvas(){
       pair=next;return;
     }
     if(!gesture)return;
-    const dx=e.clientX-gesture.lastX,dy=e.clientY-gesture.lastY;
-    if(Math.hypot(e.clientX-gesture.x,e.clientY-gesture.y)>7&&!gesture.moved){
-      gesture.moved=true;
-      if(tool!=='move'&&!activeRun?.running)drawTo(scene.pick(gesture.x,gesture.y,false));
+    if(tool==='tile'||tool==='erase'||tool==='land'){
+      for(const sample of e.getCoalescedEvents?.()||[])move(sample);
     }
-    if(gesture.moved){
-      if(tool==='move'||activeRun?.running)scene.pan(dx,dy);
-      else drawTo(scene.pick(e.clientX,e.clientY,tool!=='tile'));
-    }
-    gesture.lastX=e.clientX;gesture.lastY=e.clientY;
+    move(e);
   });
+  function move(e){
+    const here={x:e.clientX,y:e.clientY};
+    const prev={x:gesture.lastX,y:gesture.lastY};
+    if(here.x===prev.x&&here.y===prev.y)return;
+    if(!gesture.moved){
+      if(Math.hypot(here.x-gesture.x,here.y-gesture.y)<=5)return;
+      gesture.moved=true;
+      if(tool!=='move'&&tool!=='erase'&&!activeRun?.running){
+        let first=scene.pick(gesture.x,gesture.y,false);
+        if(tool==='tile'&&mode==='build'){
+          const targets=scene.brushTargets();
+          const hit=targets(gesture)[0];
+          const tile=world.tiles.get(hit?.id);
+          if(tile&&!world.tiles.has(forwardCell(hit.id,tile))){
+            first=hit.id;
+            // On a tilted map the top of a tile projects onto the row behind it.
+            // Start at its base, then ease back under the finger over six cells.
+            gesture.offset=Math.max(0,hit.baseY-gesture.y);
+            gesture.range=6*scene.canvas.clientHeight/scene.zoom;
+          }
+        }
+        drawTo(first);
+      }
+    }
+    if(tool==='move'||activeRun?.running)scene.pan(here.x-prev.x,here.y-prev.y);
+    else if(tool==='erase')sweep(prev,here);
+    else{
+      const travel=Math.hypot(here.x-gesture.x,here.y-gesture.y);
+      const shift=gesture.offset?gesture.offset*Math.max(0,1-travel/gesture.range):0;
+      drawTo(scene.pick(here.x,here.y+shift,!['tile','land'].includes(tool)));
+    }
+    gesture.lastX=here.x;gesture.lastY=here.y;
+  }
   function release(e){
-    const single=fingers.size===1&&gesture;
-    if(single&&!gesture.moved&&e.type!=='pointercancel'){
-      const hint=tool==='tile'&&mode!=='build'?scene.pickHint(e.clientX,e.clientY):-1;
-      const id=hint>=0?hint:scene.pick(e.clientX,e.clientY,true);
-      if(tool==='move'){
-        if(id>=0&&world.tiles.has(id)&&!activeRun)begin([id]);
-      }else drawTo(id,true);
+    if(!fingers.has(e.pointerId))return;
+    if(fingers.size===1&&gesture&&e.type==='pointerup'){
+      move(e);
+      if(!gesture.moved){
+        if(tool==='erase'&&!activeRun?.running)sweep(gesture,gesture,true);
+        else{
+          const hint=tool==='tile'&&mode!=='build'?scene.pickHint(e.clientX,e.clientY):-1;
+          const id=hint>=0?hint:scene.pick(e.clientX,e.clientY,true);
+          if(tool==='move'){
+            if(id>=0&&world.tiles.has(id)&&!activeRun)begin([id]);
+          }else drawTo(id,true);
+        }
+      }
     }
     fingers.delete(e.pointerId);
     if(fingers.size<2){pair=null;gesture=null;finishStroke();}
     scene.cursor.visible=false;
   }
   cv.addEventListener('pointerup',release);cv.addEventListener('pointercancel',release);
+  cv.addEventListener('lostpointercapture',release);
+  window.addEventListener('blur',()=>{fingers.clear();gesture=pair=null;finishStroke();});
   cv.addEventListener('wheel',e=>{e.preventDefault();scene.zoomBy(Math.exp(e.deltaY*.001));},{passive:false});
   cv.addEventListener('contextmenu',e=>e.preventDefault());
 }
@@ -371,7 +408,7 @@ function begin(starts=null){
   const p=plan(world,selected);
   if(!p.ordered.length){notice('请在骨牌上设置绿色起点');return;}
   activeRun={plan:p,time:0,last:0,count:0,paused:false,running:true,done:false};
-  playTone(660,.12,.045);refresh();frame=requestAnimationFrame(tick);
+  playTone(660,.12);refresh();frame=requestAnimationFrame(tick);
 }
 function tick(now){
   frame=0;
@@ -380,10 +417,11 @@ function tick(now){
   const delta=r.last?Math.min(1000,now-r.last):0;
   r.last=now;r.time+=delta*tempo;
   const events=r.plan.ordered;
-  let soundCount=0;
-  while(r.count<events.length&&events[r.count][1]<=r.time){
-    r.count++;
-    if(soundCount<3&&(r.count%2||events.length<8)){playTone(380+r.count%8*32,.047,.024);soundCount++;}
+  const before=r.count;
+  while(r.count<events.length&&events[r.count][1]<=r.time)r.count++;
+  if(r.count>before){
+    const tile=world.tiles.get(events[r.count-1][0]);
+    knock(r.count,tile.gear?'gear':tile.type);
   }
   scene.animate(r.plan,r.time);
   if(r.count!==r.lastCount||mode==='race'){r.lastCount=r.count;refresh();}
@@ -416,7 +454,7 @@ function finishRun(r){
   }
   shop.reward(playerCount+bonus);writeState();refresh();
   const victory=mode==='challenge'?cleared:mode==='race'?wonRace:allFell||world.goals.length&&goals.every(Number.isFinite);
-  if(victory){celebrate();cheer();[659,784,1047,1319].forEach((hz,i)=>setTimeout(()=>playTone(hz,.24,.045),i*110));}
+  if(victory){celebrate();cheer();[659,784,1047,1319].forEach((hz,i)=>setTimeout(()=>playTone(hz,.24),i*110));}
   const title=mode==='challenge'?(cleared?'闯关成功！':'再接通最后的路线'):mode==='race'?(wonRace?'你赢啦！':'对手获胜'):allFell?'全部倒下啦！':'连锁完成！';
   $('resultTitle').textContent=title;
   const body=$('resultBody');body.replaceChildren();
@@ -605,6 +643,12 @@ async function sharePanel(){
     body.append(field,copy);
   }catch{para(body,'无法生成分享链接，请尝试较小的地图。');}
 }
+function clearBoard(){
+  if(mode!=='build'||!window.confirm('清除全部骨牌、地形和标记？可以撤销。'))return;
+  stand();snapshot();world.tiles.clear();world.land.clear();world.starts=[];world.goals=[];
+  saveAuto();scene.rebuild(world);refresh();
+  if($('panel').open)closePanel();
+}
 function extra(){
   if(mode==='challenge')return levelsPanel();
   if(mode==='race'){
@@ -616,7 +660,7 @@ function extra(){
   para(body,'点骨牌摆放、拖动排成路线，分叉牌可以同时触发周围的骨牌。地形相邻高度差太大时需要斜坡或机关。');
   const grid=document.createElement('div');grid.className='panel-grid';
   grid.append(button('我的作品',libraryPanel),button('分享作品',sharePanel),button('地图主题',themePanel),button('每日任务',taskPanel),button('快速摆牌',templatesPanel),
-    button('清空建造区',()=>{if(!window.confirm('清空当前建造区？可以撤销。'))return;stand();snapshot();world.tiles.clear();world.land.clear();world.starts=[];world.goals=[];saveAuto();scene.rebuild(world);refresh();closePanel();},'panel-button secondary'));
+    button('清空建造区',clearBoard,'panel-button secondary'));
   body.append(grid);
 }
 function bind(){
@@ -634,7 +678,7 @@ function bind(){
     $('speed').setAttribute('aria-pressed',String(tempo!==1));
     $('speed').setAttribute('aria-label','播放速度 '+tempo+' 倍');
   });
-  $('sound').addEventListener('click',()=>{sound=!sound;$('sound').textContent=sound?'🔊':'🔇';$('sound').setAttribute('aria-pressed',String(sound));if(sound)playTone(500);});
+  $('sound').addEventListener('click',()=>{sound=!sound;setSound(sound);$('sound').textContent=sound?'🔊':'🔇';$('sound').setAttribute('aria-pressed',String(sound));if(sound)playTone(500);});
   $('zoomIn').addEventListener('click',()=>scene.zoomBy(.78));$('zoomOut').addEventListener('click',()=>scene.zoomBy(1.28));
   $('rotateView').addEventListener('click',()=>scene.rotate(Math.PI/4));
   $('topView').addEventListener('click',()=>scene.rotate(0,scene.incline>1.1?.76-scene.incline:1.39-scene.incline));

@@ -1,5 +1,6 @@
+import { setSound,unlockSound,knock,playTone } from './sound.js?v=1';
 import { paintGarden } from './garden.js';
-import { buildTrack, routes, drawingArea } from './track.js?v=3';
+import { buildTrack, routes, drawingArea } from './track.js?v=4';
 import { paintTiles, skins, themes } from './pieces.js?v=2';
 
 import { Shop, gearInfo } from './shop.js?v=4';
@@ -13,7 +14,7 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 let COUNT=21;
 let w, h, track, route = 0, theme = 0, faces = skins(theme,COUNT);
 let mode = 'ready', frame = 0, last = 0, elapsed = 0, paused = false;
-let lifted = 0, hits = 0, lifts = [], celebration = [], sound = true, audio;
+let lifted = 0, hits = 0, lifts = [], celebration = [], sound = true;
 const step = 93, standTime = 250;
 const tabs = [...document.querySelectorAll('nav button')];
 let variant=0, points=loadLayout(), history=[], topY, bottomY, activePointer=null;
@@ -52,34 +53,10 @@ function rebuild(){
   faces=skins(theme,COUNT,faces);
 }
 
-function unlockSound() {
-  if (!sound) return;
-  try {
-    const Audio = window.AudioContext || window.webkitAudioContext;
-    if (!Audio) return;
-    audio ??= new Audio();
-    if (audio.state !== 'running') audio.resume().catch(() => {});
-  } catch { audio = null; }
-}
-
-// Short decaying resonances for a wooden click. The rising notes are softer.
 function clickSound(index, up = false, final = false) {
-  if (!sound || audio?.state !== 'running') return;
-  const t = audio.currentTime;
-  const scale = [0,2,4,7,9,12,14,16];
-  const hz = final ? 880 : up ? 392 * 2**(scale[index%scale.length]/12) : 405 + (index*31)%108;
-  const duration = final ? .47 : up ? .115 : .062;
-  for (const [overtone,level] of [[1,.105],[2.36,.041],[4.12,.022]]) {
-    const osc = audio.createOscillator(), gain = audio.createGain();
-    osc.frequency.setValueAtTime(hz*overtone,t);
-    osc.frequency.exponentialRampToValueAtTime(hz*overtone*(up ? 1.02 : .78),t+.054);
-    gain.gain.setValueAtTime(.0001,t);
-    gain.gain.linearRampToValueAtTime(level,t+.002);
-    gain.gain.exponentialRampToValueAtTime(.0001,t+duration);
-    osc.connect(gain).connect(audio.destination);
-    osc.start(t);
-    osc.stop(t+duration);
-  }
+  if(!up)return knock(index);
+  const scale=[0,2,4,7,9,12,14,16];
+  playTone(final?880:392*2**(scale[index%8]/12),final ? .47 : .15);
 }
 
 function resize() {
@@ -361,7 +338,7 @@ $('color').addEventListener('click', () => {
   $('message').textContent = themes[theme]+'色';
 });
 $('sound').addEventListener('click', () => {
-  sound=!sound;
+  sound=!sound;setSound(sound);
   $('sound').setAttribute('aria-pressed',String(sound));
   unlockSound();
   clickSound(0,true);

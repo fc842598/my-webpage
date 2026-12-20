@@ -55,6 +55,32 @@ export function lineCells(from,to){
   }
   return result;
 }
+export function forwardCell(id,tile){
+  const {x,z}=coords(id),[dx,dz]=DIRS[tile.dir];
+  return index(x+dx,z+dz);
+}
+
+// Ease the corners of hand-drawn paths without changing the saved route.
+export function tilePoses(world){
+  if(world.bends)return world.bends;
+  const poses=new Map(),incoming=new Map();
+  for(const [id,t] of world.tiles){
+    if(t.gear||t.type==='split')continue;
+    const next=forwardCell(id,t);
+    if(world.tiles.has(next))incoming.set(next,incoming.has(next)?null:id);
+  }
+  for(const [id,prev] of incoming){
+    const tile=world.tiles.get(id);
+    if(prev==null||tile.gear||tile.type==='split'||world.land.has(id))continue;
+    const next=forwardCell(id,tile);
+    if(!world.tiles.has(next)||prev===next)continue;
+    const a=coords(prev),b=coords(id),c=coords(next);
+    const dx=a.x+c.x-2*b.x,dz=a.z+c.z-2*b.z;
+    if(!(dx||dz)||Math.abs(dx)>1||Math.abs(dz)>1)continue;
+    poses.set(id,{x:b.x+dx*.24,z:b.z+dz*.24,yaw:Math.atan2(a.x-c.x,a.z-c.z)});
+  }
+  return poses;
+}
 function horizontal(x1,x2,z){
   return Array.from({length:Math.abs(x2-x1)+1},(_,i)=>[x1+Math.sign(x2-x1)*i,z]);
 }
@@ -122,20 +148,35 @@ export function challengeWorld(number){
   const rnd=randomSeed(level*907+19);
   const rows=Math.min(7,2+Math.floor((level-1)/16));
   const width=Math.min(17,7+Math.floor((level-1)/8));
-  const x0=Math.floor((WIDTH-width)/2), z0=Math.floor((WIDTH-rows*2)/2);
-  let points=[];
-  for(let row=0;row<rows;row++){
-    const z=z0+row*2;
-    const start=row%2?x0+width-1:x0,end=row%2?x0:x0+width-1;
-    if(row) points.push([start,z-1]);
-    points.push(...horizontal(start,end,z));
-  }
+  const x0=Math.floor((WIDTH-width)/2),z0=Math.floor((WIDTH-1-(rows-1)*4)/2);
   const mirror=level%2===0, rotation=Math.floor((level-1)/5)%4;
-  points=points.map(([x,z])=>{
+  function transform(x,z){
     if(mirror)x=WIDTH-1-x;
     for(let i=0;i<rotation;i++)[x,z]=[WIDTH-1-z,x];
-    return [x,z];
-  });
+    return {x,z};
+  }
+  const points=[];
+  w.bends=new Map();
+  for(let row=0;row<rows;row++){
+    const z=z0+row*4,sign=row%2?-1:1;
+    const start=row%2?x0+width-1:x0,end=row%2?x0:x0+width-1;
+    const cx=end-2*sign;
+    for(const [x] of horizontal(row?start+3*sign:start,row===rows-1?end:cx,z)){
+      const p=transform(x,z);
+      points.push([p.x,p.z]);
+    }
+    if(row===rows-1)break;
+    // Six equal chords around a radius-two semicircle. Keep integer cell IDs
+    // for editing and use the real centre and tangent even while a tile is missing.
+    for(let step=1;step<=6;step++){
+      const a=step*Math.PI/6;
+      const p=transform(cx+sign*2*Math.sin(a),z+2-2*Math.cos(a));
+      const x=Math.round(p.x),y=Math.round(p.z);
+      points.push([x,y]);
+      const ahead=transform(cx+sign*(2*Math.sin(a)+Math.cos(a)),z+2-2*Math.cos(a)+Math.sin(a));
+      w.bends.set(index(x,y),{...p,yaw:Math.atan2(p.x-ahead.x,p.z-ahead.z)});
+    }
+  }
   const ids=addPath(w,points);
   w.starts=[ids[0]];
   w.goals=[ids.at(-1)];

@@ -1,14 +1,36 @@
 import assert from 'node:assert/strict';
+import {buildTrack,routes} from '../js/domino/track.js';
 import {
-  WIDTH,LIMIT,index,blank,addPath,starterWorld,challengeWorld,raceWorld,templateWorld,
+  WIDTH,LIMIT,coords,index,blank,addPath,starterWorld,challengeWorld,raceWorld,templateWorld,
   plan,pack,unpack,shareCode,readShare
 } from '../js/domino/world-model.js';
+
+for(let route=0;route<routes.length;route++){
+  for(const dims of [[390,844,176,675],[844,390,110,305],[320,568,145,420]]){
+    const track=buildTrack(...dims,route);
+    assert(track.resting.every(Number.isFinite));
+    assert(track.blocks.every(b=>!b.breakAfter),'No breaks in '+routes[route]);
+    if(dims[0]===390)assert(track.blocks.slice(0,-1).every(b=>b.align>Math.cos(Math.PI*50/180)),routes[route]);
+  }
+}
 
 for(let level=1;level<=100;level++){
   const world=challengeWorld(level);
   assert.equal(world.budget,world.hints.size,'Level '+level+' has a consistent budget');
   for(const [id,tile] of world.hints)world.tiles.set(id,tile);
-  assert(world.goals.every(id=>plan(world,world.starts).times.has(id)),'Level '+level+' is solvable');
+  const route=plan(world,world.starts).ordered.map(([id])=>id);
+  assert.equal(route.length,world.tiles.size,'Level '+level+' topples every tile');
+  assert.equal(route.at(-1),world.goals[0]);
+  let prev;
+  for(const id of route){
+    const pose=world.bends.get(id)??{...coords(id),yaw:-world.tiles.get(id).dir*Math.PI/4};
+    if(prev){
+      const gap=Math.hypot(pose.x-prev.x,pose.z-prev.z);
+      assert(gap>.99&&gap<1.04,'Curve spacing stays within reach');
+      assert(Math.cos(pose.yaw-prev.yaw)>=Math.cos(Math.PI/6)-1e-6,'Turn at most 30 degrees per tile');
+    }
+    prev=pose;
+  }
 }
 
 for(const world of [starterWorld(),...['wave','spiral','big'].map(templateWorld)]){

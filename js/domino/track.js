@@ -7,7 +7,7 @@ function shape(route,t) {
     case 4: return [(1-.79*t)*Math.sin(2*a), -(1-.79*t)*Math.cos(2*a)];
     case 5: return [Math.sin(a),-Math.cos(a)];
     case 6: return [Math.sin(2*a),Math.sin(a)];
-    case 7: return [.9*Math.sin(2*a),2*t-1];
+    case 7: return [.9*Math.sin(2*a),2*t-1-.07*Math.sin(4*a)];
     case 8: return [-Math.cos(a/2),1.8*Math.sin(a/2)-.9];
     case 9: {
       const r=.8+.2*Math.cos(5*a);
@@ -47,7 +47,9 @@ export function buildTrack(width, height, top, bottom, route, custom = null) {
       const a=points[j-1],b=points[j],u=(i*pitch-a.length)/(b.length-a.length);
       blocks.push({x:a.x+u*(b.x-a.x),z:a.z+u*(b.z-a.z)});
     }
-    return assemble(blocks,pitch*1.42,project,false,true);
+    if(route===5||route===8)return assemble(blocks,pitch*1.42,project,false,true);
+    const rounded=roundTurns(blocks,closed);
+    return assemble(rounded.blocks,rounded.pitch*1.42,project,false,true);
   }
   const COUNT = 21;
   const span = bottom - top;
@@ -94,6 +96,39 @@ export function buildTrack(width, height, top, bottom, route, custom = null) {
     blocks.push({ x: a.x + f * (b.x-a.x), z: a.z + f * (b.z-a.z) });
   }
   return assemble(blocks,size,project,!landscape,false);
+}
+
+// Cut sharp preset corners twice, then distribute tiles by arc length again.
+// Custom layouts keep their exact positions, gaps and mechanisms.
+function roundTurns(blocks,closed){
+  const count=blocks.length;
+  let path=blocks.map((b,i)=>{
+    if(!closed&&(i===0||i===count-1))return b;
+    const a=blocks[(i+count-1)%count],c=blocks[(i+1)%count];
+    return {x:.25*(a.x+2*b.x+c.x),z:.25*(a.z+2*b.z+c.z)};
+  });
+  for(let pass=0;pass<2;pass++){
+    const smooth=closed?[]:[path[0]];
+    for(let i=0;i<path.length-(closed?0:1);i++){
+      const a=path[i],b=path[(i+1)%path.length];
+      for(const u of [.25,.75])smooth.push({x:a.x+(b.x-a.x)*u,z:a.z+(b.z-a.z)*u});
+    }
+    if(!closed)smooth.push(path.at(-1));
+    path=smooth;
+  }
+  if(closed)path.push(path[0]);
+  const lengths=[0];
+  for(let i=1;i<path.length;i++)lengths.push(lengths[i-1]+distance(path[i-1],path[i]));
+  const n=Math.min(90,Math.ceil(count*1.35));
+  const pitch=lengths.at(-1)/(closed?n:n-1);
+  const result=[];
+  for(let i=0,j=1;i<n;i++){
+    while(j<path.length-1&&lengths[j]<i*pitch)j++;
+    const a=path[j-1],b=path[j];
+    const u=(i*pitch-lengths[j-1])/(lengths[j]-lengths[j-1]||1);
+    result.push({x:a.x+(b.x-a.x)*u,z:a.z+(b.z-a.z)*u});
+  }
+  return {blocks:result,pitch};
 }
 
 export function drawingArea(width,top,bottom) {

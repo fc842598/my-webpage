@@ -1,5 +1,5 @@
 import * as T from '../../vendor/three-r180/three.module.min.js';
-import { WIDTH,CELLS,LIMIT,TYPES,THEMES,coords,index,elevation } from './world-model.js?v=1';
+import { WIDTH,CELLS,LIMIT,TYPES,THEMES,coords,index,elevation,tilePoses } from './world-model.js?v=2';
 import { mechanisms } from './shop.js?v=4';
 
 const colors=[0xf85b55,0xffa43b,0xfadc47,0x62cb73,0x32cbd4,0x54a3ed,0x9271ec,0xf77dae];
@@ -59,6 +59,20 @@ function gearCanvas(gear){
   ctx.font='58px Arial, "Segoe UI Emoji", sans-serif';
   ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(gear.icon,64,67);
   const texture=new T.CanvasTexture(canvas);texture.colorSpace=T.SRGBColorSpace;return texture;
+}
+// Squared screen distance from a swipe to a projected upright domino.
+function swipeDistance(a,b,p){
+  const dx=b.x-a.x,dy=b.y-a.y,len=dx*dx+dy*dy;
+  if(dx){
+    const t=(p.x-a.x)/dx,y=a.y+t*dy;
+    if(t>=0&&t<=1&&y>=p.top&&y<=p.bottom)return 0;
+  }
+  const toFace=q=>(q.x-p.x)**2+Math.max(p.top-q.y,0,q.y-p.bottom)**2;
+  function toSwipe(y){
+    const t=len?Math.max(0,Math.min(1,((p.x-a.x)*dx+(y-a.y)*dy)/len)):0;
+    return (p.x-a.x-dx*t)**2+(y-a.y-dy*t)**2;
+  }
+  return Math.min(toFace(a),toFace(b),toSwipe(p.top),toSwipe(p.bottom));
 }
 export class WorldScene{
   constructor(container){
@@ -206,13 +220,15 @@ export class WorldScene{
     }
     this.decor.add(meshBatch(stem,trunks),meshBatch(cone,crowns),meshBatch(dot,extras));
   }
+  position(id){return this.poses.get(id)??coords(id);}
   rebuild(world){
     this.world=world;
+    this.poses=tilePoses(world);
     if(this.theme?.id!==world.theme)this.setTheme(world.theme);
     disposeGroup(this.terrain);disposeGroup(this.markers);
     const blocks=[],ramps=[],supports=[],tops=[];
     for(const [id,t] of world.land){
-      const {x,z}=coords(id),h=t.level*.58,ry=-t.dir*Math.PI/4;
+      const {x,z}=this.position(id),h=t.level*.58,ry=-t.dir*Math.PI/4;
       if(t.shape==='bridge'){
         tops.push(shapeTransform(x,h-.12,z,1,.24,1,this.theme.top));
         for(const dx of [-.35,.35])for(const dz of [-.35,.35])supports.push(shapeTransform(x+dx,h/2-.1,z+dz,.14,h-.1,.14,this.theme.slab));
@@ -247,7 +263,7 @@ export class WorldScene{
     for(let i=0;i<this.ids.length;i++){
       const id=this.ids[i],tile=world.tiles.get(id),p=TYPES.find(t=>t.id===tile.type)||TYPES[0];
       this.tiles.setColorAt(i,colorTemp.set(p.color??colors[tile.color%colors.length]));
-      const {x,z}=coords(id),h=elevation(world,id);
+      const {x,z}=this.position(id),h=elevation(world,id);
       tmp.position.set(x,h+.025,z+.08);tmp.scale.set(.88,.62,1);tmp.rotation.set(-Math.PI/2,0,0);tmp.updateMatrix();
       this.shadows.setMatrixAt(i,tmp.matrix);
     }
@@ -261,20 +277,20 @@ export class WorldScene{
     const guide=[],starts=[],goals=[];
     for(const id of this.world.hints.keys()){
       if(this.world.tiles.has(id))continue;
-      const {x,z}=coords(id);
+      const {x,z}=this.position(id);
       guide.push({...shapeTransform(x,elevation(this.world,id)+.085,z,1,1,1,0xffdb67),rx:-Math.PI/2});
     }
     for(const id of this.world.starts){
-      const {x,z}=coords(id);
+      const {x,z}=this.position(id);
       starts.push({...shapeTransform(x,elevation(this.world,id)+.1,z,1.18,1.18,1,0x5bee91),rx:-Math.PI/2});
     }
     for(const id of this.world.goals){
-      const {x,z}=coords(id);
+      const {x,z}=this.position(id);
       goals.push({...shapeTransform(x,elevation(this.world,id)+.12,z,1.26,1.26,1,0xffd33d),rx:-Math.PI/2});
     }
     this.markers.add(meshBatch(ring,guide,markerMaterial),meshBatch(ring,starts,markerMaterial),meshBatch(ring,goals,markerMaterial));
     for(const id of this.world.goals){
-      const {x,z}=coords(id),y=elevation(this.world,id);
+      const {x,z}=this.position(id),y=elevation(this.world,id);
       const flag=new T.Group();
       const post=new T.Mesh(new T.CylinderGeometry(.038,.045,1.8,8),material);
       post.position.set(x+.45,y+.9,z-.42);
@@ -287,7 +303,7 @@ export class WorldScene{
       const tile=this.world.tiles.get(id);
       if(!tile.gear||!this.gearTextures.has(tile.gear))continue;
       const sprite=new T.Sprite(new T.SpriteMaterial({map:this.gearTextures.get(tile.gear),depthTest:true}));
-      const {x,z}=coords(id);
+      const {x,z}=this.position(id);
       sprite.position.set(x,elevation(this.world,id)+1.67,z);
       sprite.scale.set(.72,.72,1);
       this.markers.add(sprite);this.gearSprites.set(id,sprite);
@@ -298,17 +314,17 @@ export class WorldScene{
     for(let i=0;i<this.ids.length;i++){
       const id=this.ids[i],tile=this.world.tiles.get(id);
       const profile=TYPES.find(t=>t.id===tile.type)||TYPES[0];
-      const {x,z}=coords(id),ground=elevation(this.world,id);
+      const {x,z}=this.position(id),ground=elevation(this.world,id);
       const start=plan?.times.get(id);
-      const fraction=start===undefined?0:T.MathUtils.clamp((time-start)/300,0,1);
+      const fraction=start===undefined?0:T.MathUtils.clamp((time-start)/(profile.delay*2.12),0,1);
       const value=Math.fround(fraction);
       if(this.lastFractions[i]===value)continue;
       this.lastFractions[i]=value;updated=true;
       const fall=fraction*fraction*(3-2*fraction)*Math.PI*.48;
-      rotation.setFromAxisAngle(axisY,-tile.dir*Math.PI/4);
+      const yaw=this.poses.get(id)?.yaw??(-tile.dir*Math.PI/4);
+      rotation.setFromAxisAngle(axisY,yaw);
       pitch.setFromAxisAngle(axisX,-fall);
       rotation.multiply(pitch);
-      const yaw=-tile.dir*Math.PI/4;
       const pivotX=x-Math.sin(yaw)*profile.depth/2,pivotZ=z-Math.cos(yaw)*profile.depth/2;
       position.set(pivotX,ground+.02,pivotZ);
       local.set(0,profile.height/2,profile.depth/2).applyQuaternion(rotation);
@@ -441,13 +457,36 @@ export class WorldScene{
     if(count){this.particleBody.instanceMatrix.needsUpdate=true;if(this.particleBody.instanceColor)this.particleBody.instanceColor.needsUpdate=true;}
     if(beamCount){this.beams.instanceMatrix.needsUpdate=true;if(this.beams.instanceColor)this.beams.instanceColor.needsUpdate=true;}
   }
+  // Freeze targets for one gesture so rebuilding the scene cannot move the brush.
+  brushTargets(land=false){
+    const rect=this.canvas.getBoundingClientRect(),unit=rect.height/this.zoom;
+    const targets=[];
+    for(const [id,tile] of land?this.world.land:this.world.tiles){
+      const {x,z}=this.position(id),h=elevation(this.world,id);
+      const p=V(x,h,z).project(this.camera);
+      const bottom=rect.top+(1-p.y)*rect.height/2;
+      const height=land?0:TYPES.find(t=>t.id===tile.type).height;
+      targets.push({id,x:rect.left+(1+p.x)*rect.width/2,bottom,top:bottom-height*unit*Math.cos(this.incline)});
+    }
+    const radius=Math.min(19,Math.max(7,unit*(land ? .59 : .49)));
+    return (a,b=a)=>{
+      const hits=[];
+      for(const p of targets){
+        if(p.x<Math.min(a.x,b.x)-radius||p.x>Math.max(a.x,b.x)+radius||
+           p.bottom<Math.min(a.y,b.y)-radius||p.top>Math.max(a.y,b.y)+radius)continue;
+        const distance=swipeDistance(a,b,p);
+        if(distance<=radius*radius)hits.push({id:p.id,distance,baseY:p.bottom});
+      }
+      return hits.sort((u,v)=>u.distance-v.distance);
+    };
+  }
   pickHint(clientX,clientY){
     const rect=this.canvas.getBoundingClientRect();
     const tolerance=Math.max(15,Math.min(32,rect.height/this.zoom*.48));
     let selected=-1,nearest=tolerance;
     for(const id of this.world.hints.keys()){
       if(this.world.tiles.has(id))continue;
-      const {x,z}=coords(id);
+      const {x,z}=this.position(id);
       const point=V(x,elevation(this.world,id)+.085,z).project(this.camera);
       if(point.x<-1||point.x>1||point.y<-1||point.y>1)continue;
       const distance=Math.hypot(clientX-(rect.left+(point.x+1)*rect.width/2),clientY-(rect.top+(1-point.y)*rect.height/2));
@@ -474,7 +513,7 @@ export class WorldScene{
   point(clientX,clientY){
     const id=this.pick(clientX,clientY);
     if(id<0){this.cursor.visible=false;return;}
-    const {x,z}=coords(id);
+    const {x,z}=this.position(id);
     this.cursor.visible=true;this.cursor.position.set(x,elevation(this.world,id)+.04,z);this.render();
   }
   render(){this.renderer.render(this.scene,this.camera);}
