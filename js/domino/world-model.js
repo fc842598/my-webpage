@@ -1,7 +1,8 @@
-import { mechanisms, gearInfo } from './shop.js?v=4';
+import { mechanisms, gearInfo } from './shop.js?v=5';
 
-export const WIDTH=36;
-export const LIMIT=1000;
+export const WIDTH=48;
+export const LIMIT=2000;
+export const HEIGHT=10;
 export const CELLS=WIDTH*WIDTH;
 export const DIRS=[[0,-1],[1,-1],[1,0],[1,1],[0,1],[-1,1],[-1,0],[-1,-1]];
 export const TYPES=[
@@ -10,7 +11,8 @@ export const TYPES=[
   {id:'giant',name:'巨型',height:2.0,width:.91,depth:.30,delay:163,color:0xf2803d},
   {id:'ice',name:'冰块',height:1.38,width:.69,depth:.23,delay:76,color:0x5adffa},
   {id:'glow',name:'发光',height:1.38,width:.69,depth:.23,delay:93,color:0xfbd85a},
-  {id:'split',name:'分叉',height:1.48,width:.82,depth:.25,delay:120,color:0xb376f1}
+  {id:'split',name:'分叉',height:1.48,width:.82,depth:.25,delay:120,color:0xb376f1},
+  {id:'metal',name:'金属',height:1.38,width:.72,depth:.24,delay:115,color:0x849bbc}
 ];
 export const THEMES=[
   {id:'garden',name:'森林草地',sky:0x9cddf9,ground:0x83be69,grid:0xb7da88,slab:0x946244,top:0xa9db7e,accent:0x2a8c55},
@@ -30,7 +32,7 @@ export function elevation(world,id){
   return t ? t.level*.58 : 0;
 }
 export function blank(name='我的多米诺世界'){
-  return {name,theme:'garden',tiles:new Map(),land:new Map(),starts:[],goals:[],fixed:new Set(),hints:new Map()};
+  return {name,theme:'garden',tiles:new Map(),land:new Map(),starts:[],goals:[],fixed:new Set(),hints:new Map(),zones:new Map(),sites:new Map()};
 }
 export function addPath(world,points,type='normal',color=0){
   const ids=points.map(([x,z])=>index(x,z)).filter(id=>id>=0);
@@ -112,7 +114,7 @@ export function starterWorld(){
   return w;
 }
 export function templateWorld(kind){
-  const names={wave:'彩虹波浪',spiral:'旋转螺旋',big:'千牌大阵'};
+  const names={wave:'彩虹波浪',spiral:'旋转螺旋',big:'千牌大阵',mega:'两千牌大阵'};
   const w=blank(names[kind]||'彩虹波浪');
   const points=[];
   if(kind==='spiral'){
@@ -126,14 +128,14 @@ export function templateWorld(kind){
       if(left<=right){for(let z=bottom;z>=top;z--)points.push([left,z]);left++;}
     }
   }else{
-    const big=kind==='big',left=big?1:7,right=big?34:28,start=big?3:10,rows=big?30:8,spacing=big?1:2;
+    const mega=kind==='mega',big=kind==='big'||mega,left=big?1:7,right=mega?46:big?34:28,start=mega?1:big?3:10,rows=mega?44:big?30:8,spacing=big?1:2;
     for(let row=0;row<rows;row++){
       const z=start+row*spacing,x0=row%2?right:left,x1=row%2?left:right;
       if(row&&spacing>1)points.push([x0,z-1]);
       points.push(...horizontal(x0,x1,z));
     }
   }
-  const ids=addPath(w,points.slice(0,LIMIT));
+  const ids=addPath(w,points.slice(0,kind==='big'?1000:LIMIT));
   w.starts=[ids[0]];w.goals=[ids.at(-1)];
   return w;
 }
@@ -141,7 +143,7 @@ function randomSeed(seed){
   let n=seed>>>0;
   return ()=>{n=(1664525*n+1013904223)>>>0;return n/4294967296;};
 }
-export function challengeWorld(number){
+export function curvedWorld(number){
   const level=Math.max(1,Math.min(100,Math.floor(number)));
   const w=blank('第 '+level+' 关');
   w.theme=THEMES[Math.floor((level-1)/20)].id;
@@ -222,37 +224,56 @@ export function raceWorld(){
   w.raceLeft=new Set(red);
   return w;
 }
+export function blocked(world,id){
+  return ['wall','lava','river'].includes(world.zones.get(id))&&!world.land.has(id);
+}
 function tileNeighbors(world,id,tile){
+  const site=world.sites.get(id);
+  if(site?.kind==='land'&&world.land.get(id)?.shape!==site.shape)return [];
+  if(site?.kind==='gear'&&!site.accept.includes(tile.gear))return [];
+  if(site?.kind==='turn'&&tile.dir!==site.dir)return [];
   const {x,z}=coords(id),[dx,dz]=DIRS[tile.dir];
   const height=elevation(world,id);
   const profile=TYPES.find(t=>t.id===tile.type)||TYPES[0];
   const candidates=[];
   for(let dir=0;dir<8;dir++){
     const [sx,sz]=DIRS[dir],next=index(x+sx,z+sz),target=world.tiles.get(next);
-    if(!target)continue;
+    if(!target||blocked(world,next))continue;
     const delta=(dir-tile.dir+8)%8;
     const angle=Math.min(delta,8-delta);
     const up=elevation(world,next)-height;
     const ramp=world.land.get(id)?.shape==='ramp'||world.land.get(next)?.shape==='ramp';
     if(up>(profile.id==='giant'?1.2:ramp?1.17:.65)||up<-1.28)continue;
-    if(profile.id==='split'||angle<=1)candidates.push({id:next,angle,delay:profile.delay+Math.abs(up)*30});
+    if(profile.id==='split'||angle<=1){
+      const delay=world.zones.get(id)==='ice'?65:profile.delay;
+      candidates.push({id:next,angle,delay:delay+Math.abs(up)*30});
+    }
   }
   if(tile.gear){
     const gear=gearInfo(tile.gear);
     if(gear){
+      if(tile.gear==='delay'){
+        candidates.sort((a,b)=>a.angle-b.angle);
+        return candidates.slice(0,1).map(t=>({...t,delay:t.delay+(world.sync?460:2000),gear:tile.gear}));
+      }
       const reachable=[];
       for(const [next] of world.tiles){
-        if(next===id)continue;
+        if(next===id||blocked(world,next))continue;
+        if(site?.target!=null&&site.target!==next)continue;
+        if(tile.gear==='magnet'&&world.tiles.get(next).type!=='metal')continue;
+        if(tile.gear==='lift'&&elevation(world,next)<=height)continue;
         const target=coords(next),sx=target.x-x,sz=target.z-z;
         const distance=Math.hypot(sx,sz,elevation(world,next)-height);
-        if(distance>gear.reach*1.38)continue;
+        if(distance>gear.reach*(tile.gear==='blast'?1:1.38))continue;
         const dot=(sx*dx+sz*dz)/(Math.hypot(sx,sz)*Math.hypot(dx,dz));
-        if(dot<.25&&tile.gear!=='portal')continue;
+        if(dot<.25&&!['portal','blast'].includes(tile.gear))continue;
         reachable.push({id:next,distance,dot,delay:gear.duration,gear:tile.gear});
       }
       // Prefer the closest aligned destination, even if another tile is nearer to the side.
       reachable.sort((a,b)=>(a.dot>=.8?0:1)-(b.dot>=.8?0:1)||a.distance-b.distance||b.dot-a.dot);
+      if(tile.gear==='blast')return reachable;
       if(reachable.length)return reachable.slice(0,tile.type==='split'?3:1);
+      if(site?.kind==='gear'||['magnet','lift'].includes(tile.gear))return [];
     }
   }
   candidates.sort((a,b)=>a.angle-b.angle);
@@ -266,40 +287,43 @@ export function plan(world,starts){
     const event=queue.pop();
     if(times.get(event.id)!==event.time)continue;
     for(const next of tileNeighbors(world,event.id,world.tiles.get(event.id))){
-      const time=event.time+next.delay;
+      let time=event.time+next.delay;
+      // Moving rafts dock every 1.2 seconds. A waiting tile fires at docking.
+      if(world.zones.get(next.id)==='raft')time=Math.ceil(time/1200)*1200;
       if((times.get(next.id)??Infinity)<=time)continue;
       times.set(next.id,time);
       queue.push({id:next.id,time});
-      if(next.gear) links.push({from:event.id,to:next.id,start:event.time,duration:next.delay,gear:next.gear});
+      if(next.gear) links.push({from:event.id,to:next.id,start:event.time,duration:time-event.time,gear:next.gear});
     }
   }
   const ordered=[...times].sort((a,b)=>a[1]-b[1]);
   return {times,ordered,links:links.filter(link=>times.get(link.to)===link.start+link.duration),duration:(ordered.at(-1)?.[1]??0)+480};
 }
 export function pack(world){
-  return {v:1,name:world.name,theme:world.theme,
+  return {v:2,name:world.name,theme:world.theme,
     tiles:[...world.tiles].map(([id,t])=>[id,t.dir,TYPES.findIndex(x=>x.id===t.type),t.color,mechanisms.findIndex(x=>x.id===t.gear)]),
     land:[...world.land].map(([id,t])=>[id,t.level,['block','ramp','stairs','bridge'].indexOf(t.shape),t.dir]),
     starts:world.starts,goals:world.goals};
 }
 const validId=n=>Number.isInteger(n)&&n>=0&&n<CELLS;
 export function unpack(data){
-  if(data?.v!==1||!Array.isArray(data.tiles)||!Array.isArray(data.land))throw Error('地图格式不正确');
+  if(![1,2].includes(data?.v)||!Array.isArray(data.tiles)||!Array.isArray(data.land))throw Error('地图格式不正确');
+  const convert=id=>data.v===1?(Number.isInteger(id)&&id>=0&&id<1296?index(id%36+6,Math.floor(id/36)+6):-1):id;
   const w=blank(typeof data.name==='string'?data.name.slice(0,40):'分享地图');
   if(THEMES.some(t=>t.id===data.theme))w.theme=data.theme;
   for(const item of data.tiles.slice(0,LIMIT)){
     if(!Array.isArray(item))continue;
-    const [id,dir,type,color,gear]=item;
+    const [raw,dir,type,color,gear]=item,id=convert(raw);
     if(!validId(id)||!Number.isInteger(dir)||dir<0||dir>7)continue;
     w.tiles.set(id,{dir,type:TYPES[type]?.id||'normal',color:Number.isInteger(color)?Math.max(0,Math.min(7,color)):0,gear:mechanisms[gear]?.id||null});
   }
   for(const item of data.land.slice(0,CELLS)){
     if(!Array.isArray(item))continue;
-    const [id,l,s,d]=item;
-    if(validId(id)&&Number.isInteger(l)&&l>0&&l<=6)w.land.set(id,{level:l,shape:['block','ramp','stairs','bridge'][s]||'block',dir:Number.isInteger(d)?d&7:0});
+    const [raw,l,s,d]=item,id=convert(raw);
+    if(validId(id)&&Number.isInteger(l)&&l>0&&l<=HEIGHT)w.land.set(id,{level:l,shape:['block','ramp','stairs','bridge'][s]||'block',dir:Number.isInteger(d)?d&7:0});
   }
-  w.starts=(Array.isArray(data.starts)?data.starts:[]).filter(i=>w.tiles.has(i)).slice(0,8);
-  w.goals=(Array.isArray(data.goals)?data.goals:[]).filter(validId).slice(0,12);
+  w.starts=(Array.isArray(data.starts)?data.starts:[]).map(convert).filter(i=>w.tiles.has(i)).slice(0,8);
+  w.goals=(Array.isArray(data.goals)?data.goals:[]).map(convert).filter(validId).slice(0,12);
   return w;
 }
 function bytesToUrl(bytes){

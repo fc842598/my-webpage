@@ -1,6 +1,6 @@
 import * as T from '../../vendor/three-r180/three.module.min.js';
-import { WIDTH,CELLS,LIMIT,TYPES,THEMES,coords,index,elevation,tilePoses } from './world-model.js?v=2';
-import { mechanisms } from './shop.js?v=4';
+import { WIDTH,HEIGHT,CELLS,LIMIT,TYPES,THEMES,coords,index,elevation,tilePoses } from './world-model.js?v=3';
+import { mechanisms } from './shop.js?v=5';
 
 const colors=[0xf85b55,0xffa43b,0xfadc47,0x62cb73,0x32cbd4,0x54a3ed,0x9271ec,0xf77dae];
 const V=(x,y,z)=>new T.Vector3(x,y,z);
@@ -86,7 +86,7 @@ export class WorldScene{
     this.canvas.setAttribute('aria-label','3D多米诺地图');
     this.scene=new T.Scene();
     this.camera=new T.OrthographicCamera(-10,10,10,-10,.1,220);
-    this.center=V(17.5,0,17.5);
+    this.center=V((WIDTH-1)/2,0,(WIDTH-1)/2);
     this.angle=.63;this.incline=.76;this.zoom=24;this.aspect=1;
     this.scene.add(new T.HemisphereLight(0xf6faff,0x959271,1.55));
     const light=new T.DirectionalLight(0xffeddf,2.10);
@@ -94,9 +94,9 @@ export class WorldScene{
     this.terrain=new T.Group();this.decor=new T.Group();this.markers=new T.Group();this.effects=new T.Group();
     this.scene.add(this.decor,this.terrain,this.markers,this.effects);
     this.floor=new T.Mesh(new T.BoxGeometry(WIDTH,.38,WIDTH),new T.MeshStandardMaterial({roughness:.94}));
-    this.floor.position.set(17.5,-.26,17.5);this.scene.add(this.floor);
+    this.floor.position.set((WIDTH-1)/2,-.26,(WIDTH-1)/2);this.scene.add(this.floor);
     const base=new T.Mesh(new T.BoxGeometry(WIDTH+.5,1.2,WIDTH+.5),new T.MeshStandardMaterial({color:0xa5794e,roughness:.9}));
-    base.position.set(17.5,-1,17.5);this.scene.add(base);
+    base.position.set((WIDTH-1)/2,-1,(WIDTH-1)/2);this.scene.add(base);
     const lines=[];
     for(let i=0;i<=WIDTH;i++){
       lines.push(i-.5,.011,-.5,i-.5,.011,WIDTH-.5,-.5,.011,i-.5,WIDTH-.5,.011,i-.5);
@@ -121,6 +121,9 @@ export class WorldScene{
     this.gearTextures=new Map(mechanisms.map(g=>[g.id,gearCanvas(g)]));
     this.cursor=new T.Mesh(new T.BoxGeometry(.94,.045,.94),new T.MeshBasicMaterial({color:0xffe34c,transparent:true,opacity:.65,depthWrite:false}));
     this.cursor.visible=false;this.scene.add(this.cursor);
+    this.focusRing=new T.Mesh(ring,new T.MeshBasicMaterial({color:0xff314d,depthTest:false,transparent:true}));
+    this.focusRing.renderOrder=9;this.focusRing.rotation.x=-Math.PI/2;
+    this.focusRing.scale.setScalar(1.42);this.focusRing.visible=false;this.scene.add(this.focusRing);
     this.raycaster=new T.Raycaster();
     this.plane=new T.Plane(V(0,1,0),0);
     this.particleBody=new T.InstancedMesh(dot,new T.MeshBasicMaterial(),LIMIT);
@@ -139,7 +142,9 @@ export class WorldScene{
   }
   resize(){
     const w=Math.max(1,this.container.clientWidth),h=Math.max(1,this.container.clientHeight);
-    this.aspect=w/h;this.renderer.setSize(w,h,false);this.updateCamera();this.render();
+    const refit=this.world&&Math.abs(w/h-this.aspect)>.15;
+    this.aspect=w/h;this.renderer.setSize(w,h,false);
+    if(refit)this.fit();else{this.updateCamera();this.render();}
   }
   updateCamera(){
     const radius=58, horizontal=Math.cos(this.incline)*radius;
@@ -169,12 +174,12 @@ export class WorldScene{
     this.updateCamera();this.render();
   }
   zoomBy(factor){
-    this.zoom=T.MathUtils.clamp(this.zoom*factor,5,80);
+    this.zoom=T.MathUtils.clamp(this.zoom*factor,5,170);
     this.updateCamera();this.render();
   }
   fit(all=false){
-    const ids=[...this.world.tiles.keys(),...this.world.land.keys(),...this.world.hints.keys()];
-    if(!ids.length||all){this.center.set(17.5,0,17.5);this.zoom=all?Math.min(80,WIDTH*1.45/Math.min(1,this.aspect)):22;}
+    const ids=[...this.world.tiles.keys(),...this.world.land.keys(),...this.world.hints.keys(),...this.world.zones.keys()];
+    if(!ids.length||all){this.center.set((WIDTH-1)/2,0,(WIDTH-1)/2);this.zoom=all?Math.min(170,WIDTH*1.45/Math.min(1,this.aspect)):22;}
     else{
       const points=ids.map(coords),xs=points.map(p=>p.x),zs=points.map(p=>p.z);
       const minX=Math.min(...xs),maxX=Math.max(...xs),minZ=Math.min(...zs),maxZ=Math.max(...zs);
@@ -185,7 +190,7 @@ export class WorldScene{
           (dx*Math.sin(this.angle)+dz*Math.cos(this.angle))*Math.sin(this.incline)];
       });
       this.zoom=T.MathUtils.clamp(Math.max(10,Math.max(...projected.map(p=>Math.abs(p[0])))*2.58/this.aspect,
-        Math.max(...projected.map(p=>Math.abs(p[1])))*2.3+4),8,80);
+        Math.max(...projected.map(p=>Math.abs(p[1])))*2.3+4),8,170);
     }
     this.updateCamera();this.render();
   }
@@ -203,6 +208,7 @@ export class WorldScene{
       const x=side===0?-2.7:side===1?WIDTH+1.7:pos;
       const z=side===2?-2.8:side===3?WIDTH+1.8:pos;
       const s=.8+(i%6)*.17;
+      if(id!=='space')extras.push(shapeTransform(x,-.21,z,2.4*s,.56,2.25*s,theme.top));
       if(id==='space'){
         extras.push(shapeTransform(x,2.2+(i%5)*.7,z,.5*s,.5*s,.5*s,i%2?0xfce9a3:theme.accent));
       }else if(id==='volcano'){
@@ -220,10 +226,39 @@ export class WorldScene{
     }
     this.decor.add(meshBatch(stem,trunks),meshBatch(cone,crowns),meshBatch(dot,extras));
   }
+  idle(time){
+    this.drawEffects(null,time);
+    this.render();
+  }
+  screenPoint(id,up=0){
+    const {x,z}=this.position(id);
+    const p=V(x,elevation(this.world,id)+up,z).project(this.camera);
+    return {x:(1+p.x)*this.canvas.clientWidth/2,y:(1-p.y)*this.canvas.clientHeight/2};
+  }
+  focus(id){
+    this.focusRing.visible=Number.isInteger(id)&&id>=0;
+    if(this.focusRing.visible){
+      const {x,z}=this.position(id);
+      const p=this.screenPoint(id);
+      if(p.x<16||p.y<55||p.x>this.canvas.clientWidth-16||p.y>this.canvas.clientHeight-50){
+        this.center.set(x,elevation(this.world,id),z);this.updateCamera();
+      }
+      this.focusRing.position.set(x,elevation(this.world,id)+.17,z);
+    }
+    this.render();
+  }
+  follow(id,dt){
+    const {x,z}=this.position(id),t=1-Math.exp(-Math.min(100,dt)/180);
+    this.center.lerp(V(x,elevation(this.world,id)+.7,z),t);
+    this.zoom+=(Math.min(this.zoom,10/Math.min(1,this.aspect))-this.zoom)*t;
+    this.updateCamera();
+  }
   position(id){return this.poses.get(id)??coords(id);}
   rebuild(world){
     this.world=world;
     this.poses=tilePoses(world);
+    this.dynamic=[...world.zones.values()].some(kind=>['lava','ice','raft'].includes(kind));
+    this.focusRing.visible=false;
     if(this.theme?.id!==world.theme)this.setTheme(world.theme);
     disposeGroup(this.terrain);disposeGroup(this.markers);
     const blocks=[],ramps=[],supports=[],tops=[];
@@ -260,9 +295,11 @@ export class WorldScene{
     });
     this.glow.count=glowCount;this.ice.count=iceCount;
     this.tiles.count=this.ids.length;this.pips.count=this.ids.length*3;this.shadows.count=this.ids.length;
+    const skins={gold:[0xffb022,0xffd260,0xffed99],crystal:[0x56efff,0x87caff,0xe0fdff],space:[0x614ad2,0x9955ed,0x2957b9,0xf267bc]};
+    const palette=skins[this.skin]||colors;
     for(let i=0;i<this.ids.length;i++){
       const id=this.ids[i],tile=world.tiles.get(id),p=TYPES.find(t=>t.id===tile.type)||TYPES[0];
-      this.tiles.setColorAt(i,colorTemp.set(p.color??colors[tile.color%colors.length]));
+      this.tiles.setColorAt(i,colorTemp.set(p.color??palette[tile.color%palette.length]));
       const {x,z}=this.position(id),h=elevation(world,id);
       tmp.position.set(x,h+.025,z+.08);tmp.scale.set(.88,.62,1);tmp.rotation.set(-Math.PI/2,0,0);tmp.updateMatrix();
       this.shadows.setMatrixAt(i,tmp.matrix);
@@ -274,7 +311,37 @@ export class WorldScene{
     if(this.tiles.count)this.tiles.computeBoundingSphere();
   }
   buildMarkers(){
-    const guide=[],starts=[],goals=[];
+    const guide=[],starts=[],goals=[],sites=[],features=[],arrows=[];
+    const block=(...args)=>features.push(shapeTransform(...args));
+    for(const [id,kind] of this.world.zones){
+      const {x,z}=coords(id);
+      if(kind==='wall'){
+        block(x,.35,z,.98,.85,.98,0x65738a);
+        block(x,.84,z,.92,.15,.92,0xa8b4c3);
+      }else{
+        const colors={river:0x32a9ef,raft:0x32a9ef,ice:0x9debff,rail:0x975739,pit:0x433253,lava:0xe84220,gate:0xd79642};
+        block(x,.02,z,1,.075,1,colors[kind]);
+        if(kind==='rail')for(const offset of [-.28,.28]){
+          const alongX=this.world.zones.get(index(x+1,z))==='rail'||this.world.zones.get(index(x-1,z))==='rail';
+          block(x+(alongX?0:offset),.11,z+(alongX?offset:0),alongX?1:.08,.09,alongX ? .08 : 1,0xcbd9db);
+        }
+        if(kind==='ice'||kind==='river')block(x,.07,z,.61,.025,.10,0xc1f9ff,.25);
+      }
+    }
+    for(const [id,s] of this.world.sites){
+      const {x,z}=this.position(id),y=elevation(this.world,id),tile=this.world.tiles.get(id);
+      const done=s.kind==='land'?this.world.land.has(id):s.kind==='turn'?false:!!tile.gear;
+      sites.push({...shapeTransform(x,y+.12,z,1.18,1.18,1,done?0x42e989:0x248cff),rx:-Math.PI/2});
+      if(s.kind==='turn'){
+        const a=-tile.dir*Math.PI/4;
+        arrows.push({...shapeTransform(x-Math.sin(a)*.44,y+1.72,z-Math.cos(a)*.44,.45,.56,.45,0x1467ff,a),rx:-Math.PI/2});
+      }
+    }
+    for(const id of this.world.hiddenTiles||[]){
+      const {x,z}=coords(id);
+      sites.push({...shapeTransform(x,elevation(this.world,id)+.1,z,1.22,1.22,1,0xff6b23),rx:-Math.PI/2});
+    }
+    this.markers.add(meshBatch(ring,sites,markerMaterial),meshBatch(cone,arrows,markerMaterial));
     for(const id of this.world.hints.keys()){
       if(this.world.tiles.has(id))continue;
       const {x,z}=this.position(id);
@@ -291,6 +358,14 @@ export class WorldScene{
     this.markers.add(meshBatch(ring,guide,markerMaterial),meshBatch(ring,starts,markerMaterial),meshBatch(ring,goals,markerMaterial));
     for(const id of this.world.goals){
       const {x,z}=this.position(id),y=elevation(this.world,id);
+      if(this.world.castles){
+        block(x,y+.53,z+1.08,2.2,1.14,.75,0xffd798);
+        block(x,y+.4,z+.65,.45,.8,.08,0x926342);
+        for(const side of [-1,1]){
+          block(x+side,y+.83,z+1,.62,1.7,.85,0xfff2cd);
+          block(x+side,y+1.74,z+1,.75,.25,.97,0xe46c53);
+        }
+      }
       const flag=new T.Group();
       const post=new T.Mesh(new T.CylinderGeometry(.038,.045,1.8,8),material);
       post.position.set(x+.45,y+.9,z-.42);
@@ -298,6 +373,7 @@ export class WorldScene{
       top.position.set(x+.76,y+1.49,z-.42);
       flag.add(post,top);this.markers.add(flag);
     }
+    this.markers.add(meshBatch(box,features));
     this.gearSprites.clear();
     for(const id of this.ids){
       const tile=this.world.tiles.get(id);
@@ -315,6 +391,7 @@ export class WorldScene{
       const id=this.ids[i],tile=this.world.tiles.get(id);
       const profile=TYPES.find(t=>t.id===tile.type)||TYPES[0];
       const {x,z}=this.position(id),ground=elevation(this.world,id);
+      const zone=this.world.zones.get(id);
       const start=plan?.times.get(id);
       const fraction=start===undefined?0:T.MathUtils.clamp((time-start)/(profile.delay*2.12),0,1);
       const value=Math.fround(fraction);
@@ -325,7 +402,8 @@ export class WorldScene{
       rotation.setFromAxisAngle(axisY,yaw);
       pitch.setFromAxisAngle(axisX,-fall);
       rotation.multiply(pitch);
-      const pivotX=x-Math.sin(yaw)*profile.depth/2,pivotZ=z-Math.cos(yaw)*profile.depth/2;
+      const slide=zone==='ice' ? .47*fraction : 0;
+      const pivotX=x-Math.sin(yaw)*(profile.depth/2+slide),pivotZ=z-Math.cos(yaw)*(profile.depth/2+slide);
       position.set(pivotX,ground+.02,pivotZ);
       local.set(0,profile.height/2,profile.depth/2).applyQuaternion(rotation);
       body.copy(position).add(local);
@@ -375,6 +453,24 @@ export class WorldScene{
       tmp.scale.set(width,Math.max(.03,v.length()),width);
       tmp.updateMatrix();mesh.setMatrixAt(n,tmp.matrix);mesh.setColorAt(n,colorTemp.set(c));used.set(mesh,n+1);
     };
+    for(const [id,kind] of this.world.zones){
+      const {x,z}=coords(id);
+      if(kind==='lava'){
+        const off=(time/800+x*.19+z*.28)%1;
+        piece(this.effectParts,x,.09,z+off-.5,.84,.04,.14,0xffb52c);
+      }
+      if(kind==='raft'){
+        const offset=.45*Math.sin(Math.min(time,plan?.times.get(id)??Infinity)*Math.PI/600);
+        piece(this.effectParts,x+offset,.105,z,.92,.14,.91,0xd59048);
+      }
+      if(kind==='ice')piece(this.effectParts,x,.10,z+(time%620)/900-.32,.7,.02,.075,0xfaffff);
+    }
+    for(const [id,s] of this.world.sites){
+      if(s.kind!=='gear'||s.accept[0]!=='key')continue;
+      const {x,z}=coords(s.target),a=coords(id),open=plan?.times.get(id);
+      const u=open==null?0:T.MathUtils.clamp((time-open)/650,0,1);
+      piece(this.effectParts,(x+a.x)/2,.8+u*2,(z+a.z)/2,x===a.x?1.4:.2,1.65,x===a.x ? .2 : 1.4,0x9b4d28);
+    }
     if(plan)for(const link of plan.links){
       if(time<link.start||time>link.start+link.duration||count>=LIMIT)continue;
       const u=(time-link.start)/link.duration, a=coords(link.from),b=coords(link.to);
@@ -396,12 +492,60 @@ export class WorldScene{
         continue;
       }
       const yaw=Math.atan2(bx-ax,bz-az);
+      if(link.gear==='blast'||link.gear==='delay'){
+        const size=link.gear==='blast'?1+u*5:.9+Math.sin(u*12)*.3;
+        piece(this.effectRings,ax,ay,az,size,size,size,link.gear==='blast'?0xff7c18:0xffcc28,0,Math.PI/2);
+        continue;
+      }
+      if(link.gear==='magnet'){
+        for(const side of [-1,1]){
+          const off=side*.34;
+          piece(this.effectParts,ax+Math.cos(yaw)*off,ay+.46,az-Math.sin(yaw)*off,.22,.24,.82,side<0?0xff4040:0x3483ef,yaw);
+        }
+        for(let j=0;j<6;j++){
+          const k=(j/6+1-u)%1;
+          piece(this.effectParts,ax+(bx-ax)*k,height,az+(bz-az)*k,.16,.16,.32,j%2?0x338bff:0xf6384b,yaw);
+        }
+        continue;
+      }
+      if(link.gear==='lift'){
+        const up=Math.min(1,u*1.45),forward=Math.max(0,(u-.69)/.31);
+        piece(this.effectParts,ax,ay+(by-ay)*up-.32,az,1.3,.18,1.3,0xffbe23);
+        piece(this.effectParts,ax+(bx-ax)*forward,ay+(by-ay)*up,az+(bz-az)*forward,.52,.65,.52,0x267bd0);
+        continue;
+      }
+      if(link.gear==='drawbridge'){
+        const u1=Math.min(1,u*1.6)*Math.PI/2;
+        const end=V(ax+(bx-ax)*Math.sin(u1),by-.59+Math.hypot(bx-ax,bz-az)*Math.cos(u1),az+(bz-az)*Math.sin(u1));
+        for(const dx of [-.33,0,.33]){
+          const v=V(dx*Math.cos(yaw),0,-dx*Math.sin(yaw));
+          rod(this.effectParts,V(ax,ay-.59,az).add(v),end.clone().add(v),.35,0xb87338);
+        }
+        if(u<.6)continue;
+      }
+      if(link.gear==='key'){
+        if(!this.world.sites.has(link.from)){
+          piece(this.effectParts,(ax+bx)/2,ay+1.75*u,(az+bz)/2,1.4,1.6,.18,0x9b4d28,yaw);
+        }
+        piece(this.effectRings,x,height,z,.72,.72,.72,0xffc200,yaw);
+        piece(this.effectParts,x,height-.39,z,.12,.59,.16,0xffc200,yaw);
+        continue;
+      }
+      if(link.gear==='train'){
+        for(const side of [-.29,.29]){
+          const v=V(Math.cos(yaw)*side,-.56,-Math.sin(yaw)*side);
+          rod(this.effectParts,V(ax,ay,az).add(v),V(bx,by,bz).add(v),.09,0x556578);
+        }
+        piece(this.effectParts,x,height,z,.75,.62,1.37,0xe74138,yaw);
+        piece(this.effectParts,x,height+.44,z,.66,.43,.58,0x1b72ad,yaw);
+        piece(this.effectWheels,x+Math.sin(yaw)*.47,height+.42,z+Math.cos(yaw)*.47,.22,.39,.22,0x393842);
+      }
       if(link.gear==='seesaw'){
         const tilt=.55-u*1.1;
         piece(this.effectParts,ax,ay-.25,az,.88,.13,.60,0xc28a47,yaw,0,tilt);
         piece(this.effectNoses,ax,ay-.49,az,.42,.48,.42,0xbe7241,yaw);
       }
-      if(link.gear==='car'){
+      if(link.gear==='car'||link.gear==='train'){
         piece(this.effectParts,x,height-.19,z,.56,.34,.96,0xf65349,yaw);
         piece(this.effectParts,x+Math.sin(yaw)*.02,height+.09,z+Math.cos(yaw)*.02,.43,.27,.43,0x9ee4f2,yaw);
         for(const side of [-1,1])for(const end of [-1,1]){
@@ -480,12 +624,12 @@ export class WorldScene{
       return hits.sort((u,v)=>u.distance-v.distance);
     };
   }
-  pickHint(clientX,clientY){
+  pickHint(clientX,clientY,ids=this.world.hints.keys(),empty=true){
     const rect=this.canvas.getBoundingClientRect();
     const tolerance=Math.max(15,Math.min(32,rect.height/this.zoom*.48));
     let selected=-1,nearest=tolerance;
-    for(const id of this.world.hints.keys()){
-      if(this.world.tiles.has(id))continue;
+    for(const id of ids){
+      if(empty&&this.world.tiles.has(id))continue;
       const {x,z}=this.position(id);
       const point=V(x,elevation(this.world,id)+.085,z).project(this.camera);
       if(point.x<-1||point.x>1||point.y<-1||point.y>1)continue;
@@ -501,7 +645,7 @@ export class WorldScene{
       const hit=this.raycaster.intersectObject(this.tiles,false)[0];
       if(hit&&hit.instanceId!==undefined)return this.ids[hit.instanceId];
     }
-    for(let l=6;l>=0;l--){
+    for(let l=HEIGHT;l>=0;l--){
       this.plane.constant=-l*.58;
       const p=this.raycaster.ray.intersectPlane(this.plane,new T.Vector3());
       if(!p)continue;

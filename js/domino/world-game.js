@@ -1,7 +1,8 @@
+import {chapters,gifts,terrainNames,challengeWorld,engineerWorld,trialWorld,familyWorld,stock,used,puzzleEdit,evaluate,hint} from './puzzles.js?v=3';
 import { setSound,knock,playTone,cheer } from './sound.js?v=1';
-import { Shop, gearInfo } from './shop.js?v=4';
-import { LIMIT,TYPES,THEMES,coords,forwardCell,direction,lineCells,blank,starterWorld,templateWorld,challengeWorld,raceWorld,plan,pack,unpack,shareCode,readShare } from './world-model.js?v=2';
-import { WorldScene } from './world-scene.js?v=2';
+import { Shop, gearInfo } from './shop.js?v=5';
+import { LIMIT,HEIGHT,TYPES,THEMES,coords,forwardCell,direction,lineCells,blank,starterWorld,templateWorld,raceWorld,plan,pack,unpack,shareCode,readShare } from './world-model.js?v=3';
+import { WorldScene } from './world-scene.js?v=3';
 
 const $=id=>document.getElementById(id);
 const all=selector=>[...document.querySelectorAll(selector)];
@@ -19,10 +20,14 @@ function loadState(){
     return {auto:s.auto||null,slots:Array.isArray(s.slots)?s.slots.slice(0,12):[],
       finished:Array.isArray(s.finished)?s.finished.filter(n=>Number.isInteger(n)&&n>=1&&n<=100):[],
       stage:Number.isInteger(s.stage)?Math.max(1,Math.min(100,s.stage)):1,
-      daily:s.daily||null};
+      daily:s.daily||null,stars:s.stars||{},stats:s.stats||{},skins:s.skins||[],skin:s.skin||"basic",gifts:s.gifts||[]};
   }catch{return {auto:null,slots:[],finished:[],stage:1,daily:null};}
 }
-const state=loadState();
+const state={stars:{},stats:{},skins:[],skin:'basic',gifts:[],...loadState()};
+const modeNames={build:'创造',challenge:'闯关',engineer:'工程师',race:'竞速',family:'亲子',trial:'试用',author:'出题'};
+let follow=false,trialReturn=null,author=null,trialId=null;
+const puzzle=()=>mode!=='trial'&&!!world?.answers;
+const available=()=>puzzle()?[...world.tools,'erase','move']:mode==='race'?['tile','erase','move']:mode==='trial'?['move']:mode==='author'?['tile','move']:['tile','land','gear','erase','marker','move'];
 function day(){
   const d=new Date();
   return [d.getFullYear(),d.getMonth()+1,d.getDate()].join('-');
@@ -43,7 +48,7 @@ const shop=new Shop(id=>{
   if(mode!=='build')switchMode('build');
   if(activeRun)stand();
   gear=id;setTool('gear');notice('点骨牌安装 '+gearInfo(id).name);
-});
+},startTrial);
 
 function notice(text){
   clearTimeout(toastTimer);
@@ -56,7 +61,7 @@ function saveAuto(){
 }
 function copyBoard(){
   return {tiles:new Map([...world.tiles].map(([i,t])=>[i,{...t}])),land:new Map([...world.land].map(([i,t])=>[i,{...t}])),
-    starts:[...world.starts],goals:[...world.goals]};
+    starts:[...world.starts],goals:[...world.goals],hiddenTiles:new Set(world.hiddenTiles)};
 }
 function snapshot(){
   history.push(copyBoard());
@@ -67,47 +72,50 @@ function scheduleDraw(){
   renderFrame=requestAnimationFrame(()=>{renderFrame=0;scene.rebuild(world);refresh();});
 }
 function refresh(){
+  $('modePick').textContent=modeNames[mode]+' ▾';
   $('mapName').textContent=world.name;
-  $('mapCount').textContent=world.tiles.size+' / '+LIMIT+' 块';
+  $('mapCount').textContent=mode==='author'?world.hiddenTiles.size+' 处':puzzle()?(world.budget?'余 '+remainingBudget()+' 块':''):world.tiles.size+' 块';
+  $('context').textContent=({build:'闯关 ›',challenge:'提示',engineer:'提示',family:'提示',trial:'回商店',race:'重来',author:'交给对方'})[mode];
+  $('context').hidden=!!activeRun?.running;
   $('undo').disabled=!!activeRun||!history.length;
   $('stand').disabled=!activeRun;
   $('play').disabled=!world.tiles.size;
   $('play').classList.toggle('paused',!!activeRun?.paused);
-  $('play').querySelector('span').textContent=activeRun?(activeRun.done?'再推一次':activeRun.paused?'继续':'暂停'):mode==='race'?'开始竞速':'推一下';
+  $('play').querySelector('span').textContent=activeRun?(activeRun.done?'再推一次':activeRun.paused?'继续':'暂停'):mode==='race'?'开跑':mode==='author'?'完成出题':'推一下';
   $('play').firstChild.textContent=activeRun&&!activeRun.paused&&!activeRun.done?'Ⅱ ':'▶ ';
-  $('modeExtra').querySelector('small').textContent=mode==='challenge'?'选关':mode==='race'?'重开':'更多';
-  $('library').hidden=mode!=='build';
-  $('theme').hidden=mode==='challenge';
+  $('modeExtra').querySelector('small').textContent=mode==='challenge'?'选关':mode==='trial'?'返回':'更多';
+  const tools=available();
   all('.toolrow button').forEach(btn=>{
     const name=btn.dataset.tool;
     btn.setAttribute('aria-pressed',String(name===tool));
-    btn.disabled=!!activeRun?.running||(mode==='challenge'&&!['tile','move','erase'].includes(name))||
-      (mode==='race'&&['land','marker','gear'].includes(name));
+    btn.hidden=!tools.includes(name);
+    btn.disabled=!!activeRun?.running;
+    const selected=tool===name&&puzzle();
+    if(name==='tile')btn.lastChild.textContent=mode==='author'?' 藏牌':world.chapter===2?' 转向':selected&&world.splits?(brush==='split'?' 分叉 ▾':' 普通 ▾'):' 骨牌';
+    if(name==='land')btn.lastChild.textContent=selected?' '+terrainNames[landShape]+' ▾':' 地形';
+    if(name==='gear'){
+      btn.querySelector('b').textContent=selected&&gear?gearInfo(gear).icon:'⚙';
+      btn.lastChild.textContent=selected?' 机关 ▾':' 机关';
+    }
   });
   const info=$('modeInfo');
-  info.hidden=false;
+  let label='';
   if(activeRun){
-    const count=activeRun.count||0;
+    const count=activeRun.count;
     if(mode==='race'){
       const p=activeRun.plan,ms=activeRun.time;
-      const clock=i=>p.times.has(i)&&ms>=p.times.get(i)?(p.times.get(i)/1000).toFixed(1)+'秒':(ms/1000).toFixed(1)+'秒';
-      info.textContent='🔴 你 '+clock(world.goals[0])+'　🔵 对手 '+clock(world.goals[1]);
-    }else info.textContent='连倒 '+count+' / '+world.tiles.size+' 块'+(activeRun.paused?' · 已暂停':'');
-  }else if(mode==='challenge'){
-    const missing=[...world.hints.keys()].filter(i=>!world.tiles.has(i)).length;
-    info.textContent='第 '+level+' / 100 关 · 剩 '+missing+' 个缺口 · 可摆 '+remainingBudget()+' 块';
-  }else if(mode==='race'){
-    const missing=[...world.hints.keys()].filter(i=>!world.tiles.has(i)).length;
-    info.textContent='红色是你的 · 剩 '+missing+' 个缺口 · 蓝色对手与你同时出发。';
-  }
-  else if(tool==='move')info.textContent='单指拖动地图 · 双指缩放或旋转';
-  else if(tool==='land')info.textContent='点或拖动地格建造 · '+landLevel+' 层 · '+({block:'地块',ramp:'斜坡',stairs:'楼梯',bridge:'桥梁'}[landShape]);
-  else if(tool==='gear')info.textContent=gear?'点骨牌安装 '+gearInfo(gear).name:'从商店选择已解锁的机关';
-  else if(tool==='marker')info.textContent=mark==='start'?'点骨牌设置起点（绿圈）':'点地格设置终点旗帜';
-  else if(tool==='erase')info.textContent='点或拖动擦除'+(erase==='tile'?'骨牌':'地形');
-  else info.textContent='点格子摆一块 · 拖动排成路线 · 两指缩放旋转';
-  const d=daily();
-  $('taskBadge').hidden=!tasks.some(t=>d[t.id]<t.target);
+      const clock=i=>(Math.min(p.times.get(i)??Infinity,ms)/1000).toFixed(1)+'秒';
+      label='🔴 '+clock(world.goals[0])+'　🔵 '+clock(world.goals[1]);
+    }else label=(activeRun.replay?'回放 ':'')+count+' / '+world.tiles.size+(activeRun.paused?' · 暂停':'');
+  }else if(puzzle())label=world.task;
+  else if(mode==='author')label='点选要藏的骨牌，再交给对方';
+  else if(mode==='trial')label=gearInfo(trialId).description;
+  else if(mode==='race')label='补红线，跑赢蓝线';
+  else if(tool==='gear')label=gear?'安装 '+gearInfo(gear).name:'选择要移除机关的牌';
+  else if(tool==='land')label=landLevel+' 层 · '+(terrainNames[landShape]||'地块');
+  else if(tool==='marker')label=mark==='start'?'点牌设起点':'点格设终点';
+  else if(tool==='erase')label=erase==='land'?'擦地形':'擦骨牌';
+  info.textContent=label;info.hidden=!label;
 }
 function option(text,onClick,selected=false,ariaTitle=''){
   const b=document.createElement('button');b.textContent=text;
@@ -118,18 +126,34 @@ function option(text,onClick,selected=false,ariaTitle=''){
 }
 function options(){
   const node=$('options');node.replaceChildren();
+  if(puzzle()){
+    if(tool==='gear'){
+      for(const id of Object.keys(world.kit)){
+        const g=gearInfo(id);
+        option(g.icon+' '+g.name+' ×'+stock(world,id),()=>{gear=id;options();refresh();$('options').hidden=true;notice('点蓝圈安装'+g.name);},gear===id);
+      }
+    }else if(tool==='land'){
+      for(const [id,name] of Object.entries(terrainNames))option(name,()=>{landShape=id;options();refresh();$('options').hidden=true;notice('点蓝圈建'+name);},landShape===id);
+    }else if(tool==='tile'&&world.splits){
+      for(const [id,name] of [['normal','普通'],['split','分叉']]){
+        const max=id==='split'?world.splits:world.normalLimit;
+        option(name+(max?' ×'+(max-used(world,id)):''),()=>{brush=id;options();refresh();$('options').hidden=true;notice('已选'+name+'牌');},brush===id);
+      }
+    }else if(tool==='tile')option('查看目标',goalPanel);
+    else if(tool==='move')option('居中',()=>scene.fit());
+    else if(tool==='erase')option('重试本关',restartPuzzle);
+    return;
+  }
+  if(mode==='author'||mode==='trial')return;
   if(tool==='tile'){
-    if(mode==='challenge'){
-      const span=document.createElement('span');span.className='option-note';span.textContent='点金色圆圈自动摆正骨牌，补好后推倒。';node.append(span);return;
-    }
     option('方向 '+directions[dir],()=>{dir=(dir+1)%8;options();},false,'旋转骨牌方向');
     for(const type of TYPES)option(type.name,()=>{brush=type.id;options();},brush===type.id);
     const c=option('换色',()=>{color=(color+1)%palette.length;options();},false,'换骨牌颜色');
     c.style.borderLeft='7px solid '+palette[color];
   }else if(tool==='land'){
     option('− 层',()=>{landLevel=Math.max(0,landLevel-1);options();refresh();});
-    option(landLevel+' 层',()=>{landLevel=(landLevel+1)%7;options();refresh();},true);
-    option('+ 层',()=>{landLevel=Math.min(6,landLevel+1);options();refresh();});
+    option(landLevel+' 层',()=>{landLevel=(landLevel+1)%(HEIGHT+1);options();refresh();},true);
+    option('+ 层',()=>{landLevel=Math.min(HEIGHT,landLevel+1);options();refresh();});
     for(const [id,name] of [['block','地块'],['ramp','斜坡'],['stairs','楼梯'],['bridge','桥梁']])
       option(name,()=>{landShape=id;options();refresh();},landShape===id);
     option(directions[dir],()=>{dir=(dir+1)%8;options();});
@@ -154,50 +178,76 @@ function options(){
   }
 }
 function setTool(name){
-  if(activeRun?.running)return;
-  if(mode==='challenge'&&!['tile','move','erase'].includes(name))return;
-  if(mode==='race'&&['land','marker','gear'].includes(name))return;
+  if(activeRun?.running||!available().includes(name))return;
   if(activeRun?.done)stand();
+  const show=name!==tool||$('options').hidden;
   tool=name;options();refresh();
+  $('options').hidden=!show;
 }
-function switchMode(name){
-  if(mode===name)return;
+function enter(name,next){
   if(mode==='build')saveAuto();
-  stopRun();
-  mode=name;history=[];
-  if(name==='build')world=sandbox;
-  if(name==='challenge')world=challengeWorld(level);
-  if(name==='race')world=raceWorld();
-  tool='tile';dir=2;erase='tile';
-  all('.modes button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
+  closePanel();stopRun();
+  mode=name;world=next;history=[];tool=available()[0];dir=2;erase='tile';
+  brush=world.splits?'split':'normal';landShape=puzzle()?'stairs':'block';
+  gear=puzzle()?Object.keys(world.kit)[0]||null:null;
+  $('options').hidden=true;
+  scene.skin=state.skin;
+  scene.angle=.63;scene.incline=.76;
   scene.rebuild(world);scene.fit();options();refresh();
 }
+function switchMode(name){
+  if(name==='build')enter('build',sandbox);
+  if(name==='challenge')loadLevel(level);
+  if(name==='race')enter('race',raceWorld());
+  if(name==='engineer'){enter(name,engineerWorld());goalPanel();}
+  if(name==='family')beginAuthor();
+}
+function restartPuzzle(){
+  if(mode==='family')return handOver();
+  switchMode(mode);
+}
 function remainingBudget(){
-  if(mode!=='challenge')return LIMIT-world.tiles.size;
-  return Math.max(0,world.budget-[...world.tiles.keys()].filter(id=>!world.fixed.has(id)).length);
+  return puzzle()?Math.max(0,world.budget-used(world)):LIMIT-world.tiles.size;
 }
 function editAllowed(id){
   if(id<0||!!activeRun?.running)return false;
-  if(mode==='challenge'&&world.fixed.has(id))return false;
+
   if(mode==='race'&&(coords(id).z>=19||world.fixed.has(id)))return false;
   return true;
 }
 function applyCell(id,previous,single=false){
   if(!editAllowed(id))return false;
+  if(mode==='author'){
+    if(!single||!world.tiles.has(id)||world.starts.includes(id)||world.goals.includes(id))return false;
+    if(world.hiddenTiles.has(id))world.hiddenTiles.delete(id);else world.hiddenTiles.add(id);
+    return true;
+  }
+  if(puzzle()){
+    const choice=tool==='gear'?gear:tool==='land'?landShape:brush;
+    const changed=puzzleEdit(world,id,tool,choice,single,previous);
+    if(changed&&tool==='tile'&&brush==='split'&&used(world,'split')>=world.splits)brush='normal';
+    if(!changed&&single&&tool!=='erase'){
+      if(tool==='gear')notice(stock(world,gear)?'点有蓝圈的牌安装':'已用完，点已装的机关取回');
+      else if(tool==='land')notice('点蓝圈修路');
+      else if(!remainingBudget()&&!world.tiles.has(id))notice('牌已用完，可撤销或擦除');
+      else if(world.splits&&brush==='split'&&used(world,'split')>=world.splits)notice('分叉牌用完了，切换普通牌');
+    }
+    return changed;
+  }
   if(tool==='tile'){
     const existing=world.tiles.get(id);
     if(existing){
-      if(single&&mode!=='challenge'){existing.dir=dir;existing.type=brush;existing.color=color;return true;}
+      if(single){existing.dir=dir;existing.type=brush;existing.color=color;return true;}
       return false;
     }
-    if(world.tiles.size>=LIMIT||remainingBudget()<=0){notice(mode==='challenge'?'骨牌用完了，擦掉摆错的再试':'已经摆满 1000 块');return false;}
+    if(world.tiles.size>=LIMIT||remainingBudget()<=0){notice('已经摆满 2000 块');return false;}
     const hint=world.hints.get(id);
-    if(hint&&(mode==='challenge'||mode==='race'))world.tiles.set(id,{...hint});
+    if(hint&&mode==='race')world.tiles.set(id,{...hint});
     else{
       const d=previous>=0?direction(previous,id):dir;
       world.tiles.set(id,{type:brush,dir:d,color:color,gear:null});
     }
-    if(previous>=0&&mode!=='challenge'&&stroke.tail===previous&&!world.fixed.has(previous)){
+    if(previous>=0&&stroke.tail===previous&&!world.fixed.has(previous)){
       const prior=world.tiles.get(previous);
       if(prior)prior.dir=direction(previous,id);
     }
@@ -265,7 +315,7 @@ function drawTo(id,single=false){
   for(const cell of cells){
     if(cell===previous&&!single)continue;
     if(applyCell(cell,previous,single))updated=true;
-    else if(tool==='tile'){
+    else if(tool==='tile'&&!puzzle()){
       // Only the open end touched at the start may turn. Never redirect a
       // completed route when the finger crosses or retraces it.
       const tile=world.tiles.get(cell);
@@ -299,6 +349,7 @@ function bindCanvas(){
   const cv=scene.canvas;
   cv.addEventListener('pointerdown',e=>{
     if(e.button!==0)return;
+    $('options').hidden=true;
     e.preventDefault();cv.setPointerCapture(e.pointerId);
     fingers.set(e.pointerId,{x:e.clientX,y:e.clientY});
     if(fingers.size===1){gesture={x:e.clientX,y:e.clientY,lastX:e.clientX,lastY:e.clientY,moved:false};}
@@ -368,10 +419,20 @@ function bindCanvas(){
       if(!gesture.moved){
         if(tool==='erase'&&!activeRun?.running)sweep(gesture,gesture,true);
         else{
-          const hint=tool==='tile'&&mode!=='build'?scene.pickHint(e.clientX,e.clientY):-1;
-          const id=hint>=0?hint:scene.pick(e.clientX,e.clientY,true);
+          let id=scene.pick(e.clientX,e.clientY,true);
+          if(puzzle()&&tool!=='move'){
+            const site=scene.pickHint(e.clientX,e.clientY,world.sites.keys(),false);
+            const gap=world.chapter===6||world.chapter===7?-1:scene.pickHint(e.clientX,e.clientY,world.answers.keys());
+            if(['gear','land'].includes(tool)||world.chapter===2)id=site>=0?site:world.sites.has(id)?id:-1;
+            else if(tool==='tile'&&gap>=0)id=gap;
+            else if(tool==='tile'&&site>=0&&world.sites.get(site)?.kind==='turn')id=site;
+            else if(tool==='tile'&&world.fixed.has(id))id=scene.pick(e.clientX,e.clientY,false);
+          }else if(tool==='tile'&&mode==='race'){
+            const gap=scene.pickHint(e.clientX,e.clientY);
+            if(gap>=0)id=gap;
+          }
           if(tool==='move'){
-            if(id>=0&&world.tiles.has(id)&&!activeRun)begin([id]);
+            if(mode==='build'&&id>=0&&world.tiles.has(id)&&!activeRun)begin([id]);
           }else drawTo(id,true);
         }
       }
@@ -392,9 +453,13 @@ function stopRun(){
   if(renderFrame){cancelAnimationFrame(renderFrame);renderFrame=0;}
 }
 function stand(){
-  stopRun();scene.animate(null,0);refresh();options();
+  stopRun();scene.animate(null,0);if(follow)scene.fit();refresh();options();
 }
-function begin(starts=null){
+function begin(starts=null,replay=false){
+  if(mode==='author')return handOver();
+  $('options').hidden=true;
+  scene.focusRing.visible=false;
+  if(renderFrame){cancelAnimationFrame(renderFrame);renderFrame=0;scene.rebuild(world);}
   if(!world.tiles.size){notice('先摆几块骨牌吧');return;}
   if(activeRun?.done)stand();
   if(activeRun?.running){
@@ -407,7 +472,7 @@ function begin(starts=null){
   const selected=starts?.length?starts:world.starts.length?world.starts:[world.tiles.keys().next().value];
   const p=plan(world,selected);
   if(!p.ordered.length){notice('请在骨牌上设置绿色起点');return;}
-  activeRun={plan:p,time:0,last:0,count:0,paused:false,running:true,done:false};
+  activeRun={plan:p,starts:selected,replay,time:0,last:0,count:0,paused:false,running:true,done:false};
   playTone(660,.12);refresh();frame=requestAnimationFrame(tick);
 }
 function tick(now){
@@ -423,6 +488,7 @@ function tick(now){
     const tile=world.tiles.get(events[r.count-1][0]);
     knock(r.count,tile.gear?'gear':tile.type);
   }
+  if(follow&&r.count)scene.follow(events[r.count-1][0],delta);
   scene.animate(r.plan,r.time);
   if(r.count!==r.lastCount||mode==='race'){r.lastCount=r.count;refresh();}
   if(r.time>=r.plan.duration){finishRun(r);return;}
@@ -432,7 +498,15 @@ function finishRun(r){
   r.running=false;r.done=true;
   const allFell=r.count===world.tiles.size;
   const goals=world.goals.map(id=>r.plan.times.get(id)??Infinity);
-  const cleared=mode==='challenge'&&goals.every(Number.isFinite);
+  if(r.replay||mode==='trial'){
+    refresh();
+    if(mode==='trial')notice('试用结束 · 可再推一次');
+    else notice('回放结束');
+    return;
+  }
+  const score=puzzle()?evaluate(world,r.plan):null;
+  const cleared=mode==='challenge'&&score?.win;
+  let prize='';
   const wonRace=mode==='race'&&Number.isFinite(goals[0])&&goals[0]<goals[1];
   const playerCount=mode==='race'?r.plan.ordered.filter(([id])=>coords(id).z<19).length:r.count;
   const combo=Math.floor(playerCount/20)*3;
@@ -440,12 +514,27 @@ function finishRun(r){
   if(cleared){
     const first=!state.finished.includes(level);
     if(first){state.finished.push(level);bonus+=15+Math.floor(level/5);}
-    state.stage=Math.max(state.stage,Math.min(100,level+1));
+    const old=state.stars[level]||0;
+    state.stars[level]=Math.max(old,score.stars);
+    if(score.stars===3&&old<3)bonus+=40;
+    if(level%10===0&&!state.gifts.includes(level)){
+      const item=gearInfo(gifts[level/10-1]);
+      if(shop.owns(item.id)){bonus+=100;prize='已有'+item.name+'，补发 100 金币';}
+      else{shop.data.owned.push(item.id);prize='解锁 '+item.name;}
+      state.gifts.push(level);
+    }
+    if(level===state.stage)while(state.stage<100&&state.finished.includes(state.stage))state.stage++;
   }
+  if(score&&!score.win)world.failed=true;
+  if(score?.win&&mode!=='challenge')bonus+=score.stars*10;
+  state.stats.best=Math.max(state.stats.best||0,r.count);
+  state.stats.gears=(state.stats.gears||0)+r.plan.links.length;
+  if(mode==='engineer'&&score.win)state.stats.engineer=true;
+  if(mode==='family'&&score.win)state.stats.family=true;
   if(wonRace)bonus+=20;
   const d=daily();
   d.fallen+=playerCount;d.gears+=r.plan.links.length;
-  if(cleared||wonRace)d.wins++;
+  if(score?.win||wonRace)d.wins++;
   const earnedTasks=[];
   for(const t of tasks){
     if(d[t.id]>=t.target&&!d.paid.includes(t.id)){
@@ -453,14 +542,23 @@ function finishRun(r){
     }
   }
   shop.reward(playerCount+bonus);writeState();refresh();
-  const victory=mode==='challenge'?cleared:mode==='race'?wonRace:allFell||world.goals.length&&goals.every(Number.isFinite);
+  const victory=score?score.win:mode==='race'?wonRace:world.goals.length?goals.every(Number.isFinite):allFell;
   if(victory){celebrate();cheer();[659,784,1047,1319].forEach((hz,i)=>setTimeout(()=>playTone(hz,.24),i*110));}
-  const title=mode==='challenge'?(cleared?'闯关成功！':'再接通最后的路线'):mode==='race'?(wonRace?'你赢啦！':'对手获胜'):allFell?'全部倒下啦！':'连锁完成！';
+  const title=score?(score.win?(world.castles?'三座城堡亮了！':'闯关成功！'):'再试一次'):mode==='race'?(wonRace?'你赢啦！':'对手获胜'):allFell?'全部倒下啦！':'连锁完成！';
   $('resultTitle').textContent=title;
   const body=$('resultBody');body.replaceChildren();
   const large=document.createElement('div');large.className='result-big';large.textContent='🪙 +'+(playerCount+bonus)+' 金币';
   const details=document.createElement('p');details.className='result-detail';
   details.textContent=(mode==='race'?'你推倒 '+playerCount+' 块':'倒下 '+r.count+' / '+world.tiles.size+' 块')+' · 连击奖励 '+combo+' 金币';
+  if(score?.win)para(body,'★'.repeat(score.stars)+'☆'.repeat(3-score.stars),'stars');
+  if(prize)para(body,prize,'result-detail');
+  r.problem=score?.problem;
+  if(!victory&&!r.problem&&r.count){
+    const last=r.plan.ordered.at(-1)[0];
+    r.problem={id:last,text:'检查红圈处的方向、高度和距离'};
+  }
+  if(r.problem)para(body,r.problem.text,'result-detail');
+  if(score?.win&&score.stars<3)para(body,'三星需全倒、省牌、首次无提示过关','result-detail');
   body.append(large,details);
   if(mode==='race'){
     const text=document.createElement('p');text.className='result-detail';
@@ -470,13 +568,13 @@ function finishRun(r){
     const text=document.createElement('p');text.className='result-detail';text.textContent='🎁 已完成每日任务：'+earnedTasks.join('、');body.append(text);
   }
   $('resultNext').hidden=!(cleared&&level<100);
-  $('resultReset').textContent=mode==='challenge'&&!cleared?'继续搭建':'再玩一次';
+  $('resultReset').textContent=!victory?'看断点':'再玩一次';
   const reveal=()=>{
     if(activeRun!==r)return;
     if(!$('panel').open&&!$('shop').open)$('result').showModal();
     else notice(title+' +' +(playerCount+bonus)+' 金币');
   };
-  if(victory)setTimeout(reveal,480);else reveal();
+  if(victory)setTimeout(reveal,world.castles?1300:480);else reveal();
 }
 function stopCelebration(){
   cancelAnimationFrame(celebFrame);celebFrame=0;
@@ -494,6 +592,8 @@ function celebrate(){
     dx:(Math.random()-.5)*rect.width*.8,dy:-rect.height*(.3+Math.random()*.6),
     angle:Math.random()*8,c:colors[i%colors.length],coin:i%5===0
   }));
+  if(world.castles)scene.fit();
+  const fireworks=world.castles?world.goals.map(id=>scene.screenPoint(id,2.3)):null;
   const start=performance.now();
   function render(now){
     const t=(now-start)/1300;c.clearRect(0,0,rect.width,rect.height);
@@ -508,11 +608,11 @@ function celebrate(){
       c.restore();
     }
     for(let i=0;i<3;i++){
-      const u=Math.max(0,(t-i*.11)*1.2);
+      const u=Math.max(0,(t-(fireworks?0:i*.11))*1.2);
       if(u<1){
         c.globalAlpha=(1-u)*.8;
         for(let j=0;j<12;j++){
-          const a=j*Math.PI/6,xx=rect.width*(.22+i*.28),yy=rect.height*(.25+(i%2)*.12);
+          const a=j*Math.PI/6,xx=fireworks?.[i].x??rect.width*(.22+i*.28),yy=fireworks?.[i].y??rect.height*(.25+(i%2)*.12);
           c.strokeStyle=colors[(j+i)%colors.length];c.lineWidth=2;
           c.beginPath();c.moveTo(xx+Math.cos(a)*u*42,yy+Math.sin(a)*u*42);
           c.lineTo(xx+Math.cos(a)*u*64,yy+Math.sin(a)*u*64);c.stroke();
@@ -526,7 +626,7 @@ function celebrate(){
 }
 function panel(title){
   $('panelTitle').textContent=title;
-  const node=$('panelBody');node.replaceChildren();
+  const node=$('panelBody');node.replaceChildren();node.scrollTop=0;
   if(!$('panel').open)$('panel').showModal();
   return node;
 }
@@ -552,21 +652,133 @@ function themePanel(){
   body.append(grid);
 }
 function loadLevel(n){
-  stopRun();level=n;mode='challenge';world=challengeWorld(n);history=[];tool='tile';
-  all('.modes button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
-  scene.rebuild(world);scene.fit();options();refresh();
+  level=n;enter('challenge',challengeWorld(n));
 }
 function levelsPanel(){
-  const body=panel('挑战关卡');para(body,'共 100 关，完成上一关后解锁下一关。已完成 '+state.finished.length+' 关。');
-  const grid=document.createElement('div');grid.className='level-grid';
-  for(let n=1;n<=100;n++){
-    const b=button(String(n)+(state.finished.includes(n)?' ★':''),()=>{closePanel();loadLevel(n);},'');
-    b.disabled=n>state.stage;
-    b.classList.toggle('done',state.finished.includes(n));
-    b.classList.toggle('current',n===level);
-    grid.append(b);
+  const body=panel('100 关');
+  para(body,'每章首关开放 · 共 '+state.finished.reduce((sum,id)=>sum+(state.stars[id]||1),0)+' ★');
+  chapters.forEach((title,k)=>{
+    para(body,(k+1)+' · '+title,'chapter');
+    const grid=document.createElement('div');grid.className='level-grid';
+    for(let n=k*10+1;n<=k*10+10;n++){
+      const b=button(String(n),()=>loadLevel(n),'');
+      const stars=state.stars[n]||(state.finished.includes(n)?1:0);
+      if(stars){const tag=document.createElement('small');tag.textContent='★'.repeat(stars);b.append(tag);}
+      b.disabled=n%10!==1&&n>state.stage&&!state.finished.includes(n-1)&&!state.finished.includes(n);
+      b.classList.toggle('done',!!stars);b.classList.toggle('current',n===level);
+      grid.append(b);
+    }
+    body.append(grid);
+  });
+  if(mode==='challenge')body.querySelector('.current')?.scrollIntoView({block:'center'});
+}
+function cards(title,items){
+  const body=panel(title),grid=document.createElement('div');grid.className='panel-grid';
+  for(const [icon,name,action] of items){
+    const b=button(name,action,'panel-card'),i=document.createElement('i');
+    i.textContent=icon;b.prepend(i);grid.append(b);
   }
-  body.append(grid);
+  body.append(grid);return body;
+}
+function modesPanel(){
+  cards('选玩法',[
+    ['🧱','自由创造',()=>switchMode('build')],['🏆','100 关',levelsPanel],
+    ['🏰','超级工程师',()=>switchMode('engineer')],['🏁','双线竞速',()=>switchMode('race')],
+    ['🧩','亲子出题',beginAuthor],['🎪','经典版',()=>location.assign('domino.html?classic=1')]
+  ]);
+}
+function menuPanel(){
+  const items=[['🎮','换玩法',modesPanel],['🏅','成就',awardsPanel],['🎁','每日任务',taskPanel],
+    ['🎨','骨牌皮肤',skinsPanel],['🛍️','机关商店',()=>{closePanel();shop.open();}],['💡','怎么玩',goalPanel]];
+  if(mode==='build')items.splice(1,0,['💾','作品',libraryPanel],['🏝️','地图',themePanel]);
+  if(puzzle())items.splice(1,0,['↻','重新挑战',restartPuzzle]);
+  cards('多米诺乐园 3D',items);
+}
+function goalPanel(){
+  const body=panel(world.name);
+  if(puzzle()){
+    para(body,world.task);
+    if(world.castles)para(body,'30 块普通牌、2 块分叉、2 个弹簧、1 座桥和 1 辆火车。修好河道，分别接通三座城堡。');
+    if(world.splits)para(body,'点「骨牌」切换分叉和普通牌。分叉牌放在岔路口。');
+    if(world.chapter===1)para(body,'不再显示金圈。点空格补牌，方向会自动对齐。');
+    if(world.chapter===2)para(body,'每点一次旋转 45°，小箭头指向下一块牌。');
+    if(world.tools.includes('land'))para(body,'蓝圈遇水搭桥，上山用楼梯或斜坡。点「地形」选择。');
+    if(world.tools.includes('gear'))para(body,'点「机关」选工具，点蓝圈装上，再点可取回。磁铁吸金属，钥匙开门，火车走铁轨。');
+    if(world.chapter===6||world.chapter===7)para(body,'从绿圈往黄旗画，可走斜线。点自己的牌能转向。蓝冰加速，木筏靠岸再出发。');
+    if(world.sync)para(body,'两面旗相差不超过 0.095 秒。每个延时机关多等 0.46 秒。');
+    para(body,'★ 点亮所有旗　★ 全倒且新牌不超过 '+world.par+' 块　★ 本轮首次无提示通过');
+    body.append(button('开始搭建',closePanel),button('重新挑战',restartPuzzle,'panel-button secondary'));
+  }else if(mode==='race')para(body,'补上红色路线的缺口，先到终点获胜。');
+  else if(mode==='trial')para(body,gearInfo(trialId).description);
+  else{
+    para(body,'拖动排牌，从末端接着画。点下方工具可展开选项，点地图收起。');
+    para(body,'双指缩放、旋转和移动。点右下角 ⛶ 展开镜头，◎ 开关自动跟随。');
+    para(body,'绿圈是起点，黄旗是终点。分叉牌能推向多路。现在最多 2000 块、10 层地形。');
+    para(body,'想出题？摆好能连倒的路线，点上方玩法，选择亲子出题。');
+  }
+}
+function askHint(){
+  if(activeRun)stand();
+  const tip=hint(world);
+  if(tip.id!=null){world.helped=true;scene.focus(tip.id);}
+  notice(tip.text);
+}
+function awardsPanel(){
+  const body=panel('我的成就');
+  for(const [name,value,goal] of [
+    ['连倒新手',state.stats.best,50],['千牌大师',state.stats.best,1000],
+    ['机关大师',state.stats.gears,30],['城堡工程师',Number(!!state.stats.engineer),1],
+    ['亲子搭档',Number(!!state.stats.family),1],['三星达人',Object.values(state.stars).filter(n=>n===3).length,10],
+    ['百关大师',state.finished.length,100]]){
+    const row=para(body,(value>=goal?'🏅 ':'○ ')+name,'panel-row');
+    const count=document.createElement('strong');count.textContent=Math.min(value||0,goal)+' / '+goal;row.append(count);
+  }
+}
+function skinsPanel(){
+  const body=panel('骨牌皮肤');
+  para(body,'普通牌换装 · 余额 '+shop.data.coins+' 金币');
+  for(const [id,name,price,color] of [['basic','彩虹',0,'#55aaf1'],['crystal','水晶',160,'#6be7ef'],['gold','黄金',340,'#ffbd29'],['space','星空',600,'#6c4ac9']]){
+    const owned=!price||state.skins.includes(id);
+    const row=para(body,name,'panel-row');
+    row.style.borderLeft='8px solid '+color;row.style.paddingLeft='10px';
+    const b=button(id===state.skin?'使用中':owned?'使用':price+' 金币',()=>{
+      if(!owned){
+        if(shop.data.coins<price||!confirm('花 '+price+' 金币解锁'+name+'皮肤？'))return;
+        state.skins.push(id);shop.data.coins-=price;shop.update();
+      }
+      if(activeRun)stand();
+      state.skin=id;writeState();scene.skin=id;scene.rebuild(world);skinsPanel();
+    },'');
+    b.disabled=id===state.skin||!owned&&shop.data.coins<price;row.append(b);
+  }
+}
+function beginAuthor(){
+  const test=plan(sandbox,sandbox.starts.length?sandbox.starts:[sandbox.tiles.keys().next().value]);
+  if(test.ordered.length<3||test.ordered.length!==sandbox.tiles.size){
+    const body=panel('先搭一条能连倒的路线');
+    para(body,'请在创造模式摆至少 3 块牌，确保都能倒下。');
+    body.append(button('去创造',()=>switchMode('build')));return;
+  }
+  author={...sandbox,starts:sandbox.starts.length?sandbox.starts:[test.ordered[0][0]],goals:sandbox.goals.length?sandbox.goals:[test.ordered.at(-1)[0]],hiddenTiles:new Set()};
+  if(author.goals.some(id=>!test.times.has(id))){notice('请先把路线接到每面旗');closePanel();return;}
+  enter('author',author);
+}
+function handOver(){
+  if(!author?.hiddenTiles.size){notice('先点选要藏起来的骨牌');return;}
+  const next=familyWorld(author,author.hiddenTiles);
+  next.hiddenTiles=new Set();
+  enter('family',next);
+}
+function startTrial(id){
+  if(mode!=='trial')trialReturn={mode,world,history};
+  trialId=id;
+  enter('trial',trialWorld(id));begin();
+}
+function endTrial(){
+  const saved=trialReturn;
+  if(saved){enter(saved.mode,saved.world);history=saved.history;refresh();}
+  else switchMode('build');
+  shop.open();
 }
 function taskPanel(){
   const body=panel('每日任务');const d=daily();para(body,'任务奖励自动发放，每天都可以重新完成。');
@@ -578,9 +790,7 @@ function taskPanel(){
   }
 }
 function replaceSandbox(next,temporary=false){
-  stopRun();sandbox=next;world=next;mode='build';imported=temporary;history=[];tool='tile';
-  all('.modes button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode==='build')));
-  scene.rebuild(world);scene.fit();options();refresh();saveAuto();
+  sandbox=next;imported=temporary;enter('build',next);saveAuto();
 }
 function libraryPanel(){
   const body=panel('我的作品');
@@ -619,12 +829,12 @@ function templatesPanel(){
   const body=panel('快速摆牌');
   para(body,'选择一张路线，立刻搭好一整套骨牌。你可以继续改造并保存。');
   const grid=document.createElement('div');grid.className='panel-grid';
-  for(const [id,label] of [['wave','彩虹波浪'],['spiral','旋转螺旋'],['big','千牌大阵']]){
+  for(const [id,label] of [['wave','彩虹波浪'],['spiral','旋转螺旋'],['big','千牌大阵'],['mega','两千牌大阵']]){
     const w=templateWorld(id);
     const b=button(label+' · '+w.tiles.size+' 块',()=>{
       if(sandbox.tiles.size&&!window.confirm('替换当前建造区？可以先到作品中保存。'))return;
       replaceSandbox(w);closePanel();
-      if(id==='big')notice('1000 块已摆好，可用 4× 加速播放');
+      if(w.tiles.size>=1000)notice(w.tiles.size+' 块 · 可用 4× 加速');
     },'panel-card');
     grid.append(b);
   }
@@ -651,6 +861,8 @@ function clearBoard(){
 }
 function extra(){
   if(mode==='challenge')return levelsPanel();
+  if(mode==='trial')return endTrial();
+  if(mode==='author'||puzzle())return menuPanel();
   if(mode==='race'){
     const body=panel('竞速场');para(body,'补齐红色路线并把它摆得更快。两条路线同时开跑，先到终点的人获胜。');
     body.append(button('重新开始竞速场',()=>{stopRun();world=raceWorld();history=[];scene.rebuild(world);scene.fit();refresh();closePanel();}));
@@ -664,7 +876,25 @@ function extra(){
   body.append(grid);
 }
 function bind(){
-  all('.modes button').forEach(b=>b.addEventListener('click',()=>switchMode(b.dataset.mode)));
+  $('menu').onclick=menuPanel;
+  $('modePick').onclick=modesPanel;
+  $('mapInfo').onclick=modeInfoPanel;
+  $('context').onclick=()=>{
+    if(mode==='trial')endTrial();
+    else if(mode==='author')handOver();
+    else if(mode==='race')switchMode('race');
+    else if(puzzle())askHint();
+    else levelsPanel();
+  };
+  $('cameraToggle').onclick=()=>{
+    const open=document.querySelector('.camera').classList.toggle('open');
+    $('cameraToggle').setAttribute('aria-expanded',String(open));
+  };
+  $('follow').onclick=()=>{
+    follow=!follow;$('follow').setAttribute('aria-pressed',String(follow));
+    notice(follow?'跟随镜头已开启':'自由镜头');
+  };
+  function modeInfoPanel(){if(mode==='build')libraryPanel();else goalPanel();}
   all('.toolrow button').forEach(b=>b.addEventListener('click',()=>setTool(b.dataset.tool)));
   $('undo').addEventListener('click',()=>{
     if(activeRun||!history.length)return;
@@ -683,10 +913,19 @@ function bind(){
   $('rotateView').addEventListener('click',()=>scene.rotate(Math.PI/4));
   $('topView').addEventListener('click',()=>scene.rotate(0,scene.incline>1.1?.76-scene.incline:1.39-scene.incline));
   $('fit').addEventListener('click',()=>scene.fit(true));
-  $('theme').addEventListener('click',themePanel);$('library').addEventListener('click',libraryPanel);$('tasks').addEventListener('click',taskPanel);
+
   $('modeExtra').addEventListener('click',extra);$('panelClose').addEventListener('click',closePanel);
   $('resultClose').addEventListener('click',()=>$('result').close());
-  $('resultReset').addEventListener('click',()=>{$('result').close();stand();});
+  $('resultReset').addEventListener('click',()=>{
+    const problem=activeRun?.problem;
+    $('result').close();stand();
+    if(problem){scene.focus(problem.id);notice(problem.text);}
+  });
+  $('replay').onclick=()=>{
+    const starts=activeRun.starts;
+    $('result').close();stand();scene.rotate(Math.PI/5);scene.fit();
+    begin(starts,true);
+  };
   $('resultNext').addEventListener('click',()=>{$('result').close();loadLevel(Math.min(100,level+1));});
   window.addEventListener('storage',e=>{
     if(e.key==='domino-playground-player-v1'){
@@ -695,6 +934,9 @@ function bind(){
   });
   document.addEventListener('visibilitychange',()=>{if(activeRun)activeRun.last=0;});
   new ResizeObserver(()=>scene.resize()).observe($('viewport'));
+  setInterval(()=>{
+    if(scene.dynamic&&!activeRun&&!gesture&&!pair&&!document.hidden&&!$('panel').open&&!$('shop').open)scene.idle(performance.now());
+  },90);
 }
 async function init(){
   try{
@@ -703,7 +945,7 @@ async function init(){
       try{sandbox=await readShare(code);world=sandbox;imported=true;}
       catch{notice('分享地图无法打开，已打开自己的地图');}
     }
-    scene=new WorldScene($('viewport'));scene.rebuild(world);scene.fit();
+    scene=new WorldScene($('viewport'));scene.skin=state.skin;scene.rebuild(world);scene.fit();
     bind();bindCanvas();options();refresh();$('loading').hidden=true;
     if(imported)notice('分享地图已打开，可在作品中保存');
   }catch(error){

@@ -3,7 +3,7 @@ import { paintGarden } from './garden.js';
 import { buildTrack, routes, drawingArea } from './track.js?v=4';
 import { paintTiles, skins, themes } from './pieces.js?v=2';
 
-import { Shop, gearInfo } from './shop.js?v=4';
+import { Shop, gearInfo } from './shop.js?v=5';
 import { mechanismCanReach, paintMechanisms } from './mechanisms.js?v=4';
 
 const $ = id => document.getElementById(id);

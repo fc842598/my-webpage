@@ -6,42 +6,34 @@
   <meta name="robots" content="noindex,nofollow">
   <meta name="theme-color" content="#c7ecff">
   <title>多米诺乐园 3D · 阅天AI</title>
-  <link rel="stylesheet" href="../css/domino-world.css?v=1">
-  <script type="module" src="../js/domino/world-game.js?v=2"></script>
+  <link rel="stylesheet" href="../css/domino-world.css?v=3">
+  <script type="module" src="../js/domino/world-game.js?v=3"></script>
 </head>
 <body>
 <main id="app">
   <header class="header">
     <div class="topbar">
-      <h1>多米诺乐园<span>3D</span></h1>
+      <button id="menu" aria-label="乐园菜单"><svg viewBox="0 0 38 32" width="34" height="30" aria-hidden="true"><rect x="1" y="5" width="9" height="25" rx="3" fill="#f56156"/><rect x="13" y="5" width="9" height="25" rx="3" fill="#ffb525"/><g transform="rotate(-22 31 27)"><rect x="27" y="2" width="9" height="27" rx="3" fill="#269bec"/><circle cx="31.5" cy="9" r="2" fill="#fff"/><circle cx="31.5" cy="21" r="2" fill="#fff"/></g></svg><span>乐园</span> ☰</button>
+      <button id="modePick" aria-label="切换玩法">创造 ▾</button>
       <div class="top-actions">
-        <span id="wallet"><span class="coin">★</span><b id="coins">0</b></span>
-        <button id="shopOpen" class="gold">🛍️ 商店</button>
+        <button id="shopOpen" aria-label="机关商店"><span id="wallet"><span class="coin">★</span><b id="coins">0</b><span>＋</span></span></button>
         <button id="sound" class="icon-button" aria-label="音效" aria-pressed="true">🔊</button>
       </div>
     </div>
-    <nav class="modes" aria-label="玩法">
-      <button data-mode="build" aria-pressed="true">🧱 创造世界</button>
-      <button data-mode="challenge" aria-pressed="false">🏆 100关</button>
-      <button data-mode="race" aria-pressed="false">🏁 竞速</button>
-      <a href="domino.html?classic=1" class="classic">经典版</a>
-    </nav>
   </header>
   <section id="viewport" aria-label="游戏地图">
     <div class="map-top">
-      <div class="map-info"><strong id="mapName">彩虹山谷</strong><span id="mapCount">0 / 1000</span></div>
-      <div class="map-buttons">
-        <button id="theme" title="地图主题">🌳 地图</button>
-        <button id="tasks" title="每日任务">🎁 任务 <span id="taskBadge" hidden>!</span></button>
-        <button id="library" title="我的作品">💾 作品</button>
-      </div>
+      <button id="mapInfo" class="map-info"><strong id="mapName">彩虹山谷</strong><span id="mapCount"></span></button>
+      <button id="context" class="float">闯关</button>
     </div>
     <div class="camera" aria-label="视角控制">
+      <button id="cameraToggle" aria-label="镜头工具" aria-expanded="false">⛶</button>
       <button id="zoomIn" aria-label="放大">＋</button>
       <button id="zoomOut" aria-label="缩小">－</button>
       <button id="rotateView" aria-label="旋转视角">↻</button>
       <button id="topView" aria-label="俯视或斜视">◩</button>
-      <button id="fit" aria-label="查看全图">⛶</button>
+      <button id="fit" aria-label="查看全图">⊞</button>
+      <button id="follow" aria-label="跟随镜头" aria-pressed="false">◎</button>
     </div>
     <div id="modeInfo" class="mode-info" hidden></div>
     <div id="toast" role="status" hidden></div>
@@ -57,7 +49,7 @@
       <button data-tool="marker" aria-pressed="false"><b>⚑</b> 标记</button>
       <button data-tool="move" aria-pressed="false"><b>✥</b> 移动</button>
     </div>
-    <div id="options" class="options"></div>
+    <div id="options" class="options" hidden></div>
     <div class="actionrow">
       <button id="undo" class="side-button" aria-label="撤销">↶<small>撤销</small></button>
       <button id="stand" class="side-button" aria-label="全部立起">↺<small>立起</small></button>
@@ -69,7 +61,7 @@
   <dialog id="shop" aria-labelledby="shopTitle">
     <div class="dialog-head"><h2 id="shopTitle">机关商店</h2><button id="shopClose" aria-label="关闭商店">×</button></div>
     <div class="shop-balance"><span class="coin">★</span><strong id="shopCoins">0</strong> 金币 <span id="shopProgress"></span></div>
-    <p class="help">购买一次即可反复安装。机关会在骨牌倒下时自动触发。</p>
+    <p class="help">闯关免费借用 · 购买后可在创造模式使用</p>
     <div id="shopItems"></div>
     <p id="shopMessage" role="status"></p>
   </dialog>
@@ -80,7 +72,7 @@
   <dialog id="result" aria-labelledby="resultTitle">
     <div class="dialog-head"><h2 id="resultTitle"></h2><button id="resultClose" aria-label="关闭结果">×</button></div>
     <div id="resultBody"></div>
-    <div class="result-actions"><button id="resultReset">再玩一次</button><button id="resultNext" class="gold" hidden>下一关</button></div>
+    <div class="result-actions"><button id="replay">回放</button><button id="resultReset">再玩一次</button><button id="resultNext" class="gold" hidden>下一关</button></div>
   </dialog>
   <noscript>请启用 JavaScript。<a href="domino.html?classic=1">打开经典版</a></noscript>
 </main>
