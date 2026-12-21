@@ -11,7 +11,7 @@
 | 05 | 已发布 2026-12-21 09:15 https://yuetianai.com/articles/ziwei-zinv-riyue-kelu-guizi.html / https://yuetianai.com/articles/en/ziwei-zinv-riyue-kelu-guizi.html | ziwei-zinv-riyue-kelu-guizi | 子女宫日月科禄为什么叫贵子？ | 宫位组合 |
 | 06 | 已发布 2026-12-21 09:15 https://yuetianai.com/articles/ziwei-fuqi-wuqu-tonghang.html / https://yuetianai.com/articles/en/ziwei-fuqi-wuqu-tonghang.html | ziwei-fuqi-wuqu-tonghang | 夫妻宫武曲入庙为什么多是同行？ | 宫位组合 |
 | 07 | 已发布 2026-12-21 09:15 https://yuetianai.com/articles/ziwei-huaji-guanlu-tingzhi.html / https://yuetianai.com/articles/en/ziwei-huaji-guanlu-tingzhi.html | ziwei-huaji-guanlu-tingzhi | 化忌在事业上为什么意味着停滞？ | 四化 |
-| 08 | 待发布 | ziwei-huaquan-caibo-lingdao | 化权在财帛宫为什么主领导而非老板？ | 四化 |
+| 08 | 已发布 2026-12-21 09:16 https://yuetianai.com/articles/ziwei-huaquan-caibo-lingdao.html / https://yuetianai.com/articles/en/ziwei-huaquan-caibo-lingdao.html | ziwei-huaquan-caibo-lingdao | 化权在财帛宫为什么主领导而非老板？ | 四化 |
 | 09 | 待发布 | ziwei-ziwei-jiee-zhihua | 紫微解厄制化为什么是颗关键星？ | 主星细读 |
 | 10 | 待发布 | ziwei-pojun-buzhongli-zhongganjue | 破军不重利重感觉为什么是关键性格？ | 主星细读 |
 | 11 | 待发布 | ziwei-tanlang-huotan-huogui | 火贪格为什么叫火贵格？ | 主星细读 |
