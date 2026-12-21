@@ -17,5 +17,5 @@
 | 11 | 已发布 2026-12-21 09:17 https://yuetianai.com/articles/ziwei-tanlang-huotan-huogui.html / https://yuetianai.com/articles/en/ziwei-tanlang-huotan-huogui.html | ziwei-tanlang-huotan-huogui | 火贪格为什么叫火贵格？ | 主星细读 |
 | 12 | 已发布 2026-12-21 09:18 https://yuetianai.com/articles/ziwei-qisha-linshen-bumei.html / https://yuetianai.com/articles/en/ziwei-qisha-linshen-bumei.html | ziwei-qisha-linshen-bumei | 七杀临身为什么提醒的是刚强而非定论？ | 主星细读 |
 | 13 | 已发布 2026-12-21 09:18 https://yuetianai.com/articles/ziwei-wenchang-shudaizi.html / https://yuetianai.com/articles/en/ziwei-wenchang-shudaizi.html | ziwei-wenchang-shudaizi | 文昌坐命没有文曲为什么成了书呆子？ | 辅煞曜 |
-| 14 | 待发布 | ziwei-zuoyou-zinv-wuzhi | 左辅右弼单星入子女宫为什么不利？ | 辅煞曜 |
+| 14 | 已发布 2026-12-21 09:18 https://yuetianai.com/articles/ziwei-zuoyou-zinv-wuzhi.html / https://yuetianai.com/articles/en/ziwei-zuoyou-zinv-wuzhi.html | ziwei-zuoyou-zinv-wuzhi | 左辅右弼单星入子女宫为什么不利？ | 辅煞曜 |
 | 15 | 待发布 | ziwei-riyue-jiacai-minggong | 日月夹财为什么命宫无主星也不怕？ | 看盘方法 |
