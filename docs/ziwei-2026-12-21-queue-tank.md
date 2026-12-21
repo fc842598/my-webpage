@@ -5,7 +5,7 @@
 | 顺序 | 状态 | slug | 候选搜索问题 | 分类 |
 |---|---|---|---|---|
 | 01 | 已发布 2026-12-21 09:13 https://yuetianai.com/articles/ziwei-qianyi-shengong-waidi.html / https://yuetianai.com/articles/en/ziwei-qianyi-shengong-waidi.html | ziwei-qianyi-shengong-waidi | 身宫在迁移宫为什么提示往外走？ | 宫位组合 |
-| 02 | 待发布 | ziwei-caibo-zifu-caiku | 财帛宫紫府坐垣为什么是财库不是财星？ | 财运事业 |
+| 02 | 已发布 2026-12-21 09:14 https://yuetianai.com/articles/ziwei-caibo-zifu-caiku.html / https://yuetianai.com/articles/en/ziwei-caibo-zifu-caiku.html | ziwei-caibo-zifu-caiku | 财帛宫紫府坐垣为什么是财库不是财星？ | 财运事业 |
 | 03 | 待发布 | ziwei-pengyou-junzi-xiaoren | 仆役宫怎么看出同辈里的君子与小人？ | 宫位组合 |
 | 04 | 待发布 | ziwei-guanlu-qingyang-jiaozhi | 官禄宫擎羊为什么反而适合教书？ | 财运事业 |
 | 05 | 待发布 | ziwei-zinv-riyue-kelu-guizi | 子女宫日月科禄为什么叫贵子？ | 宫位组合 |
