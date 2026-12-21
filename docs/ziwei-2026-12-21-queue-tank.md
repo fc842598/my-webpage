@@ -1,0 +1,21 @@
+# 2026-12-21 紫微文章候选队列（坦克批次）
+
+15 篇取自当天选题，已按写作SOP与天纪观点库复核、查重、扩写为中英正式稿，见 `docs/ziwei-2026-12-21-source-tank.md`。与官方队列分开，避免并发写冲突。全部 slug 已核对全站中英目录与 git 无重名。情绪按 解释→方法→安慰 轮转，避免连续同类。分类均为发布器 hub 支持的名称，末列为集合类名。
+
+| 顺序 | 状态 | slug | 候选搜索问题 | 分类 |
+|---|---|---|---|---|
+| 01 | 已发布 2026-12-21 09:13 https://yuetianai.com/articles/ziwei-qianyi-shengong-waidi.html / https://yuetianai.com/articles/en/ziwei-qianyi-shengong-waidi.html | ziwei-qianyi-shengong-waidi | 身宫在迁移宫为什么提示往外走？ | 宫位组合 |
+| 02 | 待发布 | ziwei-caibo-zifu-caiku | 财帛宫紫府坐垣为什么是财库不是财星？ | 财运事业 |
+| 03 | 待发布 | ziwei-pengyou-junzi-xiaoren | 仆役宫怎么看出同辈里的君子与小人？ | 宫位组合 |
+| 04 | 待发布 | ziwei-guanlu-qingyang-jiaozhi | 官禄宫擎羊为什么反而适合教书？ | 财运事业 |
+| 05 | 待发布 | ziwei-zinv-riyue-kelu-guizi | 子女宫日月科禄为什么叫贵子？ | 宫位组合 |
+| 06 | 待发布 | ziwei-fuqi-wuqu-tonghang | 夫妻宫武曲入庙为什么多是同行？ | 宫位组合 |
+| 07 | 待发布 | ziwei-huaji-guanlu-tingzhi | 化忌在事业上为什么意味着停滞？ | 四化 |
+| 08 | 待发布 | ziwei-huaquan-caibo-lingdao | 化权在财帛宫为什么主领导而非老板？ | 四化 |
+| 09 | 待发布 | ziwei-ziwei-jiee-zhihua | 紫微解厄制化为什么是颗关键星？ | 主星细读 |
+| 10 | 待发布 | ziwei-pojun-buzhongli-zhongganjue | 破军不重利重感觉为什么是关键性格？ | 主星细读 |
+| 11 | 待发布 | ziwei-tanlang-huotan-huogui | 火贪格为什么叫火贵格？ | 主星细读 |
+| 12 | 待发布 | ziwei-qisha-linshen-bumei | 七杀临身为什么提醒的是刚强而非定论？ | 主星细读 |
+| 13 | 待发布 | ziwei-wenchang-shudaizi | 文昌坐命没有文曲为什么成了书呆子？ | 辅煞曜 |
+| 14 | 待发布 | ziwei-zuoyou-zinv-wuzhi | 左辅右弼单星入子女宫为什么不利？ | 辅煞曜 |
+| 15 | 待发布 | ziwei-riyue-jiacai-minggong | 日月夹财为什么命宫无主星也不怕？ | 看盘方法 |
