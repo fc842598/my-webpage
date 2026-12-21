@@ -7,7 +7,7 @@
 | 01 | 已发布 2026-12-21 09:13 https://yuetianai.com/articles/ziwei-qianyi-shengong-waidi.html / https://yuetianai.com/articles/en/ziwei-qianyi-shengong-waidi.html | ziwei-qianyi-shengong-waidi | 身宫在迁移宫为什么提示往外走？ | 宫位组合 |
 | 02 | 已发布 2026-12-21 09:14 https://yuetianai.com/articles/ziwei-caibo-zifu-caiku.html / https://yuetianai.com/articles/en/ziwei-caibo-zifu-caiku.html | ziwei-caibo-zifu-caiku | 财帛宫紫府坐垣为什么是财库不是财星？ | 财运事业 |
 | 03 | 已发布 2026-12-21 09:14 https://yuetianai.com/articles/ziwei-pengyou-junzi-xiaoren.html / https://yuetianai.com/articles/en/ziwei-pengyou-junzi-xiaoren.html | ziwei-pengyou-junzi-xiaoren | 仆役宫怎么看出同辈里的君子与小人？ | 宫位组合 |
-| 04 | 待发布 | ziwei-guanlu-qingyang-jiaozhi | 官禄宫擎羊为什么反而适合教书？ | 财运事业 |
+| 04 | 已发布 2026-12-21 09:14 https://yuetianai.com/articles/ziwei-guanlu-qingyang-jiaozhi.html / https://yuetianai.com/articles/en/ziwei-guanlu-qingyang-jiaozhi.html | ziwei-guanlu-qingyang-jiaozhi | 官禄宫擎羊为什么反而适合教书？ | 财运事业 |
 | 05 | 待发布 | ziwei-zinv-riyue-kelu-guizi | 子女宫日月科禄为什么叫贵子？ | 宫位组合 |
 | 06 | 待发布 | ziwei-fuqi-wuqu-tonghang | 夫妻宫武曲入庙为什么多是同行？ | 宫位组合 |
 | 07 | 待发布 | ziwei-huaji-guanlu-tingzhi | 化忌在事业上为什么意味着停滞？ | 四化 |
