@@ -12,7 +12,7 @@
 | 06 | 已发布 2026-12-22 09:23 https://yuetianai.com/articles/ziwei-liunian-luozai-nage-gong.html / https://yuetianai.com/articles/en/ziwei-liunian-luozai-nage-gong.html | ziwei-liunian-luozai-nage-gong | 流年落在哪个宫为什么就先看哪件事 | 大限流年 |
 | 07 | 已发布 2026-12-22 09:23 https://yuetianai.com/articles/ziwei-you-jiexin-zai-keqing.html / https://yuetianai.com/articles/en/ziwei-you-jiexin-zai-keqing.html | ziwei-you-jiexin-zai-keqing | 有戒心为什么能让灾减轻 | 看盘方法 |
 | 08 | 已发布 2026-12-22 09:23 https://yuetianai.com/articles/ziwei-na-yike-xing-huaquan.html / https://yuetianai.com/articles/en/ziwei-na-yike-xing-huaquan.html | ziwei-na-yike-xing-huaquan | 哪一颗星化权为什么决定走生意还是走官场 | 四化 |
-| 09 | 待发布 | ziwei-huake-yu-huaji-yiji | 化科与化忌同宫为什么也能磨出一技之长 | 四化 |
+| 09 | 已发布 2026-12-22 09:24 https://yuetianai.com/articles/ziwei-huake-yu-huaji-yiji.html / https://yuetianai.com/articles/en/ziwei-huake-yu-huaji-yiji.html | ziwei-huake-yu-huaji-yiji | 化科与化忌同宫为什么也能磨出一技之长 | 四化 |
 | 10 | 待发布 | ziwei-jumen-rumiao-menta-jiaozhi | 巨门入庙为什么叫门开得大可担教职 | 主星细读 |
 | 11 | 待发布 | ziwei-tianji-meiyou-jiee | 天机为什么没有解厄制化的功能 | 主星细读 |
 | 12 | 待发布 | ziwei-taiyang-wuguandai-cailu | 太阳为武官带为什么也代表财禄 | 主星细读 |
