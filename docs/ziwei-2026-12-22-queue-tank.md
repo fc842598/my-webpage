@@ -8,7 +8,7 @@
 | 02 | 已发布 2026-12-22 09:22 https://yuetianai.com/articles/ziwei-xiongchu-cangji-pingan.html / https://yuetianai.com/articles/en/ziwei-xiongchu-cangji-pingan.html | ziwei-xiongchu-cangji-pingan | 凶处藏吉为什么满盘煞星未必难安 | 辅煞曜 |
 | 03 | 已发布 2026-12-22 09:22 https://yuetianai.com/articles/ziwei-shaxing-bengong-duigong.html / https://yuetianai.com/articles/en/ziwei-shaxing-bengong-duigong.html | ziwei-shaxing-bengong-duigong | 煞星在本宫和对宫为什么分量不同 | 辅煞曜 |
 | 04 | 已发布 2026-12-22 09:22 https://yuetianai.com/articles/ziwei-liunian-buhao-dushu-xiuye.html / https://yuetianai.com/articles/en/ziwei-liunian-buhao-dushu-xiuye.html | ziwei-liunian-buhao-dushu-xiuye | 流年不好为什么去读书进德修业最好 | 大限流年 |
-| 05 | 待发布 | ziwei-shinian-caixing-liunian-kongjie | 十年走财星流年逢空劫为什么整段仍算有得 | 大限流年 |
+| 05 | 已发布 2026-12-22 09:22 https://yuetianai.com/articles/ziwei-shinian-caixing-liunian-kongjie.html / https://yuetianai.com/articles/en/ziwei-shinian-caixing-liunian-kongjie.html | ziwei-shinian-caixing-liunian-kongjie | 十年走财星流年逢空劫为什么整段仍算有得 | 大限流年 |
 | 06 | 待发布 | ziwei-liunian-luozai-nage-gong | 流年落在哪个宫为什么就先看哪件事 | 大限流年 |
 | 07 | 待发布 | ziwei-you-jiexin-zai-keqing | 有戒心为什么能让灾减轻 | 看盘方法 |
 | 08 | 待发布 | ziwei-na-yike-xing-huaquan | 哪一颗星化权为什么决定走生意还是走官场 | 四化 |
