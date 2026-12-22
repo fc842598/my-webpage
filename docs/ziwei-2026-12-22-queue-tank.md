@@ -18,4 +18,4 @@
 | 12 | 已发布 2026-12-22 09:25 https://yuetianai.com/articles/ziwei-taiyang-wuguandai-cailu.html / https://yuetianai.com/articles/en/ziwei-taiyang-wuguandai-cailu.html | ziwei-taiyang-wuguandai-cailu | 太阳为武官带为什么也代表财禄 | 主星细读 |
 | 13 | 已发布 2026-12-22 09:25 https://yuetianai.com/articles/ziwei-xiongdi-caixing-ju-zuoshengyi.html / https://yuetianai.com/articles/en/ziwei-xiongdi-caixing-ju-zuoshengyi.html | ziwei-xiongdi-caixing-ju-zuoshengyi | 兄弟宫财星会聚为什么手足多做生意 | 宫位组合 |
 | 14 | 已发布 2026-12-22 09:25 https://yuetianai.com/articles/ziwei-tianzhai-jixing-yuezhi-yuewang.html / https://yuetianai.com/articles/en/ziwei-tianzhai-jixing-yuezhi-yuewang.html | ziwei-tianzhai-jixing-yuezhi-yuewang | 田宅宫得吉星来会为什么越置越旺 | 宫位组合 |
-| 15 | 待发布 | ziwei-guanlu-konggong-dijie | 官禄宫空的坐地劫为什么难走公职路线 | 财运事业 |
+| 15 | 已发布 2026-12-22 09:26 https://yuetianai.com/articles/ziwei-guanlu-konggong-dijie.html / https://yuetianai.com/articles/en/ziwei-guanlu-konggong-dijie.html | ziwei-guanlu-konggong-dijie | 官禄宫空的坐地劫为什么难走公职路线 | 财运事业 |
