@@ -1,0 +1,21 @@
+# 2026-12-22 紫微文章候选队列（坦克批次）
+
+15 篇取自当天选题，已按写作SOP与天纪观点库复核、查重、扩写为中英正式稿，见 `docs/ziwei-2026-12-22-source-tank.md`。与官方队列分开，避免并发写冲突。全部 slug 已核对全站中英目录与 git 无重名。情绪按 解释→安慰→方法 轮转，避免连续同类。末列为集合类名。
+
+| 顺序 | 状态 | slug | 候选搜索问题 | 分类 |
+|---|---|---|---|---|
+| 01 | 已发布 2026-12-22 09:21 https://yuetianai.com/articles/ziwei-jichu-cangxiong-jiexin.html / https://yuetianai.com/articles/en/ziwei-jichu-cangxiong-jiexin.html | ziwei-jichu-cangxiong-jiexin | 吉处藏凶为什么满宫吉星也要留一分戒心 | 辅煞曜 |
+| 02 | 待发布 | ziwei-xiongchu-cangji-pingan | 凶处藏吉为什么满盘煞星未必难安 | 辅煞曜 |
+| 03 | 待发布 | ziwei-shaxing-bengong-duigong | 煞星在本宫和对宫为什么分量不同 | 辅煞曜 |
+| 04 | 待发布 | ziwei-liunian-buhao-dushu-xiuye | 流年不好为什么去读书进德修业最好 | 大限流年 |
+| 05 | 待发布 | ziwei-shinian-caixing-liunian-kongjie | 十年走财星流年逢空劫为什么整段仍算有得 | 大限流年 |
+| 06 | 待发布 | ziwei-liunian-luozai-nage-gong | 流年落在哪个宫为什么就先看哪件事 | 大限流年 |
+| 07 | 待发布 | ziwei-you-jiexin-zai-keqing | 有戒心为什么能让灾减轻 | 看盘方法 |
+| 08 | 待发布 | ziwei-na-yike-xing-huaquan | 哪一颗星化权为什么决定走生意还是走官场 | 四化 |
+| 09 | 待发布 | ziwei-huake-yu-huaji-yiji | 化科与化忌同宫为什么也能磨出一技之长 | 四化 |
+| 10 | 待发布 | ziwei-jumen-rumiao-menta-jiaozhi | 巨门入庙为什么叫门开得大可担教职 | 主星细读 |
+| 11 | 待发布 | ziwei-tianji-meiyou-jiee | 天机为什么没有解厄制化的功能 | 主星细读 |
+| 12 | 待发布 | ziwei-taiyang-wuguandai-cailu | 太阳为武官带为什么也代表财禄 | 主星细读 |
+| 13 | 待发布 | ziwei-xiongdi-caixing-ju-zuoshengyi | 兄弟宫财星会聚为什么手足多做生意 | 宫位组合 |
+| 14 | 待发布 | ziwei-tianzhai-jixing-yuezhi-yuewang | 田宅宫得吉星来会为什么越置越旺 | 宫位组合 |
+| 15 | 待发布 | ziwei-guanlu-konggong-dijie | 官禄宫空的坐地劫为什么难走公职路线 | 财运事业 |
