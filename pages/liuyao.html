@@ -84,6 +84,296 @@
   <script defer src="./yijing-master-data.js?v=20260520-yijing-typo-fix-7"></script>
   <script defer src="./zhouyi-originals.js?v=20261103-qa"></script>
   <script defer src="../js/liuyao-page.js?v=20261103-qa"></script>
+  <style media="(min-width: 901px)">
+    .ly-scene { display: contents; }
+    @supports selector(:has(*)) {
+    /* Desktop only. The existing gate and cast renderer own all state. */
+    .liuyao-page {
+      --sky: #050c1b;
+      --gold: #f3d69b;
+      --soft: #acbdd4;
+      --edge: #b3d1ff35;
+      --panel: #0c1b32dd;
+      background: radial-gradient(ellipse at 50% 60%, #183563, var(--sky) 78%) fixed;
+      color: #f6f2e9;
+      overflow-x: clip;
+    }
+    .liuyao-page::before { content: none; }
+    .ly-sky { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+    .liuyao-page .mbp-nav {
+      display: flex; align-items: center; height: 68px; gap: 32px;
+      padding-inline: max(4vw, (100vw - 1360px)/2);
+      background: #050b19a6; border-color: #e7ce9b1c;
+    }
+    .mbp-brand { margin: 0; }
+    .liuyao-page .mbp-nav-actions { margin-left: auto; }
+    .liuyao-page .mbp-nav-links { gap: 28px; }
+    .liuyao-page .mbp-nav a:not(.mbp-brand) {
+      padding: 0; min-width: 0; border: 0; border-radius: 0;
+      color: #c1cde0; font-size: 15px;
+      font-family: inherit; font-weight: 400; background: none; box-shadow: none;
+    }
+    .liuyao-page .mbp-nav a:is(.is-active,:hover) { color: var(--gold); }
+    .liuyao-page .mbp-nav a.is-active { box-shadow: 0 1px var(--gold); }
+    .liuyao-shell {
+      zoom: 1; width: min(1180px, 92%); padding: 0;
+      min-height: calc(100svh - 68px); display: flex; flex-direction: column;
+    }
+    .liuyao-workbench {
+      margin: auto 0; padding: 24px 0; background: none; box-shadow: none;
+      border: none; overflow: visible;
+    }
+    .liuyao-page [data-ziwei-disclaimer] {
+      margin: 0 auto !important; border: 0 !important; background: none !important;
+      padding: 14px 0 20px !important; color: #99acc5 !important;
+      font-size: 12px !important; text-align: center;
+    }
+    .liuyao-page .mbp-liuyao-modal {
+      display: grid; grid-template-columns: minmax(0, 540px); justify-content: center;
+      background: none; padding: 0; color: inherit;
+    }
+    .liuyao-page .mbp-liuyao-body, .liuyao-page .mbp-liuyao-cast { display: contents; }
+    .liuyao-page .mbp-liuyao-head {
+      position: relative; padding: 0; border: 0; text-align: center; margin-bottom: 32px;
+    }
+    .liuyao-page .mbp-liuyao-head strong {
+      font: 600 clamp(48px, 6.6vh, 70px)/1.16 "STKaiti","KaiTi","Songti SC",serif;
+      letter-spacing: .16em; text-indent: .16em; color: #ffe6ae; text-shadow: 0 2px 24px #e6a54244;
+    }
+    .mbp-liuyao-head strong::after {
+      content: "周易"; position: absolute; margin: .4em 0 0 .25em;
+      writing-mode: vertical-rl; text-indent: 0; padding: 4px 2px;
+      font: 400 15px/1.1 KaiTi,serif; letter-spacing: .1em;
+      color: #ffe1c0; background: #a63b2c; border: 1px solid #ffb89399; border-radius: 4px;
+    }
+    .liuyao-page .mbp-liuyao-head p {
+      display: flex; justify-content: center; align-items: center; gap: 14px;
+      color: var(--gold); font-size: 15px; font-weight: 400; letter-spacing: .28em; margin-top: 12px;
+    }
+    .mbp-liuyao-head p::before,.mbp-liuyao-head p::after {
+      content: ""; width: 64px; height: 1px; background: linear-gradient(90deg,transparent,#e9c88e);
+    }
+    .mbp-liuyao-head p::after { transform: rotate(180deg); }
+    .ly-emblem {
+      display: block; margin: 0 auto 12px; height: clamp(124px,21vh,236px);
+      width: auto; pointer-events: none; filter: drop-shadow(0 0 22px #ffc16933);
+    }
+    .liuyao-page .mbp-liuyao-ask {
+      grid-column: 1; min-height: 0; padding: 0; border: none; background: none; gap: 16px;
+    }
+    .mbp-liuyao-ask label { gap: 10px; }
+    .mbp-liuyao-ask label span { font-weight: 500; color: #f4eee2; }
+    .liuyao-page .mbp-liuyao-quota:not(.is-empty) {
+      background: none; border: 0; padding: 0; font-size: 13px; color: var(--soft);
+    }
+    .liuyao-page .mbp-liuyao-ask textarea {
+      background: linear-gradient(110deg,#142941ed,#09182de6); color: #fff;
+      border: 1px solid #b5cffa50; border-radius: 14px; padding: 16px 20px;
+      min-height: 96px; height: 124px; font: inherit; line-height: 1.65;
+      box-shadow: inset 0 1px 0 #e3ecff0f, 0 12px 42px #02081742;
+    }
+    .mbp-liuyao-ask textarea::placeholder { color: #92a5be; }
+    .liuyao-page .mbp-liuyao-ask textarea:focus { border-color: var(--gold); box-shadow: 0 0 20px #e3b45d18; }
+    .liuyao-page .mbp-liuyao-gate-inline { margin: 0; grid-template-columns: 1fr; gap: 12px; }
+    .liuyao-page .mbp-liuyao-gate-status {
+      min-height: 0; padding: 0; background: none; border: 0; font-weight: 400; box-shadow: none;
+    }
+
+    .mbp-liuyao-gate-inline[data-tone=hint]:not(.ly-edited) p { position: absolute; clip-path: inset(50%); pointer-events: none; }
+    .liuyao-page button:enabled { cursor: pointer; }
+    .liuyao-page :is(button,a,#mbpLiuyaoCoinStage):focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+    .liuyao-page .mbp-liuyao-gate-submit, .liuyao-page .mbp-liuyao-primary, .liuyao-page .mbp-liuyao-ai-card button {
+      border: 1px solid #ffe5aa; border-radius: 12px; min-height: 52px; font-size: 17px;
+      letter-spacing: .15em; font-weight: 600; color: #30210e;
+      background: linear-gradient(112deg,#c5914c,#ffe4a2 45%,#e5b769);
+      box-shadow: inset 0 1px 1px #fff9,0 6px 28px #fca83b24;
+    }
+    .liuyao-page .mbp-liuyao-gate-submit:disabled { opacity: .94; }
+    .mbp-liuyao-gate-submit::after { content: "⟶"; margin-left: 14px; }
+    .liuyao-page button:enabled:hover { filter: brightness(1.14); }
+    .ly-scene, .liuyao-page .mbp-liuyao-ask .mbp-liuyao-mode,
+    .mbp-liuyao-actions, #mbpLiuyaoModePanel, #mbpLiuyaoResult { display: none; }
+
+    /* Approved question: one control column, a wider coin stage and full-width reading. */
+    .liuyao-page .mbp-liuyao-modal:has(.is-approved) {
+      grid-template-columns: minmax(320px, 36%) minmax(0, 1fr);
+      grid-template-rows: auto auto auto; column-gap: 5%; align-content: center;
+    }
+    .liuyao-page .mbp-liuyao-modal:has(.is-approved) .mbp-liuyao-head { align-self: end; margin-bottom: 22px; text-align: left; }
+    .mbp-liuyao-modal:has(.is-approved) .mbp-liuyao-head strong { font-size: 46px; text-indent: 0; }
+    .mbp-liuyao-modal:has(.is-approved) :is(.ly-emblem,.mbp-liuyao-head p,.mbp-liuyao-gate-inline) { display: none; }
+    .liuyao-page .mbp-liuyao-ask:has(.is-approved) textarea { height: 98px; }
+    .liuyao-page .mbp-liuyao-ask:has(.is-approved) :is(.mbp-liuyao-mode,.mbp-liuyao-actions) { display: grid; }
+    .liuyao-page .mbp-liuyao-mode { padding: 4px; background: #030c1cc9; border: 1px solid var(--edge); border-radius: 12px; gap: 4px; }
+    .liuyao-page .mbp-liuyao-mode button, .liuyao-page .mbp-liuyao-secondary {
+      color: var(--soft); border: 1px solid transparent; background: none;
+      border-radius: 9px; min-height: 40px; font-weight: 500;
+    }
+    .liuyao-page .mbp-liuyao-secondary { border-color: var(--edge); background: var(--panel); color: white; }
+    .liuyao-page .mbp-liuyao-mode button.is-active {
+      color: var(--gold); background: #21334b; border-color: #e2c07f55; box-shadow: none;
+    }
+    .mbp-liuyao-ask:has([data-liuyao-mode=manual].is-active) :is(#mbpLiuyaoToss,#mbpLiuyaoAuto) { display: none; }
+    .mbp-liuyao-ask:has(.is-approved) #mbpLiuyaoModePanel:has(.mbp-liuyao-manual-card) { display: block; }
+    .mbp-liuyao-ask:has(.mbp-liuyao-manual-card) #mbpLiuyaoReset { grid-column: 1/-1; }
+    .liuyao-page .mbp-liuyao-manual-card { padding: 0; background: none; border: 0; }
+    .liuyao-page :is(.mbp-liuyao-manual-head,.mbp-liuyao-manual-history) { display: none; }
+    .liuyao-page .mbp-liuyao-manual-current { background: var(--panel); padding: 12px; gap: 8px; }
+    .liuyao-page .mbp-liuyao-manual-coins { grid-template-columns: repeat(3,1fr); }
+    .liuyao-page .mbp-liuyao-manual-coins > div { padding: 4px; border: none; background: none; }
+    .mbp-liuyao-modal:has(.is-approved) .ly-scene {
+      display: grid; grid-column: 2; grid-row: 1/3; position: relative; align-self: center;
+      grid-template-rows: clamp(400px,56vh,572px) 36px 76px; align-items: center;
+    }
+    .ly-disc {
+      pointer-events: none; position: absolute; left: 50%; grid-row: 1; top: 50%; overflow: clip;
+      width: min(84%, 57vh, 568px); aspect-ratio: 1; border-radius: 50%;
+      transform: translate(-50%,-50%) perspective(1150px) rotateX(66deg);
+      background: #0b1e36;
+      box-shadow: 0 3px #f0ce81,0 7px #663e24,0 16px #071222,0 18px #b37e3b,0 26px #041326,0 28px #ffcf7d,0 56px 70px #000a,0 0 100px #579bff66;
+    }
+    .ly-disc canvas { display: block; width: 100%; height: auto; border-radius: 50%; }
+    .liuyao-page .mbp-liuyao-coins {
+      grid-row: 1; position: relative; height: 100%; background: none; overflow: visible;
+      border: none; grid-template-rows: 100%; grid-template-columns: 100%;
+    }
+    .liuyao-page .mbp-liuyao-coin-stage { perspective-origin: 50% 50%; }
+    .liuyao-page .mbp-liuyao-coin-stage::before,.liuyao-page .mbp-liuyao-coin-stage::after,
+    .liuyao-page .mbp-liuyao-coin-token em,.liuyao-page .mbp-liuyao-coin-edge,
+    .liuyao-page .mbp-liuyao-coin-shadow,.liuyao-page .mbp-liuyao-power { display: none; }
+    .liuyao-page .mbp-liuyao-coin-token { top: 34%; height: 112px; }
+    .mbp-liuyao-coin-token:first-child { --tilt: -27deg; --lean: -18deg; }
+    .mbp-liuyao-coin-token:nth-child(2) { --tilt: 8deg; --lean: -12deg; --lift: -54px; }
+    .mbp-liuyao-coin-token:nth-child(3) { --tilt: 28deg; --lean: 15deg; }
+    .liuyao-page .mbp-liuyao-coin-token .mbp-liuyao-coin {
+      filter: none; width: 108px; height: 108px;
+      background: linear-gradient(130deg,#fff3ba,#96611e 50%,#ffd878);
+      transform: translateY(var(--lift,0px)) rotateX(calc(var(--coin-rx) + var(--lean)))
+        rotateY(calc(var(--coin-ry) + var(--tilt) + var(--parallax,0deg))) rotateZ(var(--coin-rz));
+      box-shadow: 0 0 22px #ffbb3c33;
+    }
+    .liuyao-page .mbp-liuyao-coin::before, .liuyao-page .mbp-liuyao-coin::after {
+      inset: 0; background: inherit; box-shadow: inset 0 0 0 2px #9d661d;
+    }
+    .liuyao-page .mbp-liuyao-coin-face {
+      filter: brightness(1.22) contrast(1.12); width: 106%; height: 106%; inset: -3%;
+    }
+    .liuyao-page .mbp-liuyao-coin-stage.is-tossing .mbp-liuyao-coin-token {
+      transform: translate3d(var(--coin-x), calc(var(--coin-y) * .35), calc(var(--coin-z) * .32)) scale(var(--coin-scale));
+    }
+    .liuyao-page .mbp-liuyao-coin-stage.is-dragging .mbp-liuyao-coin-token:nth-of-type(n) {
+      transform: translate3d(calc(var(--coin-home-x) + var(--drag-offset-x)), calc(var(--coin-home-y) + var(--pull-y) * .45), var(--drag-lift)) rotateZ(var(--drag-tilt));
+    }
+    .liuyao-page .mbp-liuyao-coin-stage > strong {
+      bottom: 0; color: #f5dfaf; font-size: 14px; letter-spacing: .08em; font-weight: 500; text-shadow: 0 2px 8px #000;
+    }
+    .mbp-liuyao-modal:has(.mbp-liuyao-manual-card) .mbp-liuyao-coin-stage > strong { display: none; }
+    .liuyao-page .mbp-liuyao-coin-faces {
+      position: absolute; bottom: 0; right: 0; left: 0; margin: 0; pointer-events: none; gap: 12px;
+    }
+    .ly-scene:has(.mbp-liuyao-line:not(.is-empty)) .mbp-liuyao-coin-stage > strong { right: 42%; }
+    .mbp-liuyao-modal:not(:has(.mbp-liuyao-manual-card)) .ly-scene .mbp-liuyao-coin-faces { left: 42%; }
+    .ly-scene:has(.is-tossing) .mbp-liuyao-coin-faces { visibility: hidden; }
+    .ly-scene:has(.is-tossing) .mbp-liuyao-coin-stage.is-tossing > strong { right: 20px; }
+    .liuyao-page .mbp-liuyao-coin-faces :is(span,em) { min-height: 22px; background: none; padding: 0; color: var(--gold); }
+    .mbp-liuyao-cast:not(:has(.mbp-liuyao-line:not(.is-empty))) .mbp-liuyao-coin-faces { display: none; }
+    .liuyao-page .mbp-liuyao-cast-head {
+      grid-row: 2; width: 65%; margin: auto; grid-template-columns: auto 1fr auto; gap: 16px;
+    }
+    .ly-sparks {
+      position: absolute; grid-row: 1; pointer-events: none; top: 0; left: 4%; width: 92%; height: 88%;
+    }
+    .ly-scene:has(.is-tossing,.is-ready) .ly-sparks { filter: brightness(1.7); }
+    .ly-hex {
+      position: absolute; grid-row: 1; top: 12%; left: 50%; width: 144px; height: 132px;
+      translate: -50% 0; display: grid; pointer-events: none;
+    }
+    .ly-hex .mbp-liuyao-line { width: 100%; gap: 18px; }
+    .ly-hex .mbp-liuyao-line i {
+      height: 10px; box-shadow: 0 1px #8b6134, 0 0 18px #ffb95499;
+      background: linear-gradient(#fff0b6,#d8a349);
+    }
+    .ly-hex .mbp-liuyao-line.is-moving i { background: linear-gradient(#ffac77,#c85538); }
+    .ly-scene:has(.ly-hex) .mbp-liuyao-coin-token { visibility: hidden; }
+    .liuyao-page .mbp-liuyao-coin-faces em.is-head { background: none; }
+    .mbp-liuyao-gate-inline.ly-edited p { color: var(--soft); }
+    .mbp-liuyao-cast-head :is(span,strong) { color: var(--soft); font-weight: 500; }
+    .mbp-liuyao-cast-head i { grid-area: 1/2; height: 4px; background: #95b6eb44; }
+    .mbp-liuyao-cast-head u { background: var(--gold); }
+    .liuyao-page .mbp-liuyao-stack {
+      min-height: 0; padding: 0; display: flex; flex-direction: row-reverse; background: none; gap: 6px;
+    }
+    .mbp-liuyao-modal:has(.is-approved)::before {
+      content: ""; position: fixed; inset: 0; pointer-events: none; z-index: -1;
+      background: linear-gradient(90deg,#030b1bd9,transparent 66%), linear-gradient(transparent 60%, #040e22bb);
+    }
+    .liuyao-page .mbp-liuyao-ask .mbp-liuyao-secondary { font-size: 15px; }
+    .mbp-liuyao-line-row {
+      flex: 1; display: grid; grid-template-columns: 1fr; gap: 2px; text-align: center;
+      color: var(--soft); font-weight: 400; white-space: nowrap;
+    }
+    .mbp-liuyao-line-row:has(.is-empty) span:last-child { visibility: hidden; }
+    .mbp-liuyao-line { margin: 0 auto; width: 70%; gap: 6px; }
+    .mbp-liuyao-line i { border-radius: 2px; height: 5px; }
+    .mbp-liuyao-line:not(.is-empty) + span { color: var(--gold); }
+    .mbp-liuyao-modal:has(.is-approved) #mbpLiuyaoResult:has(.mbp-liuyao-result-hero) {
+      display: grid; grid-column: 1/-1; margin-top: 32px; scroll-margin-top: 90px;
+    }
+    .liuyao-page .mbp-liuyao-result-hero {
+      padding: 20px 26px; background: linear-gradient(120deg,#183361,#081729);
+      box-shadow: inset 0 1px #e1c07c66; border-radius: 12px;
+    }
+    .liuyao-page .mbp-liuyao-result-pair { grid-template-columns: 1fr 1fr; margin: 0; }
+    .liuyao-page :is(.mbp-liuyao-hex-card,.mbp-liuyao-reading-card,.mbp-liuyao-ai-card) {
+      background: #09182df5; border-color: var(--edge); margin: 0; overflow-wrap: anywhere;
+    }
+    .liuyao-page .mbp-liuyao-hex-card .mbp-liuyao-original { display: grid; gap: 6px; }
+    .liuyao-page .mbp-liuyao-hex-image { max-height: 310px; background: #08111e; }
+    .liuyao-page :is(.mbp-liuyao-original p,.mbp-liuyao-ai-card p) { font-size: 15px; color: #dae3ef; }
+    .liuyao-page .mbp-liuyao-ai-card button { justify-self: center; padding: 0 64px; }
+    @media (prefers-reduced-motion:no-preference) {
+      .ly-emblem { animation: hoverSeal 6s ease-in-out infinite alternate; }
+      .ly-disc { animation: unfold 1.45s cubic-bezier(.2,.7,.15,1) both; }
+      .ly-sparks { animation: drift 4s infinite alternate ease-in-out; }
+      .ly-disc canvas { animation: orbit 96s linear infinite; }
+      .ly-scene { animation: emerge .8s ease-out both; }
+      .ly-scene:has(.is-tossing,.is-ready) .ly-disc { filter: brightness(1.5) drop-shadow(0 0 25px #f9c97155); }
+      .ly-disc { transition: filter .4s; }
+      .mbp-liuyao-coin-stage:not(.is-tossing,.is-dragging) .mbp-liuyao-coin-token {
+        animation: hoverSeal 2.6s ease-in-out infinite alternate;
+      }
+      .mbp-liuyao-coin-stage .mbp-liuyao-coin-token:first-child { animation-delay: -1.5s; }
+      .mbp-liuyao-coin-stage .mbp-liuyao-coin-token:nth-child(3) { animation-delay: -.7s; }
+      .mbp-liuyao-coin-token .mbp-liuyao-coin { transition: transform .25s; }
+      .is-tossing .mbp-liuyao-coin-token .mbp-liuyao-coin { transition: none; }
+      .mbp-liuyao-gate-inline[data-tone=loading] button { animation: shine .8s alternate infinite; }
+      .mbp-liuyao-result-hero, .mbp-liuyao-hex-card { animation: emerge .65s ease-out both; }
+      .mbp-liuyao-hex-card { animation-delay: .2s; }
+      .mbp-liuyao-hex-card + article { animation-delay: .4s; }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      .liuyao-page .mbp-liuyao-coin-stage.is-tossing .mbp-liuyao-coin-token { transform: translateX(var(--coin-home-x)); }
+      .liuyao-page .is-tossing .mbp-liuyao-coin-token .mbp-liuyao-coin.is-yin { transform: rotateY(180deg); }
+      .liuyao-page .is-tossing .mbp-liuyao-coin-token .mbp-liuyao-coin { transform: rotateY(0deg); }
+      html { scroll-behavior: auto; }
+    }
+    @keyframes emerge { from { opacity: 0; translate: 0 16px; } }
+    @keyframes hoverSeal { from { translate: 0 -6px; } to { translate: 0 7px; } }
+    @keyframes drift { from { opacity: .35; translate: 0 10px; } to { opacity: 1; translate: 0 -14px; } }
+    @keyframes shine { to { filter: brightness(1.32); } }
+    @keyframes unfold {
+      from { opacity: 0; transform: translate(-50%,-45%) perspective(1150px) rotateX(18deg) rotate(-95deg) scale(.38); }
+    }
+    @keyframes orbit { to { transform: rotate(1turn); } }
+    @media (max-height: 760px) {
+      .liuyao-page .mbp-liuyao-head { margin-bottom: 20px; }
+      .ly-emblem { height: 124px; }
+      .liuyao-workbench { padding: 16px 0; }
+    }
+    }
+  </style>
+
+  <style>@media(max-width:900px){.ly-scene{display:contents}.ly-disc{display:none}}</style>
 </head>
 <body class="liuyao-page">
   <header class="mbp-nav">
@@ -134,14 +424,17 @@
               <div class="mbp-liuyao-mode-panel" id="mbpLiuyaoModePanel"></div>
             </section>
             <section class="mbp-liuyao-cast" aria-label="起卦结果">
-              <div class="mbp-liuyao-cast-head">
-                <span>进度</span>
-                <strong id="mbpLiuyaoProgressText">0/6</strong>
-                <i><u id="mbpLiuyaoProgressBar"></u></i>
+              <div class="ly-scene">
+                <div class="ly-disc" aria-hidden="true"></div>
+                <div class="mbp-liuyao-cast-head">
+                  <span>进度</span>
+                  <strong id="mbpLiuyaoProgressText" aria-live="polite">0/6</strong>
+                  <i><u id="mbpLiuyaoProgressBar"></u></i>
+                </div>
+                <div class="mbp-liuyao-coins" id="mbpLiuyaoCoins"></div>
+                <div class="mbp-liuyao-stack" id="mbpLiuyaoStack"></div>
               </div>
-              <div class="mbp-liuyao-coins" id="mbpLiuyaoCoins"></div>
-              <div class="mbp-liuyao-stack" id="mbpLiuyaoStack"></div>
-              <div class="mbp-liuyao-result" id="mbpLiuyaoResult"></div>
+              <div class="mbp-liuyao-result" id="mbpLiuyaoResult" tabindex="-1" aria-label="卦象解读"></div>
             </section>
           </div>
         </div>
@@ -149,5 +442,257 @@
     </section>
       <div data-ziwei-disclaimer="1" style="margin:18px 0;padding:12px 16px;background:#f7f7f8;border-left:4px solid #bbb;color:#666;font-size:13px;line-height:1.7;">免责声明：本文所谈紫微斗数内容属传统命理文化知识介绍，仅供参考，请勿迷信；命盘解读不构成对现实人生的确定性预测，重要决定请结合实际情况独立判断。</div>
   </main>
+  <script>
+    (() => {
+      if (!matchMedia('(min-width:901px)').matches || !CSS.supports('selector(:has(*))')) return;
+      const find = selector => document.querySelector(selector);
+      const still = matchMedia('(prefers-reduced-motion:reduce)');
+      const tau = Math.PI * 2;
+      const circle = (ctx,x,y,r) => {
+        ctx.beginPath();
+        ctx.arc(x,y,r,0,tau);
+      };
+      const canvas = (parent, name, width, height = width) => {
+        const layer = document.createElement('canvas');
+        layer.className = name;
+        layer.setAttribute('aria-hidden','true');
+        layer.width = width;
+        layer.height = height;
+        parent.prepend(layer);
+        return layer.getContext('2d');
+      };
+
+      // The landscape is painted once. Particle positions never use the cast random stream.
+      function nightSky(ctx) {
+        let seed = 231;
+        const rand = () => ((seed = seed * 16807 % 2147483647) / 2147483647);
+        const glow = (x,y,r,color) => {
+          const g = ctx.createRadialGradient(x,y,0,x,y,r);
+          g.addColorStop(0,color);
+          g.addColorStop(1,'transparent');
+          ctx.fillStyle = g;
+          ctx.fillRect(x-r,y-r,2*r,2*r);
+        };
+        const star = (x,y,r) => {
+          if (r > 1.75) {
+            glow(x,y,r*7,'#f9bd6388');
+            ctx.fillStyle = '#ffe3a677';
+            ctx.fillRect(x-.55,y-r*4,1.1,r*8);
+            ctx.fillRect(x-r*3,y-.55,r*6,1.1);
+          }
+          ctx.fillStyle = r > 1.4 ? '#ffe8b7' : '#cedfff';
+          circle(ctx,x,y,r);
+          ctx.fill();
+        };
+        glow(960,300,445,'#2272c055');
+        for (let i=0; i<320; i++) {
+          const x = rand()*1920;
+          glow(x,760-x*.36+(rand()-.5)*380,50+rand()*240,'#4187cd09');
+        }
+        for (let i=0; i<5200; i++) {
+          const x = rand()*1920;
+          const y = i<2100 ? rand()*920 : 760-x*.36+(rand()+rand()-1)*235;
+          ctx.globalAlpha = .18+rand()*.68;
+          star(x,y,.32+rand()**8*(i<2100 ? 1.7 : .6));
+        }
+        ctx.globalAlpha = 1;
+        for (const path of [
+          [[105,422],[193,370],[257,376],[327,317],[405,351],[486,294],[400,241],[327,317]],
+          [[1436,355],[1524,299],[1596,339],[1697,248],[1772,296],[1820,202]],
+          [[149,605],[226,685],[317,667],[368,730]],
+          [[1590,653],[1665,588],[1709,661],[1805,691]]
+        ]) {
+          ctx.strokeStyle = '#f5d49255';
+          ctx.beginPath();
+          for (const [x,y] of path) ctx.lineTo(x,y);
+          ctx.stroke();
+          for (const [x,y] of path) star(x,y,2+rand()*1.6);
+        }
+        // Distant ridges recede into blue haze on either side of the lake.
+        const noise = Array.from({length:4096},rand);
+        function wave(t) {
+          const n = Math.floor(t);
+          return noise[n%4096]*(1-t+n)+noise[(n+1)%4096]*(t-n);
+        }
+        for(let i=0;i<6;i++) {
+          const ink = ctx.createLinearGradient(0,590,0,955);
+          ink.addColorStop(0,'#10284d');
+          ink.addColorStop(1,i<3 ? '#326196' : '#071528');
+          ctx.fillStyle = ink;
+          ctx.globalAlpha = .35+i*.12;
+          ctx.beginPath();
+          ctx.moveTo(0,960);
+          for(let x=0;x<=1920;x++) {
+            let ridge = 0;
+            for(let s=240;s>1;s/=2) ridge += wave(x/s+i*117+s)*s**.86;
+            const d = Math.abs(x/960-1);
+            ctx.lineTo(x,915+i*19-d*(185-i*14)-(ridge-68)*(.45+d));
+          }
+          ctx.lineTo(1920,960);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+        const lake = ctx.createLinearGradient(0,948,0,1080);
+        lake.addColorStop(0,'#102946');
+        lake.addColorStop(.45,'#09172c');
+        lake.addColorStop(1,'#040b18');
+        ctx.fillStyle = lake;
+        ctx.fillRect(0,948,1920,132);
+        for(let i=0;i<1500;i++) {
+          const x = rand()*1920, y = rand()*104;
+          ctx.fillStyle = Math.abs(x-960)<rand()*160 ? '#ffdb9440' : '#80bafb1c';
+          ctx.fillRect(x,948+y,rand()*46,rand()*1.5);
+        }
+      }
+
+      // A metallic taiji with the eight trigrams, used as a small crest and as the casting disc.
+      function dial(ctx, crest) {
+        const scale = ctx.canvas.width/1000;
+        ctx.scale(scale,scale);
+        ctx.translate(500,500);
+        const gold = ctx.createLinearGradient(-320,-320,300,420);
+        ['#ab6c26','#fff0b4','#d89436','#fff1b7','#c38b43','#ffe398'].forEach((c,i)=>gold.addColorStop(i/5,c));
+        const ring = (r,w=2,color=gold) => {
+          circle(ctx,0,0,r);
+          ctx.lineWidth = w;
+          ctx.strokeStyle = color;
+          ctx.stroke();
+        };
+        const base = ctx.createRadialGradient(0,-96,10,0,0,500);
+        base.addColorStop(0,'#28528a');
+        base.addColorStop(.67,'#08162d');
+        base.addColorStop(1,'#173357');
+        circle(ctx,0,0,crest ? 310 : 495);
+        ctx.fillStyle = base;
+        ctx.fill();
+        ring(crest ? 439 : 494,crest ? 3 : 9);
+        ring(420,3); ring(404); ring(312,4); ring(296);
+        if (!crest) { ring(477,2); ring(242,2); ring(235,4); }
+        ctx.fillStyle = gold;
+        ctx.save();
+        for(let i=0;i<192;i++) {
+          ctx.fillRect(-1.5,crest ? 438 : 430,i%8 ? 2 : 5,i%8 ? 16 : 37);
+          ctx.rotate(tau/192);
+        }
+        ctx.restore();
+        // Each pattern is read from its inner (bottom) line outwards.
+        for(const bits of ['111','011','010','001','000','100','101','110']) {
+          for(let i=0;i<3;i++) {
+            const y = -333-i*27;
+            if (bits[i]==='1') ctx.fillRect(-58,y,116,14);
+            else { ctx.fillRect(-58,y,48,14); ctx.fillRect(10,y,48,14); }
+          }
+          ctx.rotate(tau/16);
+          ctx.fillRect(-2,-403,4,89);
+          circle(ctx,0,-421,9);
+          ctx.fill();
+          ctx.rotate(tau/16);
+        }
+        if (!crest) {
+          ctx.font = '40px KaiTi,serif';
+          ctx.textAlign = 'center';
+          for(const name of '乾巽坎艮坤震离兑') {
+            ctx.fillText(name,0,-255);
+            ctx.rotate(tau/8);
+          }
+        }
+        const r = crest ? 245 : 166;
+        ring(r+17,5); ring(r,3);
+        ctx.beginPath();
+        ctx.arc(0,0,r,-Math.PI/2,Math.PI/2);
+        ctx.arc(0,r/2,r/2,Math.PI/2,-Math.PI/2);
+        ctx.arc(0,-r/2,r/2,Math.PI/2,-Math.PI/2,true);
+        ctx.fill();
+        circle(ctx,0,-r/2,r*.14); ctx.fill();
+        circle(ctx,0,r/2,r*.14); ctx.fillStyle = '#091831'; ctx.fill();
+      }
+
+      find('.mbp-liuyao-head p').textContent = '一事一问，六爻成卦';
+      find('.mbp-liuyao-actions').before(find('#mbpLiuyaoModePanel'));
+      const scene = find('.ly-scene');
+      const result = find('#mbpLiuyaoResult');
+      const gate = find('#mbpLiuyaoSubmitQuestion');
+      const stack = find('#mbpLiuyaoStack');
+      const question = find('#mbpLiuyaoQuestion');
+      // Use the rendered lines, including moving lines. Never draw a second cast.
+      const hex = document.createElement('div');
+      hex.className = 'ly-hex';
+      hex.setAttribute('aria-hidden','true');
+      let revealTimer;
+      function revealHex() {
+        hex.replaceChildren(...Array.from(stack.querySelectorAll('.mbp-liuyao-line'),line=>line.cloneNode(true)));
+        scene.append(hex);
+        if (!still.matches) {
+          Array.from(hex.children).reverse().forEach((line,i)=>{
+            line.animate([
+              {opacity:0,transform:'translateY(-18px) rotateX(90deg) scaleX(.2)'},
+              {opacity:1,transform:'none'}
+            ],{duration:380,delay:105*i,fill:'backwards',easing:'ease-out'});
+          });
+        }
+        revealTimer = setTimeout(()=>{
+          result.focus({preventScroll:true});
+          result.scrollIntoView({block:'start',behavior:still.matches ? 'instant' : 'smooth'});
+        },still.matches ? 0 : 1250);
+      }
+      let previous = 0;
+      let approved = false;
+      function syncScene() {
+        const ready = gate.classList.contains('is-approved');
+        const count = stack.querySelectorAll('.mbp-liuyao-line:not(.is-empty)').length;
+        find('#mbpLiuyaoGateInline').classList.toggle('ly-edited', !ready && approved && document.activeElement===question);
+        if (ready && !approved) {
+          find('[data-liuyao-mode].is-active').focus({preventScroll:true});
+          if (!still.matches) {
+            find('#mbpLiuyaoCoins').animate([
+              {opacity:0, transform:'translateY(96px) scale(.45)'},
+              {opacity:1, transform:'translateY(-10px) scale(1.04)',offset:.78},
+              {transform:'none'}
+            ],{duration:1050,delay:180,fill:'backwards',easing:'ease-out'});
+          }
+        }
+        if (!still.matches && count>previous) {
+          for (let i=previous;i<count;i++) {
+            stack.children[5-i].animate([{opacity:0,translate:'0 -16px'},{opacity:1,translate:'0 0'}],
+              {duration:350,delay:100*(i-previous),fill:'backwards'});
+          }
+        }
+        if (!ready || count<6) {
+          clearTimeout(revealTimer);
+          hex.remove();
+        } else if (previous<6) {
+          revealHex();
+        }
+        for (const mode of document.querySelectorAll('[data-liuyao-mode]')) {
+          mode.setAttribute('aria-pressed', String(mode.classList.contains('is-active')));
+        }
+        previous = count;
+        approved = ready;
+      }
+      // Only observe the six rows. Coin transforms change every frame during a toss.
+      new MutationObserver(syncScene).observe(stack,{childList:true});
+      find('#mbpLiuyaoReset').addEventListener('click',()=>question.focus());
+      scene.addEventListener('pointermove',e=>{
+        if (still.matches || e.buttons) return;
+        const bounds = scene.getBoundingClientRect();
+        scene.style.setProperty('--parallax', ((e.clientX-bounds.left)/bounds.width-.5)*26+'deg');
+      });
+      scene.addEventListener('pointerleave',()=>scene.style.removeProperty('--parallax'));
+      nightSky(canvas(document.body,'ly-sky',1920,1080));
+      dial(canvas(find('.mbp-liuyao-head'),'ly-emblem',600),true);
+      const spark = canvas(scene,'ly-sparks',1000,640);
+      for(let i=1;i<=220;i++) {
+        const a = i*2.4;
+        const r = 100+350*(i%37)/37;
+        const x = 500+r*Math.cos(a), y = 322+r*.66*Math.sin(a);
+        spark.fillStyle = i%5 ? '#ffd69099' : '#fff3b4';
+        spark.shadowColor = '#ffb044';
+        spark.shadowBlur = i%5 ? 3 : 9;
+        circle(spark,x,y,i%5 ? 1 : 2.6);
+        spark.fill();
+      }
+      dial(canvas(find('.ly-disc'),'ly-wheel',1440),false);
+    })();
+  </script>
 </body>
 </html>
