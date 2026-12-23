@@ -2338,7 +2338,10 @@ function formatWentianInviteCode(code) {
 }
 
 function getWentianInviteLink(code = getWentianInviteCode()) {
-  return getWentianAppUrl(`invite=${encodeURIComponent(normalizeWentianInviteCode(code))}`);
+  const url = new URL(getWentianAppUrl());
+  if (url.hostname === "www.yuetianai.com") url.hostname = "yuetianai.com";
+  url.searchParams.set("invite", normalizeWentianInviteCode(code));
+  return url.href;
 }
 
 function getWentianInviteCode() {
@@ -2416,7 +2419,9 @@ function getWentianInviteSnapshot() {
     paidReward: 0,
     records: [],
   };
-  return { ...fallback, ...(wentianInviteState.summary || {}) };
+  const snapshot = { ...fallback, ...(wentianInviteState.summary || {}) };
+  snapshot.inviteLink = getWentianInviteLink(snapshot.inviteCode || fallbackCode);
+  return snapshot;
 }
 
 function makeWentianUuid() {
@@ -2586,10 +2591,6 @@ function setWentianChartRecordId(id) {
   return id;
 }
 
-function normalizeWentianArchiveNameKey(value) {
-  return String(value || "").trim().replace(/\s+/g, "");
-}
-
 function getWentianArchiveRawName(archive) {
   return String(
     archive?.form?.name
@@ -2641,17 +2642,6 @@ function normalizeWentianArchiveDateTimeKey(value) {
   ].join("-") + ` ${String(hour).padStart(2, "0")}:${String(minute).padStart(2, "0")}`;
 }
 
-function getWentianArchiveDuplicateKey(archive) {
-  const form = archive?.form || {};
-  const chartData = archive?.chartData || {};
-  const raw = form.remoteRaw || {};
-  const rawDateTime = raw.datetime
-    || (raw.dateStr ? `${raw.dateStr}T${String(raw.cstHour ?? raw.hour ?? 0).padStart(2, "0")}:${String(raw.cstMinute ?? raw.minute ?? 0).padStart(2, "0")}` : "");
-  const nameKey = normalizeWentianArchiveNameKey(getWentianArchiveRawName(archive) || getWentianArchiveGenericName(archive));
-  const datetimeKey = normalizeWentianArchiveDateTimeKey(form.datetime || rawDateTime || chartData.birthDate || chartData.solarTime || "");
-  return nameKey && datetimeKey ? `${nameKey}|${datetimeKey}` : "";
-}
-
 function hasWentianLegacyHourlyArchiveSweep(archives) {
   const hoursByDay = new Map();
   for (const archive of Array.isArray(archives) ? archives : []) {
@@ -2670,12 +2660,6 @@ function hasWentianLegacyHourlyArchiveSweep(archives) {
     hoursByDay.get(key).add(match[2]);
   }
   return Array.from(hoursByDay.values()).some((hours) => hours.size >= 20);
-}
-
-function findWentianArchiveDuplicate(archives, archive) {
-  const key = getWentianArchiveDuplicateKey(archive);
-  if (!key) return null;
-  return archives.find((item) => getWentianArchiveDuplicateKey(item) === key) || null;
 }
 
 function archiveFromChartState(chartState) {
@@ -2814,7 +2798,6 @@ function getWentianArchiveTombstoneKeys(archive) {
     archive.form?.archiveId,
     archive.chartRecordId,
     archive.chartData?.chartRecordId,
-    getWentianArchiveDuplicateKey(archive),
   ].filter(Boolean);
 }
 
@@ -2886,7 +2869,8 @@ function mergeWentianArchives(localArchives, remoteArchives) {
     if (!normalized) return;
     if (isWentianSeedArchive(normalized)) return;
     if (isWentianArchiveTombstoned(normalized, tombstones)) return;
-    const key = getWentianArchiveDuplicateKey(normalized) || normalized.id || normalized.chartRecordId;
+    // Only a persisted ID can link profiles. Birth fields can match across people.
+    const key = normalized.chartRecordId || normalized.id;
     const old = merged.get(key);
     if (!old || getWentianArchiveStamp(normalized) >= getWentianArchiveStamp(old)) {
       merged.set(key, normalized);
@@ -3122,7 +3106,7 @@ function getWentianArchiveList() {
     .filter((archive) => archive && !isWentianSeedArchive(archive));
   const currentArchive = archiveFromChartState(getWentianSavedChart());
   if (!archives.length && !hasStoredArchives) archives = getDefaultWentianArchives();
-  if (currentArchive && !isWentianSeedArchive(currentArchive) && !isWentianArchiveTombstoned(currentArchive) && !archives.some((item) => item.id === currentArchive.id || getWentianArchiveDuplicateKey(item) === getWentianArchiveDuplicateKey(currentArchive))) {
+  if (currentArchive && !isWentianSeedArchive(currentArchive) && !isWentianArchiveTombstoned(currentArchive) && !archives.some((item) => item.id === currentArchive.id || item.chartRecordId === currentArchive.chartRecordId)) {
     archives.unshift(currentArchive);
   }
   const merged = mergeWentianArchives(archives, []);
@@ -3138,7 +3122,6 @@ function findWentianMatchingArchive(archives, sourceArchive) {
   if (!source) return null;
   const sourceId = source.id || source.form?.archiveId || "";
   const sourceRecordId = source.chartRecordId || source.chartData?.chartRecordId || "";
-  const sourceDuplicateKey = getWentianArchiveDuplicateKey(source);
   return (Array.isArray(archives) ? archives : []).find((item) => {
     const archive = normalizeWentianArchive(item);
     if (!archive) return false;
@@ -3147,7 +3130,6 @@ function findWentianMatchingArchive(archives, sourceArchive) {
     return Boolean(
       (sourceId && archiveId === sourceId)
       || (sourceRecordId && archiveRecordId === sourceRecordId)
-      || (sourceDuplicateKey && getWentianArchiveDuplicateKey(archive) === sourceDuplicateKey)
     );
   }) || null;
 }
@@ -3358,8 +3340,7 @@ function saveWentianArchiveFromChartState(chartState) {
   if (!archive) return;
   forgetWentianArchiveTombstone(archive);
   const archives = getWentianArchiveList();
-  const archiveKey = getWentianArchiveDuplicateKey(archive);
-  const index = archives.findIndex((item) => item.id === archive.id || item.chartRecordId === archive.chartRecordId || (archiveKey && getWentianArchiveDuplicateKey(item) === archiveKey));
+  const index = archives.findIndex((item) => item.id === archive.id || item.chartRecordId === archive.chartRecordId);
   const old = index >= 0 ? archives[index] : null;
   const stableId = old?.id || archive.id;
   const stableRecordId = old?.chartRecordId || archive.chartRecordId;
@@ -3877,19 +3858,34 @@ function syncWentianChartCalendarFields(nextMode) {
   const targetYear = document.getElementById(isLunarTarget ? "wentian-chart-lunar-year" : "wentian-chart-year");
   const targetMonth = document.getElementById(isLunarTarget ? "wentian-chart-lunar-month" : "wentian-chart-month");
   const targetDay = document.getElementById(isLunarTarget ? "wentian-chart-lunar-day" : "wentian-chart-day");
-  const year = sourceYear || getWentianNumber(targetYear?.id || "");
-  const month = sourceMonth || parseWentianLunarMonthValue(getWentianNumber(targetMonth?.id || "")).month;
+  let year = sourceYear;
+  let month = sourceMonth;
+  let day = sourceDay;
+  let isLeap = false;
+  if (year && month && day) {
+    if (isLunarTarget) {
+      if (typeof solarToLunar !== "function") return;
+      const lunar = solarToLunar(year, month, day);
+      if (!lunar) return;
+      ({ year, month, day, isLeap } = lunar);
+    } else {
+      if (typeof lunarToSolar !== "function") return;
+      const date = lunarToSolar(year, month, day, parseWentianLunarMonthValue(sourceMonthRaw).isLeap);
+      if (!date) return;
+      year = date.getFullYear();
+      month = date.getMonth() + 1;
+      day = date.getDate();
+    }
+  }
   if (targetYear && year) targetYear.value = String(year);
-  if (targetMonth && month) targetMonth.value = String(month);
+  if (isLunarTarget) populateWentianLunarMonthOptions(targetMonth, year);
+  if (targetMonth && month) targetMonth.value = String(month + (isLeap ? 100 : 0));
 
   if (targetDay) {
-    const isLeap = isLunarTarget
-      && document.getElementById("wentian-chart-lunar-leap")?.checked
-      && getWentianLunarLeapMonth(year) === month;
     const max = isLunarTarget ? getWentianLunarMonthMax(year, month, isLeap) : null;
     updateWentianChartDayOptions(targetDay, isLunarTarget ? 0 : year, isLunarTarget ? 0 : month, max);
     const maxDay = Math.max(1, Number(targetDay.options.length) - 1);
-    targetDay.value = String(Math.min(sourceDay || Number(targetDay.value) || 1, maxDay));
+    targetDay.value = day ? String(Math.min(day, maxDay)) : "";
   }
 }
 
@@ -4146,7 +4142,7 @@ function getWentianChartDateParts() {
   const minuteValue = document.getElementById("wentian-chart-minute")?.value ?? "";
   const hour = getWentianNumber("wentian-chart-hour");
   const minute = getWentianNumber("wentian-chart-minute");
-  const autoLeapMonth = document.getElementById("wentian-chart-lunar-leap")?.checked !== false;
+  const autoLeapMonth = mode === "lunar" && document.getElementById("wentian-chart-lunar-leap")?.checked !== false;
   let year;
   let month;
   let day;
@@ -4164,8 +4160,8 @@ function getWentianChartDateParts() {
     if (!year || !month || !day) throw new Error("请填写完整的农历出生年月日");
     if (typeof lunarToSolar !== "function") throw new Error("农历转换模块未加载，请刷新后重试");
     const leapMonthOfYear = getWentianLunarLeapMonth(year);
-    // 用户显式选了"闰X月"，或勾选了自动闰月且当前月恰好是闰月
-    const isLeap = parsedMonth.isLeap || (autoLeapMonth && leapMonthOfYear === month);
+    // 月份决定生日，复选框只决定闰月排盘方式。
+    const isLeap = parsedMonth.isLeap;
     const solar = lunarToSolar(year, month, day, isLeap);
     if (!solar) throw new Error("农历日期无效或超出支持范围");
     date = new Date(solar.getFullYear(), solar.getMonth(), solar.getDate(), hour, minute);
@@ -4336,7 +4332,7 @@ function buildWentianChartNormFromSaved(saved, date) {
   const city = cityDetail ? formatWentianCity(cityDetail) : (form.city || "");
   const cityScope = form.cityScope || (cityDetail && !isWentianChinaCity(cityDetail) ? "global" : "china");
   const useTrueSolar = form.useTrueSolar !== false;
-  const autoLeapMonth = form.autoLeapMonth !== false;
+  const autoLeapMonth = form.calMode === "lunar" && form.autoLeapMonth !== false;
   let calcHour = date.getHours();
   let calcMinute = date.getMinutes();
   let trueSolarResult = null;
@@ -4355,7 +4351,7 @@ function buildWentianChartNormFromSaved(saved, date) {
     calcHour = trueSolarResult.trueSolarHour;
     calcMinute = trueSolarResult.trueSolarMinute;
   }
-  const { leapMonthRule } = getWentianSolarLeapRuleInfo(date, autoLeapMonth);
+  const { lunar, leapMonthRule } = getWentianSolarLeapRuleInfo(date, autoLeapMonth);
   const localDateStr = formatWentianDateOnly(date);
   const dateStr = trueSolarResult ? formatWentianTrueSolarDate(date, trueSolarResult) : localDateStr;
   return {
@@ -4371,8 +4367,11 @@ function buildWentianChartNormFromSaved(saved, date) {
     timeIndex: getWentianTimeIndex(calcHour, calcMinute),
     trueSolarResult,
     useTrueSolar,
-    calMode: "solar",
-    calModeLabel: `公历 ${dateStr}`,
+    calMode: form.calMode === "lunar" && lunar ? "lunar" : "solar",
+    lunarInput: form.calMode === "lunar" ? lunar : null,
+    calModeLabel: form.calMode === "lunar" && lunar
+      ? `农历 ${formatWentianLunarRuleLabel(lunar.year, lunar.month, lunar.day, lunar.isLeap)}`
+      : `公历 ${localDateStr}`,
     autoLeapMonth,
     leapMonthRule,
   };
@@ -4385,6 +4384,10 @@ function stepWentianClassicChartTime(hoursDelta) {
   if (Number.isNaN(baseDate.getTime())) return;
   const nextDate = new Date(baseDate.getTime());
   nextDate.setHours(nextDate.getHours() + hoursDelta);
+  if (nextDate.getTime() > Date.now()) {
+    window.alert(getWentianFutureBirthErrorText());
+    return;
+  }
 
   const lib = getWentianIztroLib();
   if (!lib) return;
@@ -4408,6 +4411,7 @@ function stepWentianClassicChartTime(hoursDelta) {
       cityScope: norm.cityScope,
       calMode: norm.calMode,
       calModeLabel: norm.calModeLabel,
+      lunarInput: norm.lunarInput,
       autoLeapMonth: norm.autoLeapMonth,
       leapMonthRule: norm.leapMonthRule,
       datetime: formatWentianDateInputValue(nextDate),
@@ -4633,7 +4637,7 @@ function buildWentianChartPayload(chart, norm) {
     birthYear,
     birthMonth: norm?.date ? norm.date.getMonth() + 1 : WENTIAN_XU_CHART_BASE.birthMonth,
     birthDay: norm?.date?.getDate?.() || WENTIAN_XU_CHART_BASE.birthDay,
-    birthHour: norm?.date?.getHours?.() || WENTIAN_XU_CHART_BASE.birthHour,
+    birthHour: norm?.date?.getHours?.() ?? WENTIAN_XU_CHART_BASE.birthHour,
     realCurrentAge,
     activeAge: realCurrentAge || 1,
     currentYear,
@@ -12096,11 +12100,36 @@ async function handleWentianAboutAction(action) {
     return;
   }
   if (action === "wentian-about-terms") {
-    setWentianAboutStatus(isEn ? "Terms page is coming soon." : "用户协议页即将上线", "ok");
+    window.location.href = isEn ? "terms.html?lang=en" : "terms.html";
     return;
   }
   if (action === "wentian-about-update") {
-    setWentianAboutStatus(isEn ? "You are already on the latest version." : "当前已是最新版本", "ok");
+    setWentianAboutStatus(isEn ? "Checking…" : "正在检查更新…");
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 8000);
+    try {
+      const response = await fetch("./wentian-app.html", { cache: "no-store", signal: controller.signal });
+      if (!response.ok) throw new Error("Update check failed");
+      const latest = new DOMParser().parseFromString(await response.text(), "text/html");
+      const version = doc => {
+        const script = doc.querySelector('script[src*="/wentian-app.js?"]');
+        return script && new URL(script.getAttribute("src"), location.href).searchParams.get("v");
+      };
+      const running = version(document);
+      const available = version(latest);
+      if (!running || !available) throw new Error("Missing version");
+      if (running === available) {
+        setWentianAboutStatus(isEn ? "You are on the latest version." : "当前已是最新版本", "ok");
+      } else {
+        const prompt = isEn ? "Update available. Reload now?" : "发现新版本，立即刷新？";
+        setWentianAboutStatus(isEn ? "Reload to update." : "刷新页面即可更新", "ok");
+        if (window.confirm(prompt)) window.location.reload();
+      }
+    } catch {
+      setWentianAboutStatus(isEn ? "Check failed. Try again later." : "检查失败，请稍后重试", "error");
+    } finally {
+      clearTimeout(timer);
+    }
   }
 }
 
@@ -13823,17 +13852,14 @@ async function submitWentianChartForm() {
     const editingArchiveId = getWentianArchiveEditId();
     const existingArchives = getWentianArchiveList();
     const editingArchive = editingArchiveId ? findWentianArchiveById(editingArchiveId, existingArchives) : null;
-    const duplicateArchive = editingArchive ? null : findWentianArchiveDuplicate(existingArchives, {
-      form: { name: norm.name || "", datetime: datetimeValue },
-    });
-    const chartRecordId = editingArchive?.chartRecordId || editingArchive?.chartData?.chartRecordId || duplicateArchive?.chartRecordId || duplicateArchive?.chartData?.chartRecordId || resetWentianChartRecordId();
+    const chartRecordId = editingArchive?.chartRecordId || editingArchive?.chartData?.chartRecordId || resetWentianChartRecordId();
     // Basic chart calculation and local drafts do not consume paid chart slots.
     // Cloud archives and AI reading entitlements remain enforced by their APIs.
-    if (editingArchive || duplicateArchive) setWentianChartRecordId(chartRecordId);
+    if (editingArchive) setWentianChartRecordId(chartRecordId);
     const chartData = buildWentianChartPayload(chart, norm);
     chartData.chartRecordId = chartRecordId;
     resetWentianChartAiState(chartData.chartRecordId);
-    const archiveId = editingArchive?.id || duplicateArchive?.id || `archive-${chartData.chartRecordId}`;
+    const archiveId = editingArchive?.id || `archive-${chartData.chartRecordId}`;
 
     saveWentianChart({
       archiveId,
@@ -13843,7 +13869,7 @@ async function submitWentianChartForm() {
         ...chartForm,
         archiveId,
       },
-      createdAt: editingArchive?.createdAt || duplicateArchive?.createdAt || new Date().toISOString(),
+      createdAt: editingArchive?.createdAt || new Date().toISOString(),
       updatedAt: new Date().toISOString(),
     });
     clearWentianChartFormDraft();
@@ -13905,7 +13931,8 @@ function initWentianChartForm() {
   const lunarSourceDay = Number(lunarSource?.day) || 1;
   const lunarSourceIsLeap = !!lunarSource?.isLeap;
   if (lunarYear) lunarYear.value = String(lunarSourceYear);
-  if (lunarMonth) lunarMonth.value = String(lunarSourceMonth);
+  populateWentianLunarMonthOptions(lunarMonth, lunarSourceYear);
+  if (lunarMonth) lunarMonth.value = String(lunarSourceMonth + (lunarSourceIsLeap ? 100 : 0));
   updateWentianChartDayOptions(lunarDay, 0, 0, getWentianLunarMonthMax(lunarSourceYear, lunarSourceMonth, lunarSourceIsLeap));
   if (lunarDay) lunarDay.value = String(Math.min(lunarSourceDay, Math.max(1, Number(lunarDay.options.length) - 1)));
   if (!hasBirthDate) {
@@ -13914,7 +13941,7 @@ function initWentianChartForm() {
     }
   }
   const leapAuto = document.getElementById("wentian-chart-lunar-leap");
-  if (leapAuto) leapAuto.checked = form.autoLeapMonth !== false;
+  if (leapAuto) leapAuto.checked = form.calMode !== "lunar" || form.autoLeapMonth !== false;
   setWentianChartButtonValue("gender", getWentianChartDefaultGender(form));
   setWentianChartButtonValue("type", form.type || "ziwei");
   setWentianChartCalendarMode(form.calMode || "solar");
@@ -15508,20 +15535,6 @@ const LIUYAO_QUESTION_SUGGESTIONS = [
   "我现在要不要换工作方向？",
   "这段关系接下来适不适合主动沟通？"
 ];
-const LIUYAO_ZHOUYI_ORIGINALS = {
-  15: {
-    gua: "谦：亨，君子有终。",
-    xiang: "象曰：地中有山，谦；君子以裒多益寡，称物平施。"
-  },
-  20: {
-    gua: "观：盥而不荐，有孚颙若。",
-    xiang: "象曰：风行地上，观；先王以省方，观民设教。"
-  },
-  46: {
-    gua: "升：元亨。用见大人，勿恤。南征吉。",
-    xiang: "象曰：地中生木，升；君子以顺德，积小以高大。"
-  }
-};
 const LIUYAO_VALUES = [7, 8, 9, 6];
 const LIUYAO_TOSS_ANIMATION_MS = 1000;
 const LIUYAO_PULL_MAX = 132;
@@ -16587,7 +16600,7 @@ function getLiuyaoHexReading(hex) {
 }
 
 function getLiuyaoZhouyiOriginal(hex) {
-  const original = window.YUETIAN_ZHOUYI_ORIGINALS?.[Number(hex?.no)] || LIUYAO_ZHOUYI_ORIGINALS[Number(hex?.no)];
+  const original = window.YUETIAN_ZHOUYI_ORIGINALS?.[Number(hex?.no)];
   if (original) {
     return {
       label: "周易原文",
@@ -21852,7 +21865,11 @@ function formatWentianClassicTrueSolar(chartData = {}, fallbackTime = "") {
   const trueSolarClock = formatWentianCenterClock(chartData.trueSolarTime || chartData.solarTime || "");
   const localClock = formatWentianCenterClock(chartData.localTime || chartData.birthDate || fallbackTime || "");
   const diff = chartData.trueSolarDiff ? `（偏差${chartData.trueSolarDiff}）` : "";
-  if (trueSolarClock) return `${trueSolarClock}${diff}`;
+  const solarDay = String(chartData.trueSolarTime || "").slice(0, 10);
+  const localDay = String(chartData.localTime || chartData.birthDate || "").slice(0, 10);
+  const shifted = solarDay && localDay && solarDay !== localDay;
+  const label = shifted ? (solarDay < localDay ? (isWentianEnglishUi() ? "Prev " : "前日 ") : (isWentianEnglishUi() ? "Next " : "次日 ")) : "";
+  if (trueSolarClock) return `${label}${trueSolarClock}${diff}`;
   return localClock ? `${localClock}（未校正）` : "—";
 }
 
@@ -21953,7 +21970,8 @@ function renderWentianClassicCenter(chart, chartData, form, options = {}, source
     const trueSolarClock = formatWentianCenterClock(chartData.trueSolarTime || chartData.solarTime || "");
     const localClock = formatWentianCenterClock(chartData.localTime || chartData.birthDate || dateText || "");
     const diffRaw = String(chartData.trueSolarDiff || "").trim().replace(/分钟/g, " min").replace(/鍒嗛挓/g, " min");
-    if (trueSolarClock) return diffRaw ? `${trueSolarClock} (${diffRaw})` : trueSolarClock;
+    const dayLabel = trueSolarText.match(/^(Prev |Next )/)?.[0] || "";
+    if (trueSolarClock) return dayLabel + (diffRaw ? `${trueSolarClock} (${diffRaw})` : trueSolarClock);
     return localClock ? `${localClock} (Not corrected)` : "—";
   })();
   const liunianName = selectedXiao?.age ? `${selectedXiao.age}岁 · ${selectedXiao.liunianGuaName || yijing.results.liunian?.name || "—"}` : (yijing.results.liunian?.name || "—");
@@ -24902,7 +24920,7 @@ document.addEventListener("input", (event) => {
   if (event.target.id === "wentian-chart-lunar-year" || event.target.id === "wentian-chart-lunar-month" || event.target.id === "wentian-chart-lunar-leap") {
     const lunarYear = getWentianNumber("wentian-chart-lunar-year");
     const parsedMonth = parseWentianLunarMonthValue(getWentianNumber("wentian-chart-lunar-month"));
-    const isLeap = parsedMonth.isLeap || (document.getElementById("wentian-chart-lunar-leap")?.checked && getWentianLunarLeapMonth(lunarYear) === parsedMonth.month);
+    const isLeap = parsedMonth.isLeap;
     updateWentianChartDayOptions(document.getElementById("wentian-chart-lunar-day"), 0, 0, getWentianLunarMonthMax(lunarYear, parsedMonth.month, isLeap));
   }
   updateWentianChartPreview();
@@ -24930,7 +24948,7 @@ document.addEventListener("change", (event) => {
   if (event.target.id === "wentian-chart-lunar-year" || event.target.id === "wentian-chart-lunar-month" || event.target.id === "wentian-chart-lunar-leap") {
     const lunarYear = getWentianNumber("wentian-chart-lunar-year");
     const parsedMonth = parseWentianLunarMonthValue(getWentianNumber("wentian-chart-lunar-month"));
-    const isLeap = parsedMonth.isLeap || (document.getElementById("wentian-chart-lunar-leap")?.checked && getWentianLunarLeapMonth(lunarYear) === parsedMonth.month);
+    const isLeap = parsedMonth.isLeap;
     updateWentianChartDayOptions(document.getElementById("wentian-chart-lunar-day"), 0, 0, getWentianLunarMonthMax(lunarYear, parsedMonth.month, isLeap));
   }
   updateWentianChartPreview();

@@ -2792,10 +2792,15 @@
     $('#mbpYear')?.focus({ preventScroll: true });
   }
 
+  function hasFutureBirth(date, time = date) {
+    return new Date(date.year, date.month - 1, date.day, time.hour, time.minute).getTime() > Date.now();
+  }
+
   function collectProfileFromForm() {
     const date = solarFromForm();
     if (date.error) return { error: date.error };
     const time = formTime();
+    if (hasFutureBirth(date, time)) return { error: '出生时间不能在未来' };
     applyFirstCitySuggestion({ hideDropdown: true });
     const cityText = selectedCity ? formatCityLabel(selectedCity) : String($('#mbpCitySearch')?.value || '').trim();
     return normalizeProfile({
@@ -3413,17 +3418,8 @@
     closeClientMenu();
   }
 
-  function getTianjiSolarClass() {
-    return window.Solar || globalThis.Solar || null;
-  }
-
-  function extractPillars(chart, norm) {
-    const Solar = getTianjiSolarClass();
-    const tianjiPillars = (typeof window.TianjiBazi !== 'undefined' && Solar && norm)
-      ? window.TianjiBazi.computePillarsFromSolarLib(Solar, norm)
-      : null;
-    if (tianjiPillars) return tianjiPillars;
-
+  // Use the chart's own pillars, including solar-time and lunar-month corrections.
+  function extractPillars(chart) {
     const rd = chart.rawDates || chart;
     const cd = (rd.chineseDate && typeof rd.chineseDate === 'object') ? rd.chineseDate : {};
     const hseb = rd.heavenlyStemAndEarthlyBranchDate || chart.heavenlyStemAndEarthlyBranchDate || {};
@@ -3440,10 +3436,6 @@
       hourStem: cd.hourly?.[0] || hseb.hour?.heavenlyStem || rd.timeStem || cdParts[3]?.[0] || '',
       hourBranch: cd.hourly?.[1] || hseb.hour?.earthlyBranch || rd.timeBranch || cdParts[3]?.[1] || '',
     };
-  }
-
-  function fcResolvedShichenName(chart, norm) {
-    return extractPillars(chart, norm)?._tianji?.timeSlot || shichenLabel(norm);
   }
 
   function fcMaxAge() {
@@ -4483,20 +4475,21 @@
     $('#mbpFcName').textContent = state.profile.name || genderLabel;
     $('#mbpFcMeta').textContent = chart.fiveElementsClass ? `${chart.fiveElementsClass}  属${zodiacSign}` : `属${zodiacSign}`;
 
-    const usedShichen = fcResolvedShichenName(chart, norm);
+    const usedShichen = shichenLabel(norm);
     const cstPart = norm.cstHour !== undefined ? `${pad2(norm.cstHour)}:${pad2(norm.cstMinute)}` : '';
     $('#mbpFcSolar').textContent = [norm.calModeLabel || norm.dateStr || '', cstPart, `${usedShichen}时`].filter(Boolean).join(' ');
     $('#mbpFcLunar').textContent = norm.leapMonthRule?.applied
       ? `${chart.chineseDate || chart.lunarDate || '—'} · ${norm.leapMonthRule.actualLabel}按${norm.leapMonthRule.effectiveLabel}排盘`
       : (chart.chineseDate || chart.lunarDate || '—');
     if (norm.tstResult) {
-      $('#mbpFcTst').textContent = `${pad2(norm.tstResult.trueSolarHour)}:${pad2(norm.tstResult.trueSolarMinute)}${norm.tstResult.isEstimated ? '（北京经度估算）' : `（偏差${norm.tstResult.diffStr}）`}`;
+      const dayLabel = norm.tstResult.dayShift < 0 ? '前日 ' : norm.tstResult.dayShift > 0 ? '次日 ' : '';
+      $('#mbpFcTst').textContent = `${dayLabel}${pad2(norm.tstResult.trueSolarHour)}:${pad2(norm.tstResult.trueSolarMinute)}${norm.tstResult.isEstimated ? '（北京经度估算）' : `（偏差${norm.tstResult.diffStr}）`}`;
     } else {
       $('#mbpFcTst').textContent = cstPart ? `${cstPart}（未校正）` : '—';
     }
     $('#mbpFcShichen').textContent = `${usedShichen}时`;
 
-    fcBirthPillars = extractPillars(chart, norm);
+    fcBirthPillars = extractPillars(chart);
     const sizhu = $('#mbpFcSizhu');
     const stemColors = ['#886a4a', '#4d7a5b', '#9b4238', '#476885'];
     const pillars = [
@@ -8178,6 +8171,7 @@
 
   function bindEvents() {
     function renderChartFromProfile(profile) {
+      if (hasFutureBirth(profile)) return showFormError('出生时间不能在未来');
       showFormError('');
       state.profile = normalizeProfile(profile);
       const reusableRecordId = getReusableClientRecordId(state.profile);

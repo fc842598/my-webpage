@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 const desktop = fs.readFileSync('js/mingbook-onepage.js', 'utf8');
 let chatSnapshot;
 const chatContext = vm.createContext({
-  document: { getElementById: () => ({}) },
+  $: () => ({}), document: { getElementById: () => ({}) },
   state: { chartReady: false, chart: null, norm: null },
   window: { _chart: { stale: true }, _chartInputs: { stale: true }, _chartRecordId: 'stale-chart' },
 });
@@ -59,5 +59,11 @@ for (const [no, phrase] of [[18, '先甲三日'], [39, '利西南']]) {
   assert(quote.text.includes(phrase));
   assert(!/中医|流年/.test(quote.text));
 }
-assert.equal(guaContext.getLiuyaoZhouyiOriginal({ no: 64 }).label, '卦辞待核');
+for (let no = 1; no <= 64; no++) {
+  const quote = guaContext.getLiuyaoZhouyiOriginal({ no });
+  assert.equal(quote.label, '周易原文', String(no));
+  assert.match(quote.text, /\n象曰/);
+}
+assert.match(guaContext.getLiuyaoZhouyiOriginal({ no: 7 }).text, /丈人吉/);
+assert.match(guaContext.getLiuyaoZhouyiOriginal({ no: 4 }).text, /童蒙求我/);
 console.log('QA_20261103_REGRESSIONS_OK: new-person isolation, missing fields, partial follow-up, Zhouyi sources');
