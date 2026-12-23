@@ -592,7 +592,7 @@ async function main() {
       ? {
           ok: true,
           quota: { isMember: false, dailyLimit: 8, dailyUsed: 0, dailyRemaining: 8 },
-          product: { amountYuan: "19.90" },
+          product: { amountYuan: "9.90" },
           providers: [
             { provider: "wechat", label: "WeChat Pay", enabled: true },
             { provider: "alipay", label: "Alipay", enabled: true },

@@ -171,7 +171,7 @@ async function handleMockApi(route, apiState) {
         name: "Yuetian AI",
         description: "Master Xu AI chat, 100 messages per day.",
         amountFen: 1990,
-        amountYuan: "19.90",
+        amountYuan: "9.90",
         currency: "CNY",
       },
       productEntitlement: {
@@ -196,7 +196,7 @@ async function handleMockApi(route, apiState) {
       productName: "Yuetian AI",
       description: "Master Xu AI chat, 100 messages per day.",
       amountFen: 1990,
-      amountYuan: "19.90",
+      amountYuan: "9.90",
       currency: "CNY",
       provider: body.provider || "wechat",
       status: "pending",

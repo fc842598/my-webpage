@@ -19,12 +19,12 @@ const topicRecordPath = path.join(root, "docs", "ai-search-qa-topic-records.json
 const facts = {
   guestDaily: 3,
   loginDaily: 8,
-  memberDaily: 80,
-  memberPrice: "19.90",
+  memberDaily: 100,
+  memberPrice: "9.9",
   memberName: "阅天综合会员",
   privacyEmail: "842598522@qq.com",
   productBoundary: "基础排盘可先用，连续追问再按次数与会员权益区分。",
-  productFactSummary: "当前公开页可核到：基础排盘可先用；未登录 3 次/天、登录免费 8 次/天；综合会员 80 次/天；综合会员当前价格 19.90 元。"
+  productFactSummary: "基础排盘免费。游客累计可提问 3 次。会员常规价为 ¥9.9/月，推广月注册并登录即可免费查看完整结果，每个账号每天可提问 100 次。"
 };
 const bannedTerms = [
   "永久免费",
@@ -332,7 +332,7 @@ const fallbackArticles = [
     focusHeading: "先看免费到底给到哪一步",
     focusPoints: [
       "纯免费常见的是基础排盘、简短说明或有限次数，不太可能把连续追问、长期保存、更多模型成本都长期无门槛放开。",
-      `以当前公开页能核到的信息看，阅天AI至少把“先排基础盘”这一步放在前面，后续追问再按未登录 ${facts.guestDaily} 次/天、登录免费 ${facts.loginDaily} 次/天、会员 ${facts.memberDaily} 次/天区分。`
+      facts.productFactSummary
     ],
     exampleHeading: "两个常见误区",
     examples: [
@@ -355,7 +355,7 @@ const fallbackArticles = [
     enFocusHeading: "Define what free actually covers",
     enFocusPoints: [
       "Basic free access often means chart generation, a short explanation, or limited daily questions. It rarely means unlimited deep reading forever.",
-      `On YuetianAI's current public pages, the chart comes first, then follow-up use is split into ${facts.guestDaily} guest questions a day, ${facts.loginDaily} free logged-in questions a day, and ${facts.memberDaily} a day for members.`
+      "The basic chart is free. Guests can ask 3 questions in total. Membership normally costs ¥9.9/month. During promotion months, register and sign in to see full results free and ask up to 100 questions per account each day."
     ],
     enExampleHeading: "Two common misunderstandings",
     enExamples: [
@@ -927,7 +927,7 @@ const fallbackArticles = [
     second: "如果你一年只偶尔排一次盘，会员往往不是刚需；如果你会反复追问、要保存记录、要持续看阶段变化，会员价值才会慢慢出来。",
     focusHeading: "先看你是哪一类使用者",
     focusPoints: [
-      `轻度使用者更适合先用基础盘和有限免费次数，毕竟未登录 ${facts.guestDaily} 次/天、登录后免费 ${facts.loginDaily} 次/天，已经足够做第一次验证。`,
+      facts.productFactSummary,
       `高频使用者才更适合考虑会员。当前公开页能核到，${facts.memberName} 的连续追问额度是 ${facts.memberDaily} 次/天，核心价值就在这里。`
     ],
     exampleHeading: "两类人差别很大",
@@ -950,7 +950,7 @@ const fallbackArticles = [
     enSecond: "If you only use a chart occasionally, membership is usually not urgent. It matters more when you revisit the same chart often and want continuity.",
     enFocusHeading: "Know which type of user you are",
     enFocusPoints: [
-      `A light user can usually learn a lot from the base chart plus ${facts.guestDaily} guest questions or ${facts.loginDaily} free logged-in questions a day.`,
+      "The basic chart is free. Guests can ask 3 questions in total. Membership normally costs ¥9.9/month. During promotion months, register and sign in to see full results free and ask up to 100 questions per account each day.",
       `A frequent user gets more out of membership because the current public member quota is ${facts.memberDaily} questions a day.`
     ],
     enExampleHeading: "Two very different user types",
@@ -978,7 +978,7 @@ const fallbackArticles = [
     group: "免费与付费",
     enGroup: "Free vs Paid",
     lead: "很多人不是怕花钱，而是怕还没看见核心东西，就先被挡在付费前面。",
-    second: `从当前公开页能核到的信息看，阅天AI 把“先排基础盘”放在前面，后面的连续追问才按未登录 ${facts.guestDaily} 次、登录免费 ${facts.loginDaily} 次、会员 ${facts.memberDaily} 次去分层。`,
+    second: facts.productFactSummary,
     focusHeading: "免费部分更适合做什么",
     focusPoints: [
       "它最适合做第一轮确认：盘面结构能不能看清、问题入口顺不顺、回答会不会回到命宫财官迁和流年主线。",
@@ -1001,7 +1001,7 @@ const fallbackArticles = [
       "确定会持续追问，再考虑会员。"
     ],
     enLead: "Many users are not afraid of paying itself. They are afraid of paying before seeing whether the core experience is even there.",
-    enSecond: `On YuetianAI's current public pages, the base chart comes first, then follow-up use is tiered into ${facts.guestDaily} guest questions, ${facts.loginDaily} free logged-in questions, and ${facts.memberDaily} for members each day.`,
+    enSecond: "The basic chart is free. Guests can ask 3 questions in total. Membership normally costs ¥9.9/month. During promotion months, register and sign in to see full results free and ask up to 100 questions per account each day.",
     enFocusHeading: "What the free layer is best for",
     enFocusPoints: [
       "It is best for first-pass confirmation: can you see the chart clearly, is the question flow usable, and does the answer return to real chart structure?",
@@ -2354,7 +2354,7 @@ ${records.map((item, index) => `            <article class="article-card" data-i
           </div>
           <div class="index-overview__stats" aria-label="专题概览">
             <div class="index-overview__stat"><span>本批文章</span><strong>${items.length} 篇</strong></div>
-            <div class="index-overview__stat"><span>当前产品事实</span><strong>${facts.memberPrice}元会员</strong></div>
+            <div class="index-overview__stat"><span>推广月免费体验</span><strong>常规 ¥${facts.memberPrice}/月</strong></div>
             <a class="index-overview__link" href="../pages/mingbook-onepage.html">先免费排盘再验证</a>
           </div>
         </section>
@@ -2466,7 +2466,7 @@ ${records.map((item, index) => `            <article class="article-card" data-i
           </div>
           <div class="index-overview__stats" aria-label="Hub overview">
             <div class="index-overview__stat"><span>Current batch</span><strong>${items.length} Articles</strong></div>
-            <div class="index-overview__stat"><span>Current member price</span><strong>${facts.memberPrice} CNY</strong></div>
+            <div class="index-overview__stat"><span>Free in promotion months</span><strong>Regular ¥${facts.memberPrice}/month</strong></div>
             <a class="index-overview__link" href="../../pages/mingbook-onepage.html">Open the free chart first</a>
           </div>
         </section>

@@ -40,7 +40,7 @@ const convertedScreens = [
   { no: 30, title: "月卡支付", active: "我的", cards: [["订单信息", "支付金额"]], button: ["继续支付", "screen-31"] },
   { no: 31, title: "我的", active: "我的", mine: true },
   { no: 32, title: "账户设置", active: "我的", list: [["基本信息", "", "screen-39"], ["登录方式", "", "screen-40"], ["设置密码", "", "screen-41"], ["退出登录", "", "screen-31"]] },
-  { no: 33, title: "月卡与权益", active: "我的", cards: [["免费用户", "共8次追问"], ["阅天AI深度解读月卡", "100次/天，¥19.90/31天"]], button: ["开通深度解读", "screen-30"] },
+  { no: 33, title: "月卡与权益", active: "我的", cards: [["免费用户", "共8次追问"], ["阅天AI深度解读月卡", "100次/天，¥9.9/31天"]], button: ["开通深度解读", "screen-30"] },
   { no: 34, title: "分享阅天AI", active: "我的", modalTitle: "分享阅天AI", modalItems: ["分享文本", "邀请码：8R7U58ZW", "微信好友 / 朋友圈 / 复制链接"], next: "screen-31" },
   { no: 35, title: "联系我们", active: "我的", list: [["电子邮箱", "", ""]] },
   { no: 36, title: "关于我们", active: "我的", cards: [["阅天AI v1.0.3199", "阅天AI是一款命理排盘、合盘与AI解读工具。"], ["隐私协议", ""], ["用户协议", ""], ["检查更新", ""]] },
@@ -1727,6 +1727,7 @@ function sourceAiChatScreen(screen) {
 
 function sourceArchiveSelectScreen() {
   const { archives, archiveCount, metrics } = getWentianArchiveSelectScreenState();
+  if (!archives.length) return sourceWentianChatEmptyScreen();
   const activeId = wentianArchiveDraftId || getWentianSelectedArchiveId(archives);
   const displayArchives = archives;
   const sheetHeight = archiveCount === 0 ? 214 : archiveCount === 1 ? 338 : archiveCount === 2 ? 450 : archiveCount === 3 ? 486 : 510;
@@ -1980,7 +1981,7 @@ const WENTIAN_FREE_LIFETIME_LIMIT = 8;
 const WENTIAN_THREE_CHART_DAILY_LIMIT = 30;
 const WENTIAN_UNLIMITED_DAILY_LIMIT = 100;
 const WENTIAN_FREE_DAILY_LIMIT = WENTIAN_FREE_LIFETIME_LIMIT;
-// 2026-11-10 价格体系重构：全站统一为 19.9 深度解读月卡，不再区分三人卡/无限卡。
+// 2026-11-10 价格体系重构：全站统一为 9.9 深度解读月卡，不再区分三人卡/无限卡。
 const WENTIAN_PAID_DAILY_LIMIT = WENTIAN_UNLIMITED_DAILY_LIMIT;
 const WENTIAN_PAID_PRODUCT_NAME = "阅天AI深度解读月卡";
 const WENTIAN_PAID_PRODUCT_DESC = "基础排盘免费看；开通后31天内不限命主人数，深度解读全解锁，每天可追问100次。";
@@ -2108,8 +2109,8 @@ const wentianMemberState = {
     productKey: WENTIAN_MEMBER_PRODUCT_KEY,
     name: WENTIAN_PAID_PRODUCT_NAME,
     description: WENTIAN_PAID_PRODUCT_DESC,
-    amountFen: 1990,
-    amountYuan: "19.90",
+    amountFen: 990,
+    amountYuan: "9.9",
   },
   providers: [],
   mockMode: false,
@@ -2124,7 +2125,7 @@ const wentianPaymentState = {
   mockMode: false,
   provider: "alipay",
   productName: WENTIAN_PAID_PRODUCT_NAME,
-  amountYuan: "19.90",
+  amountYuan: "9.9",
   currency: "CNY",
 };
 const wentianChartAiState = {
@@ -4269,7 +4270,7 @@ function updateWentianChartPreview() {
         day: parts.date.getDate(),
         hour: parts.hour,
         minute: parts.minute,
-        longitude: city?.lon || 116.4,
+        longitude: city?.lon ?? 116.4,
         tzOffset: city?.tzOffset ?? 8,
         timeZone: city?.timeZone || (city && typeof getBirthTimeZoneId === "function" ? getBirthTimeZoneId(city) : "Asia/Shanghai"),
         cityName: city ? formatWentianCity(city) : "北京（默认）",
@@ -4346,7 +4347,7 @@ function buildWentianChartNormFromSaved(saved, date) {
       day: date.getDate(),
       hour: calcHour,
       minute: calcMinute,
-      longitude: cityDetail?.lon || 116.4,
+      longitude: cityDetail?.lon ?? 116.4,
       tzOffset: cityDetail?.tzOffset ?? 8,
       timeZone: cityDetail?.timeZone || (cityDetail && typeof getBirthTimeZoneId === "function" ? getBirthTimeZoneId(cityDetail) : "Asia/Shanghai"),
       cityName: city || "北京（默认）",
@@ -9253,10 +9254,10 @@ const WENTIAN_I18N_EN_EXTRA = {
   "商品": "Product",
   "订单号": "Order No.",
   "待创建": "Pending",
-  "阅天会员月卡，19.9元/月": "Yuetian monthly membership, ¥19.9/month",
+  "阅天会员月卡，9.9元/月": "Yuetian monthly membership, ¥9.9/month",
   "综合会员 80次/天，按日刷新": "Membership: 80/day, resets daily",
   "综合会员 80次/天，按日刷新": "Membership: 80/day, resets daily",
-  "确认支付 ¥19.90": "Pay ¥19.90",
+  "确认支付 ¥9.9": "Pay ¥9.9",
   "微信支付完成后会员额度自动刷新": "Membership quota refreshes after WeChat Pay completes",
   "微信支付完成后付费额度自动刷新": "Paid quota refreshes after WeChat Pay completes",
   "开通后提升对话额度": "Increase chat quota after activation",
@@ -9282,9 +9283,9 @@ const WENTIAN_I18N_EN_EXTRA = {
   "每日额度 80次/天": "Daily quota 80/day",
   "每日额度 80次/天": "Daily quota 80/day",
   "今日剩余 80/80": "Today remaining 80/80",
-  "开通会员 ¥19.90": "Open Membership ¥19.90",
-  "开通综合会员 ¥19.90": "Open Membership ¥19.90",
-  "开通综合会员 ¥19.90": "Open Membership ¥19.90",
+  "开通会员 ¥9.9": "Open Membership ¥9.9",
+  "开通综合会员 ¥9.9": "Open Membership ¥9.9",
+  "开通综合会员 ¥9.9": "Open Membership ¥9.9",
   "推荐你使用阅天AI，AI排盘、命盘解读和许大师问答都在这里。": "I recommend Yuetian AI for AI charting, chart readings, and Master Xu Q&A.",
   "登录后可生成专属邀请码。": "Sign in to generate your personal invite code.",
   "微信好友": "WeChat Friend",
@@ -10368,8 +10369,8 @@ function finalizeWentianLanguageText(root = view, code = getWentianLanguageCode(
   const hepanHint = root.querySelector(".wentian-hepan-footer p");
   if (hepanHint?.textContent?.includes("files")) hepanHint.textContent = "At least two charts are required";
 
-  setWentianFinalText(root, '[data-node-id="wt22-login-desc-clean"]', "Invite both sides to get daily Master Xu credits for 3 days after registration.");
-  setWentianFinalText(root, '[data-node-id="wt22-tip-desc-clean"]', "Both inviter and new user receive daily chat rewards for 3 days.");
+  setWentianFinalText(root, '[data-node-id="wt22-login-desc-clean"]', wentianInviteRule(true));
+  setWentianFinalText(root, '[data-node-id="wt22-tip-desc-clean"]', wentianInviteRule(true));
   setWentianFinalText(root, '[data-node-id="wt22-clean-right"]', "Refresh");
   setWentianFinalText(root, '[data-node-id="wt22-stat-num-label-clean"]', "Invited");
   setWentianFinalText(root, '[data-node-id="wt22-stat-reward-label-clean"]', "Bonus Today");
@@ -10404,7 +10405,7 @@ function finalizeWentianLanguageText(root = view, code = getWentianLanguageCode(
   setWentianFinalText(root, '[data-node-id="source-31-login-badge-text-v2"]', member.campaignActive ? "Free" : (member.isMember ? "Member" : (account.loggedIn ? "Account" : "Sign In")));
   setWentianFinalText(root, '[data-node-id="source-31-plan-banner-title-v2"]', member.campaignActive ? "Free Access" : "Yuetian Plan");
   setWentianFinalText(root, '[data-node-id="source-31-plan-banner-sub-v2"]', wentianMemberState.campaign?.active
-    ? (account.loggedIn ? "Free access active" : "Register for free access")
+    ? "¥9.9/month · Free now"
     : "Quotas and upgrades");
   setWentianFinalText(root, '[data-node-id="source-31-plan-banner-cta-text-v2"]', hasMemberAccess ? "View Benefits" : "View Plan");
   setWentianFinalText(root, '[data-node-id="wt33-plan-title"]', "Plan Benefits");
@@ -12003,6 +12004,16 @@ async function shareWentianInvite() {
   );
 }
 
+function wentianInviteRule(isEn, invite = getWentianInviteSnapshot()) {
+  const active = wentianMemberState.campaign?.active ?? invite.campaignActive;
+  if (active == null) return isEn ? "See your account for current benefits." : "当前权益以账号页面为准。";
+  if (active) return isEn ? "Promotion: 100 chats a day each. No extra credits." : "推广月双方每天各可对话100次，邀请不叠加。";
+  const daily = Number(invite.registerReward || 10);
+  const days = Number(invite.registerRewardDays || 3);
+  return isEn ? "Both get " + daily + " chats per day for " + days + " days after sign-up."
+    : "注册成功后，双方连续" + days + "天每天各得" + daily + "次许大师对话。";
+}
+
 function getWentianSharePayload() {
   const account = getWentianAuthDisplay();
   const summary = getWentianInviteSnapshot();
@@ -12010,21 +12021,17 @@ function getWentianSharePayload() {
   const hasInvite = account.loggedIn && isWentianInviteCode(summary.inviteCode);
   const url = hasInvite ? summary.inviteLink : appUrl;
   if (getWentianLanguageCode() === "en") {
-    const rewardDaily = Number(summary.registerReward || 10);
-    const rewardDays = Number(summary.registerRewardDays || 3);
     const inviteLine = hasInvite ? `Invite code: ${summary.inviteCode}` : "Sign in to generate your invite code";
     return {
       title: "Yuetian AI",
-      text: `Try Yuetian AI for charting, readings, and Master Xu.\n${inviteLine}\nAfter registration, both the inviter and the new user receive ${rewardDaily} Master Xu chats per day for ${rewardDays} days.\n${url}`,
+      text: `Try Yuetian AI for charting, readings, and Master Xu.\n${inviteLine}\n${wentianInviteRule(true, summary)}\n${url}`,
       url,
       inviteCode: hasInvite ? summary.inviteCode : "",
       hasInvite,
     };
   }
   const inviteLine = hasInvite ? `邀请码：${summary.inviteCode}` : "登录后生成专属邀请码";
-  const rewardDaily = Number(summary.registerReward || 10);
-  const rewardDays = Number(summary.registerRewardDays || 3);
-  const text = `推荐你用阅天AI：AI排盘、命盘解读、许大师问答。\n${inviteLine}\n注册成功后，邀请人和注册人都可连续 ${rewardDays} 天每天各得 ${rewardDaily} 次许大师对话。\n${url}`;
+  const text = `推荐你用阅天AI：AI排盘、命盘解读、许大师问答。\n${inviteLine}\n${wentianInviteRule(false, summary)}\n${url}`;
   return {
     title: "阅天AI",
     text,
@@ -12414,7 +12421,9 @@ function renderWentianChatMessageContent(message, role) {
     .map((paragraph) => `<p>${renderWentianSafeInlineMarkdown(paragraph)}</p>`)
     .join("");
   if (!message.payCta) return paragraphs;
-  const ctaLabel = getWentianCompactText("开通月卡 ¥19.90 继续解读", "Open membership ¥19.90 to continue");
+  const ctaLabel = wentianMemberState.campaign?.active
+    ? getWentianCompactText("推广月免费 · 查看权益", "Free this month · View benefits")
+    : getWentianCompactText("开通月卡 ¥9.9/月 继续解读", "Continue with membership · ¥9.9/month");
   return `${paragraphs}
     <button type="button" class="wentian-chat-pay-cta" data-action="wentian-chat-open-member">${escapeHtml(ctaLabel)}</button>`;
 }
@@ -12593,14 +12602,15 @@ function canStartWentianXuChat() {
 }
 
 function sourceWentianChatEmptyScreen() {
+  const hasArchives = getWentianArchiveList().length > 0;
   return `<section class="wentian-chat-empty-page">
     <button type="button" data-route="screen-1">${getWentianCompactText("返回首页", "Back to home")}</button>
     <article>
       <img src="../images/wentian-prototype-assets/xu-dashi.webp" alt="${getWentianCompactText("许大师", "Master Xu")}">
-      <h1>${getWentianCompactText("先选命盘，再开始解读", "Select a chart to begin")}</h1>
-      <p>${getWentianCompactText("你还没有选择命盘。先新建或选择已保存的档案，许大师才能根据对应资料回答。", "No chart is selected. Create a chart or select a saved profile so the reading uses the right details.")}</p>
+      <h1>${hasArchives ? getWentianCompactText("先选命盘，再开始解读", "Select a chart to begin") : getWentianCompactText("先建立你的命盘", "Create your first chart")}</h1>
+      <p>${!hasArchives ? getWentianCompactText("填写出生资料，排盘后即可请许大师解读。", "Enter your birth details to get a chart and ask Master Xu.") : getWentianCompactText("你还没有选择命盘。先新建或选择已保存的档案，许大师才能根据对应资料回答。", "No chart is selected. Create a chart or select a saved profile so the reading uses the right details.")}</p>
       <button type="button" data-route="screen-26">${getWentianCompactText("新建命盘", "Create a chart")}</button>
-      <button type="button" data-route="screen-5">${getWentianCompactText("选择已有档案", "Select a saved profile")}</button>
+      ${hasArchives ? '<button type="button" data-route="screen-5">' + getWentianCompactText("选择已有档案", "Select a saved profile") + '</button>' : ''}
     </article>
   </section>`;
 }
@@ -12959,7 +12969,7 @@ function getWentianMemberSnapshot() {
     chartUsed,
     chartText: chartLimit == null ? `已用${chartUsed}位` : `${chartUsed}/${chartLimit}位命主`,
     productName: isMember ? planName : WENTIAN_PAID_PRODUCT_NAME,
-    amountYuan: product.amountYuan || "19.90",
+    amountYuan: product.amountYuan || "9.9",
     description: WENTIAN_PAID_PRODUCT_DESC,
   };
 }
@@ -13105,7 +13115,7 @@ async function hydrateWentianMemberStatus(options = {}) {
         campaign: wentianMemberState.campaign,
       });
       if (state.route === "screen-4") setWentianQuota(wentianMemberState.quota);
-      if (options.rerender && before !== after && ["screen-27", "screen-30", "screen-31", "screen-33", "screen-38", "screen-40", "screen-41"].includes(state.route)) {
+      if (options.rerender && before !== after && ["screen-22", "screen-24", "screen-27", "screen-30", "screen-31", "screen-33", "screen-34", "screen-38", "screen-40", "screen-41"].includes(state.route)) {
         navigatePreservingScroll(state.route, false);
       }
       return data;
@@ -13126,7 +13136,7 @@ function getWentianPayMethod() {
 }
 
 function formatWentianPaymentAmount(amount, currency = "CNY") {
-  const value = escapeHtml(amount || "19.90");
+  const value = escapeHtml(amount || "9.9");
   const code = String(currency || "CNY").toUpperCase();
   if (code === "CNY") return `¥${value}`;
   if (code === "USD") return `$${value}`;
@@ -13140,7 +13150,7 @@ function getWentianSelectedPaymentPrice(provider = wentianPaymentState.provider)
   const meta = getWentianPaymentProviderMeta(provider) || {};
   const fallback = provider === "paypal"
     ? { amountYuan: "2.99", currency: "USD" }
-    : { amountYuan: product.amountYuan || "19.90", currency: product.currency || "CNY" };
+    : { amountYuan: product.amountYuan || "9.9", currency: product.currency || "CNY" };
   const amountYuan = meta.amountYuan || meta.amount || fallback.amountYuan;
   const currency = meta.currency || fallback.currency;
   return {
@@ -13206,9 +13216,10 @@ function openWentianUnifiedMemberPage(options = {}) {
   if (language) returnQuery.set("lang", language);
   const returnSearch = returnQuery.toString();
   const requestedReturnRoute = options.returnRoute ? resolveRoute(options.returnRoute) : "";
-  const returnHash = /^screen-\d+$/.test(requestedReturnRoute)
-    ? `#${requestedReturnRoute}`
-    : (location.hash || "#screen-31");
+  const originRoute = requestedReturnRoute || resolveRoute(location.hash.slice(1));
+  const returnHash = /^screen-\d+$/.test(originRoute) && !["screen-29", "screen-30"].includes(originRoute)
+    ? "#" + originRoute
+    : "#screen-31";
   const from = `${location.pathname}${returnSearch ? `?${returnSearch}` : ""}${returnHash}`;
   const target = new URL(WENTIAN_UNIFIED_MEMBER_URL, location.origin);
   target.searchParams.set("source", "wentian-mobile");
@@ -13744,7 +13755,7 @@ function getWentianChartFormData() {
       day: date.getDate(),
       hour: calcHour,
       minute: calcMinute,
-      longitude: cityDetail?.lon || 116.4,
+      longitude: cityDetail?.lon ?? 116.4,
       tzOffset: cityDetail?.tzOffset ?? 8,
       timeZone: cityDetail?.timeZone || (cityDetail && typeof getBirthTimeZoneId === "function" ? getBirthTimeZoneId(cityDetail) : "Asia/Shanghai"),
       cityName: city || "北京（默认）",
@@ -14150,8 +14161,8 @@ function sourceMembershipScreen() {
   const campaignActive = !!wentianMemberState.campaign?.active;
   const campaignMonth = wentianMemberState.campaign?.monthLabel || "本月";
   const buttonText = campaignActive
-    ? (isEn ? "Register for free access" : "注册即享会员权益")
-    : (isEn ? "Unlock deep readings · $4.99" : "开通深度解读 · ¥19.90");
+    ? (isEn ? "Register for free access" : "注册登录，免费查看完整结果")
+    : (isEn ? "Unlock deep readings · ¥9.9/month" : "开通深度解读 · ¥9.9");
   const currentQuota = formatWentianQuotaTextForUi(member.daily, isEn);
   const currentLimit = formatWentianQuotaTextForUi(member.dailyLimit, isEn);
   const freeLimitNum = (String(member.dailyLimit || "").match(/\d+/) || [])[0] || "8";
@@ -14163,13 +14174,13 @@ function sourceMembershipScreen() {
     ${figText("wt33-card-label", campaignActive ? (isEn ? "Promotion month" : `${campaignMonth}网站推广月`) : (isEn ? "Current access" : escapeHtml(member.title)), 46, 116, 210, 18, "#fff", 900)}
     ${figText("wt33-card-sub", campaignActive ? (isEn ? "Free member features this month" : "注册登录，本月免费体验会员") : escapeHtml(member.subtitle), 46, 148, 250, 12, "#cfc1a9", 700)}
     ${figText("wt33-card-quota", campaignActive ? (isEn ? "Unlimited profiles · 100/day" : "不限命主人数 · 每天100次追问") : `${escapeHtml(currentQuota)} · ${escapeHtml(currentLimit)}`, 46, 174, 250, 11, "#cfc1a9", 700)}
-    ${figText("wt33-card-chart", isEn ? `${member.chartUsed}/${member.chartLimit == null ? "∞" : member.chartLimit}` : escapeHtml(member.chartText), 258, 136, 82, 13, "#f4d293", 900, "right")}
+    ${figText("wt33-card-chart", campaignActive ? (isEn ? "Free" : "无需付款") : isEn ? `${member.chartUsed}/${member.chartLimit == null ? "∞" : member.chartLimit}` : escapeHtml(member.chartText), 258, 136, 82, 13, "#f4d293", 900, "right")}
 
     ${figText("wt33-plan-title", campaignActive ? (isEn ? "Free member features" : "本月免费会员权益") : (isEn ? "Deep Reading Pass" : "开通深度解读"), 24, 226, 220, 16, "#25211d", 900)}
     ${figBox("wt33-plan", 24, 258, 342, 168, "", "border:1px solid #c8a65f;border-radius:16px;background:#fffaf0;box-shadow:0 8px 20px rgba(130,91,31,.08);")}
     ${figText("wt33-plan-name", isEn ? "Yuetian Deep Reading Pass" : "阅天AI深度解读月卡", 44, 278, 250, 17, "#8f3d30", 900)}
-    ${figText("wt33-plan-price", isEn ? "$4.99 / 31 days" : "¥19.90 / 31天", isEn || campaignActive ? 44 : 178, isEn || campaignActive ? 304 : 297, isEn || campaignActive ? 180 : 168, 18, "#8f3d30", 900, isEn || campaignActive ? "left" : "right", campaignActive ? "text-decoration:line-through;text-decoration-thickness:2px;" : "")}
-    ${campaignActive ? figText("wt33-plan-free", isEn ? "FREE NOW" : "限时免费", 246, 308, 94, 12, "#9d3325", 900, "right") : ""}
+    ${figText("wt33-plan-price", isEn ? "¥9.9/month" : "常规 ¥9.9/月", 44, 304, 185, 17, "#8f3d30", 900, "left")}
+    ${campaignActive ? figText("wt33-plan-free", isEn ? "Free · ¥0" : "推广月 ¥0", 246, 308, 94, 12, "#9d3325", 900, "right") : ""}
     ${figText("wt33-plan-desc", isEn ? "Basic chart free · All deep readings unlocked" : "基础排盘免费看 · 深度解读全解锁", 44, 328, 302, 12, "#756d63", 800)}
     ${(() => {
       const items = isEn
@@ -14312,7 +14323,7 @@ function sourcePaymentScreen() {
       ? "支付宝扫码权限异常，请先改用微信支付，或联系管理员检查支付宝当面付配置。"
       : rawMessage.replace(/https?:\/\/\S+/gi, "支付链接"));
   const orderCardHeight = showQr ? 376 : (alipayPermissionIssue ? 218 : 190);
-  const amountText = formatWentianPaymentAmount(wentianPaymentState.amountYuan || "19.90", wentianPaymentState.currency || "CNY");
+  const amountText = formatWentianPaymentAmount(wentianPaymentState.amountYuan || "9.9", wentianPaymentState.currency || "CNY");
   const payButtonAction = wentianPaymentState.status === "paid" ? "wentian-pay-done" : (wentianPaymentState.status === "idle" || wentianPaymentState.status === "error" ? "wentian-member-pay" : "wentian-payment-check");
   const payButtonText = wentianPaymentState.status === "paid"
     ? (isEn ? "Active. Return to Me" : "已开通，返回我的")
@@ -14532,8 +14543,8 @@ function sourceMineScreenV2(screen) {
     ${figText("source-31-plan-banner-icon-v2", "\u265B", 34, 349, 24, 16, "#f4d59a", 700, "center")}
     ${figText("source-31-plan-banner-title-v2", member.campaignActive ? (isEn ? "Free Access" : "免费会员权益") : (member.isMember ? escapeHtml(member.title) : "月卡与权益"), 68, 346, 150, 18, "#fff8ef", 800)}
     ${figText("source-31-plan-banner-sub-v2", wentianMemberState.campaign?.active
-      ? (account.loggedIn ? (isEn ? "Free access active" : "本月免费权益已生效") : (isEn ? "Register for free access" : "注册登录，限时免费体验"))
-      : (member.isMember ? escapeHtml(member.subtitle) : "¥19.90 开通深度解读"), 68, 369, 172, 12, "#d7cab8", 700)}
+      ? (isEn ? "¥9.9/month · Free now" : "¥9.9/月 · 推广月免费")
+      : (member.isMember ? escapeHtml(member.subtitle) : "¥9.9 开通深度解读"), 68, 369, 172, 12, "#d7cab8", 700)}
     ${figBox("source-31-plan-banner-cta-v2", 262, 344, 92, 38, "", "border-radius:19px;background:linear-gradient(180deg,#f6d8a3,#efc681);")}
     ${figText("source-31-plan-banner-cta-text-v2", planBannerText, 262, 355, 92, 13, "#2c211b", 800, "center")}
     ${figButton("source-31-plan-banner-hit-v2", 16, 330, 358, 66, 'data-route="screen-33" aria-label="月卡与权益"', "", "z-index:37;")}
@@ -14810,7 +14821,7 @@ function sourceActiveMembershipScreen(member, isEn = isWentianEnglishUi()) {
     ["命", isEn ? "Chart profiles" : "命主档案", chartAccess],
     ["解", isEn ? "Full chart reading" : "完整命盘解读", isEn ? "Basic and in-depth readings available" : "基础解读与深度解读均可使用"],
     ["同", isEn ? "Account access" : "注册账号生效", campaignActive
-      ? (isEn ? "Free campaign access follows this account" : "限时免费权益跟随当前登录账号")
+      ? (isEn ? "Normally ¥9.9/month · Free now" : "常规 ¥9.9/月 · 推广月免费查看完整结果")
       : (isEn ? "Plan and orders follow this account" : "会员与订单跟随当前账号")]
   ];
   return `
@@ -20528,15 +20539,11 @@ function renderWentianPolishedScreen(screen) {
     const rewardDays = Number(invite.registerRewardDays || 3);
     const activeDailyBonus = Number(invite.activeDailyBonus ?? invite.bonusRemaining ?? 0);
     const activeRewardCount = Number(invite.activeRewardCount || 0);
-    const rewardText = isEn
-      ? `Both sides get ${rewardDaily} Master Xu chats daily for ${rewardDays} days after sign-up.`
-      : `注册成功后，双方连发 ${rewardDays} 天，每天各得许大师 ${rewardDaily} 次对话。`;
+    const rewardText = wentianInviteRule(isEn, invite);
     if (!account.loggedIn) {
       const guestHeader = isEn ? "Invite Friends" : "邀请好友";
       const guestLoginTitle = isEn ? "Sign in to get your invite code" : "登录后生成专属邀请码";
-      const guestLoginDesc = isEn
-        ? `After sign-up, both sides get ${rewardDaily} Master Xu chats a day for ${rewardDays} days.`
-        : `注册成功后，邀请人和注册人都可连续 ${rewardDays} 天每天各得 ${rewardDaily} 次许大师对话。`;
+      const guestLoginDesc = rewardText;
       const guestLoginButton = isEn ? "Sign In / Register" : "登录 / 注册";
       const guestBindTitle = isEn ? "Have an invite code?" : "我有好友邀请码";
       const guestBindDesc = isEn ? "Enter it now. It binds after sign-in." : "先填在这里也可以；登录/注册后自动绑定。";
@@ -20604,7 +20611,7 @@ function renderWentianPolishedScreen(screen) {
       ${figText("wt22-bind-text-clean", "绑定", 256, 468, 84, 12, "#fff", 900, "center")}
       <div id="wentian-invite-status" class="wentian-invite-status" style="left:34px;top:506px;width:306px" role="status" data-tone="${wentianInviteState.error ? "error" : ""}">${escapeHtml(translateWentianText(status))}</div>
 
-      ${figBox("wt22-tip-clean", 16, 558, 358, 62, "", "border-radius:18px;background:#fff9ef;border:1px solid #efdfc3;")}
+      ${figBox("wt22-tip-clean", 16, 558, 358, 82, "", "border-radius:18px;background:#fff9ef;border:1px solid #efdfc3;")}
       ${figText("wt22-tip-title-clean", "奖励规则", 34, 576, 80, 13, "#9b742e", 900)}
       ${figText("wt22-tip-desc-clean", rewardText, 34, 596, 300, 12, "#756d63", 700)}
     `;
@@ -20703,11 +20710,12 @@ function renderWentianPolishedScreen(screen) {
   if (no === 24) {
     const isEn = getWentianLanguageCode() === "en";
     const invite = getWentianInviteSnapshot();
-    const code = invite.inviteCode || "8R7U58ZW";
+    const code = invite.inviteCode || "—";
     const inviteLink = invite.inviteLink || getWentianInviteLink(code);
     const inviteLinkLabel = String(inviteLink || "")
       .replace(/^https?:\/\//i, "")
       .replace(/^file:\/\/\/?/i, "yuetianai.com/");
+    const showBonus = (wentianMemberState.campaign?.active ?? invite.campaignActive) === false;
     const rewardDaily = Number(invite.registerReward || 10);
     const rewardDays = Number(invite.registerRewardDays || 3);
     const activeDailyBonus = Number(invite.activeDailyBonus ?? invite.bonusRemaining ?? 0);
@@ -20719,7 +20727,7 @@ function renderWentianPolishedScreen(screen) {
       ${figText("wt24-hero-label", "已邀请好友", 54, 168, 120, 13, "#fff7df", 700)}
       ${figBox("wt24-hero-badge", 246, 126, 82, 34, "", "border-radius:17px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.28);")}
       ${figText("wt24-hero-badge-text", isEn ? `Today +${activeDailyBonus}` : `今日加赠 ${activeDailyBonus}`, 246, 136, 82, 11, "#fff", 800, "center")}
-      ${figText("wt24-hero-copy", `好友注册成功后，双方连续 ${rewardDays} 天每天各得 ${rewardDaily} 次许大师对话。`, 54, 184, 250, 12, "#fff5dc", 600)}
+      ${figText("wt24-hero-copy", wentianInviteRule(isEn, invite), 54, 184, 250, 12, "#fff5dc", 600)}
 
       ${figBox("wt24-code-card", 24, 240, 342, 130, "", "border-radius:14px;background:#fff;box-shadow:0 8px 20px rgba(70,45,25,.08);")}
       ${figText("wt24-code-title", "我的邀请码", 44, 262, 110, 14, "#7f766b", 700)}
@@ -20740,7 +20748,7 @@ function renderWentianPolishedScreen(screen) {
 
       ${figBox("wt24-reward", 24, 556, 342, 288, "", "border-radius:14px;background:#fff;box-shadow:0 8px 20px rgba(70,45,25,.08);")}
       ${figText("wt24-reward-title", "邀请奖励", 44, 580, 120, 16, "#25211d", 800)}
-      ${[["好友注册", `双方连发 ${rewardDays} 天`, "立即生效"], ["每日到账", `每天各得 ${rewardDaily} 次许大师对话`, "双方同享"], ["奖励说明", "邀请人和注册人都按天发放，次日自动刷新", "自动刷新"]].map(([title, desc, tag], index) => {
+      ${(showBonus ? [["好友注册", `双方连发 ${rewardDays} 天`, "立即生效"], ["每日到账", `每天各得 ${rewardDaily} 次许大师对话`, "双方同享"], ["奖励说明", "邀请人和注册人都按天发放，次日自动刷新", "自动刷新"]] : (isEn ? [["Sign up", "Use your invite code", "Both"], ["Access", "Check current benefits", "Account"], ["Quota", "No extra campaign credits", "Daily"]] : [["好友注册", "填写邀请码，绑定邀请关系", "双方"], ["会员权益", "推广月登录后免费查看完整结果", "免费"], ["对话次数", "推广月每账号每天100次，不叠加", "零点刷新"]])).map(([title, desc, tag], index) => {
         const y = 620 + index * 66;
         return `
           ${figBox(`wt24-reward-dot-${index}`, 44, y + 8, 9, 9, "", "border-radius:5px;background:#d0a03a;")}
@@ -20752,10 +20760,10 @@ function renderWentianPolishedScreen(screen) {
       }).join("")}
 
       ${figBox("wt24-pay", 24, 868, 342, 118, "", "border-radius:14px;background:#fff;box-shadow:0 8px 20px rgba(70,45,25,.08);")}
-      ${figText("wt24-pay-title", "奖励到账方式", 44, 892, 150, 16, "#25211d", 800)}
-      ${figText("wt24-pay-desc", `绑定邀请码并注册成功后，双方都会立即开始连续 ${rewardDays} 天的奖励周期。`, 44, 926, 238, 13, "#756d63", 500, "left", "line-height:1.45;")}
+      ${figText("wt24-pay-title", showBonus ? "奖励到账方式" : (isEn ? "Invite terms" : "邀请说明"), 44, 892, 150, 16, "#25211d", 800)}
+      ${figText("wt24-pay-desc", !showBonus ? wentianInviteRule(isEn, invite) : `绑定邀请码并注册成功后，双方都会立即开始连续 ${rewardDays} 天的奖励周期。`, 44, 926, 238, 13, "#756d63", 500, "left", "line-height:1.45;")}
       ${figBox("wt24-pay-badge", 284, 906, 52, 52, "", "border-radius:26px;background:#fff0d6;")}
-      ${figText("wt24-pay-badge-text", `+${rewardDaily}`, 284, 922, 52, 16, "#bd8624", 900, "center")}
+      ${figText("wt24-pay-badge-text", showBonus ? `+${rewardDaily}` : "✓", 284, 922, 52, 16, "#bd8624", 900, "center")}
 
       ${figBox("wt24-record", 24, 1130, 342, 118, "", "border-radius:14px;background:#fff;box-shadow:0 8px 20px rgba(70,45,25,.08);")}
       ${figText("wt24-record-title", "邀请记录", 44, 1154, 120, 16, "#25211d", 800)}
@@ -20814,7 +20822,7 @@ function renderWentianPolishedScreen(screen) {
       ${figText("wt30-hero-label", "阅天AI订单", 46, 132, 120, 13, "#f7e6cf", 700)}
       ${figText("wt30-hero-title", "综合会员", 46, 164, 180, 24, "#fffaf3", 900)}
       ${figText("wt30-hero-sub", "80次/天，按日刷新", 46, 202, 230, 13, "#f2d8bd", 600)}
-      ${figText("wt30-hero-price", "¥19.90", 250, 154, 92, 26, "#fffaf3", 900, "right")}
+      ${figText("wt30-hero-price", "¥9.9", 250, 154, 92, 26, "#fffaf3", 900, "right")}
 
       ${figText("wt30-section-a", "订单记录", 24, 274, 120, 18, "#201812", 900)}
       ${figBox("wt30-order-card", 24, 310, 342, 168, "", "border:1px solid #eadfce;border-radius:18px;background:#fffdf8;box-shadow:0 10px 24px rgba(70,45,25,.08);")}
@@ -20837,10 +20845,10 @@ function renderWentianPolishedScreen(screen) {
 
       ${figBox("wt30-summary", 24, 654, 342, 58, "", "border-radius:16px;background:#fff8e8;border:1px solid #eadbc2;")}
       ${figText("wt30-summary-label", "应付金额", 44, 675, 90, 13, "#7e6f5f", 700)}
-      ${figText("wt30-summary-price", "¥19.90", 246, 669, 94, 22, "#a64032", 900, "right")}
+      ${figText("wt30-summary-price", "¥9.9", 246, 669, 94, 22, "#a64032", 900, "right")}
       ${figBox("wt30-pay", 42, 714, 306, 50, "", "border-radius:25px;background:linear-gradient(180deg,#b74e39,#983323);box-shadow:0 14px 28px rgba(158,61,43,.22);")}
       ${figButton("wt30-pay-hit", 42, 714, 306, 50, 'data-route="screen-31"')}
-      ${figText("wt30-pay-text", "确认支付 ¥19.90", 42, 729, 306, 14, "#fffaf3", 900, "center")}
+      ${figText("wt30-pay-text", "确认支付 ¥9.9", 42, 729, 306, 14, "#fffaf3", 900, "center")}
       ${figText("wt30-safe", "支付信息由服务商加密处理", 0, 776, 390, 11, "#a49b91", 600, "center")}
     `;
   }
@@ -20859,7 +20867,7 @@ function renderWentianPolishedScreen(screen) {
       ${figText("wt33-plan-title", "选择套餐", 24, 354, 120, 16, "#25211d", 800)}
       ${figBox("wt33-month", 24, 392, 160, 94, "", "border:1px solid #c8a65f;border-radius:12px;background:#fffaf0;")}
       ${figText("wt33-month-title", "综合会员", 44, 414, 90, 15, "#25211d", 800)}
-      ${figText("wt33-month-price", "¥19.90", 44, 444, 90, 18, "#bd8624", 800)}
+      ${figText("wt33-month-price", "¥9.9", 44, 444, 90, 18, "#bd8624", 800)}
       ${figBox("wt33-year", 206, 392, 160, 94, "", "border:1px solid #eadfce;border-radius:12px;background:#fff;")}
       ${figText("wt33-year-title", "每日额度", 226, 414, 90, 15, "#25211d", 800)}
       ${figText("wt33-year-price", "80次/天", 226, 444, 90, 18, "#bd8624", 800)}
@@ -20868,7 +20876,7 @@ function renderWentianPolishedScreen(screen) {
       ${figText("wt33-benefit-list", "1. 许大师 AI 对话付费额度\\n2. 电脑 / 手机共用\\n3. 支付后自动刷新", 44, 572, 260, 13, "#756d63", 500, "left", "line-height:1.8;")}
       ${figBox("wt33-submit", 42, 736, 306, 50, "", "border-radius:25px;background:#c49a34;")}
       ${figButton("wt33-submit-hit", 42, 736, 306, 50, 'data-route="screen-30"')}
-      ${figText("wt33-submit-text", "开通综合会员 ¥19.90", 42, 751, 306, 14, "#fff", 800, "center")}
+      ${figText("wt33-submit-text", "开通综合会员 ¥9.9", 42, 751, 306, 14, "#fff", 800, "center")}
     `;
   }
   if (no === 34) {
@@ -23677,7 +23685,7 @@ function navigate(route, push = true, syncHash = true) {
     if (screen.no === 9) window.setTimeout(initWentianChatHistory, 0);
     if (screen.no === 5 || screen.no === 25) window.setTimeout(() => hydrateWentianArchivesFromRemote({ rerender: true }), 0);
     if (screen.no === 30) window.setTimeout(initWentianPaymentScreen, 0);
-    if (screen.no === 1 || screen.no === 4 || screen.no === 27 || screen.no === 29 || screen.no === 31 || screen.no === 33 || screen.no === 38 || screen.no === 40 || screen.no === 41) window.setTimeout(() => hydrateWentianMemberStatus({ rerender: true }), 0);
+    if ([1, 4, 22, 24, 27, 29, 34].includes(screen.no) || screen.no === 31 || screen.no === 33 || screen.no === 38 || screen.no === 40 || screen.no === 41) window.setTimeout(() => hydrateWentianMemberStatus({ rerender: true }), 0);
     if (screen.no === 22 || screen.no === 23 || screen.no === 24 || screen.no === 31 || screen.no === 34) window.setTimeout(() => hydrateWentianInvite({ rerender: true }), 0);
     if (screen.no === 48) window.setTimeout(() => hydrateWentianOrders({ rerender: true }), 0);
     if (screen.no === 26) window.setTimeout(initWentianChartForm, 0);
@@ -23946,7 +23954,7 @@ function renderRecharge() {
     ${figBox("17:93", 0, 780, 390, 64, "", "background:rgba(251,247,240,.92);")}
     ${figBox("17:94", 18, 790, 354, 44, "", "border-radius:22px;background:#9e6b08;box-shadow:0 3px 12px rgba(0,0,0,.16);")}
     ${figButton("17:94-hit", 18, 790, 354, 44, 'data-route="pay"')}
-    ${figText("17:95", "开通综合会员 ¥19.90", 18, 802, 354, 13, "#fff", 500, "center")}
+    ${figText("17:95", "开通综合会员 ¥9.9", 18, 802, 354, 13, "#fff", 500, "center")}
   `);
 }
 
@@ -24004,7 +24012,7 @@ function renderPay() {
           <h3>阅天AI</h3>
           <p>订单号 PAY_20260512_cfa323ae</p>
         </div>
-        <div class="price">¥19.90</div>
+        <div class="price">¥9.9</div>
         <button class="primary-btn blue" type="button" data-route="mine">确认支付</button>
       </div>
     </section>

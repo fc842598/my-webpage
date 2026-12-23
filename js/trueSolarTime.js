@@ -263,7 +263,8 @@ function calcEquationOfTime(date) {
  * @param {string} params.cityName
  */
 function calcTrueSolarTime({ year, month, day, hour, minute = 0, longitude, tzOffset, timeZone, cityName }) {
-  const hasLongitude = Number.isFinite(Number(longitude));
+  // Missing coordinates must not turn into the Greenwich meridian via Number(null).
+  const hasLongitude = longitude != null && String(longitude).trim() !== '' && Number.isFinite(Number(longitude));
   const isEstimated = !hasLongitude;
   const lon = hasLongitude ? Number(longitude) : 116.4;
   const tzInfo = resolveBirthTimeZoneOffset({ year, month, day, hour, minute, timeZone, tzOffset });

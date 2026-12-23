@@ -1,3 +1,4 @@
+const englishTopics = require('./scripts/english-topic-links.json');
 const fs=require('fs'),path=require('path');
 function jstr(s){return String(s).replace(/\\/g,'\\\\').replace(/"/g,'\\"');}
 
@@ -105,11 +106,11 @@ function buildEN(t,batch){
  body+=`        </ol>\n`;
  const sb=[
   {h:'ziwei-learning-path.html',x:'Learning Path'},
-  {h:cat.topic||'index.html',x:cat.enTag},
+  {h:cat.enTag === 'FAQ' ? 'ai-fortune-telling-search-qa.html' : cat.enTag === 'Reading Method' ? 'palace-context.html' : cat.topic||'index.html',x:cat.enTag},
   {h:'ziwei-sanfang-sizheng.html',x:'Triple Direction'},
   {h:'../../pages/mingbook-onepage.html',x:'Quick Chart'}
  ];
- let sbh='';sb.forEach(l=>sbh+=`        <a class="card-link" href="${l.h}">${l.x}</a>\n`);
+ let sbh='';sb.forEach(l=>sbh+=`        <a class="card-link" href="${englishTopics[l.h] || englishTopics[l.h.replace("-all.html", ".html")] || l.h}">${l.x}</a>\n`);
  return `<!doctype html>
 <html lang="en">
 <head>

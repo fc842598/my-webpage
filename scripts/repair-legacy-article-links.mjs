@@ -4,6 +4,7 @@ import path from 'node:path';
 const base = process.cwd();
 const files = ['articles', 'articles/en'].flatMap(dir => readdirSync(dir).filter(f => f.endsWith('.html')).map(f => `${dir}/${f}`));
 const aliases = {
+  'ziwei-butong-paipan-ruanjian-jieguo-butong-weishime':'ziwei-butong-paipan-ruanjian-jieguo-butong-weishime.html',
   'ziwei-qianyi.html':'ziwei-qianyigong.html',
   'ziwei-jieegong.html':'ziwei-jiegong.html',
   'ziwei-jiaoyougong.html':'ziwei-puyigong.html',
@@ -37,10 +38,8 @@ for (const file of files.filter(f=>f.startsWith('articles/en/'))) {
 }
 const explicitEnglish = {
   'ziwei-four-transformations.html':'articles/en/four-transformations.html',
-  'ziwei-sihua.html':'articles/en/four-transformations.html',
-  'ziwei-palaces.html':'articles/en/palace-context.html',
-  'ziwei-cycles.html':'articles/en/ten-year-cycle.html',
-  'ziwei-learning-path.html':'articles/en/how-to-read-zi-wei-dou-shu-chart.html',
+  ...Object.fromEntries(Object.entries(JSON.parse(readFileSync(new URL('./english-topic-links.json', import.meta.url),'utf8')))
+    .map(([key, slug]) => [key, 'articles/en/' + slug])),
 };
 const decisions = new Map(); let changedFiles=0, repaired=0, removed=0;
 for (const file of files) {
@@ -49,7 +48,7 @@ for (const file of files) {
     let url; try {url=new URL(href,`https://yuetianai.com/${file}`);} catch{return whole;}
     if(!['yuetianai.com','www.yuetianai.com'].includes(url.hostname) || !url.pathname.startsWith('/articles/'))return whole;
     const missing=url.pathname.slice(1);
-    if(existsSync(path.join(base,missing)) || !/\.html$|huaquan$/.test(missing))return whole;
+    if(existsSync(path.join(base,missing)) || (!missing.endsWith('.html') && !Object.hasOwn(aliases, path.posix.basename(missing))))return whole;
     const name=path.posix.basename(missing), en=missing.startsWith('articles/en/');
     const mapped=aliases[name] || name;
     const target=en ? (explicitEnglish[name] || (existsSync(`articles/en/${mapped}`) ? `articles/en/${mapped}` : englishPairs.get(mapped))) : (aliases[name] ? `articles/${mapped}` : null);

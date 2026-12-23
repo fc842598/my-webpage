@@ -146,7 +146,7 @@
   const unifiedAuthStorageKey = 'wentian-app-auth-session-v1';
 
   const desktopFreeDailyLimit = 8;
-  // 2026-11-10 价格体系重构：全站统一 19.9 深度解读月卡，不限命主、每天100次追问。
+  // 2026-11-10 价格体系重构：全站统一 9.9 深度解读月卡，不限命主、每天100次追问。
   const desktopPaidDailyLimit = 100;
   const desktopPaidProductName = '阅天AI深度解读月卡';
   const desktopPaidProductDesc = '排盘与解盘免费；开通后31天内解锁许大师讲解，每天可追问100次。';
@@ -421,8 +421,12 @@
   }
 
   function normalizeProfile(input = {}) {
-    const cityObj = input.city && typeof input.city === 'object' ? input.city : null;
-    const cityName = String(input.cityName || cityObj?.name || cityObj?.cityName || input.city || defaultProfile.city).trim() || defaultProfile.city;
+    const savedCity = input.city && typeof input.city === 'object' ? input.city : null;
+    const cityName = String(input.cityName || savedCity?.name || savedCity?.cityName || (savedCity ? savedCity.city : input.city) || '').trim();
+    // Resolve name-only profiles exactly as the form does before computing the first chart.
+    const rawLon = input.cityLon ?? savedCity?.lon;
+    const hasLon = rawLon != null && String(rawLon).trim() !== '' && Number.isFinite(Number(rawLon));
+    const cityObj = hasLon ? savedCity : findCity(cityName);
     const cityTimeZone = String(
       input.cityTimeZone
       || input.timeZone
@@ -442,7 +446,7 @@
       cityName,
       cityProvince: String(input.cityProvince || cityObj?.province || '').trim(),
       cityShort: String(input.cityShort || cityObj?.city || '').trim(),
-      cityLon: Number.isFinite(Number(input.cityLon ?? cityObj?.lon)) ? Number(input.cityLon ?? cityObj?.lon) : null,
+      cityLon: hasLon ? Number(rawLon) : (cityObj?.lon ?? null),
       cityLat: Number.isFinite(Number(input.cityLat ?? cityObj?.lat)) ? Number(input.cityLat ?? cityObj?.lat) : null,
       cityTz: Number.isFinite(Number(input.cityTz ?? cityObj?.tzOffset)) ? Number(input.cityTz ?? cityObj?.tzOffset) : 8,
       cityTimeZone,
@@ -778,7 +782,7 @@
       ...product,
       name: desktopPaidProductName,
       description: desktopPaidProductDesc,
-      amountYuan: product.amountYuan || '19.90',
+      amountYuan: product.amountYuan || '9.9',
     };
   }
 
@@ -823,8 +827,8 @@
     const meta = $('#mbpMemberPayMeta');
     const trigger = $('#mbpMemberPayTrigger');
     const guestCampaign = desktopAuthState.campaign?.active && !hasDesktopAccount();
-    if (label) label.textContent = guestCampaign ? '注册体验' : (campaignActive ? '限时免费' : '月卡');
-    if (meta) meta.textContent = guestCampaign ? '注册后解锁会员权益' : campaignActive ? '注册账号已生效' : (isMember ? (expiresText ? expiresText.replace('有效期', '') : '月卡有效') : '¥19.90起');
+    if (label) label.textContent = guestCampaign ? '注册免费' : (campaignActive ? '推广月免费' : '月卡');
+    if (meta) meta.textContent = guestCampaign || campaignActive ? '常规 ¥9.9/月' : (isMember ? (expiresText ? expiresText.replace('有效期', '') : '月卡有效') : '¥9.9/月');
     if (trigger) {
       trigger.classList.toggle('is-member', isMember);
       trigger.disabled = desktopPaymentState.loading;
@@ -1136,7 +1140,7 @@
     const desc = $('#mbpPayProductDesc');
     if (desc) desc.textContent = product.description || desktopPaidProductDesc;
     const amount = $('#mbpPayAmount');
-    if (amount) amount.textContent = `¥${product.amountYuan || '19.90'}`;
+    if (amount) amount.textContent = `¥${product.amountYuan || '9.9'}`;
     document.querySelectorAll('.mbp-pay-method').forEach((button) => {
       const provider = button.dataset.provider || 'wechat';
       const meta = getDesktopPaymentProviderMeta(provider);
@@ -1170,7 +1174,7 @@
       else if (desktopPaymentState.mockMode && desktopPaymentState.orderNo) primary.textContent = '模拟支付成功';
       else if (isPending && desktopPaymentState.payMethod === 'h5') primary.textContent = `打开${getDesktopPaymentProviderLabel()}`;
       else if (isPending) primary.textContent = '我已支付，刷新状态';
-      else primary.textContent = `${getDesktopPaymentProviderLabel()} ¥${product.amountYuan || '19.90'}`;
+      else primary.textContent = `${getDesktopPaymentProviderLabel()} ¥${product.amountYuan || '9.9'}`;
     }
     const refresh = $('#mbpPayRefresh');
     if (refresh) {
@@ -1283,7 +1287,7 @@
         ...(desktopPaymentState.product || {}),
         name: order.productName || desktopPaymentState.product?.name || desktopPaidProductName,
         description: order.description || desktopPaymentState.product?.description || desktopPaidProductDesc,
-        amountYuan: order.amountYuan || desktopPaymentState.product?.amountYuan || '19.90',
+        amountYuan: order.amountYuan || desktopPaymentState.product?.amountYuan || '9.9',
         currency: order.currency || desktopPaymentState.product?.currency || 'CNY',
       };
       desktopPaymentState.message = desktopPaymentState.mockMode
@@ -1815,7 +1819,7 @@
     const date = String(source.dateStr || source.birth_date || '').split('-').map((part) => Number.parseInt(part, 10));
     const time = parseTimeText(source.birth_time);
     const cityObj = source.city && typeof source.city === 'object' ? source.city : null;
-    const cityName = cityObj?.name || source.cityName || source.city || defaultProfile.city;
+    const cityName = cityObj?.name || source.cityName || (cityObj ? cityObj.city : source.city) || '';
     return normalizeProfile({
       name: source.name || '',
       year: source.year || date[0],
@@ -1852,7 +1856,7 @@
       profile.day,
       profile.hour,
       profile.minute,
-      profile.cityLon || '',
+      profile.cityLon ?? '',
       profile.cityName || profile.city || '',
       profile.isLunar ? 'lunar' : 'solar',
     ].join('|');
@@ -2262,7 +2266,7 @@
   }
 
   function readInitialProfile() {
-    return profileFromParams() || profileFromSaved() || { ...defaultProfile };
+    return profileFromParams() || profileFromSaved() || normalizeProfile(defaultProfile);
   }
 
   function dateStr(profile) {
@@ -2793,7 +2797,7 @@
     if (date.error) return { error: date.error };
     const time = formTime();
     applyFirstCitySuggestion({ hideDropdown: true });
-    const cityText = selectedCity ? formatCityLabel(selectedCity) : String($('#mbpCitySearch')?.value || defaultProfile.city).trim();
+    const cityText = selectedCity ? formatCityLabel(selectedCity) : String($('#mbpCitySearch')?.value || '').trim();
     return normalizeProfile({
       ...date,
       ...time,
@@ -2861,7 +2865,7 @@
       timeIdx,
       tstResult,
       leapMonthRule,
-      cityDetail: profile.cityLon ? {
+      cityDetail: Number.isFinite(profile.cityLon) ? {
         name: profile.city,
         lon: profile.cityLon,
         lat: profile.cityLat,
@@ -3006,7 +3010,7 @@
     $('#mbpLunarLeap').checked = !!profile.lunarLeap;
     $('#mbpHour').value = profile.hour;
     $('#mbpMinute').value = profile.minute;
-    selectedCity = profile.cityLon ? { province: profile.cityProvince || profile.city, city: profile.cityShort || profile.city, name: profile.city, lon: profile.cityLon, lat: profile.cityLat, tzOffset: profile.cityTz ?? 8, timeZone: profile.cityTimeZone || '' } : findCity(profile.city);
+    selectedCity = Number.isFinite(profile.cityLon) ? { province: profile.cityProvince || profile.city, city: profile.cityShort || profile.city, name: profile.city, lon: profile.cityLon, lat: profile.cityLat, tzOffset: profile.cityTz ?? 8, timeZone: profile.cityTimeZone || '' } : null;
     setCityScope(profile.cityScope || (selectedCity && !isChinaCity(selectedCity) ? 'global' : defaultCityScope), { keepSelected: true });
     applySelectedCity(selectedCity);
     if (!selectedCity) {

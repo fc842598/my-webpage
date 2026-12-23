@@ -15,14 +15,14 @@
   var PAYMENT_HANDOFF_REUSE_MS = 50 * 60 * 1000;
   var MEMBER_RETURN_KEY = "yuetian-member-return-v1";
   var MEMBER_RETURN_TTL_MS = 2 * 60 * 60 * 1000;
-  // 2026-11-10 价格体系重构：全站只保留一个商品 —— 19.9 深度解读月卡。
+  // 2026-11-10 价格体系重构：全站只保留一个商品 —— 9.9 深度解读月卡。
   // 基础排盘免费，深度解读按 31 天开通；不再售卖三人卡/无限卡。
   var MEMBER_PRODUCTS = {
     monthly_member: {
       productKey: "monthly_member",
       name: "阅天AI深度解读月卡",
       nameEn: "Yuetian Deep Reading Monthly Pass",
-      amountYuan: "19.90",
+      amountYuan: "9.9",
       paypalAmount: "4.99",
       chartLimit: null,
       dailyChatLimit: 100,
@@ -1121,10 +1121,10 @@
     var title = $("#ylCampaignTitle");
     var description = $("#ylCampaignDescription");
     if (eyebrow) eyebrow.textContent = IS_ENGLISH_CHECKOUT ? new Intl.DateTimeFormat("en", { month: "long", timeZone: "Asia/Shanghai" }).format(new Date()) + " website promotion month" : monthLabel + "网站推广月";
-    if (title) title.textContent = IS_ENGLISH_CHECKOUT ? "Registered accounts: free membership this month" : "注册账号，本月免费体验会员";
+    if (title) title.textContent = IS_ENGLISH_CHECKOUT ? "Free this month · Normally ¥9.9/month" : "推广月 ¥0 · 常规 ¥9.9/月";
     if (description) description.textContent = IS_ENGLISH_CHECKOUT
-      ? "Sign in for free member features this month. Unlimited profiles; AI chat is capped at 100 questions per account per day, resetting at midnight Beijing time. No payment required."
-      : "本月注册并登录即可免费体验会员功能，不限命主人数；AI对话每账号每天最多100次，北京时间零点重置，无需付款。";
+      ? "Register and sign in to view full results free this month. Unlimited profiles; AI chat is capped at 100 questions per account per day, resetting at midnight Beijing time. No payment required."
+      : "注册登录后免费查看完整结果，不限命主人数。每账号每天可提问100次，北京时间零点重置，无需付款。";
 
     var paidArea = $("#ylPaidCheckoutArea");
     if (paidArea) paidArea.hidden = active;
@@ -2887,7 +2887,7 @@
   }
 
   async function startHealthPayment() {
-    if (paymentState.loading) return;
+    if (paymentState.loading || !paymentState.membershipLoaded) return;
     if (isRegisteredFreeCampaign()) {
       if (!readAuthSession()) {
         openHealthAuthPanel(IS_ENGLISH_CHECKOUT

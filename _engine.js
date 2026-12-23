@@ -1,3 +1,4 @@
+const englishTopics = require('./scripts/english-topic-links.json');
 const fs=require('fs'),path=require('path');
 function jstr(s){return String(s).replace(/\\/g,'\\\\').replace(/"/g,'\\"');}
 const PORDER=['minggong','xiongdigong','fuqigong','zinvgong','caibogong','jiegong','qianyi','puyigong','guanlugong','tianzhaigong','fudegong','fumugong'];
@@ -42,7 +43,7 @@ function buildHTML(s,p,isEn,batch,cnTitle,enTitle){
  const lead=isEn?`${s.en} is ${s.natureEn}. In the ${p.en}, its energy shows up in matters of ${p.domainEn}. ${s.en} keywords are ${s.enT.slice(0,3).join(', ')}, producing concrete patterns in the ${p.en} context.`:`${s.cn}是${s.nature}。落在${p.cn}，它的能量会在${p.domain}这件事上表现出来。${s.cn}的关键词是${s.cnT.slice(0,3).join('、')}，这些特质放到${p.cn}的场景里，会产生具体的现实对应。`;
  const intro2=isEn?`The ${p.en} covers ${p.domainEn}. ${s.en} is ${s.elemEn}, with energy of ${s.enT[0]}. Reading it requires the triple-direction view — with auspicious stars help lands; with malefics twists increase. The positive side: ${s.enT[4]}.`:`${p.cn}看的是${p.domain}。${s.cn}属${s.elem}，能量特质是${s.cnT[0]}。读${s.cn}在${p.cn}不能只看单宫，必须回到三方四正——有吉星会照则助力落地，煞星冲照则波折增多。${s.cn}的正面意义：${s.cnT[4]}。`;
  let sh='';for(const sec of sections){sh+=`\n        <h2>${sec.h}</h2>\n`;for(const x of sec.ps)sh+=`        <p>${x}</p>\n`;if(sec.ol){sh+='        <ol>\n';for(const x of sec.ol)sh+=`          <li>${x}</li>\n`;sh+='        </ol>\n';}}
- let sb='';for(const l of sidebar(s,p,isEn))sb+=`        <a class="card-link" href="${l.href}">${l.text}</a>\n`;
+ let sb='';for(const l of sidebar(s,p,isEn))sb+=`        <a class="card-link" href="${(isEn && englishTopics[l.href]) || l.href}">${l.text}</a>\n`;
  if(isEn){return `<!doctype html>
 <html lang="en">
 <head>

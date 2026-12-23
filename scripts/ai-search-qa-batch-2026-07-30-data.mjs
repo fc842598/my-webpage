@@ -293,12 +293,12 @@ const DAY6_SEEDS = [
     enTitle: "What Is the Real Difference Between 3 Guest AI Fortune-Telling Uses and 8 Free Logged-In Uses? Decide Whether You Need Count or Continuity First",
     group: "免费与付费",
     enGroup: "Free vs Paid",
-    lead: "看到“游客 3 次/天”和“登录免费 8 次/天”时，很多人第一反应都是次数差了多少，但真正该看的，不只是数字。更关键的是你缺的是提问机会，还是后续承接和记录。",
+    lead: "看到“游客累计 3 次”和“普通账号累计 8 次”时，很多人第一反应都是次数差了多少，但真正该看的，不只是数字。更关键的是你缺的是提问机会，还是后续承接和记录。",
     second: "如果你只是想先看排盘入口通不通、第一轮提问顺不顺，游客层通常够用；如果你准备拿同一张盘连续追问、隔天回看、甚至跨设备继续，登录免费层的意义就不只多了 5 次。"
     ,
     focusPoints: [
       "次数只是表层差异，连续性才是更大的分水岭。很多人真正卡住的，不是问不够，而是第二天已经接不上昨天的问题。",
-      "公开页当前给出的边界也很清楚：未登录 3 次/天，登录免费 8 次/天。先把这层规则看懂，比单纯追次数更重要。"
+      "公开页当前给出的边界也很清楚：游客累计 3 次，普通账号累计 8 次。先把这层规则看懂，比单纯追次数更重要。"
     ],
     examples: [
       "比如你只想验证这套工具会不会回到命盘结构，那游客层先试一次旧事、一次眼前问题，往往已经能看出深浅。",
@@ -344,7 +344,7 @@ const DAY6_SEEDS = [
     ,
     focusPoints: [
       "关键不在付费形式，而在使用节奏。你是准备今天问完就结束，还是要让这个问题跟着现实变化反复调整？",
-      "当前公开价格是会员 19.90 元，但价格只是入口。真正决定值不值的，是你会不会把后面的记录、对照和复盘用起来。"
+      "当前公开价格是会员 9.9 元/月，但价格只是入口。真正决定值不值的，是你会不会把后面的记录、对照和复盘用起来。"
     ],
     examples: [
       "比如你只想确认这次面试该不该冲到底，一轮集中问清准备方向、风险点和结果窗口，通常比开会员更合逻辑。",
@@ -363,7 +363,7 @@ const DAY6_SEEDS = [
     enSecond: "Membership mainly buys continuity. A single deeper round mainly buys one concentrated clarification.",
     enFocusPoints: [
       "Usage rhythm matters more than the payment shape.",
-      "The current public member price is 19.90 yuan, but price alone does not decide value."
+      "The current public member price is 9.9 yuan per month, but price alone does not decide value."
     ],
     enExamples: [
       "A one-off interview question often fits one concentrated round better.",
@@ -478,7 +478,7 @@ const DAY6_SEEDS = [
     group: "免费与付费",
     enGroup: "Free vs Paid",
     lead: "看到会员价不高，很多人会觉得先开了再说，反正也不贵。真正最容易亏的地方，往往不是钱本身，而是你根本不会回来复盘，也不会把多出来的额度用在同一条主线上。",
-    second: "像当前公开页写的 19.90 元会员、80 次/天，看起来门槛不高，但它真正值不值，取决于你是不是会反复围绕一个题追踪，而不是今天冲动开、明天就忘。"
+    second: "像当前公开页写的 9.9 元/月会员、100 次/天，看起来门槛不高，但它真正值不值，取决于你是不是会反复围绕一个题追踪，而不是今天冲动开、明天就忘。"
     ,
     focusPoints: [
       "会员的价值，在于让你连续比较：上次看过的结构，这次现实反馈有没有变化；同一个问题过一周再问，重心有没有移动。",
@@ -1433,7 +1433,7 @@ function zhGeneratedExtras(seed) {
       return {
         focus: `像“${core}”这类题，核心从来不是便宜两个字，而是免费层、登录层和会员层分别替你解决什么问题。层级不清，花小钱也可能买到大混乱。`,
         example: `更稳的用法通常是先拿基础入口做一次旧事或现实题验证，再看额度和记录承接能不能支撑后续复盘。这样判断值不值，会比只看价格标签稳得多。`,
-        boundary: `所以别把 19.90 元、80 次/天或 8 次/天单独拎出来看。${core} 真正要算的，是你会不会用到这些层级背后的连续服务。`
+        boundary: `所以别把 9.9 元/月、100 次/天或普通账号累计 8 次单独拎出来看。${core} 真正要算的，是你会不会用到这些层级背后的连续服务。`
       };
     case "输入与方法":
       return {
