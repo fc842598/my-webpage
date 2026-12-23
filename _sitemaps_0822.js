@@ -2,9 +2,11 @@ const fs = require('fs');
 const path = require('path');
 
 const base = 'https://yuetianai.com';
-// 根因修复 2026-12-16：lastmod 曾写死 '2026-11-05'，重建后把 sitemap 时间戳回退到旧日期，
-// 让 Google 误以为内容变旧。改为取当天日期（YYYY-MM-DD），与发文流水线一致。
-const today = new Date().toLocaleDateString('sv-SE');
+const { dateIndex, withDates } = require('./scripts/sitemap-dates.cjs');
+const dates = dateIndex(process.cwd());
+function saveMap(file, xml) {
+  fs.writeFileSync(file, withDates(xml, process.cwd(), dates), 'utf8');
+}
 
 // Scan all article HTML files
 const cnDir = 'articles';
@@ -49,44 +51,44 @@ for (const p of staticPages) {
 }
 // CN articles
 for (const f of cnFiles) {
-  mainUrls.push(`  <url><loc>${base}/articles/${f}</loc><lastmod>${today}</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>`);
+  mainUrls.push(`  <url><loc>${base}/articles/${f}</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>`);
 }
 // EN articles
 for (const f of enFiles) {
-  mainUrls.push(`  <url><loc>${base}/articles/en/${f}</loc><lastmod>${today}</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>`);
+  mainUrls.push(`  <url><loc>${base}/articles/en/${f}</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>`);
 }
 
 const sitemapMain = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${mainUrls.join('\n')}
 </urlset>`;
-fs.writeFileSync('sitemap.xml', sitemapMain, 'utf8');
+saveMap('sitemap.xml', sitemapMain);
 console.log(`sitemap.xml: ${mainUrls.length} URLs`);
 
 // Generate sitemap-articles.xml (CN articles + index)
 let articleUrls = [];
 articleUrls.push(`  <url><loc>${base}/articles/</loc><changefreq>daily</changefreq><priority>0.9</priority></url>`);
 for (const f of cnFiles) {
-  articleUrls.push(`  <url><loc>${base}/articles/${f}</loc><lastmod>${today}</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>`);
+  articleUrls.push(`  <url><loc>${base}/articles/${f}</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>`);
 }
 const sitemapArticles = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${articleUrls.join('\n')}
 </urlset>`;
-fs.writeFileSync('sitemap-articles.xml', sitemapArticles, 'utf8');
+saveMap('sitemap-articles.xml', sitemapArticles);
 console.log(`sitemap-articles.xml: ${articleUrls.length} URLs`);
 
 // Generate sitemap-en.xml (EN articles + index)
 let enUrls = [];
 enUrls.push(`  <url><loc>${base}/articles/en/</loc><changefreq>daily</changefreq><priority>0.9</priority></url>`);
 for (const f of enFiles) {
-  enUrls.push(`  <url><loc>${base}/articles/en/${f}</loc><lastmod>${today}</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>`);
+  enUrls.push(`  <url><loc>${base}/articles/en/${f}</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>`);
 }
 const sitemapEn = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${enUrls.join('\n')}
 </urlset>`;
-fs.writeFileSync('sitemap-en.xml', sitemapEn, 'utf8');
+saveMap('sitemap-en.xml', sitemapEn);
 console.log(`sitemap-en.xml: ${enUrls.length} URLs`);
 
 // sitemap-pages.xml (static pages only - don't regenerate if exists, just verify)

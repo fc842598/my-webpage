@@ -4,7 +4,7 @@ import { pathToFileURL } from "node:url";
 import { DAILY_ARTICLES, FIVE_ARTICLE_START } from "./daily-article-batch-policy.mjs";
 
 const SITE = "https://yuetianai.com/";
-const COLLECTIONS = ["articles/index.html", "articles/en/index.html", "feed.xml", "articles/en/feed.xml", "sitemap.xml", "sitemap-en.xml", "sitemap-articles.xml"];
+const COLLECTIONS = ["articles/index.html", "articles/en/index.html", "feed.xml", "articles/en/feed.xml", "sitemap.xml", "sitemap-en.xml", "sitemap-articles.xml", "sitemap-pages.xml"];
 
 export function shanghaiDate(value = new Date()) {
   return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Shanghai", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(value));
@@ -74,14 +74,14 @@ async function verifyPage(expected) {
   } catch { return false; }
 }
 
-export function assertDailyCapacity(date) {
+export function assertDailyCapacity(date, count = 1) {
   const inventory = readDailyInventory(date, "HEAD");
   if (inventory.revision !== remoteRevision()) throw new Error("Sync the publishing worktree with origin/master before adding an article");
   if (git(["status", "--porcelain", "--untracked-files=all", "--", "articles"]).trim()) {
     throw new Error("Commit the previous article before generating another pair");
   }
   const quota = assessQuota(inventory.articles, date);
-  if (!quota.remainingToPublish) throw new Error(`Daily article limit reached for ${date}: ${quota.published}/${quota.target}`);
+  if (!Number.isInteger(count) || count < 1 || count > quota.remainingToPublish) throw new Error(`Daily article limit reached for ${date}: ${quota.published}/${quota.target}`);
 }
 
 function remoteRevision() {
@@ -101,6 +101,7 @@ export async function checkDailyQuota({ date = shanghaiDate(), ref = "origin/mas
       const body = await fetchText(file);
       const expected = git(["show", `${inventory.revision}:${file}`]);
       if (body.replaceAll("\r\n", "\n") !== expected.replaceAll("\r\n", "\n")) throw new Error("does not match remote master");
+      if (file === "sitemap-pages.xml") return;
       const english = file.includes("/en/") || file === "sitemap-en.xml";
       for (const article of inventory.articles) {
         const articleFile = english ? `articles/en/${article.slug}.html` : `articles/${article.slug}.html`;

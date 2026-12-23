@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 
 const site = 'https://yuetianai.com';
@@ -93,6 +93,10 @@ export function appendArticleCollections(root, articles, { preserveTopicHubs = f
     if (!preserveTopicHubs) output.set(`articles/${hub}`, addToIndex(get(`articles/${hub}`), zh, a.category, false, true));
     const modified = new Map([[`${site}/articles/`, zh.datePublished], [`${site}/articles/en/`, zh.datePublished]]);
     if (!preserveTopicHubs) modified.set(`${site}/articles/${hub}`, zh.datePublished);
+    modified.set(`${site}/feed.xml`, zh.datePublished);
+    if (existsSync(path.join(root, 'sitemap-pages.xml'))) {
+      output.set('sitemap-pages.xml', addToSitemap(get('sitemap-pages.xml'), [], modified));
+    }
     output.set('sitemap.xml', addToSitemap(get('sitemap.xml'), [zh, en], modified));
     output.set('sitemap-articles.xml', addToSitemap(get('sitemap-articles.xml'), [zh], modified));
     output.set('sitemap-en.xml', addToSitemap(get('sitemap-en.xml'), [en], modified));

@@ -1,3 +1,4 @@
+import sitemapDates from "./sitemap-dates.cjs";
 import { existsSync, mkdirSync, readdirSync, readFileSync, realpathSync, writeFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import path from "node:path";
@@ -205,7 +206,11 @@ try {
 }
 
 if (productionRoot && publishDate >= FIVE_ARTICLE_START) {
-  if (!repairExisting) assertDailyCapacity(publishDate);
+  if (!repairExisting) {
+    if (publishDate !== todayShanghai()) fail("Publish new article pairs only on the current Shanghai date.");
+    assertDailyCapacity(publishDate, articles.length);
+    if (!dailyQueueDate) assertReadyPeerResearch({ date: publishDate, directory: args["peer-research-directory"] });
+  }
   if (dailyQueueDate) {
     for (const article of articles) {
       const copy = [article.title, article.body, article.enTitle, article.enDescription, article.enBody].join("\n");
@@ -2486,9 +2491,27 @@ function regenerateFeedsAndSitemaps(changedArticles) {
   // 页面文件本身与 meta 保持不动。索引页/Feed 仍按原全量生成，不改变站内导航。
   const zhIndexable = indexableArticles(zhArticles);
   const enIndexable = indexableArticles(enArticles);
-  writeFileSync(path.join(root, "sitemap.xml"), mainSitemap(zhIndexable), "utf8");
-  writeFileSync(path.join(root, "sitemap-articles.xml"), articlesSitemap(zhIndexable), "utf8");
-  writeFileSync(path.join(root, "sitemap-en.xml"), enSitemap(enIndexable), "utf8");
+  const edits = new Map();
+  for (const article of changedArticles || []) {
+    for (const prefix of ["articles/", "articles/en/"]) {
+      edits.set(site + "/" + prefix + article.slug + ".html", article.modifiedAt);
+      edits.set(site + "/" + prefix, article.modifiedAt);
+    }
+    edits.set(site + "/feed.xml", article.modifiedAt);
+  }
+  const dates = sitemapDates.dateIndex(root, edits);
+  const maps = [
+    ["sitemap.xml", mainSitemap([...zhIndexable, ...enIndexable])],
+    ["sitemap-articles.xml", articlesSitemap(zhIndexable)],
+    ["sitemap-en.xml", enSitemap(enIndexable)],
+  ];
+  for (const [file, xml] of maps) {
+    writeFileSync(path.join(root, file), sitemapDates.withDates(xml, root, dates), "utf8");
+  }
+  if (changedArticles?.length) {
+    const pages = path.join(root, "sitemap-pages.xml");
+    if (existsSync(pages)) writeFileSync(pages, sitemapDates.withDates(readFileSync(pages, "utf8"), root, dates), "utf8");
+  }
   console.log(`Sitemaps written: zh ${zhIndexable.length}/${zhArticles.length} indexable, en ${enIndexable.length}/${enArticles.length} indexable (noindex excluded: zh ${zhArticles.length - zhIndexable.length}, en ${enArticles.length - enIndexable.length}).`);
 }
 
@@ -2695,14 +2718,14 @@ function existingSitemapUrls() {
 function mainSitemap(articles) {
   const urls = new Set(existingSitemapUrls().filter((url) => !url.startsWith(`${site}/articles/`)));
   urls.add(`${site}/articles/`);
-  urls.add(`${site}/feed.xml`);
+  urls.add(`${site}/articles/en/`);
   for (const hub of topicHubs) urls.add(`${site}/articles/${hub.file}`);
   for (const item of externalCollections) {
     urls.add(`${site}/articles/${item.zhFile}`);
     urls.add(`${site}/articles/en/${item.enFile}`);
   }
   for (const article of articles) urls.add(article.url);
-  return sitemapXml([...urls], articles);
+  return sitemapXml([...urls]);
 }
 
 function articlesSitemap(articles) {
@@ -2712,27 +2735,23 @@ function articlesSitemap(articles) {
     ...externalCollections.map((item) => `${site}/articles/${item.zhFile}`),
     ...articles.map((article) => article.url)
   ];
-  return sitemapXml([...new Set(urls)], articles);
+  return sitemapXml([...new Set(urls)]);
 }
 
 function enSitemap(articles) {
   const urls = [
     `${site}/articles/en/`,
-    `${site}/articles/en/feed.xml`,
     ...externalCollections.map((item) => `${site}/articles/en/${item.enFile}`),
     ...articles.map((article) => article.url)
   ];
-  return sitemapXml(urls, articles);
+  return sitemapXml([...new Set(urls)]);
 }
 
-function sitemapXml(urls, articles) {
-  const byUrl = new Map(articles.map((article) => [article.url, article.published]));
-  const latestPublishedAt = articles[0]?.published || toPublishDateTime(publishTime);
+function sitemapXml(urls) {
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map((url) => `  <url>
     <loc>${url}</loc>
-    <lastmod>${byUrl.get(url) || (url.includes("feed.xml") || url.endsWith("/articles/") || url.endsWith("/articles/en/") || topicHubs.some((hub) => url.endsWith(`/articles/${hub.file}`)) ? latestPublishedAt : "2026-06-24T00:00:00+08:00")}</lastmod>
     <changefreq>${url.includes("/articles/") || url.includes("feed.xml") ? "daily" : "weekly"}</changefreq>
     <priority>${url.endsWith("/articles/") || url.endsWith("/articles/en/") ? "0.8" : url.includes("/articles/") ? "0.7" : "0.6"}</priority>
   </url>`).join("\n")}

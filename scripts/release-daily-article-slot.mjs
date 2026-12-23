@@ -97,6 +97,7 @@ function managedPaths(date, slug, category) {
     "sitemap.xml",
     "sitemap-articles.xml",
     "sitemap-en.xml",
+    "sitemap-pages.xml",
     ...topicHubPaths,
   ];
 }
