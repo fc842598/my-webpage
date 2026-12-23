@@ -10369,7 +10369,7 @@ function finalizeWentianLanguageText(root = view, code = getWentianLanguageCode(
   const hepanHint = root.querySelector(".wentian-hepan-footer p");
   if (hepanHint?.textContent?.includes("files")) hepanHint.textContent = "At least two charts are required";
 
-  setWentianFinalText(root, '[data-node-id="wt22-login-desc-clean"]', wentianInviteRule(true));
+  setWentianFinalText(root, '[data-node-id="wt22-login-desc-clean"]', "Sign in to share your code or invite link.");
   setWentianFinalText(root, '[data-node-id="wt22-tip-desc-clean"]', wentianInviteRule(true));
   setWentianFinalText(root, '[data-node-id="wt22-clean-right"]', "Refresh");
   setWentianFinalText(root, '[data-node-id="wt22-stat-num-label-clean"]', "Invited");
@@ -14821,19 +14821,19 @@ function sourceActiveMembershipScreen(member, isEn = isWentianEnglishUi()) {
     ["命", isEn ? "Chart profiles" : "命主档案", chartAccess],
     ["解", isEn ? "Full chart reading" : "完整命盘解读", isEn ? "Basic and in-depth readings available" : "基础解读与深度解读均可使用"],
     ["同", isEn ? "Account access" : "注册账号生效", campaignActive
-      ? (isEn ? "Normally ¥9.9/month · Free now" : "常规 ¥9.9/月 · 推广月免费查看完整结果")
+      ? (isEn ? "View full results free on this account" : "当前账号免费查看完整结果，无需付款")
       : (isEn ? "Plan and orders follow this account" : "会员与订单跟随当前账号")]
   ];
   return `
     ${figBox("wt33-bg", 0, 0, 390, 844, "", "background:linear-gradient(180deg,#fbf7ef 0%,#fffdf8 62%,#f5ead9 100%);")}
     ${wentianBackPill("wt33", 18, 42, 'data-action="wentian-return-previous" data-fallback-route="screen-31" aria-label="返回"')}
-    ${figText("wt33-title", campaignActive ? (isEn ? "Limited-time Free Access" : "限时免费权益") : (isEn ? "My Membership" : "我的会员权益"), 0, 52, 390, 19, "#25211d", 900, "center")}
+    ${figText("wt33-title", campaignActive ? (isEn ? "Free access" : "限时免费权益") : (isEn ? "My Membership" : "我的会员权益"), 0, 52, 390, 19, "#25211d", 900, "center")}
 
     ${figBox("wt33-active-card", 24, 100, 342, 136, "", "border-radius:22px;background:linear-gradient(135deg,#2e2937 0%,#17141f 100%);box-shadow:0 14px 30px rgba(34,25,28,.18);")}
     ${figBox("wt33-active-badge", 272, 118, 70, 26, "", "border-radius:13px;background:#f5d69e;")}
     ${figText("wt33-active-badge-text", campaignActive ? (isEn ? "FREE" : "免费") : (isEn ? "Active" : "已生效"), 272, 125, 70, 11, "#4a321c", 900, "center")}
-    ${figText("wt33-active-name", escapeHtml(member.title), 46, 120, 210, 20, "#fffaf3", 900)}
-    ${figText("wt33-active-expiry", escapeHtml(member.subtitle), 46, 154, 260, 12, "#d8cbbb", 700)}
+    ${figText("wt33-active-name", campaignActive ? (isEn ? "Member access" : "会员权益已生效") : escapeHtml(member.title), 46, 120, 220, 18, "#fffaf3", 900)}
+    ${figText("wt33-active-expiry", campaignActive ? (isEn ? "Free this month · Normally ¥9.9/month" : "推广月 ¥0 · 常规 ¥9.9/月") : escapeHtml(member.subtitle), 46, 154, 292, 12, "#d8cbbb", 700)}
     ${figText("wt33-active-quota-label", isEn ? "Available today" : "今日可用", 46, 184, 90, 11, "#bda989", 700)}
     ${figText("wt33-active-quota", escapeHtml(currentQuota), 46, 202, 120, 22, "#f4d293", 900)}
     ${figText("wt33-active-chart-label", isEn ? "Profiles" : "命主人数", 232, 184, 100, 11, "#bda989", 700, "right")}
@@ -14845,7 +14845,7 @@ function sourceActiveMembershipScreen(member, isEn = isWentianEnglishUi()) {
       return `
         ${figBox(`wt33-right-${index}`, 24, y, 342, 68, "", "border-radius:16px;background:#fffdf9;border:1px solid #eadfce;box-shadow:0 7px 18px rgba(70,45,25,.05);")}
         ${figBox(`wt33-right-icon-${index}`, 42, y + 16, 36, 36, "", "border-radius:18px;background:#f7ecd8;")}
-        ${figText(`wt33-right-icon-text-${index}`, icon, 42, y + 26, 36, 14, "#9b742e", 900, "center")}
+        ${figText(`wt33-right-icon-text-${index}`, isEn ? String(index + 1) : icon, 42, y + 26, 36, 14, "#9b742e", 900, "center")}
         ${figText(`wt33-right-title-${index}`, title, 94, y + 14, 226, 15, "#25211d", 900)}
         ${figText(`wt33-right-desc-${index}`, desc, 94, y + 39, 236, 11, "#81766b", 700)}
       `;
@@ -20543,7 +20543,7 @@ function renderWentianPolishedScreen(screen) {
     if (!account.loggedIn) {
       const guestHeader = isEn ? "Invite Friends" : "邀请好友";
       const guestLoginTitle = isEn ? "Sign in to get your invite code" : "登录后生成专属邀请码";
-      const guestLoginDesc = rewardText;
+      const guestLoginDesc = isEn ? "Sign in to share your code or invite link." : "登录后即可分享专属邀请码或邀请链接。";
       const guestLoginButton = isEn ? "Sign In / Register" : "登录 / 注册";
       const guestBindTitle = isEn ? "Have an invite code?" : "我有好友邀请码";
       const guestBindDesc = isEn ? "Enter it now. It binds after sign-in." : "先填在这里也可以；登录/注册后自动绑定。";

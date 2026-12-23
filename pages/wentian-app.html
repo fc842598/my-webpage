@@ -90,9 +90,15 @@
   <script defer src="../src/ziping/validator.js"></script>
   <script defer src="../src/ziping/runtime.js"></script>
   <script defer src="./zhouyi-originals.js?v=20261103-qa"></script>
-  <script defer src="../js/wentian-app.js?v=20261223-membership"></script>
+  <script defer src="../js/wentian-app.js?v=20261223-member-card"></script>
   <link rel="stylesheet" href="../css/reading-star-guide.css?v=20260909-star-v3">
   <script defer src="../js/reading-star-guide.js?v=20260909-star-v3"></script>
+  <style>
+    /* These short screens have a fixed navigation bar. Keep the full notice reachable. */
+    #view:has([data-node-id="screen-33"], [data-node-id="screen-22"], [data-node-id="screen-40"], [data-node-id="screen-5"]) + [data-ziwei-disclaimer] {
+      margin-bottom: calc(108px + env(safe-area-inset-bottom)) !important;
+    }
+  </style>
 </head>
 <body class="notranslate" translate="no">
   <div class="app-shell">
