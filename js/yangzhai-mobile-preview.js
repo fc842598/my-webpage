@@ -15,7 +15,6 @@
   start.setAttribute('aria-pressed','false');
   start.innerHTML='<span class="compass-icon" aria-hidden="true"><i></i></span><b>指南针</b>';
   $('#palaceGrid .center').replaceWith(start);
-  start.querySelector('b').textContent='开始定向';
   $('.demo-grid .center').innerHTML=start.innerHTML;
   const events=['deviceorientationabsolute','deviceorientation'];
   const wrap = a => (a%360+360)%360;
@@ -24,15 +23,15 @@
   const tolerance=10;
   const releaseAt=14;
   const holdTime=400;
-  let session=0, stale, frame, hold, target, shown, heading;
+  let session=0, stale, frame, hold, target=null, shown=null, heading=null;
   let settle;
   function gate(required) {
     board.classList.toggle('needs-direction',required);
     for (const cell of document.querySelectorAll('#palaceGrid .palace-cell')) cell.inert=required;
-    $('#question h2').textContent=required?'先对准正南':'点方位加人';
-    start.querySelector('b').textContent=required?'开始定向':'已定向';
+    $('#question h2').textContent=required?'点指南针放大':'点方位加人';
+    start.querySelector('b').textContent=required?'指南针':'已定向';
     $('[data-action="autofill"]').disabled=required;
-    start.setAttribute('aria-label',required?'中宫，开启指南针对准正南':'已定向，点此重新测量');
+    start.setAttribute('aria-label',required?'点击放大指南针，对准正南':'已定向，点此重新测量');
   }
   gate(true);
   function message(mode,title,details) {
@@ -41,6 +40,14 @@
     if (help.textContent!==details) help.textContent=details;
     $('#palaceGrid').classList.toggle('turning',['waiting','moving','holding','tilted'].includes(mode));
     if (mode!=='aligned') clearTimeout(settle);
+  }
+  // A passive reading can move the small needle, but cannot select a room,
+  // request permission, or confirm the orientation before a tap.
+  function watchSmall() {
+    if (!window.isSecureContext || document.hidden || !window.DeviceOrientationEvent ||
+        !board.classList.contains('needs-direction') || board.classList.contains('guiding') ||
+        board.classList.contains('reading')) return;
+    for (const type of events) window.addEventListener(type,read,true);
   }
   function finishDirection() {
     stop();
@@ -52,6 +59,8 @@
     frame=hold=0;
     target=shown=heading=null;
     board.classList.remove('aligned','measuring');
+    start.classList.remove('live');
+    start.style.removeProperty('--north');
     bearing.textContent='—';
   }
   function stop() {
@@ -85,10 +94,12 @@
     const delta=target-shown;
     shown+=Math.abs(delta)<.25 ? delta : delta*(Math.abs(delta)>14 ? .46 : .23);
     // Keep the long south arrow continuous when heading crosses 359° / 0°.
-    sight.style.setProperty('--turn',(180-shown)+'deg');
+    if (board.classList.contains('guiding')) sight.style.setProperty('--turn',(180-shown)+'deg');
+    else start.style.setProperty('--north',(-shown)+'deg');
     if (shown!==target) frame=requestAnimationFrame(paint);
   }
   function read(event) {
+    const enlarged=board.classList.contains('guiding');
     const ios=Number.isFinite(event.webkitCompassHeading);
     const absolute=event.absolute===true || event.type==='deviceorientationabsolute';
     if (!ios && (!absolute || !Number.isFinite(event.alpha))) return;
@@ -97,8 +108,9 @@
     const poor=ios && (raw<0 || (Number.isFinite(accuracy) && (accuracy<0 || accuracy>25)));
     const tilted=Math.abs(event.beta||0)>30 || Math.abs(event.gamma||0)>30;
     clearTimeout(stale);
-    stale=setTimeout(()=>unavailable('方向数据已中断，请重新测量。'),8000);
+    stale=setTimeout(enlarged ? ()=>unavailable('方向数据已中断，请重新测量。') : resetMeasurement,8000);
     if (poor || tilted) {
+      if (!enlarged) return resetMeasurement();
       if (board.classList.contains('aligned')) gate(true);
       if (guide.dataset.mode!=='tilted') resetMeasurement();
       message('tilted',tilted?'平放':'校准',
@@ -112,7 +124,8 @@
     const offset=Math.abs(error);
     if (target===null) {
       shown=target=heading;
-      board.classList.add('measuring');
+      if (enlarged) board.classList.add('measuring');
+      else start.classList.add('live');
     } else {
       const diff=arc(target,heading);
       if (Math.abs(diff)>.35) target+=diff;
@@ -120,6 +133,7 @@
     if (!frame) frame=requestAnimationFrame(paint);
     const degrees=Math.round(heading)%360+'°';
     if (bearing.textContent!==degrees) bearing.textContent=degrees;
+    if (!enlarged) return;
     // Check the sensor value, not the animation passing through south.
     if (board.classList.contains('aligned') && offset<=releaseAt) return;
     if (offset<=tolerance) {
@@ -262,14 +276,25 @@
   }
   window.addEventListener('resize',keepSelectedInView);
   start.addEventListener('click',()=>{
-    if (board.classList.contains('guiding')) return stop();
+    if (board.classList.contains('guiding')) return closeDial();
     measure();
   });
-  $('#stopCompass').addEventListener('click',stop);
+  function closeDial() {
+    stop();
+    watchSmall();
+  }
+  $('#stopCompass').addEventListener('click',closeDial);
+  $('[data-action="edit"]').addEventListener('click',()=>queueMicrotask(watchSmall));
+  $('#manualConfirm').addEventListener('close',watchSmall);
+  window.addEventListener('pageshow',watchSmall);
+  watchSmall();
   retry.addEventListener('click',measure);
   $('[data-action="analyze"]').addEventListener('click',stop);
   document.addEventListener('visibilitychange',()=>{
-    if (document.hidden && board.classList.contains('guiding')) unavailable('已暂停测量，请重新对准正南。');
+    if (document.hidden) {
+      if (board.classList.contains('guiding')) unavailable('已暂停测量，请重新对准正南。');
+      else stop();
+    } else if (guide.hidden) watchSmall();
   });
   window.addEventListener('pagehide',()=>{
     stop();

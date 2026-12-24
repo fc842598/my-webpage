@@ -3,8 +3,8 @@
   const $ = selector => document.querySelector(selector);
   const desktopData = window.YUETIAN_YANGZHAI_DESKTOP_DATA || {};
   const surface = document.documentElement.dataset.yangzhai || 'desktop-preview';
-  const mobilePreview = surface === 'mobile-preview';
-  const storageKey = 'yuetian-yangzhai-'+surface+'-v1';
+  const mobilePreview = surface === 'mobile-preview' || surface === 'mobile';
+  const storageKey = surface==='mobile' ? 'wentian-yangzhai-state-v1' : 'yuetian-yangzhai-'+surface+'-v1';
   // Same palace order, family mappings, text conversion as yangzhai.html. Show the full reading as in ed3404bc.
   const palaces = [
     { key: "xun", gua: "巽", dir: "东南", role: "长女位", defaultItem: "长女" },
@@ -344,9 +344,11 @@
   function parseDraft(raw) {
     let data;
     try {data=JSON.parse(raw)} catch {return null}
+    if (surface==='mobile' && !(data?.version>=3)) return null;
     const placements={};
     for (const {key} of positions) {
-      const group=data?.placements?.[key];
+      let group=data?.placements?.[key];
+      if (typeof group==='string') group=[group];
       if (!Array.isArray(group)) continue;
       const items=[...new Set(group.filter(label=>options.some(o=>o.type!=='clear' && o.label===label)))];
       if (items.length) placements[key]=items;
@@ -354,7 +356,8 @@
     if (!Object.keys(placements).length) return null;
     const elderAges={...elderAgeDefaults};
     for (const key of Object.keys(elderAges)) if(data?.elderAges?.[key]==='under65') elderAges[key]='under65';
-    const active=Object.hasOwn(placements,data?.active) ? data.active : Object.keys(placements)[0];
+    const last=data?.activePalace ?? data?.active;
+    const active=Object.hasOwn(placements,last) ? last : Object.keys(placements)[0];
     return {placements,elderAges,active};
   }
   function restoreDraft(data) {

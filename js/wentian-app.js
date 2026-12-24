@@ -23668,6 +23668,15 @@ function navigate(route, push = true, syncHash = true) {
     const no = Number(route.replace(/^screen-?/, ""));
     const screen = convertedByNo.get(no) || convertedByNo.get(2);
     route = `screen-${screen.no}`;
+    // Use a top-level document for compass permission. Keep the translated
+    // readers available for the app's other languages and preserve browser Back.
+    if ([42, 43, 44, 45].includes(screen.no) && getWentianLanguageCode() === "zh-Hans") {
+      const url = new URL("yangzhai-mobile.html", location.href);
+      if (screen.no === 45) url.hash = "startPlacement";
+      if (push) location.assign(url.href);
+      else location.replace(url.href);
+      return;
+    }
     if (push && route !== state.route) state.stack.push(state.route);
     state.route = route;
     if (route !== "screen-27") wentianChartMoreOpen = false;

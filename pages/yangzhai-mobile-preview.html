@@ -17,10 +17,10 @@
     document.addEventListener("DOMContentLoaded", () => document.documentElement.classList.remove("starting"), { once:true });
   </script>
   <script defer src="../js/yangzhai-desktop-data.js?v=20260604b"></script>
-  <script defer src="../js/yangzhai-mobile-draft.js?v=5"></script>
-  <script defer src="../js/yangzhai-board.js?v=5"></script>
-  <link rel="stylesheet" href="../css/yangzhai-mobile-preview.css?v=5">
-  <script defer src="../js/yangzhai-mobile-preview.js?v=5"></script>
+  <script defer src="../js/yangzhai-mobile-draft.js?v=6"></script>
+  <script defer src="../js/yangzhai-board.js?v=6"></script>
+  <link rel="stylesheet" href="../css/yangzhai-mobile-preview.css?v=6">
+  <script defer src="../js/yangzhai-mobile-preview.js?v=6"></script>
 </head>
 <body>
   <div class="sky" aria-hidden="true"></div>
@@ -50,7 +50,7 @@
     <span></span><button id="syncDraft">同步</button><button id="useCurrent">用本页</button>
   </aside>
   <main id="workbench" class="needs-direction">
-    <div id="question"><h2>先对准正南</h2><svg aria-hidden="true"><use href="#arrow"/></svg></div>
+    <div id="question"><h2>点指南针放大</h2><svg aria-hidden="true"><use href="#arrow"/></svg></div>
     <section id="southGuide" hidden aria-label="指南针">
       <div class="south-state">
         <svg id="turnIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17a9 9 0 0 1 16-7m0-6v6h-6"/></svg>
@@ -66,7 +66,11 @@
       <div class="dial">
         <div class="sight" aria-hidden="true">
           <div class="target-line"></div>
-          <div class="south-line"><i></i></div>
+          <div class="south-line">
+            <span class="wind north">北</span><span class="wind east">东</span>
+            <span class="wind west">西</span><span class="wind south">南</span>
+            <i></i>
+          </div>
         </div>
         <div id="palaceGrid" aria-label="九宫方位"></div>
       </div>
@@ -151,7 +155,7 @@
       </div>
       <div>
         <div class="steps">
-          <button data-demo="0"><b>一</b><span><strong>找到房屋中心</strong>站在家中间，点中间的“开始定向”，平放手机跟着箭头转。知道正南在哪也可以手动定向。</span></button>
+          <button data-demo="0"><b>一</b><span><strong>找到房屋中心</strong>站在家中间，点中间的指南针放大，平放手机跟着箭头转。知道正南在哪也可以手动定向。</span></button>
           <button data-demo="1"><b>二</b><span><strong>点方位，再选人</strong>看到“保持”就停下。父亲住西北，就点西北，再点父亲。同住可多选，第三人起要确认。</span></button>
           <button data-demo="2"><b>三</b><span><strong>查看解读</strong>左右滑动可切换解读。下次打开点“继续上次”恢复本机记录。</span></button>
         </div>

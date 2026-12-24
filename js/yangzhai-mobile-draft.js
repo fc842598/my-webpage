@@ -1,5 +1,5 @@
 'use strict';
-// The mobile preview always opens with an empty board. A saved layout is
+// The mobile board always opens with an empty board. A saved layout is
 // independent of the current screen, direction sensor and reading index.
 window.createYangzhaiDraft = function ({key, parse, restore, confirm}) {
   const $=selector=>document.querySelector(selector);
@@ -48,7 +48,12 @@ window.createYangzhaiDraft = function ({key, parse, restore, confirm}) {
       warn(found?'另一页已更新，本页暂停保存':'另一页已清空，本页暂停保存',true);
       return false;
     }
-    const raw=layout?JSON.stringify(layout):null;
+    // Keep the existing mobile app's versioned storage format. Preview data stays isolated.
+    const record=layout && key==='wentian-yangzhai-state-v1' ? {
+      version:3, activePalace:layout.active, placements:layout.placements,
+      elderAges:layout.elderAges, expanded:{}, pendingItems:[]
+    } : layout;
+    const raw=record?JSON.stringify(record):null;
     try {
       if (raw) localStorage.setItem(key,raw);
       else localStorage.removeItem(key);
