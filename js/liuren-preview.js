@@ -94,20 +94,40 @@
     return {sound,button};
   })();
 
+  // The calculation and the full walk still belong to the app. For the hand
+  // only, fold repeated full revolutions in the longest leg. Never skip over a
+  // neighbouring palace, or change the month, day or hour landing.
   function rhythm(result) {
-    const steps = getLiurenVisualSequence(result);
-    const interval = Math.min(410,Math.max(237,9000 / steps.length));
-    const day = result.lunar.month;
-    const hour = day + result.lunar.day;
-    let time=0;
-    const keys = steps.map((index,n)=>{
-      const duration = n===0 ? 555 : n===steps.length-1 ? 440 :
-        n===day || n===hour ? interval+128 : interval;
-      const start=time;
-      time+=duration;
-      return {index,start,duration};
+    const steps=getLiurenVisualSequence(result);
+    const day=result.lunar.month, hour=day+result.lunar.day;
+    const legs=[steps.slice(0,day),steps.slice(day,hour),steps.slice(hour)];
+    let count=steps.length;
+    while(count>14){
+      const longest=legs.reduce((a,b)=>a.length>=b.length?a:b);
+      if(longest.length<=6)break;
+      longest.splice(1,6);
+      count-=6;
+    }
+    const keys=[];
+    for(const leg of legs){
+      // At a shared landing a longer press can stand for the second tap.
+      if(count>12 && leg.length>1 && keys.at(-1)?.index===leg[0])leg.shift();
+      for(const index of leg)keys.push({index});
+      keys[keys.length-1].pause=true;
+    }
+    // The first touch is at 430 ms. Leave the final label lit for 1.1 s,
+    // then allow 480 ms for the result to fade in, totaling seven seconds.
+    const duration=6520, first=430, final=duration-1100;
+    const interval=(final-first-2*220)/(keys.length-1);
+    let hit=first;
+    keys.forEach((key,n)=>{
+      key.hit=hit;
+      const gap=n ? hit-keys[n-1].hit : first;
+      key.travel=n ? Math.min(510,gap*.7) : first;
+      key.start=hit-key.travel;
+      hit+=interval+(key.pause?220:0);
     });
-    return {keys,duration:Math.ceil(time+740)};
+    return {keys,duration};
   }
 
 
@@ -484,7 +504,7 @@
           P=(modelMatrix*vec4(position,1.)).xyz;
           // Let the forearm stay inside the cuff while the palm pitches.
           float wrist=smoothstep(41.,84.,-skinPoint.y);
-          vec3 arm=vec3(-.89*position.x,position.y-4.,position.z);
+          vec3 arm=vec3(.89*position.x,position.y-4.,position.z);
           P=mix(P,arm,wrist);
           P.y-=smoothstep(82.,111.,-skinPoint.y)*35.;
           gl_Position=projectionMatrix*viewMatrix*vec4(P,1.);
@@ -538,7 +558,7 @@
           shell+=.22*exp(-pow(abs(uv.y+2.4),2.)*.9)+.13*smoothstep(14.,16.5,uv.x);
           shell+=.13*(1.-smoothstep(3.2,5.1,length(uv-vec2(1.,0.))));
           color=mix(color,shell,(1.-smoothstep(-.9,.2,nail))*contact);
-          float cuff=smoothstep(68.,87.,-P.y-.115*P.x);
+          float cuff=smoothstep(68.,87.,-P.y+.115*P.x);
           color*=mix(vec3(1.),vec3(.84,.69,.61),cuff);
           gl_FragColor=vec4(color*shade,1.);
         }`,
@@ -546,9 +566,10 @@
     });
     const hand=new T.Mesh(model.mesh,material);
     hand.frustumCulled=false;
-    // Palm towards the viewer: the left thumb is on the viewer's right.
-    hand.scale.set(-.89,1,1);
-    hand.position.set(-3,-4,0);
+    // local() already changes handedness. With fingers up and the palm
+    // facing us, the left thumb and index must be on screen left.
+    hand.scale.set(.89,1,1);
+    hand.position.set(3,-4,0);
     scene.add(hand);
     const sleeve=makeSleeve(T);
     scene.add(sleeve);
@@ -560,11 +581,11 @@
       const pose=model.move(i,j,t,lift,press);
       const yaw=k=>k<0 ? -.35 : degrees[k];
       const pitch=k=>k<0 ? -.03 : isTip(k) ? -.734 : -.255;
-      hand.rotation.set(mix(pitch(i),pitch(j),t),mix(yaw(i),yaw(j),t),mix(i<0 ? .014 : 0,j<0 ? .014 : 0,t));
-      hand.position.x=-1-3*mix(+isTip(i),+isTip(j),t);
+      hand.rotation.set(mix(pitch(i),pitch(j),t),-mix(yaw(i),yaw(j),t),mix(i<0 ? -.014 : 0,j<0 ? -.014 : 0,t));
+      hand.position.x=1+3*mix(+isTip(i),+isTip(j),t);
       const bend=mix(+isTip(i),+isTip(j),t);
-      sleeve.position.set(-3-2*bend,-85+2*bend,-2);
-      sleeve.rotation.set(.21+.075*bend,-.072+hand.rotation.y*.38,-.095+.048*bend);
+      sleeve.position.set(3+2*bend,-85+2*bend,-2);
+      sleeve.rotation.set(.21+.075*bend,.072+hand.rotation.y*.38,.095-.048*bend);
       material.uniforms.knuckle.value.copy(pose[3]);
       material.uniforms.tip.value.copy(pose[4]);
       material.uniforms.roll.value=mix(i<0?0:1,j<0?0:1,t);
@@ -589,11 +610,12 @@
 
   // Projected from the same open hand. Slow connections and non-WebGL
   // browsers get the same six points while the cards and audio keep time.
-  const openPoints=[[327.2,273.4],[323.5,88.6],[261.3,73.3],[201.4,112.9],[236.8,288.6],[280.4,271.7]];
+  const openPoints=[[272.8,273.4],[276.5,88.6],[338.7,73.3],[398.6,112.9],[363.2,288.6],[319.6,271.7]];
+  const poster='liuren-silk-palm.webp?v=5';
   function showBoard(board,animation){
     let art=stage;
     const img=board.querySelector('img');
-    if(img && !img.src.endsWith('/liuren-silk-palm.webp'))img.src='../images/wentian-prototype-assets/liuren-silk-palm.webp';
+    if(img && !img.src.endsWith('/'+poster))img.src='../images/wentian-prototype-assets/'+poster;
     board.classList.add('lr-motion');
     const size=Math.round(Math.min(724,board.clientWidth*Math.max(1.45,devicePixelRatio)));
     if(art){
@@ -640,9 +662,9 @@
         // Keep the previous label legible until the next fingertip touches.
         const {g,parts,hit}=marks[n];
         const elapsed=now-hit;
-        const travel=clip(elapsed/174);
+        const travel=clip(elapsed/265);
         const active=current===n;
-        const light=active ? .53+.47*ease(elapsed/125) : n===prior ? 1-ease((now-changedAt)/206) : 0;
+        const light=active ? .74+.26*ease(elapsed/105) : n===prior ? 1-ease((now-changedAt)/340) : 0;
         btn.classList.toggle('lr-touch',contact===n);
         btn.classList.toggle('lr-current',active);
         btn.style.setProperty('--light',light.toFixed(3));
@@ -651,15 +673,16 @@
         g.style.opacity=animation && current>=0 ? (.085+.915*light).toFixed(3) : '.93';
         const [x,y]=art && !art.lost ? art.point(n) : openPoints[n];
         const [path,spark,bloom,ring,dot,glint]=parts;
-        const right=n<3,tx=right?484:116,ty=rows[n]-8;
+        const right=n>=3,tx=right?484:116,ty=rows[n]-8;
         const cx=mix(x,tx,.54),cy=mix(y,ty,.85)+(n===2?-48:n===5?14:0);
         const route=`M${x} ${y} Q${cx} ${cy} ${tx} ${ty}`;
         path.setAttribute('d',route);
         locate(dot,x,y);
-        const pulse=clip(elapsed/242);
+        const pulse=clip(elapsed/420);
         const visible=pulse<1;
-        ring.style.opacity=bloom.style.opacity=visible?String(1-pulse):'0';
-        if(visible){
+        ring.style.opacity=visible?String(1-ease(pulse)):'0';
+        bloom.style.opacity=String(Math.max(.54*light,1-pulse));
+        if(visible || light){
           locate(bloom,x,y);locate(ring,x,y);
           ring.setAttribute('r',7+ease(pulse)*26);
         }
@@ -700,16 +723,15 @@
       if(samples===18 && time>1100 && size>334 && art && !art.lost)art.resize(334);
       // Give each contact at least one frame even if the GPU missed a beat.
       if(n+1<keys.length && time>=keys[n+1].start && lastTouch===n)n++;
-      const key=keys[n],back=time>duration-550 && n===keys.length-1;
-      const overdue=lastTouch<n && time>key.start+key.duration;
-      const t=back ? (time-duration+550)/550 : overdue ? .76 : (time-key.start)/key.duration;
-      const landed=t>=.70 && lastTouch!==n;
+      const key=keys[n],back=time>duration-480 && lastTouch===keys.length-1;
+      const landed=time>=key.hit && lastTouch!==n;
       if(landed)lastTouch=n;
-      const progress=ease((t-.015)/.683);
-      const press=back?0:ease((t-.50)/.20)*(1-ease((t-.81)/.19));
+      const t=clip(back ? (time-duration+480)/480 : (time-key.start)/key.travel);
+      const progress=ease(t);
+      const press=(n || back ? 1-ease(t/.24) : 0)+(back ? 0 : ease((t-.7)/.3));
       const prev=n ? keys[n-1].index : -1;
       draw(back?key.index:prev,back?-1:key.index,progress,
-        Math.sin(Math.PI*progress),press,back||t>=.70 ? key.index : -1,time,landed);
+        Math.sin(Math.PI*progress),press,lastTouch===n ? key.index : -1,time,landed);
       if(landed)audioFx.sound(n,n===keys.length-1);
       if(time<duration && !reduced.matches) requestAnimationFrame(frame);
     };
@@ -724,7 +746,7 @@
     ? originalTime(result) : rhythm(result).duration;
   window.renderLiurenPath = (result,reveal,options)=>{
     run=options?.animate ? rhythm(result) : null;
-    return originalPath(result,reveal,options).replace('liuren-hand-board-base.webp','liuren-silk-palm.webp');
+    return originalPath(result,reveal,options).replace('liuren-hand-board-base.webp',poster);
   };
   function mount(){
     const board=document.querySelector('#liuren-path .liuren-hand-board:not(.lr-motion)');

@@ -37,15 +37,15 @@
   opacity:1;animation:none;filter:none;
   transform:translate(-50%,-50%) scale(calc(1 + var(--light)*.11));transform-origin:center;
   width:19%;height:15%;display:grid;grid-template-columns:1fr 1fr;
-  align-content:center;gap:5px 0;left:var(--column,87.5%);top:var(--row);
+  align-content:center;gap:5px 0;left:var(--column,12.5%);top:var(--row);
   padding:0;color:#efcf99;border:0;box-shadow:none;border-radius:0;
   background:none;isolation:isolate;
 }
-.liuren-hand-board.lr-motion .liuren-palace-button:nth-child(n+4){--column:12.5%}
+.liuren-hand-board.lr-motion .liuren-palace-button:nth-child(n+4){--column:87.5%}
 .lr-motion .liuren-palace-button::after{display:none}
 .lr-motion .liuren-palace-button::before {
   inset:-30% -35%;border:0;z-index:-1;
-  background:radial-gradient(ellipse,#e49a344f,transparent 69%);
+  background:radial-gradient(ellipse,#f5aa3c73,transparent 68%);
   opacity:var(--light);
 }
 .liuren-hand-board.lr-motion .liuren-palace-button strong {
@@ -73,11 +73,11 @@ html[lang="en"] .liuren-hand-board.lr-motion .liuren-palace-button {grid-templat
   position:absolute;inset:0;z-index:3;pointer-events:none;
   display:flex;flex-direction:column;align-items:center;justify-content:center;
   color:#ffdc9f;background:radial-gradient(closest-side,#301910eb 0%,#2a170fd9 65%,#1d100cbb 100%);
-  animation:lr-veil .55s ease-out both;
+  animation:lr-veil .48s ease-out both;
 }
 .lr-verdict::before,.lr-verdict::after {
   content:"";position:absolute;inset:20%;border-radius:50%;border:1px solid #efbd645e;
-  box-shadow:0 0 24px #ffc26615,inset 0 0 28px #f7c76b11;animation:lr-focus .72s cubic-bezier(.18,.7,.32,1) both;
+  box-shadow:0 0 24px #ffc26615,inset 0 0 28px #f7c76b11;animation:lr-focus .48s cubic-bezier(.18,.7,.32,1) both;
 }
 .lr-verdict::after{inset:21.4%;border-color:#ffd59d28}
 .lr-verdict span {display:flex;align-items:center;gap:12px;letter-spacing:.32em;padding-left:.32em;font:500 13px/1.3 "Songti SC",serif}
@@ -87,7 +87,7 @@ html[lang="en"] .liuren-hand-board.lr-motion .liuren-palace-button {grid-templat
   font:700 44px/1.2 "Songti SC","Noto Serif CJK SC","STSong",serif; font-size:14cqw;
   letter-spacing:.12em;padding-left:.12em;color:#ffdfa1;margin:9px 0 13px;
   text-shadow:0 0 22px #ffac403b,0 3px 4px #280c07;
-  animation:lr-name .48s .06s ease-out both;
+  animation:lr-name .42s .06s ease-out both;
 }
 .lr-verdict em {
   font:600 15px/1 "Songti SC",serif; color:#ffefcd;border:1px solid #e9916c;
