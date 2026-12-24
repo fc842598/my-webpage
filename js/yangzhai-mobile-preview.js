@@ -146,6 +146,33 @@
       if (id===session) unavailable('无法开启指南针，请检查浏览器权限。');
     }
   }
+  // Keep one task visible at a time without duplicating the board or its state.
+  const tools=$('#tools');
+  const picker=$('#pickerStage');
+  const movement=matchMedia('(prefers-reduced-motion: reduce)');
+  const behavior=()=>movement.matches?'instant':'smooth';
+  const backToBoard=()=>{
+    window.scrollTo({top:0,behavior:behavior()});
+    $('#palaceGrid .is-active')?.focus({preventScroll:true});
+  };
+  $('#moreTools').addEventListener('click',()=>tools.showModal());
+  tools.addEventListener('click',e=>{
+    if(e.target.closest('button:not([data-close])')) tools.close();
+  });
+  $('#findSouth').addEventListener('click',measure);
+  $('#undoReset').addEventListener('click',()=>$('[data-action="undo"]').click());
+  $('#anotherDirection').addEventListener('click',backToBoard);
+  // The board handles selections at document level before this listener runs.
+  window.addEventListener('click',e=>{
+    const button=e.target.closest('button');
+    if (!button || picker.hidden || document.querySelector('dialog[open]')) return;
+    const {palace,action,option}=button.dataset;
+    if (action==='clearAll' || action==='replaceAll' || action==='autofill') return backToBoard();
+    if (palace && guide.dataset.mode==='error') stop();
+    if (palace || (option && !$('#ages').hidden)) {
+      $('.panel').scrollIntoView({block:'nearest',behavior:behavior()});
+    }
+  });
   start.addEventListener('click',()=>{
     if (board.classList.contains('guiding')) return stop();
     if (board.classList.contains('reading')) $('[data-action="edit"]').click();

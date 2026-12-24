@@ -16,16 +16,41 @@ header .bar{height:3.8em}
 main{display:block;padding-top:var(--gap)}
 .dial{aspect-ratio:1;height:auto;font-size:clamp(10.8px,3.34vw,17.6px)}
 #palaceGrid{padding:.56em;gap:.48em;box-shadow:inset 0 0 0 1px #ffe5a3,inset 0 0 0 3px #674b21,0 3px #9c7235,0 5px #efc98b,0 11px 24px #030b207a}
-#palaceGrid .palace-cell{padding:.82em .72em .68em}
-.palace-top strong{font-size:1.39em;letter-spacing:0}
-.palace-top>span{gap:.17em;padding:.1em;font-size:.95em}
-.palace-role{font-size:1.05em}
-.plus{width:1.72em}
-.items{font-size:1em}
+/* Show the actual room positions first. Traditional labels belong in the reading. */
+.palace-role,.palace-top>span{display:none}
+#palaceGrid .palace-cell,.demo-grid .palace-cell{align-items:center;justify-content:center;gap:.86em;padding:.53em}
+#palaceGrid .palace-cell:before{border-color:transparent}
+#palaceGrid .palace-cell.is-active:before{border-color:#ffdf85}
+.palace-top strong{font-size:1.66em;letter-spacing:.065em}
+#palaceGrid .plus{font-size:1.1em;color:#ffe5ae;border-color:#efdb9e80}
+#palaceGrid .is-active .plus{color:#423512}
+.items{justify-content:center;flex-wrap:wrap;font-size:1em}
 .single .chip{font-size:1.05em}
 .single .face,.single svg{width:2.16em;height:2.16em}
-.items:not(.single){font-size:.87em;gap:.14em}
-.cell-action{font-size:.98em}
+.items:not(.single){font-size:.91em;gap:.16em}
+#palaceGrid .filled .items{max-width:100%}
+#palaceGrid .filled .more{font-size:.94em}
+.guiding #palaceGrid [data-palace=li],.guiding #palaceGrid [data-palace=kan]{align-items:flex-start;padding-left:.58em}
+.guiding :is([data-palace=li],[data-palace=kan]) strong{font-size:1.34em}
+.guiding:not(.aligned) #palaceGrid .plus{visibility:hidden}
+.aligned #palaceGrid :is([data-palace=li],[data-palace=kan]) .items{background:#124b40;border-radius:.65em;position:relative;z-index:4}
+.guiding #palaceGrid .palace-cell:not(.filled){justify-content:flex-start;padding-top:1em}
+#question{text-align:center;color:#ffebc2;padding:clamp(16px,4.1svh,52px) 0 clamp(20px,3.7svh,42px)}
+#question h2{font-size:1.68em;letter-spacing:.08em}
+#question p{font-size:.98em;margin-top:.66em;color:#d6e2ef}
+#findSouth{min-height:50px;margin:clamp(22px,4.5svh,52px) auto 0;color:#e3eef9;font-size:.96em;gap:.28em;padding:.72em 1em;border-radius:2em;background:#0b243dd6;border:1px solid #f2cf8357}
+#findSouth b,#findSouth svg{color:#ffdf99;font-weight:500}
+#findSouth svg:first-child{margin-right:.26em}
+#findSouth svg:last-child{width:1em}
+#moreTools{width:44px;font-size:1.2em}
+#tools h2{margin-bottom:.6em}
+#tools button:not([data-close]){width:100%;min-height:52px;justify-content:start;gap:.82em;border-top:1px solid #dbcfae94}
+#tools [data-action=reset]{color:#97452e}
+#tools button:disabled,body:has(.reading) #moreTools,body:has(.guiding) #moreTools{display:none}
+#workbench:has(#pickerStage[data-next=direction]) .panel,
+#workbench:not(:has(#pickerStage[data-next=direction])) #findSouth,
+#workbench:has(#southGuide:not([hidden])) :is(#question,#findSouth),
+.reading :is(#question,.stage,#findSouth,#undoReset){display:none}
 #startCompass{min-height:0;gap:.32em;padding:.52em;box-shadow:inset 0 0 1.2em #ffdc8c4f,0 3px #7f5e2e;background:radial-gradient(#246a5f,#0c3531 85%)}
 #startCompass b,.demo-grid .center b{font:600 1.04em/1.4 "Microsoft YaHei",sans-serif;letter-spacing:.07em}
 .compass-icon{display:grid;place-items:center;position:relative;height:62%;aspect-ratio:1;border-radius:50%;border:1px solid #f5ce78;box-shadow:0 0 0 2px #061c24,0 0 0 3px #d6a765,0 4px 8px #0008;background:repeating-conic-gradient(#f6d681 0deg 2deg,transparent 2deg 15deg),#092e38}
@@ -34,20 +59,20 @@ main{display:block;padding-top:var(--gap)}
 .compass-icon:after{content:"";width:16%;height:16%;background:#fff6d4;box-shadow:0 0 0 2px #be8f3a;z-index:1;border-radius:50%}
 .panel{margin-top:calc(var(--gap) + 6px);height:auto;padding:.92em .86em 1.05em;border-radius:1.15em}
 #pickerStage,#results{height:auto}
-#pickerStage .active{order:-1;min-height:3.22em;padding:.38em .73em;gap:.6em}
-#firstHint{font-size:1em;gap:.52em}
-#firstHint svg{rotate:90deg}
-#activePalaceName{font-size:1.09em}
-.active button{min-height:36px;font-size:.9em}
-#pickerStage .top{min-height:3.15em;gap:.56em;justify-content:start}
-#pickerStage h2,#pickerStage h3{font:600 1.07em/1.4 "Microsoft YaHei",sans-serif;letter-spacing:.02em;margin:0}
-#pickerStage .top small{margin-left:auto;color:#73705f}
-#pickerStage .top:has(button:enabled) small{display:none}
-#pickerStage .hint{display:none}
-#pickerStage h3:last-of-type{height:2.85em}
+.pickerHeading,.pickerHeading h2{display:flex;align-items:center;gap:.48em}
+.pickerHeading h2{font:600 1.09em/1.4 "Microsoft YaHei",sans-serif;letter-spacing:0}
+.pickerHeading{min-height:44px;margin-bottom:.58em}
+#activePalaceName{font-size:1em;letter-spacing:.08em;background:#12574b;color:#ffebba;padding:.32em .52em;border-radius:.52em}
+.pickerHeading button{margin-left:auto;min-height:44px;font-size:.9em;color:#3d645e}
+.pickerHeading button:disabled{display:none}
+#pickerStage .hint{font-size:.89em;text-align:center;line-height:1.6;margin:1em 0 0;color:#5d6d73}
+#spaces{margin-top:1em;padding-top:1em;border-top:1px solid #90723c38}
+#pickerStage .actions{grid-template-columns:2fr 3fr;margin-top:.73em}
+#pickerStage .actions button:first-child{background:#edf3ee;border-color:#c0d3cc;color:#145046}
+#pickerStage .primary{background:linear-gradient(120deg,#20665c,#0b463d);border-color:#144837}
+#pickerStage .primary:disabled{background:#dce1de;color:#62706e;border-color:transparent;opacity:1;box-shadow:none}
+#pickerStage .primary:disabled svg{display:none}
 .top button{padding:.5em 0;font-size:.91em;min-height:42px}
-#pickerStage .top button:last-child{margin-left:0}
-#pickerStage .top .chooseArrow{margin-right:-.25em}
 #optionGrid,#spaces,.actions,.paging{gap:.38em}
 #optionGrid{flex:none;grid-template-rows:repeat(2,clamp(72px,21.5vw,109px))}
 #optionGrid .option-btn{gap:.44em;font-weight:500;font-size:.98em}
@@ -58,15 +83,27 @@ main{display:block;padding-top:var(--gap)}
 .option-btn .face,.option-btn svg,#workbench:not(.reading) .chip .face{touch-action:none}
 .actions{margin-top:1.05em}
 .actions button,dialog .primary{height:3.32em;min-height:46px;font-size:1em;gap:.37em}
-#ages{display:flex;gap:.64em;flex-wrap:wrap}
-#ages label{display:flex;align-items:center;gap:.4em;padding-top:.64em;font-size:.95em}
-#ages select{font-size:16px;font-weight:500;padding:.42em .55em;width:auto}
+#ages{display:grid;gap:.5em;margin-top:.86em}
+#ages fieldset{display:flex;gap:.28em;padding:0;align-items:center;margin:0;border:none;font-size:.9em}
+#ages legend{float:left;margin-right:auto;padding:0}
+#ages label{flex:1;position:relative;cursor:pointer}
+#ages input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+#ages span{min-height:44px;display:grid;place-items:center;text-align:center;background:#fff;border-radius:.6em;border:1px solid #dcd9ce}
+#ages input:focus-visible+span{outline:2px solid #cd8b38}
+#ages input:checked+span{background:#15554c;color:#fff}
+#undoReset{margin:.5em auto 0;min-height:44px;color:#ffe4b4;background:#0d223899;border-radius:1em;padding:.44em 1em}
+#workbench:has(#undoReset:not([hidden])) #findSouth,.guiding #undoReset{display:none}
+.guiding .panel{scroll-margin-top:6.4em}
 footer.bar{padding-block:1em;justify-content:center;text-align:center;font-size:12px;line-height:1.5}
 footer.bar div{display:none}
 #results{scroll-margin-top:1.35em}
 #results .top h2{font-size:1.35em}
 #results .top button{padding:.45em .81em;background:#e1eee9;color:#16463b;border-radius:.6em}
-.result-help{font-size:.88em;margin:.9em 0}
+.reading .panel{margin-top:0}
+.result-help{display:none}
+#results .top{margin-bottom:.93em}
+#results:has(#readingChoices[hidden]) .top{border-bottom:1px solid var(--line);padding-bottom:.74em}
+#results .paging.pair{display:none}
 #readingChoices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.44em;margin-bottom:1em}
 #readingChoices:has(button:last-child:nth-child(2)){grid-template-columns:1fr 1fr}
 #readingChoices button{gap:.46em;padding:.6em .16em;font-size:.94em;line-height:1.35;border:1px solid #d8d6ca;background:#fffefb;border-radius:.8em}
@@ -113,7 +150,6 @@ dialog .primary{margin-top:.9em}
 #southGuide[data-mode=aligned]{background:#104e42;border-color:#79f2c2;color:#abffdd}
 .guiding #startCompass .compass-icon i,.guiding #startCompass b{display:none}
 .guiding #startCompass .compass-icon{height:70%}
-.guiding #pickerStage[data-next=direction] .active{display:none}
 .guiding #pickerStage[inert] {opacity:.68}
 .guiding:not(.aligned) #palaceGrid .palace-cell{opacity:.78}
 .sight{display:none;position:absolute;inset:0;z-index:3;pointer-events:none;--ray:#ff724c;--shadow:#f35f14}
@@ -135,16 +171,18 @@ dialog .primary{margin-top:.9em}
 dialog button[data-close][aria-label]:focus-visible{outline-offset:-6px;border-radius:50%}
 @media(max-width:360px){
   nav{gap:.72em}
-  nav svg{display:none}
-  #firstHint{font-size:.9em}
-  #pickerStage .top .chooseArrow{display:none}
-  #pickerStage .top{font-size:.93em}
+  nav button[data-open] svg{display:none}
+  .pickerHeading h2{font-size:1em}
   .actions button{font-size:.93em}
   #readingChoices{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(orientation:landscape) and (max-height:540px){
   :root{--unit:14px;--phone:min(100%,940px)}
   main{display:grid;grid-template-columns:minmax(240px,40%) minmax(300px,1fr);align-items:start;gap:1em}
+  #question{padding:0;grid-column:1/-1}
+  #question p{margin-top:.18em}
+  #findSouth{margin:auto}
+  main.reading{display:block;max-width:620px}
   #southGuide{grid-column:1/-1;top:0;margin-bottom:0}
   .stage{position:sticky;top:1em}
   .guiding .stage{top:6em}
@@ -152,4 +190,8 @@ dialog button[data-close][aria-label]:focus-visible{outline-offset:-6px;border-r
   .panel{margin:0}
   #optionGrid{grid-template-rows:repeat(2,75px)}
   #resultGrid,#results{scroll-margin-top:1em}
+}
+
+@media(prefers-reduced-motion:no-preference){
+  #findSouth svg:last-child{animation:direct 1.25s ease-in-out 4 alternate}
 }

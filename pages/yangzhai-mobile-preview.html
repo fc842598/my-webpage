@@ -17,9 +17,9 @@
     document.addEventListener("DOMContentLoaded", () => document.documentElement.classList.remove("starting"), { once:true });
   </script>
   <script defer src="../js/yangzhai-desktop-data.js?v=20260604b"></script>
-  <script defer src="../js/yangzhai-board.js?v=2"></script>
-  <link rel="stylesheet" href="../css/yangzhai-mobile-preview.css?v=2">
-  <script defer src="../js/yangzhai-mobile-preview.js?v=2"></script>
+  <script defer src="../js/yangzhai-board.js?v=3"></script>
+  <link rel="stylesheet" href="../css/yangzhai-mobile-preview.css?v=3">
+  <script defer src="../js/yangzhai-mobile-preview.js?v=3"></script>
 </head>
 <body>
   <div class="sky" aria-hidden="true"></div>
@@ -41,11 +41,15 @@
     <a href="wentian-app.html#screen-1" class="brand"><img src="../images/wentian-prototype-assets/wentian-brand-logo-ai-gold-v1.webp" alt="返回阅天首页"></a>
     <h1>阳宅方位</h1>
     <nav>
-      <button data-open="directionModal"><svg><use href="#compass"/></svg>看方向</button>
-      <button data-open="startPlacement"><svg><use href="#guide"/></svg>使用说明</button>
+      <button data-open="startPlacement"><svg><use href="#guide"/></svg>怎么用</button>
+      <button id="moreTools" aria-haspopup="dialog" aria-label="更多操作"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 12h.1m6.9 0h.1m6.9 0h.1" stroke-width="3.8"/></svg></button>
     </nav>
   </div></header>
   <main id="workbench">
+    <div id="question">
+      <h2>房间在哪个方位？</h2>
+      <p>站在家中间，点房间所在的格子</p>
+    </div>
     <section id="southGuide" hidden aria-label="对准正南">
       <div class="south-state">
         <output id="bearing" aria-live="off">—</output>
@@ -63,26 +67,29 @@
         <div id="palaceGrid" aria-label="九宫方位"></div>
       </div>
     </section>
+    <button id="findSouth"><svg aria-hidden="true"><use href="#compass"/></svg>不清楚方位？<b>用指南针找正南</b><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+    <button id="undoReset" hidden><svg><use href="#undo"/></svg>撤销清空</button>
     <div class="panel">
-      <section id="pickerStage">
-        <div class="top"><svg class="chooseArrow" aria-hidden="true"><use href="#arrow"/></svg><h2>选择家人</h2><small>可多选，再点移除</small>
-          <button data-action="undo" title="撤销上一步（Ctrl + Z）" disabled><svg><use href="#undo"/></svg>撤销</button>
-          <button data-action="reset"><svg><use href="#bins"/></svg>清空全部</button></div>
-        <p class="hint">点选方位后，选择家人或房间。</p>
-        <div class="active" aria-live="polite">
-          <span id="firstHint"><svg><use href="#back"/></svg><span></span></span>
-          <span id="activePalaceName"></span><span id="activePalaceRole"></span>
-          <button data-option="清空"><svg><use href="#bins"/></svg><span>清空此处</span></button>
+      <section id="pickerStage" aria-label="选择家人或房间">
+        <div class="pickerHeading">
+          <h2 aria-live="polite"><span id="activePalaceName"></span>选择家人或房间</h2>
+          <button data-action="undo" disabled><svg><use href="#undo"/></svg>撤销</button>
         </div>
         <div id="optionGrid"></div>
         <div id="ages" hidden>
-          <label hidden>爷爷（外公）<select data-age="grandpa"><option value="under65">65岁前</option><option value="65plus">65岁后</option></select></label>
-          <label hidden>奶奶（外婆）<select data-age="grandma"><option value="under65">65岁前</option><option value="65plus">65岁后</option></select></label>
+          <fieldset hidden><legend>爷爷（外公）</legend>
+            <label><input type="radio" name="grandpa" data-age="grandpa" value="under65"><span>未满65岁</span></label>
+            <label><input type="radio" name="grandpa" data-age="grandpa" value="65plus"><span>65岁及以上</span></label>
+          </fieldset>
+          <fieldset hidden><legend>奶奶（外婆）</legend>
+            <label><input type="radio" name="grandma" data-age="grandma" value="under65"><span>未满65岁</span></label>
+            <label><input type="radio" name="grandma" data-age="grandma" value="65plus"><span>65岁及以上</span></label>
+          </fieldset>
         </div>
-        <h3>选择房间</h3>
         <div id="spaces"></div>
+        <p class="hint" role="status"></p>
         <div class="actions">
-          <button data-action="autofill"><svg><use href="#fill"/></svg>按长幼自动安排</button>
+          <button id="anotherDirection">换个方位</button>
           <button class="primary" data-action="analyze" disabled>查看解读<svg><use href="#arrow"/></svg></button>
         </div>
       </section>
@@ -103,6 +110,14 @@
     <p>仅供传统文化学习参考，请结合实际居住情况判断。</p>
     <div><a href="privacy.html">隐私政策</a>　<a href="contact.html">联系我们</a></div>
   </footer>
+  <dialog id="tools" aria-labelledby="toolsTitle">
+    <button data-close aria-label="关闭"><svg><use href="#cross"/></svg></button>
+    <h2 id="toolsTitle">更多操作</h2>
+    <button data-open="directionModal"><svg><use href="#compass"/></svg>怎么看户型图</button>
+    <button data-action="autofill"><svg><use href="#fill"/></svg>按长幼自动安排</button>
+    <button data-option="清空"><svg><use href="#bins"/></svg><span>清空此处</span></button>
+    <button data-action="reset"><svg><use href="#bins"/></svg>清空全部</button>
+  </dialog>
   <dialog id="confirm" aria-labelledby="confirmTitle" aria-describedby="confirmBody">
     <h2 id="confirmTitle"></h2>
     <p id="confirmBody"></p>
@@ -120,7 +135,7 @@
         <div class="steps">
           <button data-demo="0"><b>一</b><span><strong>找到房屋中心</strong>站在房屋中心，点中宫的“指南针”。平放手机，按箭头提示转向正南。</span></button>
           <button data-demo="1"><b>二</b><span><strong>保持手机方向，选择房间方位</strong>对准正南后保持手机不动。例如父亲住西北，就点西北，再点“父亲”。</span></button>
-          <button data-demo="2"><b>三</b><span><strong>查看解读</strong>点“查看解读”，点头像或房间图标就能切换解读。</span></button>
+          <button data-demo="2"><b>三</b><span><strong>查看解读</strong>点“查看解读”看原文。想再安排一间房，先点“再选方位”。</span></button>
         </div>
         <button data-close class="primary">开始安排<svg><use href="#arrow"/></svg></button>
       </div>

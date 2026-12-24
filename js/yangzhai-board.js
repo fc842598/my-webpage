@@ -359,8 +359,11 @@
     $('#workbench').classList.toggle('reading',state.analyzed);
     if (activeKey !== state.active) {
       activeKey = state.active;
-      $('#activePalaceName').innerHTML = trigram(palace.key)+palace.dir+' · '+palace.gua+'宫';
-      $('#activePalaceRole').textContent = palace.role;
+      if (mobilePreview) $('#activePalaceName').textContent = palace.dir;
+      else {
+        $('#activePalaceName').innerHTML = trigram(palace.key)+palace.dir+' · '+palace.gua+'宫';
+        $('#activePalaceRole').textContent = palace.role;
+      }
     }
     for (const p of positions) {
       const cell = cells.get(p.key);
@@ -382,21 +385,24 @@
       const count = getPlacementCount();
       const next = !directionChosen ? 'direction' : !items.length ? 'person' : 'result';
       $('#pickerStage').dataset.next = next;
-      const where = mobilePreview ? '上方' : '左边';
-      $('#firstHint span').textContent = pending ? '点'+where+'的方位，放入'+pending :
-        mobilePreview ? '点选方位，或点中宫对准正南' : '先点左边的方位，选房间的位置';
       if (mobilePreview) {
+        $('#undoReset').hidden = directionChosen || !undoStack.length;
+        $('#anotherDirection').textContent = items.length ? '再选方位' : '换个方位';
+        $('.hint').textContent = items.length ? '已选 '+items.length+' 项，再点一次可取消' :
+          count ? '其他方位已选 '+count+' 项，也可以直接看解读' : '可以多选，例如父亲和母亲同住';
         const ages=$('#ages');
-        for (const input of ages.querySelectorAll('select')) {
-          const key=input.dataset.age;
-          input.closest('label').hidden=!items.some(label=>getOption(label).elderKey===key);
-          input.value=state.elderAges[key];
+        for (const group of ages.querySelectorAll('fieldset')) {
+          const key=group.querySelector('input').dataset.age;
+          group.hidden=!items.some(label=>getOption(label).elderKey===key);
+          for (const input of group.querySelectorAll('input')) input.checked=input.value===state.elderAges[key];
         }
-        ages.hidden=!ages.querySelector('label:not([hidden])');
+        ages.hidden=!ages.querySelector('fieldset:not([hidden])');
+      } else {
+        $('#firstHint span').textContent = pending ? '点左边的方位，放入'+pending : '先点左边的方位，选房间的位置';
+        $('.hint').textContent = !directionChosen ? '按实际居住位置安排，也可以拖动头像到左边。' :
+          !items.length ? '已选'+palace.dir+'，请点下方的家人或房间。' :
+          '已安排 '+count+' 项。可继续选方位，或点下方“查看解读”。';
       }
-      $('.hint').textContent = !directionChosen ? '按实际居住位置安排，也可以拖动头像到左边。' :
-        !items.length ? '已选'+palace.dir+'，请点下方的家人或房间。' :
-        '已安排 '+count+' 项。可继续选方位，或点下方“查看解读”。';
       document.querySelectorAll('.option-btn').forEach(btn=>{
         btn.setAttribute('aria-pressed',String(pending===btn.dataset.option || items.includes(btn.dataset.option)));
       });
