@@ -142,3 +142,106 @@
     .liuyao-page .mbp-liuyao-modal:has(.is-approved) .ly-scene { grid-template-rows:max(248px,calc(100svh - 229px)) 28px 60px; }
   }
 }
+
+
+/* A single desktop workspace. Both panes share the original cast and its text. */
+.ly-talking .mbp-liuyao-modal:has(.is-approved) {
+  grid-template-columns:minmax(330px,38%) minmax(0,1fr);
+  grid-template-rows:minmax(0,1fr); column-gap:clamp(18px,2vw,32px);
+  height:clamp(382px,calc(100svh - 180px),820px);
+}
+.ly-talking #mbpLiuyaoResult {
+  grid-area:1/1; grid-template-columns:minmax(0,1fr); grid-template-rows:auto auto 1fr;
+  gap:15px; min-height:0; align-content:start; overflow:auto; scrollbar-width:thin;
+  scrollbar-color:#667d98 transparent; padding-right:4px;
+}
+.ly-talking .mbp-liuyao-reading-card:not(.is-lines) {
+  display:grid; gap:8px; overflow-wrap:anywhere;
+}
+.ly-talking .mbp-liuyao-reading-card:not(.is-lines) strong { font-size:clamp(17px,2.6vh,23px); }
+.ly-talking .mbp-liuyao-reading-card.long strong { font-size:15px; }
+.ly-talking .mbp-liuyao-result-hero { grid-area:2/1; justify-self:start; }
+.ly-talking .mbp-liuyao-result-hero b { padding:5px 13px; font-size:13px; }
+.ly-talking .mbp-liuyao-result-pair {
+  align-self:start; grid-template-columns:1fr; gap:14px;
+}
+.ly-talking .mbp-liuyao-hex-card {
+  grid-template-columns:auto 1fr; grid-template-rows:auto auto auto; gap:7px 14px;
+  padding:clamp(14px,2.3vh,22px);
+}
+.ly-talking .mbp-liuyao-hex-card>em { grid-area:1/2; }
+.ly-talking .mbp-liuyao-hex-card>div:first-of-type { grid-area:2/1/3/-1; }
+.ly-talking .mbp-liuyao-hex-card strong { font-size:clamp(25px,3.7vh,34px); }
+.ly-talking .mbp-liuyao-hex-card .mbp-liuyao-original { grid-area:3/1/4/-1; }
+.ly-talking .mbp-liuyao-original p { font-size:clamp(14px,1.85vh,17px); }
+.ly-talking .mbp-liuyao-hex-card .mbp-liuyao-hex-image,
+.ly-talking .mbp-liuyao-reading-card.is-lines,.ly-talking .mbp-liuyao-ai-card { display:none; }
+
+#lyXu[hidden] { display:none; }
+#lyXu {
+  grid-area:1/2; --inset:clamp(16px,2vw,32px);
+  min-height:0; min-width:0; display:grid; grid-template-rows:auto minmax(0,1fr) auto;
+  background:linear-gradient(155deg,#102744f7,#061326f7 65%);
+  box-shadow:0 22px 60px #01071166,inset 0 1px #ffdf961a;
+  border-radius:20px; border:1px solid #d7bd833f; overflow:hidden;
+}
+.ly-xu-head {
+  display:flex; align-items:center; gap:14px; border-bottom:1px solid var(--edge);
+  padding:clamp(12px,2vh,20px) var(--inset); background:linear-gradient(100deg,#203a5c80,transparent);
+}
+.ly-xu-head img { border-radius:50%; object-fit:cover; border:1px solid #e0c481aa; }
+.ly-xu-head h2 { margin:0; display:flex; align-items:center; gap:10px; font-size:21px; letter-spacing:.05em; color:#ffe8b9; }
+.ly-xu-head h2 span { font:600 12px/1.5 sans-serif; padding:0 5px; border-radius:5px; border:1px solid #f0d39477; }
+#lyXuQuota { margin-left:auto; color:var(--soft); font-size:13px; }
+#lyXuLog {
+  overflow:auto; overscroll-behavior:contain; scrollbar-width:thin; scrollbar-color:#657f9e transparent;
+  padding:var(--inset); font-size:clamp(16px,1.2vw,18px); line-height:1.85; font-weight:400;
+  color:#eef2f9; overflow-wrap:anywhere; white-space:pre-wrap; user-select:text;
+}
+#lyXuLog:focus-visible { outline:1px solid var(--gold); outline-offset:-2px; }
+#lyXuLog > div + div { margin-top:20px; }
+#lyXuLog .ly-user {
+  margin-left:auto; padding:9px 17px; max-width:84%; width:fit-content; border-radius:16px 16px 3px 16px;
+  line-height:1.65; color:#fff1cf; background:#263e5f; border:1px solid #b3cbf02b;
+}
+#lyXuLog .ly-pending, #lyXuLog .ly-error, #lyXuLog strong { color:var(--gold); }
+#lyXuLog a { color:var(--gold); text-decoration:underline; margin-left:12px; }
+@media (prefers-reduced-motion:no-preference) {
+  #lyXu { animation:emerge .24s ease-out; }
+  .ly-pending { animation:shine 1s infinite alternate; }
+}
+#lyXuForm { padding:10px var(--inset) clamp(14px,2.4vh,26px); }
+#lyXuAsk { display:flex; gap:8px; margin-bottom:14px; flex-wrap:wrap; }
+#lyXuAsk button {
+  color:#e4d0a7; border:1px solid #f3d69b42; background:#d6ad6209;
+  border-radius:18px; padding:7px 13px; font-size:14px; line-height:1.25;
+}
+#lyXuAsk button:hover { background:#e4bb6b25; }
+.ly-xu-compose {
+  display:flex; align-items:end; gap:12px; padding:12px; border:1px solid #abc3e252;
+  border-radius:14px; background:#142844;
+}
+.ly-xu-compose:focus-within { border-color:#ecd199aa; }
+#lyXuInput {
+  flex:1; min-width:0; font:inherit; font-weight:400; line-height:1.65;
+  resize:none; color:white; background:none; border:0; padding:2px 5px; outline:none;
+}
+#lyXuInput::placeholder { color:var(--soft); }
+#lyXuSend {
+  border-radius:10px; border:1px solid #ffe5aa; padding:10px 18px; font-size:15px; font-weight:600;
+  color:#30210e; background:linear-gradient(115deg,#d4a35a,#ffe1a2,#e3ae5a);
+}
+#lyXuSend span { margin-left:4px; }
+#lyXu button:disabled { opacity:.55; cursor:default; }
+@media (max-height:730px), (max-width:1040px) {
+  .ly-talking .mbp-liuyao-modal:has(.is-approved) { height:max(372px,calc(100svh - 145px)); }
+  .ly-talking #mbpLiuyaoResult { gap:9px; }
+  .ly-talking .mbp-liuyao-hex-card { padding:11px 15px; gap:4px 10px; }
+  .ly-talking .mbp-liuyao-original small { display:none; }
+  .ly-talking .mbp-liuyao-minihex { gap:2px; }
+  .ly-xu-head img { width:36px; height:36px; }
+  #lyXuAsk button { padding:6px 10px; font-size:13px; }
+  #lyXuAsk { gap:6px; margin-bottom:9px; }
+  .ly-xu-compose { padding:8px; }
+  #lyXuInput { height:44px; line-height:1.3; }
+}

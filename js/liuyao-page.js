@@ -783,6 +783,7 @@
     if (!box) return;
     const result = getResult();
     if (!result) {
+      forgetReading();
       box.innerHTML = `
         <section class="mbp-liuyao-empty-preview" aria-label="解读结果预览">
           <span>结果预览</span>
@@ -862,11 +863,11 @@
       </article>
       <article class="mbp-liuyao-ai-card">
         <span>AI 解卦</span>
-        <strong>交给许大师，按本卦、变卦、动爻继续细断</strong>
+        <strong>${conversation ? "可继续查看本次解读和追问" : "交给许大师解读，使用对话额度"}</strong>
         <p>本卦：${escapeHtml(primaryOriginal.text)}${result.changed?.name !== result.primary?.name ? `<br>变卦：${escapeHtml(changedOriginal.text)}` : ''}</p>
         <button type="button" id="lyReturn" class="ly-tool">返回起卦台</button>
         <button type="button" id="lyRestart" class="ly-tool">重新起卦</button>
-        <button type="button" id="mbpLiuyaoAskXu">开始 AI 解卦</button>
+        <button type="button" id="mbpLiuyaoAskXu">${conversation ? "继续解卦" : "开始 AI 解卦"}</button>
       </article>
     `;
   }
@@ -1257,9 +1258,278 @@
     }
   }
 
+  // The desktop reading stays attached to this cast. Never use a chart or
+  // the mobile app's shared sessionStorage slot to resolve its context.
+  let conversation = null;
+
+  function chatAccount() {
+    try { return JSON.parse(localStorage.getItem(AUTH_SESSION_KEY))?.user?.id || ''; }
+    catch (_) { return ''; }
+  }
+
+  async function chatToken(chat, signal) {
+    let session;
+    try { session = JSON.parse(localStorage.getItem(AUTH_SESSION_KEY)); }
+    catch (_) { return ''; }
+    if (!session?.refresh_token || !session.expires_at || session.expires_at * 1000 > Date.now() + 60000) {
+      return session?.access_token || '';
+    }
+    const response = await fetch(getAiBackendBase() + '/api/auth/refresh', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, signal,
+      body: JSON.stringify({ refreshToken: session.refresh_token }),
+    });
+    const data = await response.json();
+    if (conversation !== chat || chatAccount() !== chat.account) throw new Error('会话已切换');
+    if (session.access_token !== getStoredAuthToken()) return getStoredAuthToken();
+    if (!response.ok || !data.session?.access_token || data.session.user?.id !== chat.account) {
+      throw new Error('登录已过期，请重新登录。');
+    }
+    localStorage.setItem(AUTH_SESSION_KEY, JSON.stringify(data.session));
+    return data.session.access_token;
+  }
+
+  function returnToCast() {
+    if (conversation && history.state?.lyXu === conversation.context.recordId) history.back();
+    else leaveReading();
+  }
+
+  function leaveReading() {
+    document.body.classList.remove('ly-talking');
+    $('#lyXu').hidden = true;
+    $('#mbpLiuyaoBack').textContent = '‹ 返回';
+    $('#lyCaptureLabel').textContent = '保存截图';
+    $('#mbpLiuyaoAskXu')?.focus({ preventScroll: true });
+  }
+
+  function forgetReading() {
+    if (!conversation) return;
+    conversation.controller?.abort();
+    conversation = null;
+    leaveReading();
+    const ask = $('#mbpLiuyaoAskXu');
+    if (ask) {
+      ask.textContent = '开始 AI 解卦';
+      $('.mbp-liuyao-ai-card strong').textContent = '交给许大师解读，使用对话额度';
+    }
+    $('#lyXuLog').replaceChildren();
+    $('#lyXuInput').value = '';
+    $('#lyXuQuota').textContent = '';
+  }
+
+  function addTurn(role, text) {
+    const log = $('#lyXuLog');
+    const row = document.createElement('div');
+    row.className = 'ly-' + role;
+    row.textContent = text;
+    log.append(row);
+    log.scrollTop = log.scrollHeight;
+    return row;
+  }
+
+  function showAnswer(node, text) {
+    node.className = 'ly-answer';
+    node.replaceChildren();
+    // Only bold spans and line breaks are formatted. Model text is never HTML.
+    text.split(/(\*\*[^*\n]+\*\*)/g).forEach((part,i) => {
+      if (i%2 === 0) node.append(part);
+      else {
+        const strong = document.createElement('strong');
+        strong.textContent = part.slice(2,-2);
+        node.append(strong);
+      }
+    });
+  }
+
+  function syncChatControls() {
+    const input = $('#lyXuInput');
+    const busy = Boolean(conversation?.busy);
+    $('#lyXuSend').disabled = busy || !input.value.trim();
+    for (const button of document.querySelectorAll('#lyXuAsk button')) button.disabled = busy;
+    $('#lyXuLog').setAttribute('aria-busy', String(busy));
+  }
+
+  function chatPayload(chat, message) {
+    const ctx = chat.context;
+    const language = {
+      responseLanguage: 'zh-Hans', responseLanguageName: 'Simplified Chinese',
+      responseLanguageInstruction: 'Return all titles, summaries, sections, and final answers in Simplified Chinese.',
+    };
+    const question = message || ctx.question;
+    let languageCode = 'zh-Hans';
+    try { languageCode = localStorage.getItem('wentian-app-language-v1') || languageCode; } catch (_) {}
+    if (/(?:英文|英语|英語|in English)/i.test(question) || (/[a-z]{2}/i.test(question) && !/[\u3400-\u9fff]/.test(question))) languageCode = 'en';
+    if (/(?:繁体|繁體|in traditional Chinese)/i.test(question)) languageCode = 'zh-Hant';
+    if (/(?:简体|簡體|用中文|in simplified Chinese)/i.test(question)) languageCode = 'zh-Hans';
+    if (languageCode === 'zh-Hant' || languageCode === 'en') {
+      language.responseLanguage = languageCode;
+      language.responseLanguageName = languageCode === 'en' ? 'English' : 'Traditional Chinese';
+      language.responseLanguageInstruction = 'Return all titles, summaries, sections, and final answers in ' + language.responseLanguageName + '.';
+    }
+    const data = {
+      chartRecordId: ctx.recordId, chatMode: 'liuyao', divinationContext: ctx,
+      ...language, extraParams: language, transientState: chat.transient,
+    };
+    data.chartData = {
+      chartRecordId: ctx.recordId, chatMode: data.chatMode, source: '六爻占卜',
+      divinationContext: ctx, ...language,
+    };
+    if (message) {
+      data.displayMessage = message;
+      data.message = [
+        '【六爻占卜追问】',
+        '请按六爻占卜专批来断，围绕所问之事、本卦、变卦、动爻和页面初判回答；不要提紫微或命盘。',
+        '所问之事：' + ctx.question, '起卦时间：' + ctx.castAtText,
+        '本卦：' + ctx.primaryText, '变卦：' + ctx.changedText,
+        '动爻：' + ctx.movingText, '六爻：' + ctx.linesText,
+        '本卦原文：' + ctx.primaryOriginalText, '变卦原文：' + ctx.changedOriginalText,
+        '页面初判：' + ctx.advice,
+        '回答格式：先断这件事，再讲变化点，再给应对和取舍。不要说“结合命盘”。',
+        '我的追问：' + message,
+      ].join('\n');
+    }
+    return data;
+  }
+
+  async function chatRequest(chat, action, message) {
+    const controller = new AbortController();
+    chat.controller = controller;
+    const timeout = setTimeout(() => controller.abort(), 90000);
+    try {
+      const headers = { 'Content-Type': 'application/json' };
+      const client = getClientId();
+      if (client !== 'anonymous') headers['X-Wentian-Client-Id'] = client;
+      const token = await chatToken(chat, controller.signal);
+      if (conversation !== chat || chatAccount() !== chat.account) throw new Error('会话已切换');
+      if (token) headers.Authorization = 'Bearer ' + token;
+      const response = await fetch(getAiBackendBase() + '/api/ai/chat/' + action, {
+        method: 'POST', headers, signal: controller.signal,
+        body: JSON.stringify(chatPayload(chat, message)),
+      });
+      const data = await response.json();
+      if (chat !== conversation || chat.account !== chatAccount()) throw new Error('会话已切换');
+      const q = data.quota;
+      if (q) {
+        const daily = q.quotaMode ? q.quotaMode === 'daily' : q.isMember;
+        const left = (daily ? q.dailyRemaining : q.lifetimeRemaining) ?? q.remaining;
+        $('#lyXuQuota').textContent = q.testingUnlimited ? '体验中'
+          : left == null ? '' : '对话剩余 ' + left + ' 次';
+      }
+      if (!response.ok || data.error) {
+        throw new Error(data.code === 'AI_DAILY_GENERATION_LIMIT' ? '今日生成次数已达上限，请明天再试。'
+          : response.status === 401 ? '登录已过期，请重新登录。' : '这次没有收到回复，请重试。');
+      }
+      if (data.transientState) chat.transient = data.transientState;
+      return data;
+    } finally {
+      clearTimeout(timeout);
+    }
+  }
+
+  async function sendReading(text) {
+    const chat = conversation;
+    const message = text.trim();
+    if (!chat || chat.busy || !message || chat.account !== chatAccount()) return;
+    chat.busy = true;
+    const input = $('#lyXuInput');
+    if (input.value.trim() === message) input.value = '';
+    syncChatControls();
+    const log = $('#lyXuLog');
+    const user = addTurn('user', message);
+    const row = addTurn('pending', '许大师正在解读…');
+    try {
+      if (!chat.connected) {
+        await chatRequest(chat, 'session');
+        if (chat !== conversation) return;
+        chat.connected = true;
+      }
+      window.yuetianTrack?.('ai_question_submit', {surface:'liuyao_desktop', chat_mode:'liuyao'});
+      const data = await chatRequest(chat, 'send', message);
+      if (chat !== conversation) return;
+      const answer = data.reply || data.answer || data.content || data.message;
+      if (typeof answer !== 'string' || !answer.trim()) throw new Error('暂时没有收到完整解读，请重试。');
+      showAnswer(row, answer.trim());
+      if (data.quotaExceeded) {
+        const member = document.createElement('a');
+        member.href = '/yl.html?source=liuyao-desktop#member';
+        member.target = '_blank';
+        member.rel = 'noopener';
+        member.textContent = '查看会员权益';
+        row.append(member);
+      } else {
+        window.yuetianTrack?.('ai_answer_success', {surface:'liuyao_desktop', chat_mode:'liuyao'});
+      }
+    } catch (err) {
+      if (chat !== conversation) return;
+      row.className = 'ly-error';
+      row.textContent = err.name === 'AbortError' ? '等待超时，请稍后再试。'
+        : err instanceof TypeError || err instanceof SyntaxError ? '暂时无法连接，请检查网络后重试。' : err.message;
+      if (!input.value.trim()) input.value = message;
+    } finally {
+      if (chat === conversation) {
+        chat.busy = false;
+        syncChatControls();
+        // Start at this answer, even if it spans several screens.
+        if (document.body.classList.contains('ly-talking')) {
+          log.scrollTop += user.getBoundingClientRect().top - log.getBoundingClientRect().top - 16;
+        }
+      }
+    }
+  }
+
+  function showReadingChat(context) {
+    const firstVisit = !conversation;
+    if (firstVisit) conversation = {
+      context, account: chatAccount(), transient: null, connected: false, busy: false,
+    };
+    if (history.state?.lyXu !== context.recordId) {
+      history.pushState({ lyXu: context.recordId }, '', location.href);
+    }
+    document.body.classList.add('ly-talking');
+    $('#lyXu').hidden = false;
+    $('#mbpLiuyaoBack').textContent = '‹ 返回卦象';
+    $('#lyCaptureLabel').textContent = '保存卦象';
+    $('#mbpLiuyaoAskXu').textContent = '继续解卦';
+    $('.mbp-liuyao-ai-card strong').textContent = '可继续查看本次解读和追问';
+    $('#lyXuInput').focus({preventScroll:true});
+    syncChatControls();
+    if (firstVisit) sendReading(context.question);
+  }
+
+  function bindReadingChat() {
+    $('#lyXuInput').addEventListener('input', syncChatControls);
+    $('#lyXuInput').addEventListener('keydown', event => {
+      if (event.key !== 'Enter' || event.shiftKey || event.isComposing || event.keyCode === 229) return;
+      event.preventDefault();
+      sendReading(event.currentTarget.value);
+    });
+    $('#lyXuForm').addEventListener('submit', event => {
+      event.preventDefault();
+      sendReading($('#lyXuInput').value);
+    });
+    $('#lyXuAsk').addEventListener('click', event => {
+      const button = event.target.closest('[data-ask]');
+      if (button) sendReading(button.dataset.ask);
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && document.body.classList.contains('ly-talking')) returnToCast();
+    });
+    window.addEventListener('popstate', event => {
+      if (!conversation || !document.body.classList.contains('ly-finished')) return;
+      if (event.state?.lyXu === conversation.context.recordId) showReadingChat(conversation.context);
+      else leaveReading();
+    });
+    window.addEventListener('storage', () => {
+      if (conversation && conversation.account !== chatAccount()) forgetReading();
+    });
+  }
+
   function openXuChat() {
     const result = getResult();
     if (!result) return;
+    if (conversation) {
+      showReadingChat(conversation.context);
+      return;
+    }
     const primaryReading = getHexReading(result.primary);
     const changedReading = getHexReading(result.changed);
     const primaryOriginal = getZhouyiOriginal(result.primary);
@@ -1272,7 +1542,7 @@
       summaryLine: movingText,
       question: result.question,
       createdAt: Date.now(),
-      castAtText: new Date().toLocaleString('zh-CN', { hour12: false }),
+      castAtText: new Date(result.lines[5].at || Date.now()).toLocaleString('zh-CN', { hour12: false }),
       primaryText: `${formatHexMeta(result.primary)} ${result.primary?.name || ''}`,
       changedText: `${formatHexMeta(result.changed)} ${result.changed?.name || ''}`,
       movingText,
@@ -1283,6 +1553,10 @@
       changedTip: result.movingLines.length ? firstReadableSentence(changedReading.summary, '变卦看后续走向。') : '无动爻时变卦与本卦同体，重在守当前局面。',
       advice: '先看本卦定当前，动爻看变化，变卦看趋势。',
     };
+    if (document.body.classList.contains('ly-finished')) {
+      showReadingChat(context);
+      return;
+    }
     try {
       sessionStorage.setItem(XU_CONTEXT_KEY, JSON.stringify(context));
     } catch (_err) {}
@@ -1316,8 +1590,14 @@
   }
 
   function bindEvents() {
+    bindReadingChat();
     $('#lyCapture')?.addEventListener('click', saveDesktopPicture);
     $('#mbpLiuyaoBack')?.addEventListener('click', (event) => {
+      if (document.body.classList.contains('ly-talking')) {
+        event.preventDefault();
+        returnToCast();
+        return;
+      }
       if (window.history.length > 1) {
         event.preventDefault();
         window.history.back();

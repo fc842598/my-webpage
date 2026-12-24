@@ -84,7 +84,7 @@
   <script defer src="./yijing-master-data.js?v=20260520-yijing-typo-fix-7"></script>
   <script defer src="./zhouyi-originals.js?v=20261223-64"></script>
   <script defer src="../js/liuyao-table.js?v=20261223-d1"></script>
-  <script defer src="../js/liuyao-page.js?v=20261223-d1"></script>
+  <script defer src="../js/liuyao-page.js?v=20261224-xu"></script>
   <style media="(min-width: 901px)">
     .ly-scene { display: contents; }
     @supports selector(:has(*)) {
@@ -331,7 +331,7 @@
   </style>
 
   <style>.ly-tool { display:none } @media(max-width:900px){.ly-scene{display:contents}}</style>
-  <link rel="stylesheet" href="../css/liuyao-desktop.css?v=20261223-d1" media="(min-width:901px)">
+  <link rel="stylesheet" href="../css/liuyao-desktop.css?v=20261224-xu" media="(min-width:901px)">
 </head>
 <body class="liuyao-page">
   <header class="mbp-nav">
@@ -346,7 +346,7 @@
     <div class="mbp-nav-actions">
       <button type="button" class="ly-tool" id="lyCapture" title="保存为 1920 × 1080 横版图片">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 5h5l2-2h4l2 2h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z"/><circle cx="12" cy="12" r="4.5"/></svg>
-        保存截图
+        <span id="lyCaptureLabel">保存截图</span>
       </button>
       <a class="mbp-member liuyao-back-link" id="mbpLiuyaoBack" href="./mingbook-onepage.html">‹ 返回</a>
     </div>
@@ -397,6 +397,26 @@
                 <div class="mbp-liuyao-stack" id="mbpLiuyaoStack"></div>
               </div>
               <div class="mbp-liuyao-result" id="mbpLiuyaoResult" tabindex="-1" aria-label="卦象解读"></div>
+              <section id="lyXu" hidden aria-labelledby="lyXuTitle">
+                <div class="ly-xu-head">
+                  <img src="../images/wentian-prototype-assets/xu-dashi.webp" alt="" width="46" height="46">
+                  <h2 id="lyXuTitle">许大师<span>AI</span></h2>
+                  <span id="lyXuQuota"></span>
+                </div>
+                <div id="lyXuLog" role="log" aria-label="本卦对话" aria-live="polite" tabindex="0"></div>
+                <form id="lyXuForm">
+                  <div id="lyXuAsk" aria-label="常见追问">
+                    <button type="button" data-ask="就这次占卜看，这件事成败关键在哪里？">成败关键</button>
+                    <button type="button" data-ask="这件事什么时候容易出现变化点？">何时变化</button>
+                    <button type="button" data-ask="这卦里最大的阻力是什么，我应该先处理哪一处？">最大阻力</button>
+                    <button type="button" data-ask="结合这卦，给我三步具体行动建议。">现在怎么做</button>
+                  </div>
+                  <div class="ly-xu-compose">
+                    <textarea id="lyXuInput" rows="2" aria-label="追问许大师" placeholder="继续追问这件事…" maxlength="1500"></textarea>
+                    <button id="lyXuSend" type="submit">发送 <span aria-hidden="true">↑</span></button>
+                  </div>
+                </form>
+              </section>
             </section>
           </div>
         </div>
