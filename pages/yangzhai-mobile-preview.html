@@ -17,9 +17,9 @@
     document.addEventListener("DOMContentLoaded", () => document.documentElement.classList.remove("starting"), { once:true });
   </script>
   <script defer src="../js/yangzhai-desktop-data.js?v=20260604b"></script>
-  <script defer src="../js/yangzhai-board.js?v=3"></script>
-  <link rel="stylesheet" href="../css/yangzhai-mobile-preview.css?v=3">
-  <script defer src="../js/yangzhai-mobile-preview.js?v=3"></script>
+  <script defer src="../js/yangzhai-board.js?v=4"></script>
+  <link rel="stylesheet" href="../css/yangzhai-mobile-preview.css?v=4">
+  <script defer src="../js/yangzhai-mobile-preview.js?v=4"></script>
 </head>
 <body>
   <div class="sky" aria-hidden="true"></div>
@@ -41,22 +41,22 @@
     <a href="wentian-app.html#screen-1" class="brand"><img src="../images/wentian-prototype-assets/wentian-brand-logo-ai-gold-v1.webp" alt="返回阅天首页"></a>
     <h1>阳宅方位</h1>
     <nav>
-      <button data-open="startPlacement"><svg><use href="#guide"/></svg>怎么用</button>
+      <button data-open="startPlacement"><svg><use href="#guide"/></svg>帮助</button>
       <button id="moreTools" aria-haspopup="dialog" aria-label="更多操作"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 12h.1m6.9 0h.1m6.9 0h.1" stroke-width="3.8"/></svg></button>
     </nav>
   </div></header>
   <main id="workbench">
-    <div id="question">
-      <h2>房间在哪个方位？</h2>
-      <p>站在家中间，点房间所在的格子</p>
-    </div>
-    <section id="southGuide" hidden aria-label="对准正南">
+    <div id="question"><h2>点选方位</h2><svg aria-hidden="true"><use href="#arrow"/></svg></div>
+    <section id="southGuide" hidden aria-label="指南针">
       <div class="south-state">
-        <output id="bearing" aria-live="off">—</output>
-        <div><strong id="compassStatus" role="status"></strong><p id="compassHelp"></p></div>
-        <button id="stopCompass" type="button" aria-label="关闭指南针，手动选择">手动选择</button>
+        <svg id="turnIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17a9 9 0 0 1 16-7m0-6v6h-6"/></svg>
+        <svg id="alignedIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg>
+        <strong id="compassStatus" role="status" aria-describedby="compassHelp"></strong>
+        <span class="sr-only" id="compassHelp"></span>
+        <output id="bearing" class="sr-only" aria-live="off">—</output>
+        <button id="retryCompass" hidden>重试</button>
       </div>
-      <button id="retryCompass" hidden>重新测量</button>
+      <button id="stopCompass" type="button" aria-label="关闭指南针，手动选择"><svg><use href="#cross"/></svg></button>
     </section>
     <section class="stage" aria-label="九宫安位，上南下北，左东右西">
       <div class="dial">
@@ -67,13 +67,13 @@
         <div id="palaceGrid" aria-label="九宫方位"></div>
       </div>
     </section>
-    <button id="findSouth"><svg aria-hidden="true"><use href="#compass"/></svg>不清楚方位？<b>用指南针找正南</b><svg aria-hidden="true"><use href="#arrow"/></svg></button>
     <button id="undoReset" hidden><svg><use href="#undo"/></svg>撤销清空</button>
-    <div class="panel">
+    <div id="editor">
       <section id="pickerStage" aria-label="选择家人或房间">
         <div class="pickerHeading">
-          <h2 aria-live="polite"><span id="activePalaceName"></span>选择家人或房间</h2>
+          <h2 aria-live="polite" id="activePalaceName"></h2>
           <button data-action="undo" disabled><svg><use href="#undo"/></svg>撤销</button>
+          <button id="collapsePicker" aria-label="收起选择"><svg><use href="#cross"/></svg></button>
         </div>
         <div id="optionGrid"></div>
         <div id="ages" hidden>
@@ -87,23 +87,21 @@
           </fieldset>
         </div>
         <div id="spaces"></div>
-        <p class="hint" role="status"></p>
-        <div class="actions">
-          <button id="anotherDirection">换个方位</button>
-          <button class="primary" data-action="analyze" disabled>查看解读<svg><use href="#arrow"/></svg></button>
-        </div>
       </section>
-      <section id="results" hidden>
-        <div class="top"><h2>方位解读</h2><button data-action="edit"><svg><use href="#back"/></svg>返回修改</button></div>
-        <div class="result-help"><span id="resultMeta"></span><span></span></div>
-        <div id="readingChoices" role="group" aria-label="选择家人或房间查看原文"></div>
-        <div id="resultGrid" aria-live="polite" tabindex="0"></div>
-        <div class="paging">
-          <button data-step="-1"><svg><use href="#back"/></svg><span>上一条<b></b></span></button>
-          <button data-step="1"><span>下一条<b></b></span><svg><use href="#arrow"/></svg></button>
-        </div>
-      </section>
+      <button class="primary" data-action="analyze" disabled>查看解读<svg><use href="#arrow"/></svg></button>
     </div>
+    <section id="results" hidden aria-label="方位解读">
+      <div class="readerTop">
+        <button data-action="edit" aria-label="返回修改"><svg><use href="#back"/></svg>返回</button>
+        <span id="resultMeta"></span>
+      </div>
+      <div id="resultGrid" aria-live="polite"></div>
+      <nav class="paging" aria-label="切换解读">
+        <button data-step="-1" aria-label="上一条"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+        <div id="readingChoices" role="group" aria-label="选择家人或房间"></div>
+        <button data-step="1" aria-label="下一条"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+      </nav>
+    </section>
   </main>
   <footer class="bar">
     <div><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">粤ICP备2026055337号-1</a>　© 2026 阅天AI</div>
@@ -133,9 +131,9 @@
       </div>
       <div>
         <div class="steps">
-          <button data-demo="0"><b>一</b><span><strong>找到房屋中心</strong>站在房屋中心，点中宫的“指南针”。平放手机，按箭头提示转向正南。</span></button>
-          <button data-demo="1"><b>二</b><span><strong>保持手机方向，选择房间方位</strong>对准正南后保持手机不动。例如父亲住西北，就点西北，再点“父亲”。</span></button>
-          <button data-demo="2"><b>三</b><span><strong>查看解读</strong>点“查看解读”看原文。想再安排一间房，先点“再选方位”。</span></button>
+          <button data-demo="0"><b>一</b><span><strong>找到房屋中心</strong>站在家中间。方向不清楚时，点中间的指南针，平放手机跟着箭头转。</span></button>
+          <button data-demo="1"><b>二</b><span><strong>点方位，再选人</strong>看到“保持”就停下。父亲住西北，就点西北，再点父亲。同住可多选，再点取消。</span></button>
+          <button data-demo="2"><b>三</b><span><strong>查看解读</strong>点其他格子可继续添加。点“查看解读”读原文，左右滑动切换。</span></button>
         </div>
         <button data-close class="primary">开始安排<svg><use href="#arrow"/></svg></button>
       </div>

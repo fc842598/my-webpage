@@ -332,6 +332,18 @@
   let lastReading;
   let activeKey;
   function updateItems(area, items, selected) {
+    if (mobilePreview) {
+      const signature=items.join('|');
+      if (area.dataset.pieces===signature) return;
+      area.dataset.pieces=signature;
+      const rooms=items.filter(label=>getOption(label).type==='space').length;
+      const people=items.length-rooms;
+      const summary=[people && people+'人',rooms && rooms+'室'].filter(Boolean).join(' · ');
+      area.innerHTML=!items.length ? '<span class="plus" aria-hidden="true">＋</span>' :
+        items.length===1 ? `<span class="chip" data-piece="${escapeHtml(items[0])}">${escapeHtml(getDisplayLabel(items[0],'pill'))}</span>` :
+        `<span class="occupancy">${summary}</span>`;
+      return;
+    }
     // Keep existing pieces in place while paging the text.
     const visible = items.slice(0,2);
     if (selected && !visible.includes(selected)) visible[1] = selected;
@@ -377,6 +389,7 @@
       const action=cell.querySelector('.cell-action');
       if (action.textContent!==prompt) action.textContent=prompt;
       cell.title = [p.dir,p.gua+'宫',...items].join(' · ');
+      if (mobilePreview) cell.setAttribute('aria-label', [p.dir,...items].join('，'));
       updateItems(cell.querySelector('.items'),items,active && current ? current.rawLabel : null);
     }
     if (current) showReading(current);
@@ -387,9 +400,7 @@
       $('#pickerStage').dataset.next = next;
       if (mobilePreview) {
         $('#undoReset').hidden = directionChosen || !undoStack.length;
-        $('#anotherDirection').textContent = items.length ? '再选方位' : '换个方位';
-        $('.hint').textContent = items.length ? '已选 '+items.length+' 项，再点一次可取消' :
-          count ? '其他方位已选 '+count+' 项，也可以直接看解读' : '可以多选，例如父亲和母亲同住';
+        if (!directionChosen) $('#workbench').classList.remove('picking');
         const ages=$('#ages');
         for (const group of ages.querySelectorAll('fieldset')) {
           const key=group.querySelector('input').dataset.age;
@@ -421,11 +432,14 @@
       if (mobilePreview) {
         const choices=$('#readingChoices');
         choices.hidden=readings.length<2;
+        // Repeat the direction only when the same label appears in several rooms.
+        const counts=new Map();
+        for (const {rawLabel} of readings) counts.set(rawLabel,(counts.get(rawLabel)||0)+1);
         choices.innerHTML=readings.map((item,i)=>{
-          const name=getOption(item.rawLabel).short || item.label;
-          return `<button data-reading="${i}" aria-pressed="false" aria-label="${escapeHtml(item.label)}，${getPalace(item.palaceKey).dir}">
-            ${badge(item.rawLabel)}<span><b>${escapeHtml(item.label.length>4 ? name : item.label)}</b><small>${getPalace(item.palaceKey).dir}</small></span>
-          </button>`;
+          const name=getDisplayLabel(item.rawLabel,'pill');
+          const dir=getPalace(item.palaceKey).dir;
+          const suffix=counts.get(item.rawLabel)>1 ? ' · '+dir : '';
+          return `<button data-reading="${i}" aria-pressed="false" aria-label="${escapeHtml(item.label)}，${dir}">${escapeHtml(name+suffix)}</button>`;
         }).join('');
       } else {
         queue.replaceChildren(...readings.map((item,i)=>new Option(item.label+'　·　'+item.palaceTitle,i)));
@@ -438,20 +452,37 @@
   function showReading(current) {
     if (lastReading===current) return;
     lastReading = current;
-    $('#resultMeta').textContent = '第 '+current.number+' 条 / 共 '+readings.length+' 条';
+    const paragraphs = current.body.split('\n').filter(Boolean).map(t=>'<p>'+escapeHtml(formatHanText(t))+'</p>').join('');
+    const info = `<div class="tags"><span>${current.tag}</span><span>${current.palaceTitle}</span><span>${current.palaceRole}</span></div>
+      <h3>${escapeHtml(current.title)}</h3>`;
+    const source = `<small>${escapeHtml(current.source)}</small>`;
     if (mobilePreview) {
-      $('#readingChoices [aria-pressed="true"]')?.setAttribute('aria-pressed','false');
-      $('#readingChoices').children[state.activeResult].setAttribute('aria-pressed','true');
-    } else {
-      queue.value = String(state.activeResult);
-      $('#currentBadge').innerHTML=badge(current.rawLabel);
-      queue.disabled=readings.length===1;
+      $('#resultMeta').textContent = readings.length>1 ? current.number+' / '+readings.length : '';
+      $('.paging').hidden=readings.length<2;
+      const choices=$('#readingChoices');
+      choices.querySelector('[aria-pressed="true"]')?.setAttribute('aria-pressed','false');
+      const active=choices.children[state.activeResult];
+      active.setAttribute('aria-pressed','true');
+      const dir=getPalace(current.palaceKey).dir;
+      resultGrid.innerHTML=`<article class="reading-card">
+        <h2>${badge(current.rawLabel)}${escapeHtml(current.label)}<span>${dir}</span></h2>
+        ${paragraphs}
+        <details><summary>卦象与出处</summary>${info}${source}</details>
+      </article>`;
+      // Recenter horizontally only. Scrolling the document would move the text.
+      if (!choices.hidden) {
+        choices.scrollLeft=active.offsetLeft+(active.offsetWidth-choices.clientWidth)/2;
+      }
+      return;
     }
+    $('#resultMeta').textContent = '第 '+current.number+' 条 / 共 '+readings.length+' 条';
+    queue.value = String(state.activeResult);
+    $('#currentBadge').innerHTML=badge(current.rawLabel);
+    queue.disabled=readings.length===1;
     $('.paging').hidden=readings.length<2;
     $('.paging').classList.toggle('pair',readings.length===2);
     $('.result-help span:nth-child(2)').textContent=readings.length>1?
-      (mobilePreview?'点头像或房间切换解读':'点左侧方位或上方名单切换'):
-      (mobilePreview?'返回修改可添加家人或房间':'点“返回修改”可添加家人或房间');
+      '点左侧方位或上方名单切换':'点“返回修改”可添加家人或房间';
     for (const btn of document.querySelectorAll('[data-step]')) {
       const target=readings[(state.activeResult+Number(btn.dataset.step)+readings.length)%readings.length];
       const prev=btn.dataset.step==='-1';
@@ -462,11 +493,7 @@
       btn.querySelector('b').textContent=target.label+' · '+getPalace(target.palaceKey).dir;
     }
     if (!reduced.matches) resultGrid.animate([{transform:'translateY(5px)'},{transform:'none'}],{duration:190,easing:'ease-out'});
-    const paragraphs = current.body.split('\n').filter(Boolean).map(t=>'<p>'+escapeHtml(formatHanText(t))+'</p>').join('');
-    resultGrid.innerHTML = `<article class="reading-card">
-      <div class="tags"><span>${current.tag}</span><span>${current.palaceTitle}</span><span>${current.palaceRole}</span></div>
-      <h3>${escapeHtml(current.title)}</h3>${paragraphs}
-      <small>${escapeHtml(current.source)}</small></article>`;
+    resultGrid.innerHTML = `<article class="reading-card">${info}${paragraphs}${source}</article>`;
     resultGrid.scrollTop = 0;
   }
   function chooseResult(index) {
@@ -475,11 +502,7 @@
       state.activeResult = index;
       render();
     }
-    if (mobilePreview) {
-      const start=$('#results');
-      const target=resultGrid.getBoundingClientRect().top-start.getBoundingClientRect().top>innerHeight*.72 ? resultGrid : start;
-      target.scrollIntoView({block:'start'});
-    }
+    if (mobilePreview) window.scrollTo(0,0);
   }
   function page(delta) {
     chooseResult((state.activeResult+delta+readings.length)%readings.length);
@@ -567,13 +590,14 @@
     const drop = moving && e.type==='pointerup' && !state.analyzed;
     if (drop) pointAt(e.clientX,e.clientY);
     const to = drag.target?.dataset.palace;
+    const dragTargetBlocked = drag.target?.inert;
     drag.target?.classList.remove('drop-target');
     drag = null;
     if (!moving) return;
     if (document.body.hasPointerCapture(id)) document.body.releasePointerCapture(id);
     document.body.classList.remove('dragging');
     ghost.remove();
-    if (!drop || !to || to===from) return;
+    if (!drop || !to || to===from || dragTargetBlocked) return;
     const placements = {...state.placements};
     if (from) setItems(placements,from,new Set(getItems(from).filter(x=>x!==label)));
     setItems(placements,to,new Set(getItems(to)).add(label));
@@ -723,6 +747,7 @@
       return chooseResult(readings.findIndex(r=>r.palaceKey===palace && (!piece || r.rawLabel===piece)));
     }
     if (palace) {
+      if (mobilePreview) $('#workbench').classList.add('picking');
       state.active = palace;
       directionChosen = true;
       if (pending) toggle(pending);

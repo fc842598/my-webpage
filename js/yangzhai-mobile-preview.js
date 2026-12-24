@@ -19,8 +19,10 @@
   const events=['deviceorientationabsolute','deviceorientation'];
   const wrap = a => (a%360+360)%360;
   const arc = (a,b) => wrap(b-a+180)-180;
-  const tolerance=2;
-  const holdTime=500;
+  // A little hysteresis prevents normal hand tremor toggling a confirmed heading.
+  const tolerance=10;
+  const releaseAt=14;
+  const holdTime=400;
   let session=0, stale, frame, hold, target, shown, heading;
   let locked=false;
   function message(mode,title,details) {
@@ -31,7 +33,8 @@
     const block=mode==='moving'||mode==='holding'||mode==='waiting'||mode==='tilted';
     if (locked!==block) {
       locked=block;
-      $('#pickerStage').inert=block;
+      // A turn should only pause picking a new direction, never editing a room.
+      $('#palaceGrid').classList.toggle('turning',block);
       for (const cell of document.querySelectorAll('#palaceGrid .palace-cell')) cell.inert=block;
     }
   }
@@ -58,13 +61,13 @@
     stop();
     guide.hidden=false;
     retry.hidden=false;
-    message('error','可手动选择方位',details);
+    message('error',details.includes('授权')?'未授权':'无信号',details+' 可直接点方位。');
   }
   function align() {
     hold=0;
     if (heading===null || Math.abs(arc(heading,180))>tolerance) return;
     board.classList.add('aligned');
-    message('aligned','已对准正南','保持手机方向不动，点方位，再选家人或房间。');
+    message('aligned','保持','已朝南，保持手机方向，点选房间方位。');
   }
   function paint() {
     frame=0;
@@ -87,7 +90,7 @@
     stale=setTimeout(()=>unavailable('方向数据已中断，请重新测量。'),8000);
     if (poor || tilted) {
       if (guide.dataset.mode!=='tilted') resetMeasurement();
-      message('tilted',tilted?'请平放手机':'请校准指南针',
+      message('tilted',tilted?'平放':'校准',
         tilted?'屏幕朝上，保持手机水平。':'远离磁性物品，缓慢转动手机后重试。');
       return;
     }
@@ -107,9 +110,10 @@
     const degrees=Math.round(heading)%360+'°';
     if (bearing.textContent!==degrees) bearing.textContent=degrees;
     // Check the sensor value, not the animation passing through south.
+    if (board.classList.contains('aligned') && offset<=releaseAt) return;
     if (offset<=tolerance) {
       if (!hold && !board.classList.contains('aligned')) {
-        message('holding','请保持手机不动','正在确认正南方向…');
+        message('holding','稍等','正在确认正南方向…');
         hold=setTimeout(align,holdTime);
       }
       return;
@@ -117,7 +121,8 @@
     clearTimeout(hold);
     hold=0;
     board.classList.remove('aligned');
-    const turn=offset>175?'请将手机转半圈':error>0?'向右转动手机':'向左转动手机';
+    const turn=error>0 || offset===180 ? '右转' : '左转';
+    $('#turnIcon').classList.toggle('left',turn==='左转');
     message('moving',turn,'还差 '+Math.round(offset)+'°，让长箭头指向屏幕正上方。');
   }
   async function measure() {
@@ -125,10 +130,11 @@
     const id=session;
     guide.hidden=false;
     retry.hidden=true;
+    board.classList.remove('picking');
     board.classList.add('guiding');
     start.setAttribute('aria-pressed','true');
     start.setAttribute('aria-label','关闭指南针，手动选择方位');
-    message('waiting','请平放手机','如有提示，请允许访问方向传感器。');
+    message('waiting','平放','如有提示，请允许访问方向传感器。');
     window.scrollTo(0,0);
     const api=window.DeviceOrientationEvent;
     if (!window.isSecureContext || !api) return unavailable('当前浏览器不支持指南针。');
@@ -139,7 +145,7 @@
         if (permission!=='granted') return unavailable('未获授权，请在浏览器中允许方向访问。');
       }
       if (document.hidden) return unavailable('回到页面后，请重新测量。');
-      message('waiting','请平放手机','正在读取方向，目标正南 180°。');
+      message('waiting','平放','正在读取方向，目标正南 180°。');
       for (const type of events) window.addEventListener(type,read,true);
       stale=setTimeout(()=>unavailable('未收到可靠的方向数据，请检查权限。'),8000);
     } catch {
@@ -159,23 +165,56 @@
   tools.addEventListener('click',e=>{
     if(e.target.closest('button:not([data-close])')) tools.close();
   });
-  $('#findSouth').addEventListener('click',measure);
   $('#undoReset').addEventListener('click',()=>$('[data-action="undo"]').click());
-  $('#anotherDirection').addEventListener('click',backToBoard);
+  const collapse=()=>{
+    board.classList.remove('picking');
+    backToBoard();
+  };
+  $('#collapsePicker').addEventListener('click',collapse);
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape' && board.classList.contains('picking') && !picker.hidden && !document.querySelector('dialog[open]')) collapse();
+  });
   // The board handles selections at document level before this listener runs.
   window.addEventListener('click',e=>{
     const button=e.target.closest('button');
     if (!button || picker.hidden || document.querySelector('dialog[open]')) return;
     const {palace,action,option}=button.dataset;
-    if (action==='clearAll' || action==='replaceAll' || action==='autofill') return backToBoard();
+    if (action==='clearAll' || action==='replaceAll' || action==='autofill' || action==='edit') return collapse();
     if (palace && guide.dataset.mode==='error') stop();
-    if (palace || (option && !$('#ages').hidden)) {
-      $('.panel').scrollIntoView({block:'nearest',behavior:behavior()});
+    if (option==='清空') board.classList.add('picking');
+    if (palace || option) {
+      const editor=$('#editor');
+      if (editor.getBoundingClientRect().bottom>innerHeight) {
+        editor.scrollIntoView({block:'end',behavior:behavior()});
+      }
     }
   });
+  // Let the browser handle reading, vertical scroll, text selection and zoom.
+  const article=$('#resultGrid');
+  article.addEventListener('toggle',e=>{
+    if (e.target.matches('details[open]')) e.target.scrollIntoView({block:'nearest',behavior:behavior()});
+  },true);
+  let swipe=null;
+  article.addEventListener('touchstart',e=>{
+    swipe=e.touches.length===1 && !e.target.closest('details') ? e.touches[0] : null;
+  },{passive:true});
+  article.addEventListener('touchcancel',()=>{swipe=null});
+  article.addEventListener('touchend',e=>{
+    if (!swipe) return;
+    const dx=e.changedTouches[0].clientX-swipe.clientX;
+    const dy=e.changedTouches[0].clientY-swipe.clientY;
+    swipe=null;
+    if (Math.abs(dx)<55 || Math.abs(dx)<Math.abs(dy)*1.8 || window.getSelection()?.toString() || window.visualViewport?.scale>1.01) return;
+    $(dx<0?'[data-step="1"]':'[data-step="-1"]').click();
+  },{passive:true});
+  const choices=$('#readingChoices');
+  function keepSelectedInView() {
+    const selected=choices.querySelector('[aria-pressed="true"]');
+    if (selected && choices.clientWidth) choices.scrollLeft=selected.offsetLeft+(selected.offsetWidth-choices.clientWidth)/2;
+  }
+  window.addEventListener('resize',keepSelectedInView);
   start.addEventListener('click',()=>{
     if (board.classList.contains('guiding')) return stop();
-    if (board.classList.contains('reading')) $('[data-action="edit"]').click();
     measure();
   });
   $('#stopCompass').addEventListener('click',stop);
