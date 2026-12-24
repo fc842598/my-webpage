@@ -20979,12 +20979,12 @@ function sourceDashboardHomeScreen() {
     const dashboardArchiveAction = dashboardArchive ? "换档案" : "查看命盘";
     const dashboardArchiveRoute = dashboardArchive ? "screen-25" : "screen-26";
     const dashboardFeatures = [
-      ["紫微斗数", "排盘 · AI细读", "01-feature-ziwei-v2.svg", "screen-26"],
-      ["合盘分析", "双方命盘合参", "01-feature-hepan-v2.svg", "screen-11"],
-      ["六爻占卜", "铜钱起卦", "01-feature-liuyao-v2.svg", "liuyao-v2"],
-      ["阳宅地脉", "方位九宫", "01-feature-yangzhai-v2.svg", "screen-42"],
-      ["办公室布局", "门向与老板位", "01-feature-office-v2.svg", "screen-50"],
-      ["六壬法", "农历掌诀", "01-feature-liuren-v2.svg", "screen-46"],
+      ["紫微斗数", "排盘 · AI细读", "01-feature-ziwei-amber.webp", "screen-26"],
+      ["合盘分析", "双方命盘合参", "01-feature-hepan-amber.webp", "screen-11"],
+      ["六爻占卜", "铜钱起卦", "01-feature-liuyao-amber.webp", "liuyao-v2"],
+      ["阳宅地脉", "方位九宫", "01-feature-yangzhai-amber.webp", "screen-42"],
+      ["办公室布局", "门向与老板位", "01-feature-office-amber.webp", "screen-50"],
+      ["六壬法", "农历掌诀", "01-feature-liuren-amber.webp", "screen-46"],
     ];
     return `
       ${figBox("source-1-bg", 0, 0, 390, 746, "", "background:linear-gradient(180deg,#fffdf8 0%,#fbf7ef 50%,#fff6ea 100%);")}
@@ -21026,7 +21026,7 @@ function sourceDashboardHomeScreen() {
         ${figBox(`source-1-feature-${index}`, x, y, 171, 80, "", "border-radius:18px;background:#fffdf8;border:1px solid #eadfce;box-shadow:0 8px 20px rgba(70,45,25,.07);overflow:hidden;")}
         ${figText(`source-1-feature-title-${index}`, title, x + 16, y + 16, 100, 17, "#25221f", 900, "left", "white-space:nowrap;")}
         ${figText(`source-1-feature-sub-${index}`, sub, x + 16, y + 43, 96, 12, "#8d877e", 700, "left", "white-space:nowrap;")}
-        ${figImage(`source-1-feature-icon-${index}`, `../images/wentian-prototype-assets/${icon}`, x + 120, y + 18, 38, 44, "object-fit:contain;opacity:.86;")}
+        ${figImage(`source-1-feature-icon-${index}`, `../images/wentian-prototype-assets/${icon}`, x + 107, y + 10, 60, 60, "object-fit:contain;pointer-events:none;")}
         ${figButton(`source-1-feature-hit-${index}`, x, y, 171, 80, hitAttrs, "", "z-index:35;")}
       `;
       }).join("")}
