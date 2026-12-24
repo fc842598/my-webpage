@@ -94,42 +94,25 @@
     return {sound,button};
   })();
 
-  // The calculation and the full walk still belong to the app. For the hand
-  // only, fold repeated full revolutions in the longest leg. Never skip over a
-  // neighbouring palace, or change the month, day or hour landing.
+  // Count each leg inclusively. The last position of a leg is also the
+  // first of the next: lift and tap it again even though the index repeats.
   function rhythm(result) {
     const steps=getLiurenVisualSequence(result);
     const day=result.lunar.month, hour=day+result.lunar.day;
-    const legs=[steps.slice(0,day),steps.slice(day,hour),steps.slice(hour)];
-    let count=steps.length;
-    while(count>14){
-      const longest=legs.reduce((a,b)=>a.length>=b.length?a:b);
-      if(longest.length<=6)break;
-      longest.splice(1,6);
-      count-=6;
-    }
-    const keys=[];
-    for(const leg of legs){
-      // At a shared landing a longer press can stand for the second tap.
-      if(count>12 && leg.length>1 && keys.at(-1)?.index===leg[0])leg.shift();
-      for(const index of leg)keys.push({index});
-      keys[keys.length-1].pause=true;
-    }
-    // The first touch is at 430 ms. Leave the final label lit for 1.1 s,
-    // then allow 480 ms for the result to fade in, totaling seven seconds.
-    const duration=6520, first=430, final=duration-1100;
-    const interval=(final-first-2*220)/(keys.length-1);
-    let hit=first;
-    keys.forEach((key,n)=>{
-      key.hit=hit;
-      const gap=n ? hit-keys[n-1].hit : first;
-      key.travel=n ? Math.min(510,gap*.7) : first;
-      key.start=hit-key.travel;
-      hit+=interval+(key.pause?220:0);
+    const first=360, boundary=135, hold=720, reveal=480;
+    const budget=7000-first-2*boundary-hold-reveal;
+    // Short walks need not stretch to seven seconds. For longer walks
+    // preserve enough time for the rise, travel and landing of every tap.
+    const interval=Math.max(152,Math.min(320,budget/(steps.length-1)));
+    let hit=0;
+    const keys=steps.map((index,n)=>{
+      const gap=n===0 ? first : interval+(n===day || n===hour ? boundary : 0);
+      hit+=gap;
+      const travel=n===0 ? gap : gap*.75;
+      return {index,hit,start:hit-travel,travel,leg:n<day ? 0 : n<hour ? 1 : 2};
     });
-    return {keys,duration};
+    return {keys,interval,duration:Math.round(hit+hold)};
   }
-
 
   // Unpack just the one skinned, indexed primitive in the bundled WebXR asset.
   function rig(T,buffer) {
@@ -598,7 +581,10 @@
       return [x,y];
     };
     stageState.resize=size=>{
-      if(canvas.width!==size)renderer.setSize(size,size,false);
+      if(canvas.width!==size){
+        renderer.setSize(size,size,false);
+        stageState.staticPose=false;
+      }
     };
     canvas.addEventListener('webglcontextlost',()=>{
       stageState.lost=true;
@@ -640,7 +626,10 @@
       const g=lines.children[n+1];
       return {g,parts:g.children,hit:-Infinity};
     });
-    let current=-1, prior=-1, changedAt=-Infinity;
+    const step=animation?.interval || 320;
+    const trail=Math.min(265,step*.8);
+    const fade=Math.min(310,step*1.18);
+    let current=-1;
     const locate=(el,x,y)=>{
       el.setAttribute('cx',x.toFixed(2));el.setAttribute('cy',y.toFixed(2));
     };
@@ -651,10 +640,17 @@
         art.resize(size);
         board.prepend(art.canvas);
       }
-      if(art && !art.lost)art.draw(i,j,t,lift,press);
+      if(art && !art.lost){
+        if(reduced.matches) {
+          if(!art.staticPose)art.draw(-1,-1,1,0,0);
+          art.staticPose=true;
+        } else {
+          art.staticPose=false;
+          art.draw(i,j,t,lift,press);
+        }
+      }
       if(landed){
-        prior=current;
-        changedAt=now;
+        if(current>=0)marks[current].left=now;
         current=contact;
         marks[current].hit=now;
       }
@@ -662,9 +658,10 @@
         // Keep the previous label legible until the next fingertip touches.
         const {g,parts,hit}=marks[n];
         const elapsed=now-hit;
-        const travel=clip(elapsed/265);
+        const travel=clip(elapsed/trail);
         const active=current===n;
-        const light=active ? .74+.26*ease(elapsed/105) : n===prior ? 1-ease((now-changedAt)/340) : 0;
+        const afterglow=1-ease((now-(marks[n].left ?? -Infinity))/fade);
+        const light=active ? .8+.2*ease(elapsed/70) : afterglow;
         btn.classList.toggle('lr-touch',contact===n);
         btn.classList.toggle('lr-current',active);
         btn.style.setProperty('--light',light.toFixed(3));
@@ -695,7 +692,7 @@
         }
       });
     }
-    if(!animation || reduced.matches){
+    if(!animation){
       draw(-1,-1,1,0,0,settled);
       if(settled>=0){
         const source=buttons[settled];
@@ -708,42 +705,79 @@
           verdict.querySelector(tag).textContent=source.querySelector(tag).textContent;
         }
         board.append(verdict);
-        if(reduced.matches)audioFx.sound(0,true);
       }
       return;
     }
     const {keys,duration}=animation;
-    const origin=performance.now();
-    let n=0, lastTouch=-1, samples=0;
+    const counter=document.querySelector('[data-liuren-start-text]');
+    const en=document.documentElement.lang==='en';
+    const phases=en ? ['Month','Day','Hour'] : ['数月','数日','数时'];
+    function count(n){
+      if(!counter)return;
+      const label=phases[keys[Math.max(n,0)].leg];
+      const total=(n+1)+' / '+keys.length;
+      counter.textContent=label+(en ? ' · '+total+' taps' : ' · 已点 '+total+' 次');
+    }
+    count(-1);
+    let n=0,lastTouch=-1,samples=0,time=0,previous=performance.now();
     const frame=now=>{
-      if(!board.isConnected)return;
-      const time=now-origin;
+      if(!board.isConnected || animation!==run)return;
+      // Never jump across a whole lift when resuming from a slow frame or
+      // a background tab. Only the completed gesture can reveal the result.
+      if(!document.hidden)time+=Math.min(54,Math.max(0,now-previous));
+      previous=now;
       samples++;
       if(samples===9 && time>380 && size>398 && art && !art.lost)art.resize(398);
       if(samples===18 && time>1100 && size>334 && art && !art.lost)art.resize(334);
       // Give each contact at least one frame even if the GPU missed a beat.
       if(n+1<keys.length && time>=keys[n+1].start && lastTouch===n)n++;
-      const key=keys[n],back=time>duration-480 && lastTouch===keys.length-1;
+      const key=keys[n],back=time>duration-350 && lastTouch===keys.length-1;
       const landed=time>=key.hit && lastTouch!==n;
       if(landed)lastTouch=n;
-      const t=clip(back ? (time-duration+480)/480 : (time-key.start)/key.travel);
+      const t=clip(back ? (time-duration+350)/350 : (time-key.start)/key.travel);
       const progress=ease(t);
       const press=(n || back ? 1-ease(t/.24) : 0)+(back ? 0 : ease((t-.7)/.3));
       const prev=n ? keys[n-1].index : -1;
+      const lift=Math.sin(Math.PI*progress)*(!back && prev===key.index ? 1.6 : 1);
       draw(back?key.index:prev,back?-1:key.index,progress,
-        Math.sin(Math.PI*progress),press,lastTouch===n ? key.index : -1,time,landed);
-      if(landed)audioFx.sound(n,n===keys.length-1);
-      if(time<duration && !reduced.matches) requestAnimationFrame(frame);
+        lift,press,lastTouch===n ? key.index : -1,time,landed);
+      if(landed){
+        count(n);
+        audioFx.sound(n,n===keys.length-1);
+      }
+      if(time<duration || lastTouch<keys.length-1)requestAnimationFrame(frame);
+      else animation.finish?.();
     };
-    frame(origin);
+    frame(previous);
   }
 
-  // Use the original calendar, palace order, results and navigation.
+  // Keep the calendar, input handling and result rendering in the app.
+  // Only this standalone page replaces the fixed timeout with a completion
+  // callback. A reset, navigation or new cast invalidates the previous run.
   const originalPath=window.renderLiurenPath;
-  const originalTime=window.getLiurenVisualDurationMs;
   let run=null,stage=null;
-  window.getLiurenVisualDurationMs = result=> reduced.matches
-    ? originalTime(result) : rhythm(result).duration;
+  window.getLiurenVisualDurationMs=result=>rhythm(result).duration;
+  window.calculateLiurenFromInputs=()=>{
+    cancelLiurenReveal();
+    const runId=liurenCastRunId;
+    liurenPhase='casting';
+    liurenHasStarted=false;
+    liurenXuRecordId=makeWentianUuid();
+    const result=updateLiurenPreview({phase:'casting'});
+    if(!result || !run){
+      liurenPhase='idle';
+      return;
+    }
+    run.finish=()=>{
+      if(runId!==liurenCastRunId || liurenPhase!=='casting')return;
+      liurenPhase='revealed';
+      liurenHasStarted=true;
+      updateLiurenPreview({phase:'revealed',enter:true});
+      trackWentianFeatureEvent('liuren','completed','完成'+(result.palace?.name || '六壬')+'起课',{
+        palace:result.palace?.name || '',source:'wentian-app'
+      });
+    };
+  };
   window.renderLiurenPath = (result,reveal,options)=>{
     run=options?.animate ? rhythm(result) : null;
     return originalPath(result,reveal,options).replace('liuren-hand-board-base.webp',poster);

@@ -1,5 +1,6 @@
 /* Standalone left-palm study. The original numerals, names and readings
    are rendered by the app, in the original palace order. */
+[data-liuren-start-text]{font-variant-numeric:tabular-nums}
 .liuren-hand-board.lr-motion {
   aspect-ratio:1; isolation:isolate; container-type:inline-size;
   background:radial-gradient(ellipse at 53% 56%,#6b4328 0,#392317 39%,#201410 74%,#170e0c 100%);
@@ -104,6 +105,8 @@ html[lang="en"] .lr-verdict em {font-size:12px}
 @keyframes lr-back {from{opacity:1}to{opacity:0}}
 @media(prefers-reduced-motion:reduce){
   .lr-motion.is-revealed .lr-art,.lr-motion.is-revealed img{opacity:0}
+  .lr-motion :is(.lr-spark,.lr-glint,.lr-ring,.lr-bloom){display:none}
+  .liuren-hand-board.lr-motion .liuren-palace-button {transform:translate(-50%,-50%)}
   .liuren-hand-board.lr-motion * {animation:none!important;transition:none!important}
 }
 .lr-motion .lr-audio {
