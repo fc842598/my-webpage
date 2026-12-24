@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="zh-CN" data-yangzhai="mobile-preview">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow">
+  <title>阳宅居住方位 · 九宫安位 | 阅天AI 手机预览</title>
+  <link rel="icon" href="../images/wentian-prototype-assets/wentian-brand-logo-ai-gold-v1.webp">
+  <link rel="preload" as="image" href="../images/yangzhai-usage/preview-sky.webp">
+  <link rel="preload" as="image" href="../images/yangzhai-usage/preview-faces.webp">
+  <link rel="preload" as="image" href="../images/yangzhai-usage/preview-villa.webp">
+  <link rel="stylesheet" href="../css/yangzhai-board.css?v=1">
+  <style>.starting body > :is(header,main,footer){visibility:hidden}</style>
+  <script>
+    // Show the night sky until the deferred script has built the board and selected the opening view.
+    document.documentElement.classList.add("starting");
+    document.addEventListener("DOMContentLoaded", () => document.documentElement.classList.remove("starting"), { once:true });
+  </script>
+  <script defer src="../js/yangzhai-desktop-data.js?v=20260604b"></script>
+  <script defer src="../js/yangzhai-board.js?v=1"></script>
+  <link rel="stylesheet" href="../css/yangzhai-mobile-preview.css?v=1">
+  <script defer src="../js/yangzhai-mobile-preview.js?v=1"></script>
+</head>
+<body>
+  <div class="sky" aria-hidden="true"></div>
+  <svg class="defs" aria-hidden="true" width="0" height="0"><defs>
+    <symbol id="play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4z" fill="currentColor"/></symbol>
+    <symbol id="undo" viewBox="0 0 24 24"><path d="M9 5 3 11l6 6M3 11h11q7 0 7 8"/></symbol>
+    <symbol id="cross" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="back" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+    <symbol id="compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M17 7l-3 7-7 3 3-7zM10 10l4 4"/></symbol>
+    <symbol id="guide" viewBox="0 0 24 24"><path d="M2 5q5-2 10 1 5-3 10-1v15q-5-2-10 1-5-3-10-1zM12 6v15"/></symbol>
+    <symbol id="bins" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/></symbol>
+    <symbol id="reset" viewBox="0 0 24 24"><path d="M3 3v6h6M3 9a9 9 0 1 1 .5 7"/></symbol>
+    <symbol id="fill" viewBox="0 0 24 24"><path d="M9 4q1 8 8 8-7 1-8 9-1-8-8-9 7 0 8-8ZM18 2q0 5 4 5-4 0-4 5 0-5-4-5 4 0 4-5ZM19 16v6m-3-3h6"/></symbol>
+    <symbol id="kitchen" viewBox="0 0 24 24"><path d="M2 9h20M4 9l1 10h14l1-10M8 9q0-6 8-6M2 13h2m16 0h2M7 21h10M9 14h6"/></symbol>
+    <symbol id="bath" viewBox="0 0 24 24"><path d="M4 12V6a3 3 0 0 1 6 0m-2 1h4M2 12h20l-2 7H4zM6 19l-1 2m13-2 1 2M9 9v.4m3-.4v.4"/></symbol>
+    <symbol id="living" viewBox="0 0 24 24"><path d="M5 11V7q0-2 2-2h10q2 0 2 2v4M6 15v-2a2 2 0 1 0-4 0v5h20v-5a2 2 0 1 0-4 0v2H6ZM5 19v2m14-2v2M12 5v7"/></symbol>
+  </defs></svg>
+  <header><div class="bar">
+    <a href="wentian-app.html#screen-1" class="brand"><img src="../images/wentian-prototype-assets/wentian-brand-logo-ai-gold-v1.webp" alt="返回阅天首页"></a>
+    <h1>阳宅方位</h1>
+    <nav>
+      <button id="replay"><svg><use href="#play"/></svg><span>重播</span></button>
+      <button data-open="directionModal"><svg><use href="#compass"/></svg>方向</button>
+      <button data-open="startPlacement"><svg><use href="#guide"/></svg>说明</button>
+    </nav>
+  </div></header>
+  <main id="workbench">
+    <section class="stage" aria-label="九宫安位，上南下北，左东右西">
+      <div class="dial">
+        <div id="palaceGrid" aria-label="九宫方位"></div>
+      </div>
+    </section>
+    <div class="panel">
+      <section id="pickerStage">
+        <div class="top"><svg class="chooseArrow" aria-hidden="true"><use href="#arrow"/></svg><h2>选择家人</h2><small>可多选，再点移除</small>
+          <button data-action="undo" title="撤销上一步（Ctrl + Z）" disabled><svg><use href="#undo"/></svg>撤销</button>
+          <button data-action="reset"><svg><use href="#bins"/></svg>清空全部</button></div>
+        <p class="hint">点选方位后，选择家人或房间。</p>
+        <div class="active" aria-live="polite">
+          <span id="firstHint"><svg><use href="#back"/></svg><span></span></span>
+          <span id="activePalaceName"></span><span id="activePalaceRole"></span>
+          <button data-option="清空"><svg><use href="#bins"/></svg><span>清空此处</span></button>
+        </div>
+        <div id="optionGrid"></div>
+        <div id="ages" hidden>
+          <label hidden>爷爷（外公）<select data-age="grandpa"><option value="under65">65岁前</option><option value="65plus">65岁后</option></select></label>
+          <label hidden>奶奶（外婆）<select data-age="grandma"><option value="under65">65岁前</option><option value="65plus">65岁后</option></select></label>
+        </div>
+        <h3>选择房间</h3>
+        <div id="spaces"></div>
+        <div class="actions">
+          <button data-action="autofill"><svg><use href="#fill"/></svg>按长幼自动安排</button>
+          <button class="primary" data-action="analyze" disabled>查看解读<svg><use href="#arrow"/></svg></button>
+        </div>
+      </section>
+      <section id="results" hidden>
+        <div class="top"><h2>方位解读</h2><button data-action="edit"><svg><use href="#back"/></svg>返回修改</button></div>
+        <div id="locatorQueue"><span id="currentBadge"></span><select aria-label="选择要看的家人或房间"></select></div>
+        <div class="result-help"><span id="resultMeta"></span><span>点方位或名单切换</span><button id="expandText" aria-expanded="false">展开阅读</button></div>
+        <div id="resultGrid" aria-live="polite" tabindex="0"></div>
+        <div class="paging">
+          <button data-step="-1"><svg><use href="#back"/></svg><span>上一条<b></b></span></button>
+          <button data-step="1"><span>下一条<b></b></span><svg><use href="#arrow"/></svg></button>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="bar">
+    <div><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">粤ICP备2026055337号-1</a>　© 2026 阅天AI</div>
+    <p>仅供传统文化学习参考，请结合实际居住情况判断。</p>
+    <div><a href="privacy.html">隐私政策</a>　<a href="contact.html">联系我们</a></div>
+  </footer>
+  <dialog id="compassHelp" aria-labelledby="meterTitle">
+    <button data-close aria-label="关闭指南针"><svg><use href="#cross"/></svg></button>
+    <h2 id="meterTitle">手机指南针</h2>
+    <p class="how">站在房屋中心，平放手机，让屏幕上沿指向房间。</p>
+    <div class="meter" aria-hidden="true">
+      <div class="rotor">
+        <svg viewBox="-150 -150 300 300" class="rose">
+          <circle r="139"/><circle r="119"/><circle r="77"/>
+          <path class="crosshair" d="M-84 0h168M0-84V84M-59-59 59 59M-59 59 59-59"/>
+          <path fill="#9bbbba" d="M-13 0 0 78 13 0Z"/>
+          <path fill="#fa6647" d="M-13 0 0-78 13 0Z"/>
+          <path fill="#fff6cf" opacity=".45" d="M0-78 13 0 0 78Z"/>
+          <circle r="8" fill="#fedd99"/>
+        </svg>
+      </div>
+      <i></i>
+    </div>
+    <output id="bearing" aria-live="off">等待读数</output>
+    <p id="compassStatus" role="status"></p>
+    <button id="useBearing" class="primary" disabled>等待定位</button>
+    <button id="retryCompass" class="primary" hidden>重新测量</button>
+    <button data-close class="manual">返回九宫格手动选择</button>
+  </dialog>
+  <dialog id="confirm" aria-labelledby="confirmTitle" aria-describedby="confirmBody">
+    <h2 id="confirmTitle"></h2>
+    <p id="confirmBody"></p>
+    <div class="actions"><button data-close autofocus>取消</button><button id="accept" class="primary"></button></div>
+  </dialog>
+  <dialog id="startPlacement" aria-labelledby="stepsHeading">
+    <button data-close aria-label="关闭"><svg><use href="#cross"/></svg></button>
+    <h2 id="stepsHeading">使用说明</h2>
+    <div class="lesson">
+      <div class="sample">
+        <div class="demo-grid" aria-hidden="true"></div>
+        <p id="demoHint" aria-live="polite"></p>
+      </div>
+      <div>
+        <div class="steps">
+          <button data-demo="0"><b>一</b><span><strong>找到房屋中心</strong>点中宫的“指南针”测量。九宫格上南下北，左东右西。</span></button>
+          <button data-demo="1"><b>二</b><span><strong>按实际居住位置安位</strong>例如父亲住西北，就把“父亲”拖入西北。也可先点西北，再点“父亲”。</span></button>
+          <button data-demo="2"><b>三</b><span><strong>查看解读</strong>点“查看解读”，再点上方的方位、上方的名单或下方的按钮切换解读。</span></button>
+        </div>
+        <button data-close class="primary">开始安排<svg><use href="#arrow"/></svg></button>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="directionModal" aria-labelledby="directionHelpTitle">
+    <button data-close aria-label="关闭"><svg><use href="#cross"/></svg></button>
+    <h2 id="directionHelpTitle">朝向怎么看</h2>
+    <div class="lesson">
+      <div class="sample">
+        <svg class="plan" viewBox="0 0 300 300" role="img" aria-label="户型朝向示例，中心点为红色，西北房间为金色">
+          <circle cx="150" cy="150" r="148" fill="#fcf7e7" stroke="#d5bc87"/>
+          <circle cx="150" cy="150" r="141" stroke-dasharray="1 6.38" stroke="#b7924d" stroke-width="6"/>
+          <g class="layout">
+            <rect x="58" y="58" width="184" height="184" fill="#e9efe6" stroke="none"/>
+            <path d="M181 181h60v60h-60z" fill="#f4d183" stroke="none"/>
+            <path d="M58 58h184v184H58zM120 58v61H94m-22 0H58m120-61v60h38m22 0h4M58 181h59v22m0 20v19m64 0v-61h14m20 0h27" stroke-width="5"/>
+            <path d="M94 119V97a22 22 0 0 0-22 22m144 0V97a22 22 0 0 1 22 22M117 203H97a20 20 0 0 0 20 20m78-42v20a20 20 0 0 0 20-20" stroke="#82978a"/>
+            <path d="M72 58h30m103 0h19M58 135v23m184 44v20M78 242h15m110 0h17" stroke="#c8dece" stroke-width="4"/>
+            <path d="M150 46v208M46 150h208M57 57l186 186M57 243 243 57" stroke="#b1894d" stroke-dasharray="3 4" stroke-width="1"/>
+            <circle cx="150" cy="150" r="7" fill="#b94827" stroke="#fffcde" stroke-width="3"/>
+          </g>
+          <g class="directions" stroke="none" fill="currentColor" text-anchor="middle">
+            <text x="150" y="36">南</text><text x="270" y="156">西</text>
+            <text x="150" y="276">北</text><text x="30" y="156">东</text>
+          </g>
+        </svg>
+        <div class="segment" aria-label="旋转示例户型"><button data-north="top">北在上</button><button data-north="bottom">南在上</button></div>
+      </div>
+      <div>
+        <ol class="direction-list">
+          <li><strong>1　先找房屋中心</strong><span>图中的红点是判断方位的基准。</span></li>
+          <li><strong>2　把正北对准盘面下方</strong><span>用指南针找到正北。如果户型图上北下南，就把图转半圈，和九宫格对齐。</span></li>
+          <li><strong>3　按实际居住位置安位</strong><span id="planHint" aria-live="polite"></span></li>
+        </ol>
+        <button data-close class="primary">知道了</button>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>

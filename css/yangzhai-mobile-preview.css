@@ -1,0 +1,205 @@
+:root{
+  --unit:clamp(13px,3.6vw,16px);
+  --phone:min(100%,510px);
+  --boardHeight:clamp(247px,min(88vw,42svh),427px);
+  --gap:clamp(6px,1svh,11px)
+}
+body{display:block;min-height:100svh;-webkit-text-size-adjust:100%;padding-bottom:env(safe-area-inset-bottom)}
+button,a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.sky{background-position:22% center}
+header{padding-top:env(safe-area-inset-top);font-size:1em}
+.bar,main{width:var(--phone);margin:auto;padding-inline:clamp(10px,3.3vw,17px)}
+.brand img{width:1.18em}
+h1{font-size:1.23em;margin:0 0 0 .55em;border:0;padding:0;letter-spacing:.03em}
+nav{gap:.84em;font-size:.93em}
+nav button{gap:.25em;min-height:46px}
+header .bar{height:clamp(46px,6.2svh,58px)}
+main{display:block;padding-top:var(--gap)}
+.dial{aspect-ratio:auto;height:var(--boardHeight);font-size:clamp(11px,3.09vw,15.5px)}
+#palaceGrid{padding:.56em;gap:.48em;box-shadow:inset 0 0 0 1px #ffe5a3,inset 0 0 0 3px #674b21,0 3px #9c7235,0 5px #efc98b,0 11px 24px #030b207a}
+#palaceGrid .palace-cell{padding:.75em .77em .65em}
+.palace-top strong{font-size:1.37em;letter-spacing:0}
+.palace-top>span{gap:.19em;padding:.12em;font-size:.96em}
+.palace-role{font-size:1em}
+.plus{width:1.65em}
+.items{font-size:1em}
+.single .chip{font-size:1.03em}
+.single .face,.single svg{width:1.9em;height:1.9em}
+.items:not(.single){font-size:.94em;gap:.15em}
+.cell-action{font-size:.97em}
+#startCompass{min-height:0;gap:.24em;padding:.45em;box-shadow:inset 0 0 1.2em #ffdc8c4f,0 3px #7f5e2e;background:radial-gradient(#246a5f,#0c3531 85%)}
+#startCompass b{display:flex;align-items:center;gap:.28em;font:600 1em/1.45 "Microsoft YaHei",sans-serif;letter-spacing:.07em}
+#startCompass b:after{content:'›'}
+.compass-icon{display:grid;place-items:center;position:relative;height:65%;aspect-ratio:1;border-radius:50%;border:1px solid #f5ce78;box-shadow:0 0 0 2px #061c24,0 0 0 3px #d6a765,0 4px 8px #0008;background:repeating-conic-gradient(#f6d681 0deg 2deg,transparent 2deg 15deg),#092e38}
+.compass-icon:before{content:"";position:absolute;inset:11%;border-radius:50%;background:radial-gradient(#346987,#0e3242 70%);border:1px solid #f1d18a99}
+.compass-icon i{position:absolute;inset:4% 31%;background:linear-gradient(#fb7352 50%,#ffedb0 50%);clip-path:polygon(50% 0,94% 50%,50% 100%,6% 50%);rotate:32deg}
+.compass-icon:after{content:"";width:16%;height:16%;background:#fff6d4;box-shadow:0 0 0 2px #be8f3a;z-index:1;border-radius:50%}
+.panel{margin-top:calc(var(--gap) + 6px);height:auto;padding:.86em 1em;border-radius:1.15em}
+#pickerStage,#results{height:auto}
+#pickerStage .active{order:-1;min-height:42px;padding:.36em .8em;gap:.6em}
+#firstHint{font-size:1em;gap:.55em}
+#firstHint svg{rotate:90deg}
+#activePalaceName{font-size:1.1em}
+.active button{min-height:32px;font-size:.92em}
+#pickerStage .top{height:2.78em;gap:.65em;justify-content:start}
+#pickerStage h2,#pickerStage h3{font:600 1.04em/1.4 "Microsoft YaHei",sans-serif;letter-spacing:.02em;margin:0}
+#pickerStage .top small{margin-left:auto;color:#73705f}
+#pickerStage .top:has(button:enabled) small{display:none}
+#pickerStage .hint{display:none}
+#pickerStage h3:last-of-type{height:2.4em}
+.top button{padding:.45em 0;font-size:.94em;min-height:36px}
+#pickerStage .top button:last-child{margin-left:0}
+#optionGrid,#spaces,.actions,.paging{gap:.42em}
+#optionGrid{flex:none;grid-template-rows:repeat(2,clamp(57px,min(9svh,18vw),88px))}
+#optionGrid .option-btn{gap:.28em;font-weight:500;font-size:.97em}
+#optionGrid .face{height:min(58%,78cqw)}
+#optionGrid .option-btn:nth-last-child(-n+2)>span:last-child{font-size:min(.92em,19.8cqw)}
+#spaces .option-btn{min-height:39px;height:2.95em}
+.actions{margin-top:.8em}
+.actions button,dialog .primary{height:3.16em;min-height:43px;font-size:1em;gap:.34em}
+#ages{display:flex;gap:.6em;flex-wrap:wrap}
+#ages label{display:flex;align-items:center;gap:.5em;padding-top:.62em;font-size:.95em}
+#ages select{font-size:16px;font-weight:500;padding:.3em .5em;width:auto}
+footer.bar{padding-block:.72em;justify-content:center;text-align:center;font-size:11px;line-height:1.48}
+footer.bar div{display:none}
+.reading .dial{height:clamp(189px,27svh,300px)}
+.reading #palaceGrid .palace-cell{padding:.65em .72em;gap:.24em}
+.reading .palace-top strong{font-size:1.23em}
+.reading .cell-action{display:none}
+.reading .filled .cell-action{display:none}
+.reading .panel{height:max(383px,calc(100dvh - clamp(189px,27svh,300px) - 6.2svh - 68px - env(safe-area-inset-top) - env(safe-area-inset-bottom)))}
+#results{height:100%}
+#results .top h2{font-size:1.32em}
+#results .top button{padding:.44em .74em;background:#e1eee9;color:#16463b;border-radius:.55em}
+#locatorQueue{margin-top:.55em}
+#locatorQueue select{font-size:16px;padding:.66em .5em .66em 3.2em}
+.result-help{font-size:.87em}
+.reading-card h3{font-size:1.26em}
+.reading-card p{font-size:max(16px,1em)}
+.paging{padding-top:.52em;margin-top:.45em}
+.paging button{padding:.42em .6em;font-size:.94em}
+.paging b{font-size:.93em}
+.paging svg{width:1.18em}
+body:has(dialog[open]){overflow:hidden}
+dialog{width:calc(100vw - 24px);max-width:470px;max-height:90dvh;padding:1.45em;overscroll-behavior:contain}
+dialog::backdrop{background:#061326bf}
+dialog h2{font-size:1.38em}
+dialog button[data-close][aria-label]{top:.66em;right:.64em;width:42px;height:42px}
+dialog .primary{margin-top:.9em}
+.lesson{margin-top:.9em;grid-template-columns:1fr;gap:.76em}
+.sample{gap:.7em}
+.demo-grid{width:min(100%,33svh);max-width:300px;font-size:clamp(8px,2.28vw,11px)}
+.demo-grid .palace-top strong{font-size:1.35em}
+.demo-grid .center{font-size:1.1em}
+.steps button,.direction-list li{padding:.55em .66em;font-size:.95em;line-height:1.5}
+.plan{width:min(63vw,28svh)}
+.direction-list,.steps{gap:.45em}
+#confirm{width:min(91vw,420px)}
+@media(max-height:740px){
+  :root{--boardHeight:clamp(234px,38.5svh,283px)}
+  .panel{padding:.72em .86em}
+  #pickerStage .top{height:2.5em}
+  #pickerStage h3:last-of-type{height:2.06em}
+  #pickerStage .active{min-height:36px}
+  .active button{min-height:26px}
+  .actions{margin-top:.54em}
+  .single .face,.single svg{width:1.65em;height:1.65em}
+}
+@media(max-width:350px){
+  nav{gap:.66em}
+  nav svg{display:none}
+  .dial{font-size:10px}
+  #firstHint{font-size:.92em}
+  .actions button{font-size:.92em}
+  .paging button{padding:.36em;font-size:.88em}
+}
+
+#compassHelp{background:radial-gradient(ellipse at 50% 35%,#195659,#0b2633 63%,#091b2c);border:1px solid #efce91;color:#fff2cf;box-shadow:inset 0 0 0 4px #102b37,inset 0 0 0 5px #ffe3a544,0 12px 40px #0008;padding:1.6em 1.28em 1.1em;text-align:center}
+#compassHelp h2{font-size:1.32em;line-height:1.4}
+#compassHelp p{color:#deede8;line-height:1.55;font-size:.96em}
+#compassHelp .how{margin:.64em 0 1.2em}
+.meter{position:relative;margin:auto;width:min(69vw,36svh,326px);aspect-ratio:1;background:radial-gradient(circle at 44% 40%,#1c5060,#0d2639 58%,#051b28 70%);border-radius:50%;border:2px solid #eac383;box-shadow:0 0 0 4px #1a3844,0 0 0 5px #b78b4d,0 8px 16px #010f2377}
+.meter>i{position:absolute;left:calc(50% - 9px);top:-9px;border-inline:9px solid transparent;border-top:19px solid #ffd583;filter:drop-shadow(0 2px 3px #1a1000)}
+.rotor{position:absolute;inset:0;opacity:.38;--heading:0deg;transform:rotate(calc(0deg - var(--heading)))}
+.rotor.live{opacity:1}
+.rotor:before,.rotor:after{content:"";position:absolute;inset:1.5%;border-radius:50%;background:repeating-conic-gradient(#d3af76 0 .6deg,transparent .65deg 3deg);mask:radial-gradient(transparent 65.8%,black 66%)}
+.rotor:after{background:repeating-conic-gradient(#fff5c5 0 .65deg,transparent .73deg 15deg);mask:radial-gradient(transparent 61%,black 61.2%)}
+.rose{width:100%;height:100%;stroke:#e3c5849c;stroke-width:.72}
+.rose .crosshair{stroke-dasharray:3 4}
+.rotor>span{position:absolute;inset:0;display:flex;justify-content:center;align-items:start;padding-top:11%;transform:rotate(var(--angle))}
+.rotor b{font-size:clamp(13px,3.7vw,19px);color:#edd9b6;transform:rotate(calc(var(--heading) - var(--angle)))}
+.rotor>span:nth-of-type(odd) b{font-size:clamp(16px,4.5vw,22px);line-height:1.2;color:white}
+.rotor>span:first-of-type b{color:#ff937c}
+#bearing{display:block;color:#ffdb96;font-size:1.65em;font-weight:bold;margin-top:.76em;font-variant-numeric:tabular-nums}
+#compassStatus{min-height:3.1em;margin:.32em 0 0}
+#compassHelp .primary{color:#14362f;background:linear-gradient(#fff0c2,#e5b870);border-color:#fff1b9;margin:.6em 0;font-size:1.1em}
+#compassHelp .manual{width:100%;min-height:42px;color:#d7e5ec}
+
+#pickerStage .top .chooseArrow{margin-right:-.35em}
+.result-help #resultMeta,#expandText{white-space:nowrap}
+.demo-grid .compass-icon{height:56%}
+.demo-grid .center b{font:600 1em/1.4 "Microsoft YaHei",sans-serif;letter-spacing:.05em}
+dialog button[data-close][aria-label]:focus-visible{outline-offset:-6px;border-radius:50%}
+#expandText{color:#155949;font-weight:600;padding:.42em .56em;border:1px solid #b7ccc6;border-radius:.56em;background:#f5faf7}
+.result-help{margin:.3em 0;gap:.55em}
+.result-help span:nth-child(2){margin-right:auto}
+.reading.full-text .stage{display:none}
+.reading.full-text .panel{margin-top:0;height:calc(100dvh - max(46px,6.2svh) - 52px - env(safe-area-inset-top) - env(safe-area-inset-bottom));min-height:290px}
+#resultGrid{overscroll-behavior-y:auto;padding-bottom:10px}
+#resultGrid.can-scroll{mask-image:linear-gradient(black calc(100% - 18px),transparent)}
+@media(max-width:360px){
+ .result-help span:nth-child(2){display:none}
+}
+@media(max-height:620px) and (max-width:490px){
+ :root{--boardHeight:211px;--unit:12px;--gap:5px}
+ header .bar{height:40px}
+ nav button{min-height:40px}
+ .dial{font-size:10px}
+ #palaceGrid .palace-cell{padding:.63em .75em}
+ #pickerStage .top{height:2.32em}
+ #pickerStage h3:last-of-type{height:1.9em}
+ #optionGrid{grid-template-rows:repeat(2,53px)}
+ #spaces .option-btn{min-height:36px}
+ .actions button{min-height:39px}
+ .reading .dial{height:169px}
+ .reading #palaceGrid .palace-cell{padding:.48em .64em}
+ .reading .panel{min-height:304px;height:calc(100dvh - 237px - env(safe-area-inset-top))}
+ .reading .result-help span:nth-child(2){display:none}
+ .reading #results .top button{min-height:30px}
+ .reading #locatorQueue{margin-top:.3em}
+ .reading .paging{padding-top:.25em;margin-top:.25em}
+ .reading .tags{font-size:.87em}
+}
+@media(min-width:500px) and (max-height:850px){
+ :root{--unit:14px;--boardHeight:38svh}
+ .dial{font-size:12px}
+ .reading .dial{font-size:11px}
+}
+@media(min-width:640px) and (max-height:545px){
+ :root{--unit:12px;--gap:6px}
+ .bar,main{width:min(98vw,950px);padding-inline:8px}
+ main{display:grid;grid-template-columns:1fr 1.08fr;gap:18px;align-items:start}
+ .panel{margin-top:0}
+ .dial{height:clamp(260px,100svh - 88px,347px);font-size:min(1.55vw,12px)}
+ .reading .dial{height:clamp(240px,100svh - 88px,347px)}
+ .reading .panel{height:max(300px,calc(100dvh - 81px))}
+ header .bar,nav button{height:40px;min-height:40px}
+ .reading.full-text{display:block}
+ .reading.full-text .panel{height:calc(100dvh - 83px)}
+ .meter{width:36vh}
+ #compassHelp{max-width:640px;display:none}
+ #compassHelp[open]{display:grid;grid-template-columns:40% 1fr;align-items:center;gap:.35em;padding:1.1em 1.4em}
+ #compassHelp>*,#compassHelp .how,#compassHelp .primary{grid-column:2;margin:0}
+ #compassHelp .meter{grid-column:1;grid-row:1 / span 6;width:min(52vh,200px);margin:auto}
+ #compassHelp .rotor b{font-size:11px}
+ #compassHelp .rotor>span:nth-of-type(odd) b{font-size:14px}
+}
+
+#pickerStage .top button{min-height:0;height:100%}
+@media(max-height:620px) and (max-width:490px){
+  #pickerStage h3:last-of-type{display:none}
+  #spaces{margin-top:.52em}
+}
+@media(max-height:545px) and (min-width:640px){
+  #pickerStage h3:last-of-type{height:2em}
+}

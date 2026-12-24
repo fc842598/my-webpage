@@ -2,7 +2,9 @@
   'use strict';
   const $ = selector => document.querySelector(selector);
   const desktopData = window.YUETIAN_YANGZHAI_DESKTOP_DATA || {};
-  const storageKey = 'yuetian-yangzhai-desktop-preview-v1';
+  const surface = document.documentElement.dataset.yangzhai || 'desktop-preview';
+  const mobilePreview = surface === 'mobile-preview';
+  const storageKey = 'yuetian-yangzhai-'+surface+'-v1';
   // Same palace order, family mappings, text conversion as yangzhai.html. Show the full reading as in ed3404bc.
   const palaces = [
     { key: "xun", gua: "巽", dir: "东南", role: "长女位", defaultItem: "长女" },
@@ -285,6 +287,9 @@
     const saved = JSON.parse(localStorage.getItem(storageKey));
     if(saved && positions.some(p=>p.key===saved.active)) {
       state.active = saved.active;
+      for (const key of Object.keys(elderAgeDefaults)) {
+        if (saved.elderAges?.[key]==='under65') state.elderAges[key]='under65';
+      }
       for (const {key} of positions) {
         const items = saved.placements?.[key];
         if (Array.isArray(items)) state.placements[key] = items.filter(label => options.some(o => o.type !== 'clear' && o.label === label));
@@ -377,7 +382,18 @@
       const count = getPlacementCount();
       const next = !directionChosen ? 'direction' : !items.length ? 'person' : 'result';
       $('#pickerStage').dataset.next = next;
-      $('#firstHint span').textContent = pending ? '点左边的方位，放入'+pending : '先点左边的方位，选房间的位置';
+      const where = mobilePreview ? '上方' : '左边';
+      $('#firstHint span').textContent = pending ? '点'+where+'的方位，放入'+pending :
+        mobilePreview ? '先点上方的方位，或用指南针测方向' : '先点左边的方位，选房间的位置';
+      if (mobilePreview) {
+        const ages=$('#ages');
+        for (const input of ages.querySelectorAll('select')) {
+          const key=input.dataset.age;
+          input.closest('label').hidden=!items.some(label=>getOption(label).elderKey===key);
+          input.value=state.elderAges[key];
+        }
+        ages.hidden=!ages.querySelector('label:not([hidden])');
+      }
       $('.hint').textContent = !directionChosen ? '按实际居住位置安排，也可以拖动头像到左边。' :
         !items.length ? '已选'+palace.dir+'，请点下方的家人或房间。' :
         '已安排 '+count+' 项。可继续选方位，或点下方“查看解读”。';
@@ -411,7 +427,9 @@
     queue.disabled=readings.length===1;
     $('.paging').hidden=readings.length<2;
     $('.paging').classList.toggle('pair',readings.length===2);
-    $('.result-help span:last-child').textContent=readings.length>1?'点左侧方位或上方名单切换':'点“返回修改”可添加家人或房间';
+    $('.result-help span:nth-child(2)').textContent=readings.length>1?
+      (mobilePreview?'点方位或名单切换':'点左侧方位或上方名单切换'):
+      (mobilePreview?'返回修改可添加家人':'点“返回修改”可添加家人或房间');
     for (const btn of document.querySelectorAll('[data-step]')) {
       const target=readings[(state.activeResult+Number(btn.dataset.step)+readings.length)%readings.length];
       const prev=btn.dataset.step==='-1';
@@ -571,6 +589,7 @@
   function edit() {
     state.analyzed = false;
     render();
+    if (mobilePreview) window.scrollTo(0,0);
     cells.get(state.active).focus({preventScroll:true});
   }
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -594,7 +613,7 @@
     arc.onfinish=arc.oncancel=()=>token.remove();
   }
 
-  const tourKey='yuetian-yangzhai-preview-tour-seen';
+  const tourKey=mobilePreview ? storageKey+'-opening' : 'yuetian-yangzhai-preview-tour-seen';
   function markFirstVisit() {
     try {
       if (localStorage.getItem(tourKey)) return false;
@@ -609,12 +628,12 @@
     clearTimeout(openingTimer);
     openingTimer=null;
     document.body.classList.remove('opening');
-    replay.querySelector('span').textContent='重播开场';
+    replay.querySelector('span').textContent=mobilePreview?'重播':'重播开场';
   }
   function playOpening() {
     if (openingTimer) return stopOpening();
     document.body.classList.add('opening');
-    replay.querySelector('span').textContent='跳过开场';
+    replay.querySelector('span').textContent=mobilePreview?'跳过':'跳过开场';
     openingTimer=setTimeout(stopOpening,2400);
   }
   replay.addEventListener('click',playOpening);
@@ -628,6 +647,13 @@
     $('#accept').dataset.action=clear?'clearAll':'replaceAll';
     $('#confirm').showModal();
   }
+  $('#ages')?.addEventListener('change', e=>{
+    const key=e.target.dataset.age;
+    if (!Object.hasOwn(elderAgeDefaults,key)) return;
+    state.elderAges[key]=e.target.value;
+    readings=[];
+    render();
+  });
   queue.addEventListener('change',()=>chooseResult(Number(queue.value)));
   document.addEventListener('keydown',e=>{
     if (e.key==='Escape') stopOpening();
@@ -684,6 +710,7 @@
     else if (action==='analyze' && getPlacementCount()) {
       analyze();
       render();
+      if (mobilePreview) window.scrollTo(0,0);
       $('[data-action="edit"]').focus({preventScroll:true});
     }
   });
@@ -697,6 +724,6 @@
   render();
   const firstVisit=markFirstVisit();
   if (['#startPlacement','#yangzhaiIntro','#directionGuide'].includes(location.hash)) {
-    openGuide(location.hash==='#directionGuide'?'directionModal':'startPlacement');
+    openGuide(location.hash==='#startPlacement'?'startPlacement':'directionModal');
   } else if (firstVisit && !reduced.matches) playOpening();
 })();
