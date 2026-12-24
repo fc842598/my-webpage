@@ -384,7 +384,7 @@
       $('#pickerStage').dataset.next = next;
       const where = mobilePreview ? '上方' : '左边';
       $('#firstHint span').textContent = pending ? '点'+where+'的方位，放入'+pending :
-        mobilePreview ? '先点上方的方位，或用指南针测方向' : '先点左边的方位，选房间的位置';
+        mobilePreview ? '点选方位，或点中宫对准正南' : '先点左边的方位，选房间的位置';
       if (mobilePreview) {
         const ages=$('#ages');
         for (const input of ages.querySelectorAll('select')) {
@@ -412,7 +412,18 @@
   function analyze(restore = false) {
     if (!readings.length) {
       readings = buildResults();
-      queue.replaceChildren(...readings.map((item,i)=>new Option(item.label+'　·　'+item.palaceTitle,i)));
+      if (mobilePreview) {
+        const choices=$('#readingChoices');
+        choices.hidden=readings.length<2;
+        choices.innerHTML=readings.map((item,i)=>{
+          const name=getOption(item.rawLabel).short || item.label;
+          return `<button data-reading="${i}" aria-pressed="false" aria-label="${escapeHtml(item.label)}，${getPalace(item.palaceKey).dir}">
+            ${badge(item.rawLabel)}<span><b>${escapeHtml(item.label.length>4 ? name : item.label)}</b><small>${getPalace(item.palaceKey).dir}</small></span>
+          </button>`;
+        }).join('');
+      } else {
+        queue.replaceChildren(...readings.map((item,i)=>new Option(item.label+'　·　'+item.palaceTitle,i)));
+      }
     }
     state.analyzed = !!readings.length;
     if (!restore) state.activeResult = Math.max(0,readings.findIndex(r=>r.palaceKey===state.active));
@@ -422,14 +433,19 @@
     if (lastReading===current) return;
     lastReading = current;
     $('#resultMeta').textContent = '第 '+current.number+' 条 / 共 '+readings.length+' 条';
-    queue.value = String(state.activeResult);
-    $('#currentBadge').innerHTML=badge(current.rawLabel);
-    queue.disabled=readings.length===1;
+    if (mobilePreview) {
+      $('#readingChoices [aria-pressed="true"]')?.setAttribute('aria-pressed','false');
+      $('#readingChoices').children[state.activeResult].setAttribute('aria-pressed','true');
+    } else {
+      queue.value = String(state.activeResult);
+      $('#currentBadge').innerHTML=badge(current.rawLabel);
+      queue.disabled=readings.length===1;
+    }
     $('.paging').hidden=readings.length<2;
     $('.paging').classList.toggle('pair',readings.length===2);
     $('.result-help span:nth-child(2)').textContent=readings.length>1?
-      (mobilePreview?'点方位或名单切换':'点左侧方位或上方名单切换'):
-      (mobilePreview?'返回修改可添加家人':'点“返回修改”可添加家人或房间');
+      (mobilePreview?'点头像或房间切换解读':'点左侧方位或上方名单切换'):
+      (mobilePreview?'返回修改可添加家人或房间':'点“返回修改”可添加家人或房间');
     for (const btn of document.querySelectorAll('[data-step]')) {
       const target=readings[(state.activeResult+Number(btn.dataset.step)+readings.length)%readings.length];
       const prev=btn.dataset.step==='-1';
@@ -448,9 +464,16 @@
     resultGrid.scrollTop = 0;
   }
   function chooseResult(index) {
-    if (!readings[index] || index===state.activeResult) return;
-    state.activeResult = index;
-    render();
+    if (!readings[index]) return;
+    if (index!==state.activeResult) {
+      state.activeResult = index;
+      render();
+    }
+    if (mobilePreview) {
+      const start=$('#results');
+      const target=resultGrid.getBoundingClientRect().top-start.getBoundingClientRect().top>innerHeight*.72 ? resultGrid : start;
+      target.scrollIntoView({block:'start'});
+    }
   }
   function page(delta) {
     chooseResult((state.activeResult+delta+readings.length)%readings.length);
@@ -506,6 +529,7 @@
     if (document.querySelector('dialog[open]') || state.analyzed || drag || !e.isPrimary || e.button!==0) return;
     const piece = e.target.closest('.option-btn,[data-piece]');
     if (!piece) return;
+    if (mobilePreview && e.pointerType==='touch' && piece.matches('.option-btn') && !e.target.closest('.face,svg')) return;
     drag = {id:e.pointerId, x:e.clientX, y:e.clientY, piece,
       from:piece.closest('[data-palace]')?.dataset.palace, label:piece.dataset.piece||piece.dataset.option};
   });
@@ -622,21 +646,16 @@
     } catch { return false; }
   }
   // The opening only animates the actual board. It never changes a placement.
-  const replay=$('#replay');
   function stopOpening() {
     if (!openingTimer) return;
     clearTimeout(openingTimer);
     openingTimer=null;
     document.body.classList.remove('opening');
-    replay.querySelector('span').textContent=mobilePreview?'重播':'重播开场';
   }
   function playOpening() {
-    if (openingTimer) return stopOpening();
     document.body.classList.add('opening');
-    replay.querySelector('span').textContent=mobilePreview?'跳过':'跳过开场';
     openingTimer=setTimeout(stopOpening,2400);
   }
-  replay.addEventListener('click',playOpening);
   window.addEventListener('pagehide',stopOpening);
   function confirmChange(action) {
     const clear=action==='reset';
@@ -654,7 +673,7 @@
     readings=[];
     render();
   });
-  queue.addEventListener('change',()=>chooseResult(Number(queue.value)));
+  queue?.addEventListener('change',()=>chooseResult(Number(queue.value)));
   document.addEventListener('keydown',e=>{
     if (e.key==='Escape') stopOpening();
     if (drag && e.key==='Escape') return endDrag(e);
@@ -671,7 +690,6 @@
   document.addEventListener('click', e=>{
     const el = e.target.closest('button');
     if (!el) return;
-    if (el===replay) return;
     stopOpening();
     const {palace,option,action,step,open,demo,north} = el.dataset;
     if (open) return openGuide(open);
@@ -682,6 +700,7 @@
       if (el.matches('#startPlacement .primary') && state.analyzed) edit();
       return;
     }
+    if (mobilePreview && el.dataset.reading!==undefined) return chooseResult(Number(el.dataset.reading));
     if (step) return page(Number(step));
     if (palace && state.analyzed) {
       const piece = e.target.closest('[data-piece]')?.dataset.piece;
@@ -691,7 +710,10 @@
           if (readings[index].palaceKey===palace && !el.querySelector('[data-piece="'+readings[index].rawLabel+'"]')) return chooseResult(index);
         }
       }
-      if (!piece && palace===state.active) return;
+      if (!piece && palace===state.active) {
+        if (mobilePreview) chooseResult(state.activeResult);
+        return;
+      }
       return chooseResult(readings.findIndex(r=>r.palaceKey===palace && (!piece || r.rawLabel===piece)));
     }
     if (palace) {
@@ -710,7 +732,7 @@
     else if (action==='analyze' && getPlacementCount()) {
       analyze();
       render();
-      if (mobilePreview) window.scrollTo(0,0);
+      if (mobilePreview) chooseResult(state.activeResult);
       $('[data-action="edit"]').focus({preventScroll:true});
     }
   });

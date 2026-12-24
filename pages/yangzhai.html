@@ -65,7 +65,7 @@
   <link rel="preload" as="image" href="../images/yangzhai-usage/preview-sky.webp">
   <link rel="preload" as="image" href="../images/yangzhai-usage/preview-faces.webp">
   <link rel="preload" as="image" href="../images/yangzhai-usage/preview-villa.webp">
-  <link rel="stylesheet" href="../css/yangzhai-board.css?v=1">
+  <link rel="stylesheet" href="../css/yangzhai-board.css?v=2">
   <style>.starting body > :is(header,main,footer){visibility:hidden}</style>
   <script>
     // Show the night sky until the deferred script has built the board and selected the opening view.
@@ -73,12 +73,11 @@
     document.addEventListener("DOMContentLoaded", () => document.documentElement.classList.remove("starting"), { once:true });
   </script>
   <script defer src="../js/yangzhai-desktop-data.js?v=20260604b"></script>
-  <script defer src="../js/yangzhai-board.js?v=1"></script>
+  <script defer src="../js/yangzhai-board.js?v=2"></script>
 </head>
 <body>
   <div class="sky" aria-hidden="true"></div>
   <svg class="defs" aria-hidden="true" width="0" height="0"><defs>
-    <symbol id="play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4z" fill="currentColor"/></symbol>
     <symbol id="undo" viewBox="0 0 24 24"><path d="M9 5 3 11l6 6M3 11h11q7 0 7 8"/></symbol>
     <symbol id="cross" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
     <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
@@ -96,7 +95,6 @@
     <a href="../index.html" class="brand"><img src="../images/wentian-prototype-assets/wentian-brand-logo-ai-gold-v1.webp" alt="">阅天</a>
     <h1>阳宅居住方位</h1>
     <nav>
-      <button id="replay"><svg><use href="#play"/></svg><span>重播开场</span></button>
       <button data-open="directionModal"><svg><use href="#compass"/></svg>怎么看方向</button>
       <button data-open="startPlacement"><svg><use href="#guide"/></svg>使用说明</button>
       <a href="../index.html"><svg><use href="#back"/></svg>返回首页</a>
