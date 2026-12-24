@@ -2341,3 +2341,6 @@ html[lang="en"] .article-bottom-link::before {
 .article-orbit__related-note {
   display: none !important;
 }
+
+/* Legacy article exports included a standalone notice. The service terms live in the site footer. */
+[data-ziwei-disclaimer="1"] { display:none; }

@@ -12,9 +12,6 @@ import { normalizeEnglishZiweiTerms } from "./english-ziwei-terminology.mjs";
 const site = "https://yuetianai.com";
 const defaultImage = `${site}/images/home2/triad-tian-bg.webp`;
 
-// 免责声明块：与 _add_disclaimer_1213.py 的 CN / EN 逐字一致，模板内置，保证新生成页面自带声明。
-const DISCLAIMER_CN = '<div data-ziwei-disclaimer="1" style="margin:18px 0;padding:12px 16px;background:#f7f7f8;border-left:4px solid #bbb;color:#666;font-size:13px;line-height:1.7;">免责声明：本文所谈紫微斗数内容属传统命理文化知识介绍，仅供参考，请勿迷信；命盘解读不构成对现实人生的确定性预测，重要决定请结合实际情况独立判断。</div>';
-const DISCLAIMER_EN = '<div data-ziwei-disclaimer="1" style="margin:18px 0;padding:12px 16px;background:#f7f7f8;border-left:4px solid #bbb;color:#666;font-size:13px;line-height:1.7;">Disclaimer: The Zi Wei Dou Shu content on this page is an introduction to traditional Chinese metaphysics culture, for entertainment and reference only. It is not a determination of real-world outcomes. Please make important decisions based on your own judgment.</div>';
 
 // 编辑型支柱页守卫（必须在 --rebuild 顶层调用之前初始化）：
 // 带此标记的专题页由人工编辑维护，发文流水线不得用自动卡片清单覆盖。
@@ -632,7 +629,6 @@ ${sideLinksHtml(article)}
       </aside>
     </div>
 ${bottomChartCtaHtml()}
-    ${DISCLAIMER_CN}
   </main>
   <footer class="site-footer"><div class="container site-footer__legal"><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">粤ICP备2026055337号-1</a>　<span>© 2026 阅天AI Copyright, All Rights Reserved. Powered By 阅天工作室</span>　</div></footer>
 </body>
@@ -730,7 +726,6 @@ function englishPage(article, time) {
         <a class="card-link" href="../../pages/mingbook-onepage.html">Open your chart →</a>
       </aside>
     </div>
-    ${DISCLAIMER_EN}
   </main>
   <footer class="site-footer"><div class="container site-footer__legal"><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">Yue ICP 2026055337-1</a>　<span>© 2026 YuetianAI. All Rights Reserved. Powered By Yuetian Studio</span>　</div></footer>
 </body>
@@ -2462,7 +2457,6 @@ ${externalCards}
 ${groups}
       </div>
     </section>
-    ${DISCLAIMER_CN}
   </main>
 </body>
 </html>
@@ -2632,7 +2626,6 @@ ${cards}
         </details>
       </div>
     </section>
-    ${DISCLAIMER_CN}
   </main>
 </body>
 </html>
@@ -2850,7 +2843,6 @@ ${cards}
         </details>
       </div>
     </section>
-    ${DISCLAIMER_EN}
   </main>
 </body>
 </html>

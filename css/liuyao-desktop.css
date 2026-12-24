@@ -20,7 +20,6 @@
     filter:drop-shadow(0 4px 5px #130702);
   }
   .ly-scene:has(.ly-hex) .ly-metal { opacity:0; }
-  .liuyao-page [data-ziwei-disclaimer] { text-wrap:balance; }
   .ly-physical .ly-metal { transition:opacity .22s; }
   .ly-physical:has(.ly-hex) .ly-tray { filter:brightness(.79); }
   .ly-physical .ly-tray { transition:filter .25s; }
@@ -109,7 +108,6 @@
   @media (max-height:730px), (max-width:1040px) {
     .liuyao-page .mbp-nav { height:56px; }
     .liuyao-page .liuyao-shell { min-height:calc(100svh - 56px); width:94%; }
-    .liuyao-page [data-ziwei-disclaimer] { padding:6px 0 10px !important; }
     .liuyao-page .mbp-liuyao-ask { gap:10px; }
     .liuyao-page .mbp-liuyao-ask:has(.is-approved) textarea { min-height:50px; height:62px; padding:10px 14px; }
     .liuyao-page .mbp-liuyao-modal:has(.is-approved) .mbp-liuyao-head { margin-bottom:10px; }

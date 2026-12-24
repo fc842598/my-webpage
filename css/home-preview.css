@@ -153,4 +153,3 @@ dialog ul { font-size:13px; color:#c9b18a; padding:0 }
 .big,.mark,.step-mark { font:24px var(--serif); color:var(--gold) }
 
 .footer-grid a { display:block; padding:4px 0 }
-[data-ziwei-disclaimer] { border-top:1px solid var(--line); padding-top:16px; margin-top:24px; color:#afbcca; font-size:14px }
