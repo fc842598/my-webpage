@@ -3,7 +3,7 @@
   const $ = selector => document.querySelector(selector);
   const desktopData = window.YUETIAN_YANGZHAI_DESKTOP_DATA || {};
   const storageKey = 'yuetian-yangzhai-desktop-preview-v1';
-  // Same palace order, family mappings, text conversion and readings as yangzhai.html.
+  // Same palace order, family mappings, text conversion as yangzhai.html. Show the full reading as in ed3404bc.
   const palaces = [
     { key: "xun", gua: "巽", dir: "东南", role: "长女位", defaultItem: "长女" },
     { key: "li", gua: "离", dir: "正南", role: "二女位", defaultItem: "二女" },
@@ -224,7 +224,8 @@
     return legacy ? { no: legacy[0], name: legacy[1], index: legacy[2] } : null;
   };
   const getHexReading = (hex) => hex ? (hexReadings[Number(hex.no)] || null) : null;
-  const getReadingText = (reading) => reading?.original || reading?.summary || reading?.quote || "";
+  // Never substitute a quote or an editorial summary for the original text.
+  const getReadingText = (reading) => reading?.original || "";
   function buildResults() {
     const results = [];
     palaces
@@ -246,7 +247,7 @@
         if (option.type === "space") {
           const rule = spaceRules[label] || {};
           const matched = (rule.preferredPalaces || []).includes(palace.key);
-          const text = formatHanText(formatReadingText(rule.original || `${rule.meaning || ""}${rule.preference || ""}`) || "空间象义待补。");
+          const text = formatHanText(formatReadingText(rule.original) || "空间象义待补。");
           results.push({
             ...base,
             tag: matched ? "方位适配" : "位置待调",
@@ -266,8 +267,7 @@
           ...base,
           tag: matched ? "本位相合" : "卦象解读",
           title: formatHanText(hex ? `${displayLabel}住${palace.gua}宫 · 第${hex.no}卦 ${hex.name}` : `${displayLabel}住${palace.gua}宫`),
-          body: `传统象义：${displayLabel}在${palace.dir}，对应${hex?.name || palace.role}，可作家庭分工与居住体验的观察提示。\n现实检查：先看采光、通风、动线、隐私和同住者的实际感受，再讨论是否调整。\n单一住宅方位不能判定婚姻破散、寿命或疾病；原文保留作传统文化学习，不是对居住者的断言。`,
-          original: bodyLines.join("\n"),
+          body: bodyLines.join("\n"),
           source: formatHanText(reading?.source || sourceTitle)
         });
       }));
@@ -298,151 +298,295 @@
 
   const grid = $('#palaceGrid');
   const resultGrid = $('#resultGrid');
+  const queue = $('#locatorQueue select');
   const portrait = i => i < 8
-    ? `<img src="../images/wentian-prototype-assets/yangzhai-avatar-${portraits[i]}.webp" alt="">`
+    ? `<img draggable="false" src="../images/wentian-prototype-assets/yangzhai-avatar-${portraits[i]}.webp" alt="">`
     : `<span class="elder e${i}" aria-hidden="true"></span>`;
   const trigram = key => `<svg class="gua" viewBox="0 0 28 21" aria-hidden="true">${[2,1,0].map((n,i) =>
     `<path d="M0 ${3+i*7}${trigrams[key] & (1<<n) ? 'h28' : 'h11m6 0h11'}"/>`).join('')}</svg>`;
-  grid.innerHTML = palaces.map(p => p.key === 'center'
-    ? '<div class="center"><img src="../images/yangzhai-usage/preview-house.webp" alt="房屋中心"><b>中宫</b></div>'
-    : `<button class="palace-cell" data-palace="${p.key}">
-        <span class="palace-top"><strong>${p.dir}</strong><span>${trigram(p.key)}${p.gua}</span></span>
-        <span class="palace-role">${p.role}</span><span class="items"></span>
-       </button>`).join('');
+  function badge(label) {
+    const i = families.findIndex(o=>o.label===label);
+    return i >= 0 ? portrait(i) : icon(icons[spaces.findIndex(o=>o.label===label)]);
+  }
+  function makeBoard(demo) {
+    const tag = demo ? 'div' : 'button';
+    return palaces.map(p => p.key === 'center'
+      ? '<div class="center"><img draggable="false" src="../images/yangzhai-usage/preview-house.webp" alt="房屋中心"><b>中宫</b></div>'
+      : `<${tag} class="palace-cell" ${demo ? '' : 'data-palace="'+p.key+'"'}>
+          <span class="palace-top"><strong>${p.dir}</strong><span>${trigram(p.key)}${p.gua}</span></span>
+          <span class="palace-role">${p.role}</span><span class="items"><span class="plus">＋</span></span>
+        </${tag}>`).join('');
+  }
+  grid.innerHTML = makeBoard(false);
   for (const [selector,group] of [['#optionGrid',families],['#spaces',spaces]]) {
-    $(selector).innerHTML = group.map((o,i)=>`<button class="option-btn" data-option="${o.label}">
-      ${group===families ? portrait(i) : icon(icons[i])}<span>${o.label}</span></button>`).join('');
+    $(selector).innerHTML = group.map(o=>`<button class="option-btn" data-option="${o.label}">
+      ${badge(o.label)}<span>${o.label}</span></button>`).join('');
   }
 
+  const cells = new Map([...grid.querySelectorAll('[data-palace]')].map(cell=>[cell.dataset.palace,cell]));
+  const undoStack = [];
   let bearing = 0;
   let readings = [];
+  let lastReading;
+  let activeKey;
+  function updateItems(area, items, selected) {
+    // Keep existing pieces in place while switching views and paging the text.
+    const visible = items.slice(0,2);
+    if (selected && !visible.includes(selected)) visible[1] = selected;
+    const signature = visible.join('|') + ':' + items.length;
+    if (area.dataset.pieces !== signature) {
+      area.dataset.pieces = signature;
+      area.classList.toggle('single',items.length===1);
+      area.innerHTML = !items.length ? '<span class="plus">＋</span>' :
+        visible.map(label=>`<span class="chip" data-piece="${escapeHtml(label)}">${items.length===1 ? badge(label) : ''}${escapeHtml(getDisplayLabel(label,'pill'))}</span>`).join('') +
+        (items.length>2 ? '<span class="more">+'+(items.length-2)+'</span>' : '');
+    }
+    for (const chip of area.querySelectorAll('.chip')) chip.classList.toggle('now',chip.dataset.piece===selected);
+  }
   function render() {
-    readings = state.analyzed ? buildResults() : [];
-    if (!readings.length) state.analyzed = false;
     if (!readings[state.activeResult]) state.activeResult = 0;
-    const current = readings[state.activeResult];
+    const current = state.analyzed ? readings[state.activeResult] : null;
     if (current) state.active = current.palaceKey;
     const palace = getPalace(state.active);
     $('#pickerStage').hidden = state.analyzed;
     $('#results').hidden = !state.analyzed;
     $('#workbench').classList.toggle('reading',state.analyzed);
-    bearing += ((compass[state.active] - bearing) % 360 + 540) % 360 - 180;
-    $('.needle').style.transform = 'rotate('+bearing+'deg)';
+    if (activeKey !== state.active) {
+      activeKey = state.active;
+      bearing += ((compass[activeKey] - bearing) % 360 + 540) % 360 - 180;
+      $('.needle').style.transform = 'rotate('+bearing+'deg)';
+      $('#activePalaceName').innerHTML = trigram(palace.key)+palace.dir+' · '+palace.gua+'宫';
+      $('#activePalaceRole').textContent = palace.role;
+    }
     for (const p of positions) {
-      const cell = grid.querySelector('[data-palace="'+p.key+'"]');
+      const cell = cells.get(p.key);
       const active = p.key === state.active;
       const items = getItems(p.key);
       cell.classList.toggle('is-active',active);
       cell.setAttribute('aria-pressed', String(active));
       cell.disabled = state.analyzed && !items.length;
       cell.title = [p.dir,p.gua+'宫',...items].join(' · ');
-      const area = cell.querySelector('.items');
-      const selected = active && current ? current.rawLabel : items[0];
-      const others = items.filter(x=>x!==selected);
-      const visible = [selected,...others].slice(0,2);
-      area.classList.toggle('single',items.length===1);
-      const content = !items.length ? '<span class="plus">＋</span>' :
-        visible.map(label=>{
-          const index = readings.findIndex(r=>r.palaceKey===p.key && r.rawLabel===label);
-          const attrs = index<0 ? '' : 'data-result-index="'+index+'"';
-          const person = families.findIndex(o=>o.label===label);
-          const thumbnail = items.length!==1 ? '' : person>=0 ? portrait(person) : icon(icons[spaces.findIndex(o=>o.label===label)]);
-          return `<span class="chip ${index===state.activeResult?'now':''}" ${attrs}>${thumbnail}${escapeHtml(getDisplayLabel(label,'pill'))}</span>`;
-        }).join('') + (others.length>1 ? '<span class="more">+'+(others.length-1)+'</span>' : '');
-      if (area.dataset.html !== content) { area.innerHTML = content; area.dataset.html = content; }
+      updateItems(cell.querySelector('.items'),items,active && current ? current.rawLabel : null);
     }
     if (current) showReading(current);
     else {
-      $('#activePalaceName').innerHTML = trigram(palace.key)+palace.dir+' · '+palace.gua+'宫';
-      $('#activePalaceRole').textContent=palace.role;
       const items = getItems(state.active);
       document.querySelectorAll('.option-btn').forEach(btn=>{
         btn.setAttribute('aria-pressed',String(items.includes(btn.dataset.option)));
       });
       $('[data-option="清空"]').disabled = !items.length;
       $('[data-action="analyze"]').disabled = !getPlacementCount();
+      $('[data-action="undo"]').disabled = !undoStack.length;
     }
     try { localStorage.setItem(storageKey,JSON.stringify(state)); } catch {}
   }
 
-  function showReading(current) {
-    $('#resultMeta').textContent='第 '+current.number+' 条 / 共 '+readings.length+' 条';
+  function analyze(restore = false) {
+    if (!readings.length) {
+      readings = buildResults();
+      queue.replaceChildren(...readings.map((item,i)=>new Option(item.number+'. '+item.label+'　·　'+item.palaceTitle,i)));
+    }
+    state.analyzed = !!readings.length;
+    if (!restore) state.activeResult = Math.max(0,readings.findIndex(r=>r.palaceKey===state.active));
     document.querySelectorAll('[data-step]').forEach(b=>b.disabled=readings.length<2);
-    const choices = readings.map((item,i)=>`<option value="${i}">${item.number}. ${escapeHtml(item.label)}　·　${item.palaceTitle}</option>`).join('');
-    const queue = $('#locatorQueue select');
-    if (queue.innerHTML !== choices) queue.innerHTML = choices;
+  }
+  function showReading(current) {
+    if (lastReading===current) return;
+    lastReading = current;
+    $('#resultMeta').textContent = '第 '+current.number+' 条 / 共 '+readings.length+' 条';
     queue.value = String(state.activeResult);
-    const paragraphs = body=>body.split('\n').filter(Boolean).map(t=>'<p>'+escapeHtml(formatHanText(t))+'</p>').join('');
+    const paragraphs = current.body.split('\n').filter(Boolean).map(t=>'<p>'+escapeHtml(formatHanText(t))+'</p>').join('');
     resultGrid.innerHTML = `<article class="reading-card">
       <div class="tags"><span>${current.tag}</span><span>${current.palaceTitle}</span><span>${current.palaceRole}</span></div>
-      <h3>${escapeHtml(current.title)}</h3>${paragraphs(current.body)}
-      ${current.original ? '<details><summary>查看传统原文（不作个人结论）</summary>'+paragraphs(current.original)+'</details>' : ''}
+      <h3>${escapeHtml(current.title)}</h3>${paragraphs}
       <small>${escapeHtml(current.source)}</small></article>`;
-    resultGrid.scrollTop=0;
+    resultGrid.scrollTop = 0;
+  }
+  function chooseResult(index) {
+    if (!readings[index] || index===state.activeResult) return;
+    state.activeResult = index;
+    render();
+  }
+  function page(delta) {
+    chooseResult((state.activeResult+delta+readings.length)%readings.length);
+  }
+  function changePlacements(placements, active=state.active) {
+    if (JSON.stringify(state.placements) !== JSON.stringify(placements)) {
+      undoStack.push({placements:state.placements, active:state.active});
+      if (undoStack.length>50) undoStack.shift();
+      state.placements = placements;
+      readings = [];
+    }
+    state.active = active;
+    render();
+  }
+  function undo() {
+    if (!undoStack.length || state.analyzed) return;
+    Object.assign(state,undoStack.pop());
+    readings = [];
+    render();
+  }
+  function setItems(placements, key, items) {
+    if (items.size) placements[key] = [...items];
+    else delete placements[key];
+  }
+  function toggle(label) {
+    const placements = {...state.placements};
+    const items = new Set(getItems(state.active));
+    if (label==='清空') items.clear();
+    else if (items.has(label)) items.delete(label);
+    else items.add(label);
+    setItems(placements,state.active,items);
+    changePlacements(placements);
   }
 
-  function chooseResult(index) {
-    if (!readings[index]) return;
-    state.activeResult=index;
-    render();
+  // Capture only after a real drag. Ordinary clicks and keyboard selection stay native.
+  let drag;
+  const ghost = document.createElement('div');
+  ghost.className = 'ghost';
+  ghost.setAttribute('aria-hidden','true');
+  document.addEventListener('pointerdown',e=>{
+    if (state.analyzed || drag || !e.isPrimary || e.button!==0) return;
+    const piece = e.target.closest('.option-btn,[data-piece]');
+    if (!piece) return;
+    drag = {id:e.pointerId, x:e.clientX, y:e.clientY, piece,
+      from:piece.closest('[data-palace]')?.dataset.palace, label:piece.dataset.piece||piece.dataset.option};
+  });
+  function pointAt(x,y) {
+    const cell = document.elementFromPoint(x,y)?.closest('[data-palace]');
+    if (cell!==drag.target) {
+      drag.target?.classList.remove('drop-target');
+      cell?.classList.add('drop-target');
+      drag.target = cell;
+    }
+    ghost.style.transform = 'translate3d('+x+'px,'+y+'px,0) translate(-50%,-110%)';
   }
-  $('#locatorQueue').addEventListener('change',e=>chooseResult(Number(e.target.value)));
+  document.addEventListener('pointermove',e=>{
+    if (!drag || e.pointerId!==drag.id) return;
+    if (!drag.moving) {
+      if (Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<6) return;
+      drag.moving = true;
+      document.body.setPointerCapture(drag.id);
+      document.body.classList.add('dragging');
+      ghost.innerHTML = badge(drag.label)+'<span>'+escapeHtml(drag.label)+'</span>';
+      document.body.append(ghost);
+    }
+    pointAt(e.clientX,e.clientY);
+  });
+  function endDrag(e) {
+    if (!drag || (e.pointerId!=null && e.pointerId!==drag.id)) return;
+    if (e.type==='lostpointercapture' && e.target!==document.body) return;
+    const {id,from,label,moving} = drag;
+    const drop = moving && e.type==='pointerup' && !state.analyzed;
+    if (drop) pointAt(e.clientX,e.clientY);
+    const to = drag.target?.dataset.palace;
+    drag.target?.classList.remove('drop-target');
+    drag = null;
+    if (!moving) return;
+    if (document.body.hasPointerCapture(id)) document.body.releasePointerCapture(id);
+    document.body.classList.remove('dragging');
+    ghost.remove();
+    if (!drop || !to || to===from) return;
+    const placements = {...state.placements};
+    if (from) setItems(placements,from,new Set(getItems(from).filter(x=>x!==label)));
+    setItems(placements,to,new Set(getItems(to)).add(label));
+    changePlacements(placements,to);
+  }
+  for (const type of ['pointerup','pointercancel','lostpointercapture']) document.addEventListener(type,endDrag);
+  window.addEventListener('blur',endDrag);
+
+  const demoGrid = $('.demo-grid');
+  demoGrid.innerHTML = makeBoard(true);
+  function selectButton(selector,active) {
+    for (const button of document.querySelectorAll(selector)) button.setAttribute('aria-pressed',String(button===active));
+  }
+  function demoStep(step) {
+    selectButton('[data-demo]',$('[data-demo="'+step+'"]'));
+    const northWest = demoGrid.lastElementChild;
+    demoGrid.querySelector('.center').classList.toggle('highlight',step===0);
+    northWest.classList.toggle('is-active',step>0);
+    updateItems(northWest.querySelector('.items'),step ? ['父亲'] : [],null);
+    const hex = getHexEntry('父亲',getPalace('qian'));
+    $('#demoHint').textContent = ['中宫对应房屋中心','西北 · 乾宫　已安位父亲',
+      '父亲住乾宫 · 第'+hex.no+'卦 '+hex.name][step];
+  }
+  function orient(north) {
+    const top = north==='top';
+    selectButton('[data-north]',$('[data-north="'+north+'"]'));
+    $('.plan').classList.toggle('north-top',top);
+    const dirs = top ? '北东南西' : '南西北东';
+    document.querySelectorAll('.directions text').forEach((t,i)=>t.textContent=dirs[i]);
+    $('#planHint').textContent = top ? '金色房间在图的左上角。点“南在上”，看看它在盘面的位置。' :
+      '金色房间在右下角，对应西北。把长期住在这间房的人放入西北宫。';
+  }
+  function openGuide(id) {
+    if (id==='directionModal') orient('bottom');
+    else demoStep(0);
+    document.getElementById(id).showModal();
+  }
+  function edit() {
+    state.analyzed = false;
+    render();
+    cells.get(state.active).focus({preventScroll:true});
+  }
+  queue.addEventListener('change',()=>chooseResult(Number(queue.value)));
+  document.addEventListener('keydown',e=>{
+    if (drag && e.key==='Escape') return endDrag(e);
+    if (drag || document.querySelector('dialog[open]') || e.target.matches('select,input,textarea')) return;
+    if ((e.ctrlKey||e.metaKey) && !e.shiftKey && e.key.toLowerCase()==='z' && !state.analyzed) {
+      e.preventDefault();
+      undo();
+    }
+    if (state.analyzed && !e.altKey && !e.metaKey && !e.ctrlKey && ['ArrowLeft','ArrowRight'].includes(e.key)) {
+      e.preventDefault();
+      page(e.key==='ArrowLeft' ? -1 : 1);
+    }
+  });
   document.addEventListener('click', e=>{
-    const el=e.target.closest('button');
+    const el = e.target.closest('button');
     if (!el) return;
-    const {palace,option,action,step,open}=el.dataset;
-    if (open) return document.getElementById(open).showModal();
+    const {palace,option,action,step,open,view,demo,north} = el.dataset;
+    if (view) {
+      selectButton('[data-view]',el);
+      return $('.dial').classList.toggle('raised',view==='raised');
+    }
+    if (open) return openGuide(open);
+    if (demo!=null) return demoStep(Number(demo));
+    if (north) return orient(north);
     if ('close' in el.dataset) {
       el.closest('dialog').close();
-      if (el.matches('#startPlacement .primary') && state.analyzed) {
-        state.analyzed=false;
-        render();
-        grid.querySelector('.is-active').focus();
-      }
+      if (el.matches('#startPlacement .primary') && state.analyzed) edit();
       return;
     }
-    if (step) return chooseResult((state.activeResult+Number(step)+readings.length)%readings.length);
+    if (step) return page(Number(step));
     if (palace && state.analyzed) {
-      const target = e.target.closest('[data-result-index]');
-      return chooseResult(target ? Number(target.dataset.resultIndex) : readings.findIndex(r=>r.palaceKey===palace));
+      const piece = e.target.closest('[data-piece]')?.dataset.piece;
+      if (!piece && palace===state.active) return;
+      return chooseResult(readings.findIndex(r=>r.palaceKey===palace && (!piece || r.rawLabel===piece)));
     }
-    if (palace) state.active=palace;
-    else if (option) {
-      const items = new Set(getItems(state.active));
-      if (option==='清空') items.clear();
-      else if (items.has(option)) items.delete(option);
-      else items.add(option);
-      if (items.size) state.placements[state.active]=[...items];
-      else delete state.placements[state.active];
-    } else if (action==='reset') state.placements={};
-    else if (action==='autofill') state.placements=JSON.parse(JSON.stringify(defaultPlacements));
-    else if (action==='edit') state.analyzed=false;
+    if (palace && state.active!==palace) {
+      state.active = palace;
+      render();
+    } else if (option) toggle(option);
+    else if (action==='undo') undo();
+    else if (action==='reset') changePlacements({});
+    else if (action==='autofill') changePlacements(defaultPlacements);
+    else if (action==='edit') edit();
     else if (action==='analyze' && getPlacementCount()) {
-      state.analyzed=true;
-      state.activeResult=Math.max(0,buildResults().findIndex(r=>r.palaceKey===state.active));
-    } else return;
-    render();
-    if (['analyze','autofill'].includes(action) && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      // Sweep clockwise through occupied cells without delaying selection.
-      const ordered = [...grid.querySelectorAll('[data-palace]')].filter(cell=>getItems(cell.dataset.palace).length)
-        .sort((a,b)=>compass[a.dataset.palace]-compass[b.dataset.palace]);
-      ordered.forEach((cell,i)=>cell.animate([
-        {translate:'0 0',filter:'brightness(1)'},
-        {translate:'0 -6px',filter:'brightness(1.45) drop-shadow(0 1px 7px #ffcd62)'},
-        {translate:'0 0',filter:'brightness(1)'}
-      ],{duration:500,delay:i*80,easing:'ease-out'}));
+      analyze();
+      render();
+      $('[data-action="edit"]').focus({preventScroll:true});
     }
-    if (action==='analyze') $('[data-action="edit"]').focus();
-    if (action==='edit') grid.querySelector('.is-active').focus();
   });
-  for(const dialog of document.querySelectorAll('dialog')) {
+  for (const dialog of document.querySelectorAll('dialog')) {
     dialog.addEventListener('click',e=>{
       const r=dialog.getBoundingClientRect();
       if(e.target===dialog && (e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)) dialog.close();
     });
   }
+  if (state.analyzed) analyze(true);
   render();
   if (['#startPlacement','#yangzhaiIntro','#directionGuide'].includes(location.hash)) {
-    $(location.hash==='#directionGuide'?'#directionModal':'#startPlacement').showModal();
+    openGuide(location.hash==='#directionGuide'?'directionModal':'startPlacement');
   }
 })();
