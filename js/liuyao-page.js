@@ -237,6 +237,7 @@
     state.tossAnimation = null;
     state.drag = null;
     render();
+    if (animation.keyboard && getProgress() < 6) $('#mbpLiuyaoCoinStage')?.focus({preventScroll:true});
   }
 
   function stepTossAnimation() {
@@ -252,7 +253,20 @@
     }
     const elapsed = performance.now() - animation.startedAt;
     const duration = Math.max(480, animation.duration || LIUYAO_TOSS_ANIMATION_MS);
-    stage.querySelectorAll('.mbp-liuyao-coin-token').forEach((token, index) => {
+    if (window.liuyaoTable) {
+      const t = elapsed / duration;
+      window.liuyaoTable.animate(t);
+      const batch = animation.batch;
+      // Catch up after a background tab resumes without skipping or re-rolling a line.
+      if (batch && batch.length && t >= animation.nextLine) {
+        while (batch.length && t >= animation.nextLine) {
+          placeNextCast(batch.shift());
+          animation.nextLine += .08;
+        }
+        syncProgress(getProgress());
+        renderStack();
+      }
+    } else stage.querySelectorAll('.mbp-liuyao-coin-token').forEach((token, index) => {
       setCoinMotionVars(token, animation.motions[index], elapsed / duration);
     });
     if (elapsed >= duration) {
@@ -676,21 +690,36 @@
     if (!coins) return;
     const last = state.casts.filter(Boolean).at(-1);
     const animating = state.tossAnimation?.active;
-    const values = animating ? state.tossAnimation.cast.coins : (state.lastCoins.length ? state.lastCoins : [3, 2, 3]);
     const progress = getProgress();
+    const manual = state.mode === 'manual' && state.manualCoins?.[progress];
+    const editing = manual && manual.some(Boolean);
+    const values = editing ? manual : animating ? state.tossAnimation.cast.coins
+      : (last?.coins || (state.lastCoins.length === 3 ? state.lastCoins : [3, 2, 3]));
     const hasQuestion = Boolean(normalizeQuestion(state.question));
     const questionReady = Boolean(normalizeGate(state.questionGate, state.question)?.allowed);
     const exhausted = normalizeQuota(state.quota).remaining <= 0 && !questionReady;
-    const disabled = state.mode !== 'online' || state.gateLoading || exhausted || !hasQuestion || progress >= 6;
+    const disabled = Boolean(animating) || state.mode !== 'online' || state.gateLoading || exhausted || !hasQuestion || progress >= 6;
     const power = animating ? Math.max(18, Math.min(100, Number(state.tossAnimation.power) || 62)) : 0;
     const pull = state.drag?.pull || 0;
     const lateral = state.drag?.lateral || 0;
     const dragReady = state.drag?.ready;
-    const label = animating
+    const label = state.tossAnimation?.batch ? '正在成卦…' : animating
       ? `铜钱翻转中，落入${lineLabels[progress] || '本爻'}`
       : disabled
         ? (progress >= 6 ? '六爻已成' : exhausted ? '今日已满' : '先提交占问')
-        : `按住上拉，松手投${lineLabels[progress] || '本爻'}`;
+        : window.liuyaoTable ? '点击铜钱或上拉投币' : `按住上拉，松手投${lineLabels[progress] || '本爻'}`;
+    const table = window.liuyaoTable;
+    if (table && questionReady) {
+      table.render(values, state.tossAnimation, state.drag);
+      if (state.drag) {
+        // Do not replace the element holding pointer capture while pulling.
+        const stage = $('#mbpLiuyaoCoinStage');
+        stage?.classList.add('is-dragging');
+        stage?.classList.toggle('is-ready', !!dragReady);
+        if (stage) stage.querySelector('strong').textContent = dragReady ? '松手投币' : '向上拉';
+        return;
+      }
+    }
     const dragLift = Math.round(Math.max(0, pull) * 0.62);
     const dragTilt = Math.round(clamp(lateral / 5, -22, 22));
     const dragShadowOpacity = Math.max(0.08, 0.34 - (dragLift / 520)).toFixed(2);
@@ -703,7 +732,7 @@
         aria-disabled="${disabled ? 'true' : 'false'}"
         aria-label="${escapeHtml(label)}"
         style="--pull-y:${-pull}px;--drag-offset-x:${Math.round(lateral * .28)}px;--drag-lift:${dragLift}px;--drag-tilt:${dragTilt}deg;--drag-shadow-opacity:${dragShadowOpacity};--drag-shadow-scale:${dragShadowScale};--power:${(power / 100).toFixed(2)};">
-        ${values.map((coin, index) => `
+        ${table && questionReady ? '' : values.map((coin, index) => `
           <span class="mbp-liuyao-coin-token ${coin === 3 ? 'is-head' : 'is-tail'}" style="${coinStyleVars(index, coin, state.tossAnimation?.motions?.[index])}">
             <span class="mbp-liuyao-coin-shadow" aria-hidden="true"></span>
             <span class="mbp-liuyao-coin ${coin === 3 ? 'is-yang' : 'is-yin'}">
@@ -711,15 +740,15 @@
               <img class="mbp-liuyao-coin-face is-back" src="${LIUYAO_COIN_BACK_SRC}" alt="" aria-hidden="true" loading="eager" decoding="async">
               <img class="mbp-liuyao-coin-edge" src="${LIUYAO_COIN_EDGE_SRC}" alt="" aria-hidden="true" loading="eager" decoding="async">
             </span>
-            <em>${escapeHtml(animating || last || state.lastCoins.length ? getCoinFaceLabel(coin) : '待')}</em>
+            <em>${escapeHtml(coin && (animating || last || state.lastCoins.length) ? getCoinFaceLabel(coin) : '待')}</em>
           </span>
         `).join('')}
         <span class="mbp-liuyao-power"><i></i></span>
         <strong>${escapeHtml(label)}</strong>
       </div>
       <div class="mbp-liuyao-coin-faces">
-        <span>${last ? `第 ${progress} 爻` : '待投铜钱'}</span>
-        ${values.map((coin, index) => `<em class="${coin === 3 ? 'is-head' : 'is-tail'}">${index + 1} ${escapeHtml(animating || last || state.lastCoins.length ? getCoinFaceLabel(coin) : '待')}</em>`).join('')}
+        <span>${editing ? lineLabels[progress] : last ? `第 ${progress} 爻` : '待投铜钱'}</span>
+        ${values.map((coin, index) => `<em class="${coin === 3 ? 'is-head' : 'is-tail'}">${index + 1} ${escapeHtml(coin && (animating || last || state.lastCoins.length) ? getCoinFaceLabel(coin) : '待')}</em>`).join('')}
       </div>
     `;
   }
@@ -778,7 +807,7 @@
     const changedOriginal = getZhouyiOriginal(result.changed);
     const image = (hex, label) => {
       const src = getHexImageSrc(hex?.no);
-      return src ? `<img class="mbp-liuyao-hex-image" src="${escapeHtml(src)}" alt="${escapeHtml(`${label} ${hex?.name || ''}`)}" loading="lazy">` : '';
+      return src ? `<img class="mbp-liuyao-hex-image" src="${escapeHtml(src)}" alt="${escapeHtml(`${label} ${hex?.name || ''}`)}" loading="${window.liuyaoTable ? 'eager' : 'lazy'}">` : '';
     };
     const miniHex = (changed = false) => `
       <span class="mbp-liuyao-minihex" aria-hidden="true">
@@ -819,20 +848,24 @@
         ${pairCard('本卦', result.primary, primaryOriginal, false)}
         ${pairCard('变卦', result.changed, changedOriginal, true)}
       </div>
-      <article class="mbp-liuyao-reading-card">
+      <article class="mbp-liuyao-reading-card${text.length>34?' long':''}">
         <span>所问之事</span>
         <strong>${escapeHtml(text)}</strong>
       </article>
       <article class="mbp-liuyao-reading-card is-lines">
         <span>六爻明细</span>
         <div>
-          ${result.lines.map((line) => `<em>${escapeHtml(`${line.label} ${line.value}${line.name}${line.mark ? ` ${line.mark}` : ''} · ${line.coins.map(getCoinFaceLabel).join(' ')}`)}</em>`).join('')}
+          ${result.lines.map(line => `
+            <em class="${line.moving ? 'moving' : ''}">${escapeHtml(line.label + ' ' + line.value + line.name + (line.mark || ''))}<span>${escapeHtml(line.coins.map(getCoinFaceLabel).join('　'))}</span></em>
+          `).join('')}
         </div>
       </article>
       <article class="mbp-liuyao-ai-card">
         <span>AI 解卦</span>
         <strong>交给许大师，按本卦、变卦、动爻继续细断</strong>
         <p>本卦：${escapeHtml(primaryOriginal.text)}${result.changed?.name !== result.primary?.name ? `<br>变卦：${escapeHtml(changedOriginal.text)}` : ''}</p>
+        <button type="button" id="lyReturn" class="ly-tool">返回起卦台</button>
+        <button type="button" id="lyRestart" class="ly-tool">重新起卦</button>
         <button type="button" id="mbpLiuyaoAskXu">开始 AI 解卦</button>
       </article>
     `;
@@ -995,11 +1028,19 @@
     }
     document.querySelectorAll('[data-liuyao-mode]').forEach((button) => {
       button.classList.toggle('is-active', button.dataset.liuyaoMode === state.mode);
+      if (window.liuyaoTable) button.disabled = Boolean(state.tossAnimation?.active);
     });
     if (quota) {
       const daily = normalizeQuota(state.quota);
       quota.textContent = state.quotaLoading ? '确认中…' : `今日 ${daily.used}/${daily.limit}`;
       quota.classList.toggle('is-empty', daily.remaining <= 0);
+    }
+    if (window.liuyaoTable) {
+      if (ready && state.gateLoading === false && $('#mbpLiuyaoQuestion') !== document.activeElement) {
+        $('#mbpLiuyaoQuestion').scrollTop = 0;
+      }
+      $('#mbpLiuyaoQuestion').readOnly = Boolean(state.tossAnimation?.active);
+      $('#lyCapture').disabled = Boolean(state.tossAnimation?.active);
     }
     syncProgress(count);
     renderModePanel();
@@ -1020,6 +1061,7 @@
     state.gateLoading = false;
     state.tossAnimation = null;
     state.drag = null;
+    window.liuyaoTable?.reset();
     render();
   }
 
@@ -1117,6 +1159,7 @@
     state.tossAnimation = {
       active: true,
       cast,
+      keyboard: gesture.keyboard,
       lineIndex: lineIndex >= 0 ? lineIndex : getProgress(),
       power: Math.round(normalizedPower * 100),
       startedAt: performance.now(),
@@ -1131,6 +1174,18 @@
   async function autoCast() {
     if (!await ensureQuestionAllowed()) return;
     state.mode = 'online';
+    if (window.liuyaoTable && !matchMedia('(prefers-reduced-motion:reduce)').matches && getProgress() < 6) {
+      const batch = Array.from({ length: 6 - getProgress() }, () => makeCast());
+      const cast = batch.pop();
+      state.tossAnimation = {
+        active: true, batch, cast, nextLine: 1 - batch.length * .08,
+        power: LIUYAO_DEFAULT_POWER * 100, startedAt: performance.now(), duration: 1610,
+        motions: makeCoinMotions(cast.coins, LIUYAO_DEFAULT_POWER),
+      };
+      render();
+      startTossAnimationLoop();
+      return;
+    }
     while (getProgress() < 6) {
       const cast = makeCast();
       placeNextCast(cast);
@@ -1234,7 +1289,34 @@
     window.location.href = './wentian-app.html#screen-4';
   }
 
+  async function saveDesktopPicture() {
+    const table = window.liuyaoTable;
+    if (!table || state.tossAnimation?.active || !state.questionGate?.allowed) return;
+    const result = document.body.classList.contains('ly-finished') ? getResult() : null;
+    const art = document.querySelectorAll('#mbpLiuyaoResult .mbp-liuyao-hex-image');
+    const picture = {
+      question: state.question,
+      progress: getProgress(),
+      moving: result && formatMovingText(result.movingLines),
+      lines: lineLabels.map((label, i) => {
+        const cast = state.casts[i];
+        return { label, ...cast, faces: cast?.coins.map(getCoinFaceLabel).join('   ') };
+      }),
+      cards: result && [result.primary, result.changed].map((hex, i) => ({
+        title: hex.name, meta: formatHexMeta(hex), original: getZhouyiOriginal(hex), art: art[i],
+      })),
+    };
+    if (result && Array.from(art).some(img => !img.complete)) {
+      await Promise.race([
+        Promise.allSettled(Array.from(art, img => img.decode())),
+        new Promise(resolve => setTimeout(resolve, 2000)),
+      ]);
+    }
+    table.savePicture(picture);
+  }
+
   function bindEvents() {
+    $('#lyCapture')?.addEventListener('click', saveDesktopPicture);
     $('#mbpLiuyaoBack')?.addEventListener('click', (event) => {
       if (window.history.length > 1) {
         event.preventDefault();
@@ -1244,6 +1326,10 @@
     $('#mbpLiuyaoQuestion')?.addEventListener('input', () => {
       const nextQuestion = normalizeQuestion($('#mbpLiuyaoQuestion')?.value || '');
       const hadGate = Boolean(state.questionGate);
+      if (state.question !== nextQuestion) {
+        window.liuyaoTable?.reset();
+        state.drag = null;
+      }
       if (state.question !== nextQuestion && state.casts.length) {
         state.casts = [];
         state.manualCoins = Array.from({ length: 6 }, () => LIUYAO_MANUAL_EMPTY_COINS.slice());
@@ -1290,7 +1376,7 @@
     });
     document.addEventListener('pointerdown', (event) => {
       const stage = event.target.closest('#mbpLiuyaoCoinStage');
-      if (!stage || stage.getAttribute('aria-disabled') === 'true' || state.tossAnimation?.active) return;
+      if (event.button !== 0 || !event.isPrimary || !stage || stage.getAttribute('aria-disabled') === 'true' || state.tossAnimation?.active) return;
       state.drag = { id: event.pointerId, startX: event.clientX, startY: event.clientY, pull: 0, maxPull: 0, lateral: 0, ready: false };
       stage.setPointerCapture?.(event.pointerId);
       renderCoins();
@@ -1313,6 +1399,7 @@
       const gesture = { lateral: state.drag.lateral || 0, pull: peakPull };
       state.drag = null;
       if (shouldToss) tossLine(power, gesture);
+      else if (window.liuyaoTable && peakPull < 5 && Math.abs(gesture.lateral) < 5) tossLine();
       else renderCoins();
     });
     document.addEventListener('pointercancel', (event) => {
@@ -1321,9 +1408,9 @@
       renderCoins();
     });
     document.addEventListener('keydown', (event) => {
-      if (event.target?.id === 'mbpLiuyaoCoinStage' && (event.key === 'Enter' || event.key === ' ')) {
+      if (event.target?.id === 'mbpLiuyaoCoinStage' && event.target.getAttribute('aria-disabled') !== 'true' && (event.key === 'Enter' || event.key === ' ')) {
         event.preventDefault();
-        tossLine();
+        tossLine(LIUYAO_DEFAULT_POWER, {keyboard:true});
       }
     });
   }

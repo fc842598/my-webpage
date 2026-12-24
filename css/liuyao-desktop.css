@@ -1,0 +1,144 @@
+/* Only the desktop tool uses these layout states. No height clipping. */
+@supports selector(:has(*)) {
+  .liuyao-page .liuyao-workbench { padding: clamp(8px,2vh,24px) 0; }
+  .liuyao-page .mbp-liuyao-ask textarea { resize:none; scrollbar-width:thin; }
+  .liuyao-page .mbp-liuyao-modal:has(.is-approved) .ly-scene {
+    grid-template-rows: clamp(268px,calc(100svh - 295px),530px) 32px 72px;
+    isolation:isolate;
+  }
+  .liuyao-page .mbp-liuyao-coins,
+  .liuyao-page .mbp-liuyao-coin-stage { min-height:0; padding:0; }
+  .ly-tray, .ly-metal {
+    position:absolute; grid-row:1/2; top:0; left:0; width:100%; height:calc(100% - 34px);
+    object-fit:contain; pointer-events:none;
+  }
+  .ly-physical #mbpLiuyaoCoinStage { cursor:pointer; }
+  .ly-physical #mbpLiuyaoCoinStage.is-dragging { cursor:grabbing; }
+  .ly-physical .mbp-liuyao-coins:has(.is-ready) strong { color:#ffdf91; }
+  .ly-scene .ly-hex {
+    grid-row:1/2; top:calc(50% - 18px); translate:-50% -50%; width:116px; height:116px;
+    filter:drop-shadow(0 4px 5px #130702);
+  }
+  .ly-scene:has(.ly-hex) .ly-metal { opacity:0; }
+  .liuyao-page [data-ziwei-disclaimer] { text-wrap:balance; }
+  .ly-physical .ly-metal { transition:opacity .22s; }
+  .ly-physical:has(.ly-hex) .ly-tray { filter:brightness(.79); }
+  .ly-physical .ly-tray { transition:filter .25s; }
+  .ly-physical #mbpLiuyaoCoinStage:is(.is-tossing,.is-disabled) { cursor:default; }
+  .liuyao-page .mbp-nav-actions { gap:26px; }
+  .liuyao-page:has(.is-approved):has(.ly-physical) #lyCapture, .ly-finished .mbp-liuyao-ai-card .ly-tool {
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    padding:0 16px; height:38px; min-height:38px; border:1px solid #e3bf7e66; border-radius:9px;
+    background:#dda45010; color:#f6da9e; font-size:14px; font-weight:500; letter-spacing:normal; box-shadow:none;
+  }
+  .liuyao-page #lyCapture { font:inherit; font-size:14px; }
+  .liuyao-page #lyCapture:hover { background:#e9c87e24; }
+  .ly-complete .mbp-liuyao-actions #lyView { display:block; grid-column:1/-1; }
+  .ly-complete .mbp-liuyao-actions :is(#mbpLiuyaoToss,#mbpLiuyaoAuto) { display:none; }
+  .ly-complete #mbpLiuyaoReset { grid-column:1/-1; }
+  .ly-finished .mbp-liuyao-modal:has(.is-approved) {
+    grid-template-columns:100%; grid-template-rows:auto;
+  }
+  .ly-finished .mbp-liuyao-modal:has(.is-approved) :is(.mbp-liuyao-head,.mbp-liuyao-ask,.ly-scene) {
+    display:none;
+  }
+  .ly-finished #mbpLiuyaoResult {
+    --pad:clamp(14px,2vh,26px);
+    display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center;
+    gap:clamp(12px,2.7vh,32px) 20px; outline:none; margin:0;
+  }
+  .ly-finished :is(.mbp-liuyao-reading-card,.mbp-liuyao-ai-card,.mbp-liuyao-result-hero) {
+    margin:0; background:none; border:0; padding:0; border-radius:0; box-shadow:none;
+    min-height:0; display:flex; align-items:center; gap:16px;
+  }
+  .ly-finished .mbp-liuyao-reading-card:not(.is-lines) { grid-area:1/1; }
+  .ly-finished .mbp-liuyao-reading-card:not(.is-lines)>span { flex:none; font-size:14px; font-weight:500; }
+  .ly-finished .mbp-liuyao-reading-card strong {
+    font-size:clamp(18px,2.8vh,25px); font-weight:500; color:#fff6de; overflow-wrap:anywhere;
+    line-height:1.5;
+  }
+  .ly-finished .mbp-liuyao-reading-card.long strong { font-size:15px; }
+  .ly-finished .mbp-liuyao-result-hero { grid-area:1/2; justify-self:end; }
+  .ly-finished .mbp-liuyao-result-hero :is(span,strong,em), .ly-finished .mbp-liuyao-ai-card :is(span,p),
+  .ly-finished .is-lines > span { display:none; }
+  .ly-finished .mbp-liuyao-result-hero b {
+    position:static; font-size:14px; color:#ffba92; background:#3d292ebf; font-weight:500; padding:8px 16px;
+  }
+  .ly-finished .mbp-liuyao-result-pair {
+    grid-column:1/-1; margin:0; gap:20px; grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+  .ly-finished .mbp-liuyao-hex-card {
+    display:grid; grid-template-columns:1fr 36%; grid-template-rows:auto auto auto 1fr;
+    align-items:center; align-content:start; gap:8px 16px; padding:var(--pad);
+    border-radius:18px; border-color:#e8ce893d; background:linear-gradient(135deg,#162b46f5,#051225f5);
+    box-shadow:inset 0 1px 0 #fff1,0 18px 44px #0108173d;
+  }
+  .ly-finished .mbp-liuyao-hex-card>span { grid-area:1/1; color:var(--gold); font-size:14px; font-weight:500; letter-spacing:.18em; }
+  .ly-finished .mbp-liuyao-hex-card>div:first-of-type { grid-area:2/1; align-items:center; }
+  .ly-finished .mbp-liuyao-hex-card strong { font:600 clamp(27px,2.8vw,42px)/1.3 KaiTi,serif; letter-spacing:.04em; }
+  .ly-finished .mbp-liuyao-hex-card>em { grid-area:3/1; color:var(--soft); font-size:13px; font-weight:400; }
+  .ly-finished .mbp-liuyao-hex-card .mbp-liuyao-hex-image {
+    grid-area:1/2/4; min-height:0; width:100%; max-height:clamp(102px,17vh,184px);
+    background:#091222; border-radius:10px; object-fit:contain;
+  }
+  .ly-finished .mbp-liuyao-hex-card .mbp-liuyao-original {
+    grid-area:4/1/5/-1; align-self:start; display:grid; gap:7px; margin-top:6px; padding:12px 0 0;
+    border:0; border-top:1px solid var(--edge); border-radius:0; background:none;
+  }
+  .ly-finished .mbp-liuyao-original b { display:none; }
+  .ly-finished .mbp-liuyao-original p {
+    font:400 clamp(15px,1.95vh,19px)/1.7 "Songti SC","SimSun",serif; white-space:pre-line; color:#fff4dd;
+  }
+  .ly-finished .mbp-liuyao-original small { font-size:12px; font-weight:400; line-height:1.4; color:var(--soft); }
+  .ly-finished .mbp-liuyao-reading-card.is-lines { grid-column:1/-1; }
+  .ly-finished .mbp-liuyao-reading-card.is-lines div {
+    width:100%; display:grid; grid-template-columns:repeat(6,1fr); gap:0;
+    border-block:1px solid #c6d6fb2b; padding:14px 0; background:#06152aab;
+  }
+  .ly-finished .mbp-liuyao-reading-card.is-lines em {
+    text-align:center; padding:0; border-radius:0; background:none; font-size:15px;
+    line-height:1.7; white-space:pre-line; font-weight:500; color:var(--gold);
+  }
+  .ly-finished .mbp-liuyao-reading-card.is-lines em + em { border-left:1px solid var(--edge); }
+  .ly-finished .mbp-liuyao-reading-card.is-lines em span { display:block; color:var(--soft); font-size:13px; }
+  .ly-finished .mbp-liuyao-reading-card.is-lines em.moving { color:#ffab85; }
+  .ly-finished .mbp-liuyao-ai-card { grid-column:1/-1; flex-wrap:wrap; }
+  .ly-finished .mbp-liuyao-ai-card strong { margin-right:auto; font-weight:400; font-size:14px; color:#bfcee2; }
+  .ly-finished .mbp-liuyao-ai-card .ly-tool { min-height:44px; font-size:15px; font-weight:500; }
+  .ly-finished #mbpLiuyaoAskXu { padding-inline:38px; min-height:46px; }
+  @media (max-height:730px), (max-width:1040px) {
+    .liuyao-page .mbp-nav { height:56px; }
+    .liuyao-page .liuyao-shell { min-height:calc(100svh - 56px); width:94%; }
+    .liuyao-page [data-ziwei-disclaimer] { padding:6px 0 10px !important; }
+    .liuyao-page .mbp-liuyao-ask { gap:10px; }
+    .liuyao-page .mbp-liuyao-ask:has(.is-approved) textarea { min-height:50px; height:62px; padding:10px 14px; }
+    .liuyao-page .mbp-liuyao-modal:has(.is-approved) .mbp-liuyao-head { margin-bottom:10px; }
+    .liuyao-page .mbp-liuyao-modal:has(.is-approved) .mbp-liuyao-head strong { font-size:36px; }
+    .ly-finished #mbpLiuyaoResult { gap:12px; --pad:12px; }
+    .ly-finished .mbp-liuyao-hex-card { gap:4px 10px; }
+    .ly-finished .mbp-liuyao-hex-card .mbp-liuyao-original { padding-top:7px; gap:4px; }
+    .ly-finished .mbp-liuyao-original p { font-size:14px; line-height:1.55; }
+    .ly-finished .mbp-liuyao-reading-card.is-lines div { padding:8px 0; }
+    .ly-finished .mbp-liuyao-ai-card { gap:10px; }
+    .ly-finished #mbpLiuyaoAskXu { padding-inline:23px; }
+  }
+  @media (max-height:650px) {
+    .ly-finished .liuyao-workbench { padding:6px 0; }
+    .ly-finished #mbpLiuyaoResult { gap:9px 12px; --pad:10px; }
+    .ly-finished .mbp-liuyao-reading-card.long strong { line-height:1.36; }
+    .ly-finished .mbp-liuyao-original p { line-height:1.45; }
+    .ly-finished .mbp-liuyao-hex-card .mbp-liuyao-hex-image { max-height:88px; }
+    .ly-finished .mbp-liuyao-reading-card.is-lines div { padding:5px 0; }
+  }
+  @media (max-height:590px) {
+    .liuyao-page .mbp-liuyao-modal:has(.mbp-liuyao-manual-card):has(.is-approved) .mbp-liuyao-head { display:none; }
+    .liuyao-page .mbp-liuyao-modal:has(.mbp-liuyao-manual-card) .mbp-liuyao-ask { grid-row:1/3; }
+  }
+  @media (max-height:650px) {
+    .liuyao-page .mbp-liuyao-head { margin-bottom:10px; }
+    .ly-emblem { height:92px; margin-bottom:4px; }
+    .liuyao-page .mbp-liuyao-ask textarea { height:88px; min-height:60px; padding:10px 15px; }
+    .liuyao-page .mbp-liuyao-manual-current { gap:4px; padding:7px; }
+    .liuyao-page .mbp-liuyao-modal:has(.is-approved) .ly-scene { grid-template-rows:max(248px,calc(100svh - 229px)) 28px 60px; }
+  }
+}

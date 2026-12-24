@@ -83,7 +83,8 @@
   <script defer src="./guaci-data.js?v=20260520-yijing-typo-fix-7"></script>
   <script defer src="./yijing-master-data.js?v=20260520-yijing-typo-fix-7"></script>
   <script defer src="./zhouyi-originals.js?v=20261223-64"></script>
-  <script defer src="../js/liuyao-page.js?v=20261103-qa"></script>
+  <script defer src="../js/liuyao-table.js?v=20261223-d1"></script>
+  <script defer src="../js/liuyao-page.js?v=20261223-d1"></script>
   <style media="(min-width: 901px)">
     .ly-scene { display: contents; }
     @supports selector(:has(*)) {
@@ -225,14 +226,6 @@
       display: grid; grid-column: 2; grid-row: 1/3; position: relative; align-self: center;
       grid-template-rows: clamp(400px,56vh,572px) 36px 76px; align-items: center;
     }
-    .ly-disc {
-      pointer-events: none; position: absolute; left: 50%; grid-row: 1; top: 50%; overflow: clip;
-      width: min(84%, 57vh, 568px); aspect-ratio: 1; border-radius: 50%;
-      transform: translate(-50%,-50%) perspective(1150px) rotateX(66deg);
-      background: #0b1e36;
-      box-shadow: 0 3px #f0ce81,0 7px #663e24,0 16px #071222,0 18px #b37e3b,0 26px #041326,0 28px #ffcf7d,0 56px 70px #000a,0 0 100px #579bff66;
-    }
-    .ly-disc canvas { display: block; width: 100%; height: auto; border-radius: 50%; }
     .liuyao-page .mbp-liuyao-coins {
       grid-row: 1; position: relative; height: 100%; background: none; overflow: visible;
       border: none; grid-template-rows: 100%; grid-template-columns: 100%;
@@ -280,10 +273,6 @@
     .liuyao-page .mbp-liuyao-cast-head {
       grid-row: 2; width: 65%; margin: auto; grid-template-columns: auto 1fr auto; gap: 16px;
     }
-    .ly-sparks {
-      position: absolute; grid-row: 1; pointer-events: none; top: 0; left: 4%; width: 92%; height: 88%;
-    }
-    .ly-scene:has(.is-tossing,.is-ready) .ly-sparks { filter: brightness(1.7); }
     .ly-hex {
       position: absolute; grid-row: 1; top: 12%; left: 50%; width: 144px; height: 132px;
       translate: -50% 0; display: grid; pointer-events: none;
@@ -316,37 +305,9 @@
     .mbp-liuyao-line { margin: 0 auto; width: 70%; gap: 6px; }
     .mbp-liuyao-line i { border-radius: 2px; height: 5px; }
     .mbp-liuyao-line:not(.is-empty) + span { color: var(--gold); }
-    .mbp-liuyao-modal:has(.is-approved) #mbpLiuyaoResult:has(.mbp-liuyao-result-hero) {
-      display: grid; grid-column: 1/-1; margin-top: 32px; scroll-margin-top: 90px;
-    }
-    .liuyao-page .mbp-liuyao-result-hero {
-      padding: 20px 26px; background: linear-gradient(120deg,#183361,#081729);
-      box-shadow: inset 0 1px #e1c07c66; border-radius: 12px;
-    }
-    .liuyao-page .mbp-liuyao-result-pair { grid-template-columns: 1fr 1fr; margin: 0; }
-    .liuyao-page :is(.mbp-liuyao-hex-card,.mbp-liuyao-reading-card,.mbp-liuyao-ai-card) {
-      background: #09182df5; border-color: var(--edge); margin: 0; overflow-wrap: anywhere;
-    }
-    .liuyao-page :is(.mbp-liuyao-original,.mbp-liuyao-ai-card) p { white-space: pre-line; }
-    .liuyao-page .mbp-liuyao-hex-card .mbp-liuyao-original { display: grid; gap: 6px; }
-    .liuyao-page .mbp-liuyao-hex-image { max-height: 310px; background: #08111e; }
-    .liuyao-page :is(.mbp-liuyao-original p,.mbp-liuyao-ai-card p) { font-size: 15px; color: #dae3ef; }
-    .liuyao-page .mbp-liuyao-ai-card button { justify-self: center; padding: 0 64px; }
     @media (prefers-reduced-motion:no-preference) {
       .ly-emblem { animation: hoverSeal 6s ease-in-out infinite alternate; }
-      .ly-disc { animation: unfold 1.45s cubic-bezier(.2,.7,.15,1) both; }
-      .ly-sparks { animation: drift 4s infinite alternate ease-in-out; }
-      .ly-disc canvas { animation: orbit 96s linear infinite; }
-      .ly-scene { animation: emerge .8s ease-out both; }
-      .ly-scene:has(.is-tossing,.is-ready) .ly-disc { filter: brightness(1.5) drop-shadow(0 0 25px #f9c97155); }
-      .ly-disc { transition: filter .4s; }
-      .mbp-liuyao-coin-stage:not(.is-tossing,.is-dragging) .mbp-liuyao-coin-token {
-        animation: hoverSeal 2.6s ease-in-out infinite alternate;
-      }
-      .mbp-liuyao-coin-stage .mbp-liuyao-coin-token:first-child { animation-delay: -1.5s; }
-      .mbp-liuyao-coin-stage .mbp-liuyao-coin-token:nth-child(3) { animation-delay: -.7s; }
-      .mbp-liuyao-coin-token .mbp-liuyao-coin { transition: transform .25s; }
-      .is-tossing .mbp-liuyao-coin-token .mbp-liuyao-coin { transition: none; }
+      .ly-scene { animation: emerge .45s ease-out both; }
       .mbp-liuyao-gate-inline[data-tone=loading] button { animation: shine .8s alternate infinite; }
       .mbp-liuyao-result-hero, .mbp-liuyao-hex-card { animation: emerge .65s ease-out both; }
       .mbp-liuyao-hex-card { animation-delay: .2s; }
@@ -360,12 +321,7 @@
     }
     @keyframes emerge { from { opacity: 0; translate: 0 16px; } }
     @keyframes hoverSeal { from { translate: 0 -6px; } to { translate: 0 7px; } }
-    @keyframes drift { from { opacity: .35; translate: 0 10px; } to { opacity: 1; translate: 0 -14px; } }
     @keyframes shine { to { filter: brightness(1.32); } }
-    @keyframes unfold {
-      from { opacity: 0; transform: translate(-50%,-45%) perspective(1150px) rotateX(18deg) rotate(-95deg) scale(.38); }
-    }
-    @keyframes orbit { to { transform: rotate(1turn); } }
     @media (max-height: 760px) {
       .liuyao-page .mbp-liuyao-head { margin-bottom: 20px; }
       .ly-emblem { height: 124px; }
@@ -374,7 +330,8 @@
     }
   </style>
 
-  <style>@media(max-width:900px){.ly-scene{display:contents}.ly-disc{display:none}}</style>
+  <style>.ly-tool { display:none } @media(max-width:900px){.ly-scene{display:contents}}</style>
+  <link rel="stylesheet" href="../css/liuyao-desktop.css?v=20261223-d1" media="(min-width:901px)">
 </head>
 <body class="liuyao-page">
   <header class="mbp-nav">
@@ -387,6 +344,10 @@
       <a href="./liuyao.html" class="is-active">六爻占卜</a>
     </nav>
     <div class="mbp-nav-actions">
+      <button type="button" class="ly-tool" id="lyCapture" title="保存为 1920 × 1080 横版图片">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 5h5l2-2h4l2 2h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z"/><circle cx="12" cy="12" r="4.5"/></svg>
+        保存截图
+      </button>
       <a class="mbp-member liuyao-back-link" id="mbpLiuyaoBack" href="./mingbook-onepage.html">‹ 返回</a>
     </div>
   </header>
@@ -418,6 +379,7 @@
                 <button type="button" data-liuyao-mode="manual">手动起卦</button>
               </div>
               <div class="mbp-liuyao-actions">
+                <button type="button" class="ly-tool mbp-liuyao-primary" id="lyView">查看卦象</button>
                 <button type="button" class="mbp-liuyao-primary" id="mbpLiuyaoToss">投第 1 爻</button>
                 <button type="button" class="mbp-liuyao-secondary" id="mbpLiuyaoAuto">一键成卦</button>
                 <button type="button" class="mbp-liuyao-secondary" id="mbpLiuyaoReset">重来</button>
@@ -426,7 +388,6 @@
             </section>
             <section class="mbp-liuyao-cast" aria-label="起卦结果">
               <div class="ly-scene">
-                <div class="ly-disc" aria-hidden="true"></div>
                 <div class="mbp-liuyao-cast-head">
                   <span>进度</span>
                   <strong id="mbpLiuyaoProgressText" aria-live="polite">0/6</strong>
@@ -546,8 +507,8 @@
         }
       }
 
-      // A metallic taiji with the eight trigrams, used as a small crest and as the casting disc.
-      function dial(ctx, crest) {
+      // A metallic taiji with the eight trigrams, used as the question crest.
+      function dial(ctx) {
         const scale = ctx.canvas.width/1000;
         ctx.scale(scale,scale);
         ctx.translate(500,500);
@@ -563,16 +524,15 @@
         base.addColorStop(0,'#28528a');
         base.addColorStop(.67,'#08162d');
         base.addColorStop(1,'#173357');
-        circle(ctx,0,0,crest ? 310 : 495);
+        circle(ctx,0,0,310);
         ctx.fillStyle = base;
         ctx.fill();
-        ring(crest ? 439 : 494,crest ? 3 : 9);
+        ring(439,3);
         ring(420,3); ring(404); ring(312,4); ring(296);
-        if (!crest) { ring(477,2); ring(242,2); ring(235,4); }
         ctx.fillStyle = gold;
         ctx.save();
         for(let i=0;i<192;i++) {
-          ctx.fillRect(-1.5,crest ? 438 : 430,i%8 ? 2 : 5,i%8 ? 16 : 37);
+          ctx.fillRect(-1.5,438,i%8 ? 2 : 5,i%8 ? 16 : 37);
           ctx.rotate(tau/192);
         }
         ctx.restore();
@@ -589,15 +549,7 @@
           ctx.fill();
           ctx.rotate(tau/16);
         }
-        if (!crest) {
-          ctx.font = '40px KaiTi,serif';
-          ctx.textAlign = 'center';
-          for(const name of '乾巽坎艮坤震离兑') {
-            ctx.fillText(name,0,-255);
-            ctx.rotate(tau/8);
-          }
-        }
-        const r = crest ? 245 : 166;
+        const r = 245;
         ring(r+17,5); ring(r,3);
         ctx.beginPath();
         ctx.arc(0,0,r,-Math.PI/2,Math.PI/2);
@@ -620,6 +572,22 @@
       hex.className = 'ly-hex';
       hex.setAttribute('aria-hidden','true');
       let revealTimer;
+      const view = find('#lyView');
+      const reset = find('#mbpLiuyaoReset');
+      function showReading() {
+        clearTimeout(revealTimer);
+        hex.remove();
+        document.body.classList.add('ly-finished');
+        result.focus({preventScroll:true});
+      }
+      view.addEventListener('click',showReading);
+      result.addEventListener('click',event=>{
+        if (event.target.closest('#lyRestart')) reset.click();
+        if (event.target.closest('#lyReturn')) {
+          document.body.classList.remove('ly-finished');
+          view.focus({preventScroll:true});
+        }
+      });
       function revealHex() {
         hex.replaceChildren(...Array.from(stack.querySelectorAll('.mbp-liuyao-line'),line=>line.cloneNode(true)));
         scene.append(hex);
@@ -631,10 +599,7 @@
             ],{duration:380,delay:105*i,fill:'backwards',easing:'ease-out'});
           });
         }
-        revealTimer = setTimeout(()=>{
-          result.focus({preventScroll:true});
-          result.scrollIntoView({block:'start',behavior:still.matches ? 'instant' : 'smooth'});
-        },still.matches ? 0 : 1250);
+        revealTimer = setTimeout(showReading,still.matches ? 0 : 1080);
       }
       let previous = 0;
       let approved = false;
@@ -644,13 +609,6 @@
         find('#mbpLiuyaoGateInline').classList.toggle('ly-edited', !ready && approved && document.activeElement===question);
         if (ready && !approved) {
           find('[data-liuyao-mode].is-active').focus({preventScroll:true});
-          if (!still.matches) {
-            find('#mbpLiuyaoCoins').animate([
-              {opacity:0, transform:'translateY(96px) scale(.45)'},
-              {opacity:1, transform:'translateY(-10px) scale(1.04)',offset:.78},
-              {transform:'none'}
-            ],{duration:1050,delay:180,fill:'backwards',easing:'ease-out'});
-          }
         }
         if (!still.matches && count>previous) {
           for (let i=previous;i<count;i++) {
@@ -658,7 +616,9 @@
               {duration:350,delay:100*(i-previous),fill:'backwards'});
           }
         }
+        document.body.classList.toggle('ly-complete',ready && count===6);
         if (!ready || count<6) {
+          document.body.classList.remove('ly-finished');
           clearTimeout(revealTimer);
           hex.remove();
         } else if (previous<6) {
@@ -672,27 +632,9 @@
       }
       // Only observe the six rows. Coin transforms change every frame during a toss.
       new MutationObserver(syncScene).observe(stack,{childList:true});
-      find('#mbpLiuyaoReset').addEventListener('click',()=>question.focus());
-      scene.addEventListener('pointermove',e=>{
-        if (still.matches || e.buttons) return;
-        const bounds = scene.getBoundingClientRect();
-        scene.style.setProperty('--parallax', ((e.clientX-bounds.left)/bounds.width-.5)*26+'deg');
-      });
-      scene.addEventListener('pointerleave',()=>scene.style.removeProperty('--parallax'));
+      reset.addEventListener('click',()=>requestAnimationFrame(()=>question.focus({preventScroll:true})));
       nightSky(canvas(document.body,'ly-sky',1920,1080));
-      dial(canvas(find('.mbp-liuyao-head'),'ly-emblem',600),true);
-      const spark = canvas(scene,'ly-sparks',1000,640);
-      for(let i=1;i<=220;i++) {
-        const a = i*2.4;
-        const r = 100+350*(i%37)/37;
-        const x = 500+r*Math.cos(a), y = 322+r*.66*Math.sin(a);
-        spark.fillStyle = i%5 ? '#ffd69099' : '#fff3b4';
-        spark.shadowColor = '#ffb044';
-        spark.shadowBlur = i%5 ? 3 : 9;
-        circle(spark,x,y,i%5 ? 1 : 2.6);
-        spark.fill();
-      }
-      dial(canvas(find('.ly-disc'),'ly-wheel',1440),false);
+      dial(canvas(find('.mbp-liuyao-head'),'ly-emblem',600));
     })();
   </script>
 </body>
