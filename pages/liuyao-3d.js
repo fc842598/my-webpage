@@ -95,7 +95,7 @@
     return { map };
   }
 
-  function makeCoinFaceTex(heads) {
+  function makeCoinFaceTex(heads, invalidate) {
     const S = 512, c = S / 2;
     const cv = document.createElement('canvas'); cv.width = cv.height = S;
     const x = cv.getContext('2d');
@@ -127,6 +127,15 @@
     hi.addColorStop(0, 'rgba(255,248,180,0.22)'); hi.addColorStop(1, 'rgba(255,248,180,0)');
     x.fillStyle = hi; x.beginPath(); x.arc(c, c, c, 0, Math.PI*2); x.fill();
     const t = new THREE.CanvasTexture(cv); t.encoding = THREE.sRGBEncoding; t.anisotropy = 8;
+    // Share the desktop's copper rubbings. Keep the canvas artwork if offline.
+    const image = new Image();
+    image.onload = () => {
+      x.shadowBlur = x.shadowOffsetY = 0;
+      x.drawImage(image,62,54,512,512,0,0,S,S);
+      t.needsUpdate = true;
+      invalidate();
+    };
+    image.src = '../images/liuyao-coins/qianlong-coin-' + (heads?'front':'back') + '.webp';
     return t;
   }
 
@@ -169,7 +178,7 @@
   }
 
   /* ─── Coin geometry (real 3D extruded with square hole) ─── */
-  function makeCoin(env) {
+  function makeCoin(env, faces) {
     const R = 0.72, hs = 0.155, t = 0.12;
     const shape = new THREE.Shape(); shape.absarc(0,0,R,0,Math.PI*2,false);
     const hole = new THREE.Path();
@@ -177,7 +186,7 @@
     shape.holes.push(hole);
     const body = new THREE.ExtrudeGeometry(shape, { depth:t, bevelEnabled:true, bevelThickness:0.035, bevelSize:0.045, bevelSegments:4, curveSegments:80 });
     body.center();
-    const coinMat = new THREE.MeshStandardMaterial({ color:0xC8A840, metalness:0.90, roughness:0.38, envMap:env, envMapIntensity:0.95 });
+    const coinMat = new THREE.MeshStandardMaterial({ color:0x946332, metalness:0.90, roughness:0.38, envMap:env, envMapIntensity:0.95 });
     const bodyMesh = new THREE.Mesh(body, coinMat); bodyMesh.castShadow = true;
 
     // Face decals
@@ -191,7 +200,7 @@
       const fpos = fg.attributes.position; const fuv = new Float32Array(fpos.count*2);
       for(let i=0;i<fpos.count;i++){ fuv[i*2]=0.5+fpos.getX(i)/(2*R); fuv[i*2+1]=0.5+fpos.getY(i)/(2*R); }
       fg.setAttribute('uv', new THREE.BufferAttribute(fuv, 2));
-      const fm = new THREE.MeshStandardMaterial({ map:makeCoinFaceTex(heads), metalness:0.55, roughness:0.52, envMap:env, envMapIntensity:0.75, polygonOffset:true, polygonOffsetFactor:-4, polygonOffsetUnits:-4 });
+      const fm = new THREE.MeshStandardMaterial({ map:faces[+heads], metalness:0.43, roughness:0.57, envMap:env, envMapIntensity:0.32, polygonOffset:true, polygonOffsetFactor:-4, polygonOffsetUnits:-4 });
       return new THREE.Mesh(fg, fm);
     }
     const head = makeFace(true);  head.position.z =  t/2 + 0.04;
@@ -201,17 +210,55 @@
     return grp;
   }
 
+  // One low, turned wood surface. The contact plane for both the rim and coins is y=0.
+  function makeTray(scene) {
+    const wood = document.createElement('canvas');
+    wood.width=wood.height=768;
+    const ctx=wood.getContext('2d');
+    const g=ctx.createRadialGradient(328,290,52,384,384,384);
+    ['#aa6843','#934e30','#774027','#622e1b','#31130c'].forEach((color,i)=>g.addColorStop(i/4,color));
+    ctx.fillStyle=g;ctx.fillRect(0,0,768,768);
+    let seed=321;
+    const random=()=> (seed=seed*16807%2147483647)/2147483647;
+    for(let i=0;i<2100;i++){
+      const y=random()*800-16, start=random()*960-350;
+      ctx.beginPath();
+      for(let x=start;x<start+450;x+=9) ctx.lineTo(x,y+Math.sin(y*.08+x*.018)*3+Math.sin(x*.04+y*.014)+random());
+      ctx.strokeStyle=random()<.5?'#2b0c0028':'#ffac7117';
+      ctx.lineWidth=.3+random()**4*2;
+      ctx.stroke();
+    }
+    const texture = new THREE.CanvasTexture(wood);
+    texture.encoding=THREE.sRGBEncoding;
+    const tray=new THREE.Group();
+    tray.position.z=.45;
+    const side=new THREE.MeshStandardMaterial({color:0x4b2316,roughness:.52});
+    const top=new THREE.MeshStandardMaterial({map:texture,roughness:.86,color:0xb69e91,envMapIntensity:.24});
+    const plate=new THREE.Mesh(new THREE.CylinderGeometry(3.35,3.22,.2,96),[side,top,side]);
+    plate.position.y=-.102;
+    plate.castShadow=plate.receiveShadow=true;
+    tray.add(plate);
+    const brass=new THREE.MeshStandardMaterial({color:0xcc9054,metalness:.72,roughness:.4});
+    for(const [r,t,y] of [[3.29,.064,.012],[3.18,.016,.001],[3.08,.008,0],[3.30,.015,-.098]]){
+      const ring=new THREE.Mesh(new THREE.TorusGeometry(r,t,8,96),brass);
+      ring.rotation.x=Math.PI/2;
+      ring.position.y=y;
+      tray.add(ring);
+    }
+    scene.add(tray);
+  }
+
   /* ─── Scene ─── */
   window.TurtleScene = function (container) {
     const W = container.clientWidth  || 280;
     const H = container.clientHeight || 270;
 
-    const renderer = new THREE.WebGLRenderer({ alpha:true, antialias:true, preserveDrawingBuffer:true });
+    const renderer = new THREE.WebGLRenderer({ alpha:true, antialias:true, preserveDrawingBuffer:false });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio||1, 2));
     renderer.setSize(W, H);
     renderer.outputEncoding = THREE.sRGBEncoding;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.16;
+    renderer.toneMappingExposure = .96;
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.domElement.style.cssText = 'display:block;width:100%;height:100%;';
@@ -219,12 +266,13 @@
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(44, W/H, 0.1, 100);
-    camera.position.set(0, 3.8, 7.4);
-    camera.lookAt(0, -0.3, 1.0);
+    camera.position.set(0, 6.5, 7.65);
+    camera.lookAt(0, 0, 1.05);
 
     const envTex = makeEnvTexture();
     const pmrem = new THREE.PMREMGenerator(renderer);
-    const env = pmrem.fromEquirectangular(envTex).texture;
+    const target = pmrem.fromEquirectangular(envTex);
+    const env = target.texture;
     scene.environment = env; envTex.dispose(); pmrem.dispose();
 
     scene.add(new THREE.AmbientLight(0xfff2e0, 0.5));
@@ -237,217 +285,180 @@
     const fill = new THREE.DirectionalLight(0xffd9a0, 0.5); fill.position.set(6,3,-2); scene.add(fill);
 
     const ground = new THREE.Mesh(new THREE.PlaneGeometry(40,40), new THREE.ShadowMaterial({ opacity:0.28 }));
-    ground.rotation.x = -Math.PI/2; ground.receiveShadow = true; scene.add(ground);
+    ground.position.y = -.21; ground.rotation.x = -Math.PI/2; ground.receiveShadow = true; scene.add(ground);
 
+    makeTray(scene);
     const shell = makeShell(env);
     shell.scale.set(0.5, 0.5, 0.5);
-    shell.position.set(0, 0.12, -0.15);
+    shell.position.set(0, 0.09, -0.55);
     scene.add(shell);
 
-    const coins = [makeCoin(env), makeCoin(env), makeCoin(env)];
+    // Soft contact darkens directly below the rim and tightens as each coin lands.
+    const shade = document.createElement('canvas');
+    shade.width=shade.height=128;
+    const pen=shade.getContext('2d');
+    const falloff=pen.createRadialGradient(64,64,0,64,64,64);
+    falloff.addColorStop(0,'#170905');
+    falloff.addColorStop(.65,'#170905da');
+    falloff.addColorStop(1,'#17090500');
+    pen.fillStyle=falloff;
+    pen.fillRect(0,0,128,128);
+    const shadeMap=new THREE.CanvasTexture(shade);
+    function contact(x,z,width,depth){
+      const mesh=new THREE.Mesh(new THREE.PlaneGeometry(width,depth),
+        new THREE.MeshBasicMaterial({map:shadeMap,transparent:true,depthWrite:false}));
+      mesh.rotation.x=-Math.PI/2;
+      mesh.position.set(x,.003,z);
+      scene.add(mesh);
+      return mesh;
+    }
+    const baseShade=contact(0,-.55,6,4.93);
+    const spots=Array.from({length:3},()=>contact(0,0,1.48,1.48));
+    spots.forEach(spot=>spot.visible=false);
+
+    const faces = [false,true].map(heads => makeCoinFaceTex(heads,invalidate));
+    const coins = Array.from({length:3},()=>makeCoin(env,faces));
     coins.forEach(c => { c.visible = false; c.castShadow = true; c.receiveShadow = true; scene.add(c); });
 
-    // ── Coin spin-on-ground state ──
-    const spinOmega = [0,0,0], spinAngle = [0,0,0], spinInit = [0,0,0], spinDecel = [10,10,10];
-    const qFlat = [new THREE.Quaternion(), new THREE.Quaternion(), new THREE.Quaternion()];
-
-    // land positions (fan below shell, all visible)
-    const land = [
-      new THREE.Vector3(-1.35, 0.10, 2.0),
-      new THREE.Vector3( 0.00, 0.10, 2.5),
-      new THREE.Vector3( 1.35, 0.10, 2.0),
-    ];
-
-    // pour start: near shell collar opening
-    const pourStart = new THREE.Vector3(0, 0.28, 0.3);
-
-    // flight arc angular velocities
-    const flightAV = [
-      new THREE.Vector3(7.0, 2.8, 5.0),
-      new THREE.Vector3(-5.5, 3.2, 6.0),
-      new THREE.Vector3(6.5, -2.5, -5.5),
-    ];
-
-    let phase = 'idle', t0 = 0, onDone = null;
-    let coinResult = [false, false, false];
-    let shakePower = 0; // 0–1, set by setShakePower()
-    let settleInit = false;
-    const clock = new THREE.Clock();
-
-    function ease3(x){ return 1 - Math.pow(1-x, 3); }
-    function easeIO(x){ return x<0.5 ? 4*x*x*x : 1-Math.pow(-2*x+2,3)/2; }
-
-    function toss(res, cb) {
-      coinResult = res.map(Boolean);
-      onDone = cb;
-      phase = 'shake'; t0 = performance.now() / 1000; settleInit = false;
-      _lastPerfT = t0;
-      coins.forEach((c, i) => {
-        c.visible = false;
-        c.position.copy(pourStart);
-        c.quaternion.identity();
-        // target flat orientation (heads=+Z up, tails=-Z up)
-        const axis = new THREE.Vector3(1, 0, 0);
-        const angle = coinResult[i] ? -Math.PI/2 : Math.PI/2;
-        const flatQ = new THREE.Quaternion().setFromAxisAngle(axis, angle);
-        const yawQ  = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0), Math.random()*0.6-0.3);
-        qFlat[i].copy(yawQ).multiply(flatQ);
-        spinOmega[i] = 8 + Math.random() * 5;
-        spinAngle[i] = Math.random() * Math.PI * 2;
-        spinInit[i]  = spinOmega[i];
-        spinDecel[i] = 9 + Math.random() * 4;
+    // Tilt the same shell mesh about its brass rim. The coins leave under the
+    // front edge, then roll on their cylindrical edges and settle on one face.
+    const clamp=x=>Math.min(1,Math.max(0,x));
+    const smooth=x=>{x=clamp(x);return x*x*(3-2*x);};
+    const still=matchMedia('(prefers-reduced-motion:reduce)');
+    const directions=[-1,0,1];
+    coins.forEach(c=>c.scale.setScalar(.74));
+    const positions=directions.map((d,i)=>({x:d*1.39,z:i===1?2.82:2.26,yaw:d*.3}));
+    let frame=0, disposed=false, start=0, result=null, callback=null;
+    let tiltX=0,tiltZ=0,impulseTime=0,force=0, sideways=0;
+    function poseShell(x,z,lift=0) {
+      shell.rotation.set(x,0,z);
+      // Support height of the elliptical outer ring including its brass tube.
+      baseShade.material.opacity=.74-Math.min(.57,Math.hypot(x,z)*1.5);
+      shell.position.y=.09+Math.hypot(2.065*Math.sin(x),2.574*Math.sin(z)*Math.cos(x))+lift;
+    }
+    function poseCoin(i,tilt,yaw,x,z,lift) {
+      const coin=coins[i];
+      coin.visible=true;
+      coin.rotation.set(tilt,yaw,0,'YXZ');
+      const support=.74*(.765*Math.abs(Math.cos(tilt))+.10*Math.abs(Math.sin(tilt)));
+      coin.position.set(x,support+lift,z);
+      const spot=spots[i];
+      spot.visible=true;
+      spot.position.set(x,.003,z);
+      spot.material.opacity=.8/(1+5*lift+1.8*support);
+      spot.scale.setScalar(1+.35*lift);
+    }
+    function restingFace(i) { return result[i] ? -Math.PI/2 : Math.PI/2; }
+    function settle(){
+      poseShell(0,0);
+      positions.forEach(({x,z,yaw},i)=>poseCoin(i,restingFace(i),yaw,x,z,0));
+    }
+    function update(t){
+      // No idle float. Motion follows a finger or the phone's acceleration.
+      if (!callback) {
+        const elapsed=(t-impulseTime)/1000;
+        const decay=Math.exp(-elapsed*7)*Math.cos(elapsed*13);
+        poseShell(tiltX*decay,tiltZ*decay);
+        return elapsed < .75 && !!impulseTime;
+      }
+      const e=(t-start)/1000;
+      const shake=Math.sin(Math.PI*clamp(e/.52));
+      const pour=smooth((e-.32)/.36)*(1-smooth((e-1.04)/.36));
+      poseShell(.12*shake*Math.cos(27*e)-.38*pour+tiltX*Math.exp(-e*12),
+        (.15+.045*force)*shake*Math.sin(32*e)+tiltZ*Math.exp(-e*12),.1*pour);
+      positions.forEach(({x,z,yaw},i)=>{
+        const age=e-.57-[0,.11,.21][i];
+        if(age<0) return;
+        const u=clamp(age/.51), land=Math.max(0,age-.51);
+        const slide=1-(1-clamp(age/.96))**2;
+        const final=restingFace(i), sign=i===1?-1:1;
+        const arc=4*u*(1-u);
+        // Two diminishing rebounds, no reset of height or orientation at impact.
+        const bounce=land<.23 ? .14*Math.sin(land/.23*Math.PI) :
+          land<.37 ? .036*Math.sin((land-.23)/.14*Math.PI) : 0;
+        const rock=.57*Math.cos(land*17)*(1-smooth(land/.55));
+        const offset=u<1 ? .57+(1-u)*Math.PI*2 : rock;
+        poseCoin(i,final+sign*offset,yaw+sign*3.8*(1-slide),
+          x*slide+directions[i]*.44*(1-slide),1.02+(z-1.02)*slide,
+          .31*(1-u)+(.42+force*.19)*arc+bounce);
       });
+      if(e<1.88) return true;
+      const done=callback;
+      callback=null;
+      settle();
+      done();
+      return false;
     }
-
-    function setIdle() { phase = 'idle'; coins.forEach(c => { c.visible = false; }); }
-    function setShakePower(v) { shakePower = Math.max(0, Math.min(1, v)); }
-
-    let raf, frames = 0;
-    let _lastPerfT = performance.now() / 1000;
-    const _v = new THREE.Vector3();
-    let dragBiasAngle = 0;
-    function setDragBias(a) { dragBiasAngle = a; }
-
-    function loop() {
-      frames++;
-      try {
-        const nowT = performance.now() / 1000;
-        const dt   = Math.min(nowT - _lastPerfT, 0.05);
-        _lastPerfT = nowT;
-        const t    = nowT;
-        const e    = nowT - t0;
-
-        /* ── IDLE: gentle float + shake-power-driven wobble ── */
-        if (phase === 'idle') {
-          const amp = 0.038 + shakePower * 0.28;
-          const freq = 1.1 + shakePower * 1.8;
-          shell.rotation.z = Math.sin(t * freq) * amp;
-          shell.rotation.x = Math.sin(t * 0.85) * amp * 0.62 + shakePower * 0.18;
-          shell.position.y = 0.12 + Math.sin(t * 1.3) * amp * 0.3 + shakePower * 0.08;
-        }
-
-        /* ── SHAKE: vigorous rattle ── */
-        else if (phase === 'shake') {
-          const amp = Math.sin(Math.min(e/0.72, 1) * Math.PI) * 0.48;
-          shell.rotation.z = Math.sin(e * 28) * amp;
-          shell.rotation.x = Math.sin(e * 22) * amp * 0.65;
-          shell.position.y = 0.12 + Math.abs(Math.sin(e * 26)) * 0.12;
-          if (e >= 0.72) phase = 'pour';
-        }
-
-        /* ── POUR: shell tips forward, coins emerge from collar opening ── */
-        else if (phase === 'pour') {
-          const pe = e - 0.72;
-          // Shell tip: 0 → 68° then gently back
-          let tipAngle;
-          if (pe < 0.38) tipAngle = ease3(pe / 0.38) * 1.18;      // tip forward
-          else if (pe < 0.95) tipAngle = 1.18 - ease3((pe-0.38)/0.57) * 0.28; // settle back a bit
-          else tipAngle = 0.90;
-          shell.rotation.x = tipAngle;
-          shell.rotation.z = Math.sin(pe * 4) * 0.04 * Math.max(0, 1 - pe/0.8);
-          shell.position.y = 0.12;
-
-          // Coins: staggered emergence from opening
-          coins.forEach((c, i) => {
-            const delay = i * 0.11;
-            const cu = Math.max(0, Math.min((pe - delay) / 0.82, 1));
-            if (cu > 0) {
-              c.visible = true;
-              const eu = ease3(cu);
-              c.position.x = pourStart.x + (land[i].x - pourStart.x) * eu;
-              c.position.z = pourStart.z + (land[i].z - pourStart.z) * eu;
-              // arc: start high near collar, arc down to ground
-              const arcY = pourStart.y + (land[i].y - pourStart.y) * eu + Math.sin(Math.PI * cu) * 1.05;
-              c.position.y = Math.max(land[i].y, arcY);
-              // spin in flight
-              if (cu < 1) {
-                const dq = new THREE.Quaternion().setFromAxisAngle(
-                  _v.copy(flightAV[i]).normalize(),
-                  flightAV[i].length() * dt
-                );
-                c.quaternion.multiply(dq);
-              }
-            }
-          });
-          if (pe >= 1.05) { phase = 'spin'; settleInit = false; }
-        }
-
-        /* ── SPIN: coins spin on the ground (tops/gyros decelerating) ── */
-        else if (phase === 'spin') {
-          const se = e - 1.77; // time since spin started
-          if (!settleInit) {
-            // Lock coins to landing position, set initial spin standing upright
-            coins.forEach((c, i) => {
-              c.position.set(land[i].x, land[i].y + 0.5, land[i].z);
-            });
-            settleInit = true;
-          }
-
-          let allDone = true;
-          coins.forEach((c, i) => {
-            const omega = spinOmega[i];
-            // The face that tilts UP is the result face — consistent from the
-            // first frame so the coin never flips when it lands.
-            const finalTilt = coinResult[i] ? -Math.PI/2 : Math.PI/2; // -90°=heads up, +90°=tails up
-            if (omega > 0.06) {
-              allDone = false;
-              spinOmega[i] = Math.max(0, omega - (spinDecel[i] + (1 - omega/spinInit[i]) * 4) * dt);
-              spinAngle[i] += omega * dt;
-              const tiltFrac = Math.min(1, 1 - omega / spinInit[i]); // 0 (on edge) → 1 (flat)
-              const tilt = finalTilt * tiltFrac;                     // 0 → finalTilt, same sign throughout
-              const qY = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0), spinAngle[i]);
-              const qX = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1,0,0), tilt);
-              c.quaternion.copy(qY).multiply(qX);
-              // Lower from spin elevation to ground as it flattens
-              c.position.y = land[i].y + 0.42 * Math.max(0, 1 - tiltFrac * 1.5);
-              // tiny wobble while still upright
-              const wobble = Math.max(0, 0.06 * (1 - tiltFrac));
-              c.position.x = land[i].x + Math.cos(spinAngle[i]) * wobble;
-              c.position.z = land[i].z + Math.sin(spinAngle[i]) * wobble;
-            } else {
-              // Settle: keep the SAME spin yaw, snap tilt to exact ±90° (continuous, no flip)
-              spinOmega[i] = 0;
-              const qY = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0), spinAngle[i]);
-              const qX = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1,0,0), finalTilt);
-              c.quaternion.copy(qY).multiply(qX);
-              c.position.set(land[i].x, land[i].y, land[i].z);
-            }
-          });
-          // Also settle shell back to upright
-          if (shell.rotation.x > 0.02) shell.rotation.x *= Math.max(0, 1 - dt * 4);
-
-          if (allDone) {
-            phase = 'rest';
-            if (onDone) {
-              const cb = onDone, r = coinResult.slice();
-              onDone = null;
-              setTimeout(() => cb(r), 320);
-            }
-          }
-        }
-
-        /* ── REST ── */
-        else if (phase === 'rest') {
-          shell.rotation.x *= (1 - Math.min(dt * 3, 0.99));
-          shell.rotation.z = Math.sin(t * 0.9) * 0.025;
-          shell.position.y = 0.12 + Math.sin(t * 1.1) * 0.02;
-        }
-
-        renderer.render(scene, camera);
-      } catch(err) { if (frames < 8) console.warn('3d loop err', err && err.message); }
-      raf = requestAnimationFrame(loop);
+    function draw(t) {
+      frame=0;
+      if(disposed) return;
+      const again=update(t);
+      renderer.render(scene,camera);
+      if(again) invalidate();
     }
-
-    // immediate first paint (no blank flash)
-    renderer.render(scene, camera);
-    raf = requestAnimationFrame(loop);
-
-    function dispose() {
-      cancelAnimationFrame(raf);
-      try { container.removeChild(renderer.domElement); } catch(e) {}
+    function invalidate() {
+      if (!frame && !disposed) frame=requestAnimationFrame(draw);
+    }
+    function nudge(angle,power) {
+      if(callback||still.matches) return;
+      force=clamp(power); sideways=Math.cos(angle)*force;
+      tiltZ=-sideways*.16;
+      tiltX=Math.sin(angle)*force*.12;
+      impulseTime=performance.now();
+      invalidate();
+    }
+    function toss(values,done) {
+      if(callback || disposed) return;
+      result=values.slice();
+      callback=done;
+      start=performance.now();
+      if(start-impulseTime>700) { sideways=0; force=.35; tiltX=tiltZ=0; }
+      impulseTime=0;
+      positions.forEach((p,i)=>{
+        p.x=directions[i]*1.39+sideways*.09+(Math.random()-.5)*.16;
+        p.z=(i===1?2.82:2.26)+(Math.random()-.5)*.13;
+        p.yaw=(Math.random()-.5)*1.8;
+        spots[i].visible=coins[i].visible=false;
+      });
+      invalidate();
+    }
+    function showResult(values) {
+      if(disposed) return;
+      callback=null;
+      result=values.slice();
+      tiltX=tiltZ=impulseTime=0;
+      settle();
+      invalidate();
+    }
+    function resize(){
+      const w=container.clientWidth,h=container.clientHeight;
+      if(!w||!h) return;
+      renderer.setSize(w,h,false);
+      camera.aspect=w/h;
+      camera.zoom=Math.min(1.13,camera.aspect*1.04);
+      camera.updateProjectionMatrix();
+      invalidate();
+    }
+    const observer = window.ResizeObserver && new ResizeObserver(resize);
+    observer?.observe(container);
+    window.addEventListener('resize',resize);
+    resize();
+    function dispose(){
+      disposed=true;
+      cancelAnimationFrame(frame);
+      observer?.disconnect();
+      window.removeEventListener('resize',resize);
+      scene.traverse(obj=>{
+        obj.geometry?.dispose();
+        if(obj.material) [obj.material].flat().forEach(mat=>{
+          mat.map?.dispose();
+          mat.dispose();
+        });
+      });
+      target.dispose();
       renderer.dispose();
+      renderer.domElement.remove();
     }
-
-    return { toss, setIdle, setShakePower, setDragBias, dispose };
+    return {nudge,toss,showResult,dispose};
   };
 })();

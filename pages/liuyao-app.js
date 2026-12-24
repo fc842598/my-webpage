@@ -34,9 +34,8 @@ const C = {
   border: 'rgba(100,58,16,0.11)',
   shadow: '0 2px 14px rgba(60,28,8,0.13)'
 };
-const TOSS_COOLDOWN_MS = 450;
-const MOTION_SINGLE_LINE_LOCK_MS = 1800;
-const MOTION_REARM_STILL_MS = 900;
+const TOSS_COOLDOWN_MS = 160;
+const MOTION_REARM_STILL_MS = 440;
 const LIUYAO_DAILY_LIMIT = 3;
 const LIUYAO_QUESTION_MAX_LENGTH = 120;
 const LIUYAO_CLIENT_ID_KEY = 'ziwei_client_id';
@@ -345,7 +344,7 @@ function buildLiuyaoReadingPayload({
       type: 'liuyao',
       source: 'liuyao-v2',
       question,
-      method: results?.some(item => Array.isArray(item?.coins)) ? 'online_coin' : 'manual',
+      method: results?.some(item => !item.manual && Array.isArray(item?.coins)) ? 'online_coin' : 'manual',
       hex: {
         number: hex.number,
         name: hex.name,
@@ -863,1134 +862,179 @@ function QuestionStep({
   }), "\u5BA1\u9898\u4E2D") : quotaInfo.syncPending ? '正在核对次数' : quotaInfo.syncError ? '重试次数同步' : quotaInfo.remaining <= 0 ? '今日已用完，明天再来' : '提交占问'));
 }
 
-/* ─── Trigram mark ─── */
-function Trigram({
-  x,
-  y,
-  lines
-}) {
-  const col = "rgba(50,30,2,0.75)";
-  const lw = 1.3,
-    hw = 7,
-    br = 1.8,
-    sp = 3;
-  const ys = [-sp, 0, sp];
-  return /*#__PURE__*/React.createElement("g", null, lines.map((solid, i) => {
-    const ly = y + ys[i];
-    return solid ? /*#__PURE__*/React.createElement("line", {
-      key: i,
-      x1: x - hw,
-      y1: ly,
-      x2: x + hw,
-      y2: ly,
-      stroke: col,
-      strokeWidth: lw,
-      strokeLinecap: "round"
-    }) : /*#__PURE__*/React.createElement("g", {
-      key: i
-    }, /*#__PURE__*/React.createElement("line", {
-      x1: x - hw,
-      y1: ly,
-      x2: x - br,
-      y2: ly,
-      stroke: col,
-      strokeWidth: lw,
-      strokeLinecap: "round"
-    }), /*#__PURE__*/React.createElement("line", {
-      x1: x + br,
-      y1: ly,
-      x2: x + hw,
-      y2: ly,
-      stroke: col,
-      strokeWidth: lw,
-      strokeLinecap: "round"
-    }));
-  }));
+/* ─── Trigram marks and 3D casting ─── */
+const el = React.createElement;
+function InkHeader({title, back, action, label, saved}) {
+  const icon = path => el('svg',{width:24,height:24,viewBox:'0 0 24 24',fill:saved?'currentColor':'none',stroke:'currentColor',strokeWidth:1.8,strokeLinejoin:'round',strokeLinecap:'round','aria-hidden':true},el('path',{d:path}));
+  return el('div',{className:'ink-head'},
+    el('button',{'aria-label':'返回',onClick:back},icon('M15 4 7 12l8 8')),
+    el('h1',null,title),
+    (action || label) && el('button',{onClick:action,disabled:!action,'aria-label':label || (saved?'取消收藏':'收藏本卦'),'aria-pressed':saved},
+      label || icon('M5 3h14v18l-7-5-7 5z')));
 }
 
-/* ─── Brass Bagua Turtle Shell SVG ─── */
-function VesselSVG() {
-  const cx = 100,
-    cy = 70,
-    r = 27;
-  // 先天八卦 positions, radius r from (cx,cy)
-  const trig = [[cx, cy - r, [true, true, true]],
-  // 乾 ☰ top
-  [cx + r * .707, cy - r * .707, [false, true, true]],
-  // 兑 ☱ top-right
-  [cx + r, cy, [true, false, true]],
-  // 离 ☲ right
-  [cx + r * .707, cy + r * .707, [false, false, true]],
-  // 震 ☳ bottom-right
-  [cx, cy + r, [false, false, false]],
-  // 坤 ☷ bottom
-  [cx - r * .707, cy + r * .707, [true, true, false]],
-  // 巽 ☴ bottom-left
-  [cx - r, cy, [false, true, false]],
-  // 坎 ☵ left
-  [cx - r * .707, cy - r * .707, [true, false, false]] // 艮 ☶ top-left
-  ];
-  return /*#__PURE__*/React.createElement("svg", {
-    width: "200",
-    height: "148",
-    viewBox: "0 0 200 148",
-    style: {
-      display: 'block'
-    }
-  }, /*#__PURE__*/React.createElement("defs", null, /*#__PURE__*/React.createElement("radialGradient", {
-    id: "dG",
-    cx: "33%",
-    cy: "28%",
-    r: "70%"
-  }, /*#__PURE__*/React.createElement("stop", {
-    offset: "0%",
-    stopColor: "#F4E454"
-  }), /*#__PURE__*/React.createElement("stop", {
-    offset: "18%",
-    stopColor: "#D8AE28"
-  }), /*#__PURE__*/React.createElement("stop", {
-    offset: "48%",
-    stopColor: "#9C7414"
-  }), /*#__PURE__*/React.createElement("stop", {
-    offset: "75%",
-    stopColor: "#634808"
-  }), /*#__PURE__*/React.createElement("stop", {
-    offset: "100%",
-    stopColor: "#2C1C04"
-  })), /*#__PURE__*/React.createElement("radialGradient", {
-    id: "rG",
-    cx: "50%",
-    cy: "0%",
-    r: "100%"
-  }, /*#__PURE__*/React.createElement("stop", {
-    offset: "0%",
-    stopColor: "#8A6A10"
-  }), /*#__PURE__*/React.createElement("stop", {
-    offset: "100%",
-    stopColor: "#1E1204"
-  })), /*#__PURE__*/React.createElement("radialGradient", {
-    id: "iG",
-    cx: "50%",
-    cy: "50%",
-    r: "50%"
-  }, /*#__PURE__*/React.createElement("stop", {
-    offset: "0%",
-    stopColor: "#F0DC40"
-  }), /*#__PURE__*/React.createElement("stop", {
-    offset: "60%",
-    stopColor: "#B08818"
-  }), /*#__PURE__*/React.createElement("stop", {
-    offset: "100%",
-    stopColor: "#5A3C08"
-  }))), /*#__PURE__*/React.createElement("ellipse", {
-    cx: "100",
-    cy: "143",
-    rx: "74",
-    ry: "8",
-    fill: "rgba(0,0,0,0.3)"
-  }), /*#__PURE__*/React.createElement("ellipse", {
-    cx: "100",
-    cy: "110",
-    rx: "80",
-    ry: "19",
-    fill: "url(#rG)"
-  }), /*#__PURE__*/React.createElement("ellipse", {
-    cx: "100",
-    cy: "70",
-    rx: "80",
-    ry: "48",
-    fill: "url(#dG)"
-  }), /*#__PURE__*/React.createElement("path", {
-    d: "M100 44 L123 57 L123 83 L100 96 L77 83 L77 57 Z",
-    fill: "rgba(35,22,2,0.22)",
-    stroke: "rgba(35,22,2,0.65)",
-    strokeWidth: "2"
-  }), /*#__PURE__*/React.createElement("path", {
-    d: "M77 57 L54 46 L40 68 L54 83 L77 83",
-    fill: "none",
-    stroke: "rgba(35,22,2,0.5)",
-    strokeWidth: "1.6"
-  }), /*#__PURE__*/React.createElement("path", {
-    d: "M54 46 L42 27 L20 40 L18 68 L40 68",
-    fill: "none",
-    stroke: "rgba(35,22,2,0.38)",
-    strokeWidth: "1.4"
-  }), /*#__PURE__*/React.createElement("path", {
-    d: "M123 57 L146 46 L160 68 L146 83 L123 83",
-    fill: "none",
-    stroke: "rgba(35,22,2,0.5)",
-    strokeWidth: "1.6"
-  }), /*#__PURE__*/React.createElement("path", {
-    d: "M146 46 L158 27 L180 40 L182 68 L160 68",
-    fill: "none",
-    stroke: "rgba(35,22,2,0.38)",
-    strokeWidth: "1.4"
-  }), /*#__PURE__*/React.createElement("path", {
-    d: "M40 68 L54 83 L77 96 L100 102 L123 96 L146 83 L160 68",
-    fill: "none",
-    stroke: "rgba(35,22,2,0.42)",
-    strokeWidth: "1.4"
-  }), trig.map(([x, y, lines], i) => /*#__PURE__*/React.createElement(Trigram, {
-    key: i,
-    x: x,
-    y: y,
-    lines: lines
-  })), /*#__PURE__*/React.createElement("g", {
-    transform: `translate(${cx},${cy})`
-  }, /*#__PURE__*/React.createElement("circle", {
-    r: "13",
-    fill: "rgba(22,14,2,0.78)",
-    stroke: "rgba(170,130,14,0.55)",
-    strokeWidth: "1.3"
-  }), /*#__PURE__*/React.createElement("path", {
-    d: "M0,-12 A12,12 0 0,1 0,12 A6,6 0 0,1 0,0 A6,6 0 0,0 0,-12 Z",
-    fill: "#C8A01C",
-    opacity: "0.88"
-  }), /*#__PURE__*/React.createElement("circle", {
-    cx: "0",
-    cy: "-6",
-    r: "2.2",
-    fill: "rgba(16,10,0,0.85)"
-  }), /*#__PURE__*/React.createElement("circle", {
-    cx: "0",
-    cy: "6",
-    r: "2.2",
-    fill: "#C8A01C",
-    opacity: "0.88"
-  }), /*#__PURE__*/React.createElement("circle", {
-    r: "13",
-    fill: "none",
-    stroke: "rgba(160,120,10,0.45)",
-    strokeWidth: "0.8"
-  })), /*#__PURE__*/React.createElement("ellipse", {
-    cx: "68",
-    cy: "48",
-    rx: "27",
-    ry: "15",
-    fill: "rgba(255,248,160,0.13)"
-  }), /*#__PURE__*/React.createElement("ellipse", {
-    cx: "100",
-    cy: "70",
-    rx: "80",
-    ry: "48",
-    fill: "none",
-    stroke: "rgba(200,165,22,0.38)",
-    strokeWidth: "2"
-  }));
+function inkLine(value, changed, key) {
+  const type = YAO_TYPE_INFO[value];
+  const broken = type && (changed && type.dynamic ? !type.isYin : type.isYin);
+  return el('i',{key,style:{'--line':key||0},className:'ink-line'+(type?.dynamic?' moving':'')+(value?'':' blank')},
+    el('b'), broken && el('b'));
 }
 
-/* ─── Ancient Coin Face ─── */
-function CoinFace({
-  isHeads,
-  uid
-}) {
-  const gId = `cg${uid}`;
-  return /*#__PURE__*/React.createElement("svg", {
-    width: "54",
-    height: "54",
-    viewBox: "0 0 54 54",
-    style: {
-      display: 'block'
-    }
-  }, /*#__PURE__*/React.createElement("defs", null, /*#__PURE__*/React.createElement("radialGradient", {
-    id: gId,
-    cx: "36%",
-    cy: "30%",
-    r: "68%"
-  }, /*#__PURE__*/React.createElement("stop", {
-    offset: "0%",
-    stopColor: isHeads ? "#F0E048" : "#C4960E"
-  }), /*#__PURE__*/React.createElement("stop", {
-    offset: "30%",
-    stopColor: isHeads ? "#C8A01C" : "#9A7210"
-  }), /*#__PURE__*/React.createElement("stop", {
-    offset: "65%",
-    stopColor: isHeads ? "#8A6810" : "#6A4C08"
-  }), /*#__PURE__*/React.createElement("stop", {
-    offset: "100%",
-    stopColor: "#2C1C04"
-  }))), /*#__PURE__*/React.createElement("ellipse", {
-    cx: "27",
-    cy: "51",
-    rx: "21",
-    ry: "3.5",
-    fill: "rgba(0,0,0,0.2)"
-  }), /*#__PURE__*/React.createElement("circle", {
-    cx: "27",
-    cy: "26",
-    r: "24",
-    fill: `url(#${gId})`
-  }), /*#__PURE__*/React.createElement("circle", {
-    cx: "27",
-    cy: "26",
-    r: "24",
-    fill: "none",
-    stroke: "rgba(40,26,2,0.55)",
-    strokeWidth: "2"
-  }), /*#__PURE__*/React.createElement("circle", {
-    cx: "27",
-    cy: "26",
-    r: "19",
-    fill: "none",
-    stroke: "rgba(40,26,2,0.35)",
-    strokeWidth: "1.2"
-  }), /*#__PURE__*/React.createElement("rect", {
-    x: "22.2",
-    y: "21.2",
-    width: "9.6",
-    height: "9.6",
-    fill: "rgba(12,7,0,0.96)",
-    rx: "0.8"
-  }), isHeads ?
-  /*#__PURE__*/
-  /* 正 — 乾隆通宝 */
-  React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("text", {
-    x: "27",
-    y: "17.5",
-    textAnchor: "middle",
-    fill: "rgba(25,15,2,0.82)",
-    fontSize: "7.8",
-    fontWeight: "bold",
-    fontFamily: "'Noto Serif SC',serif",
-    letterSpacing: "-0.5"
-  }, "\u901A"), /*#__PURE__*/React.createElement("text", {
-    x: "27",
-    y: "38.5",
-    textAnchor: "middle",
-    fill: "rgba(25,15,2,0.82)",
-    fontSize: "7.8",
-    fontWeight: "bold",
-    fontFamily: "'Noto Serif SC',serif",
-    letterSpacing: "-0.5"
-  }, "\u5B9D"), /*#__PURE__*/React.createElement("text", {
-    x: "16",
-    y: "29",
-    textAnchor: "middle",
-    fill: "rgba(25,15,2,0.82)",
-    fontSize: "7.8",
-    fontWeight: "bold",
-    fontFamily: "'Noto Serif SC',serif"
-  }, "\u4E7E"), /*#__PURE__*/React.createElement("text", {
-    x: "38",
-    y: "29",
-    textAnchor: "middle",
-    fill: "rgba(25,15,2,0.82)",
-    fontSize: "7.8",
-    fontWeight: "bold",
-    fontFamily: "'Noto Serif SC',serif"
-  }, "\u9686")) :
-  /*#__PURE__*/
-  /* 反 — plain back with cross marks */
-  React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("line", {
-    x1: "14",
-    y1: "26",
-    x2: "22.2",
-    y2: "26",
-    stroke: "rgba(25,15,2,0.55)",
-    strokeWidth: "1.3",
-    strokeLinecap: "round"
-  }), /*#__PURE__*/React.createElement("line", {
-    x1: "31.8",
-    y1: "26",
-    x2: "40",
-    y2: "26",
-    stroke: "rgba(25,15,2,0.55)",
-    strokeWidth: "1.3",
-    strokeLinecap: "round"
-  }), /*#__PURE__*/React.createElement("line", {
-    x1: "27",
-    y1: "14",
-    x2: "27",
-    y2: "21.2",
-    stroke: "rgba(25,15,2,0.55)",
-    strokeWidth: "1.3",
-    strokeLinecap: "round"
-  }), /*#__PURE__*/React.createElement("line", {
-    x1: "27",
-    y1: "30.8",
-    x2: "27",
-    y2: "38",
-    stroke: "rgba(25,15,2,0.55)",
-    strokeWidth: "1.3",
-    strokeLinecap: "round"
-  })), /*#__PURE__*/React.createElement("ellipse", {
-    cx: "18",
-    cy: "16",
-    rx: "8",
-    ry: "5",
-    fill: "rgba(255,248,160,0.2)"
-  }));
-}
+function ShakeScene({ onlinePhase, coins, results, onTrigger, onTossComplete, shakeReady,
+  onEnableShake, question, onBack, onReset, onManual, onRead }) {
+  const count = results.length;
+  const done = count === 6;
+  const busy = onlinePhase !== 'idle';
+  const mount = useRef(null);
+  const scene = useRef(null);
+  const audio = useRef(null);
+  const drag = useRef(null);
+  const locked = useRef(false);
+  const armed = useRef(true);
+  const [flat,setFlat] = useState(false);
+  const [denied,setDenied] = useState(false);
+  const [waiting,setWaiting] = useState(false);
+  const reduced = matchMedia('(prefers-reduced-motion:reduce)').matches;
 
-/* ─── Flying / Settled Coin ─── */
-function FlyingCoin({
-  index,
-  animPhase,
-  isHeads
-}) {
-  const flyAnims = ['flyL', 'flyC', 'flyR'];
-  const isFlying = animPhase === 'flying' || animPhase === 'settled';
-  const isSettled = animPhase === 'settled';
-  return /*#__PURE__*/React.createElement("div", {
-    style: {
-      position: 'absolute',
-      left: '50%',
-      top: 62,
-      marginLeft: -27,
-      marginTop: -27,
-      width: 54,
-      height: 54,
-      animation: isFlying ? `${flyAnims[index]} 0.88s cubic-bezier(0.15,0.8,0.22,1) ${index * 0.09}s forwards` : 'none',
-      zIndex: 5
-    }
-  }, isFlying && /*#__PURE__*/React.createElement(CoinFace, {
-    isHeads: isSettled ? isHeads : false,
-    uid: `${index}`
-  }));
-}
-
-/* ─── Shake Scene (real 3D — Three.js) ─── */
-function ShakeScene({
-  onlinePhase,
-  coins,
-  curYao,
-  onTrigger,
-  onTossComplete,
-  shakeReady,
-  onEnableShake,
-  lastResult
-}) {
-  const mountRef = useRef(null);
-  const sceneRef = useRef(null);
-  const runningRef = useRef(false);
-  const triggerLockRef = useRef(false);
-  const motionArmedRef = useRef(true);
-  const lastTriggerAtRef = useRef(0);
-  const lastMotionTossAtRef = useRef(0);
-  const motionStillSinceRef = useRef(0);
-  const cbRef = useRef(onTossComplete);
-  cbRef.current = onTossComplete;
-  const audioRef = useRef(null);
-  const lastHapticRef = useRef(0);
   useEffect(() => {
-    if (!audioRef.current) {
-      audioRef.current = window.DivinationAudio ? new window.DivinationAudio() : null;
+    try {
+      scene.current = window.TurtleScene(mount.current);
+      if (done) scene.current.showResult(results[5].coins);
+    } catch (_) {
+      mount.current.replaceChildren();
+      setFlat(true);
     }
+    return () => scene.current?.dispose();
   }, []);
-  const playSound = useCallback(type => {
-    if (!audioRef.current) return;
-    if (type === 'shake') audioRef.current.shake();else if (type === 'pour') audioRef.current.pour();else if (type === 'spin') audioRef.current.spin();else if (type === 'settle') audioRef.current.settle();
-  }, []);
-  const hapticFeedback = useCallback(type => {
-    const now = performance.now();
-    if (now - lastHapticRef.current < 20) return; // debounce
-    lastHapticRef.current = now;
-    if (!window.Haptic) return;
-    if (type === 'power') window.Haptic.intensity(Math.min(powerRef.current, 1));else if (type === 'settle') window.Haptic.settle();else if (type === 'full') window.Haptic.full();
-  }, []);
-  const [power, setPower] = useState(0);
-  const [lastCoins, setLastCoins] = useState(null);
-  const powerRef = useRef(0);
-  const dragRef = useRef({
-    active: false,
-    lastX: 0,
-    lastY: 0,
-    velX: 0,
-    velY: 0
-  });
-  const lastMotionRef = useRef(null);
-  const requestToss = useCallback(source => {
-    const now = performance.now();
-    if (triggerLockRef.current || runningRef.current || onlinePhase !== 'idle' || curYao >= 6) return false;
-    if (now - lastTriggerAtRef.current < TOSS_COOLDOWN_MS) return false;
-    if (source === 'motion' && now - lastMotionTossAtRef.current < MOTION_SINGLE_LINE_LOCK_MS) return false;
-    triggerLockRef.current = true;
-    motionArmedRef.current = source !== 'motion';
-    lastTriggerAtRef.current = now;
-    if (source === 'motion') lastMotionTossAtRef.current = now;
-    motionStillSinceRef.current = 0;
-    powerRef.current = 0;
-    setPower(0);
-    if (sceneRef.current) sceneRef.current.setShakePower(0);
-    if (audioRef.current?.resume) audioRef.current.resume();
+
+  const trigger = useCallback(() => {
+    if (busy || done || locked.current || document.hidden) return;
+    locked.current = true;
+    armed.current = false;
+    drag.current = null;
+    setWaiting(false);
+    try {
+      if (!audio.current && window.DivinationAudio) audio.current = new window.DivinationAudio();
+      audio.current?.resume?.();
+    } catch (_) {}
     onTrigger();
-    return true;
-  }, [onlinePhase, curYao, onTrigger]);
+  }, [busy,done,onTrigger]);
 
-  // mount 3D scene once
+  // A new movement needs a quiet interval first. Keep sampling during the throw
+  // so one sustained shake can never emit two lines, even on slow devices.
   useEffect(() => {
-    if (!window.TurtleScene || !mountRef.current) return;
-    const sc = window.TurtleScene(mountRef.current);
-    sceneRef.current = sc;
-    sc.setIdle();
-    return () => {
-      try {
-        sc.dispose();
-      } catch (e) {}
-    };
-  }, []);
-
-  // power decay (idle desktop)
-  useEffect(() => {
-    if (!shakeReady || onlinePhase !== 'idle' || curYao >= 6) return;
-    const iv = setInterval(() => {
-      const np = Math.max(0, powerRef.current - 0.016);
-      powerRef.current = np;
-      setPower(np);
-      if (sceneRef.current) sceneRef.current.setShakePower(np);
-    }, 50);
-    return () => clearInterval(iv);
-  }, [shakeReady, onlinePhase, curYao]);
-
-  // DeviceMotion → power (mobile)
-  useEffect(() => {
-    if (!shakeReady || onlinePhase !== 'idle' || curYao >= 6) return;
-    const h = e => {
-      const a = e.accelerationIncludingGravity;
-      if (!a || a.x == null) return;
-      const cur = {
-        x: a.x || 0,
-        y: a.y || 0,
-        z: a.z || 0
-      };
-      const prev = lastMotionRef.current;
-      lastMotionRef.current = cur;
-      if (!prev) return;
-      const jerk = Math.abs(cur.x - prev.x) + Math.abs(cur.y - prev.y) + Math.abs(cur.z - prev.z);
+    if (!shakeReady || done) return;
+    let last, lastTime = 0, still = 0, power = 0, lastImpulse = 0;
+    function motion(e) {
+      const a = e.accelerationIncludingGravity || e.acceleration;
+      if (!a || a.x == null || document.hidden) return;
       const now = performance.now();
-      if (runningRef.current || onlinePhase !== 'idle' || curYao >= 6) {
-        if (powerRef.current !== 0) {
-          powerRef.current = 0;
-          setPower(0);
-          if (sceneRef.current) sceneRef.current.setShakePower(0);
+      const prev = last, dt = now-lastTime;
+      last = {x:a.x,y:a.y,z:a.z};
+      lastTime = now;
+      if (!prev || dt > 350) { power=0; still=0; return; }
+      const dx=a.x-prev.x, dy=a.y-prev.y;
+      const jerk = Math.hypot(dx,dy,a.z-prev.z);
+      if (jerk < 1.8) {
+        if (!still) still=now;
+        if (now-still > MOTION_REARM_STILL_MS && !armed.current) {
+          armed.current=true;
+          setWaiting(false);
         }
+      } else still=0;
+      if (locked.current || busy || drag.current) return;
+      if (!armed.current) {
+        if (jerk > 5) setWaiting(true);
         return;
       }
-      if (jerk < 1.6 && powerRef.current < 0.18) {
-        if (!motionStillSinceRef.current) motionStillSinceRef.current = now;
-        if (now - motionStillSinceRef.current > MOTION_REARM_STILL_MS) motionArmedRef.current = true;
-      } else {
-        motionStillSinceRef.current = 0;
-      }
-      if (!motionArmedRef.current) {
-        if (powerRef.current !== 0) {
-          powerRef.current = 0;
-          setPower(0);
-          if (sceneRef.current) sceneRef.current.setShakePower(0);
-        }
-        return;
-      }
-      const impulse = Math.max(0, jerk - 9.5);
-      if (impulse <= 0) return;
-      const np = Math.min(1, powerRef.current + impulse * 0.07);
-      powerRef.current = np;
-      setPower(np);
-      hapticFeedback('power');
-      if (sceneRef.current) sceneRef.current.setShakePower(np);
-      if (np >= 0.94 && motionArmedRef.current) {
-        const started = requestToss('motion');
-        if (!started) {
-          powerRef.current = 0;
-          setPower(0);
-          if (sceneRef.current) sceneRef.current.setShakePower(0);
-        }
-      }
-    };
-    window.addEventListener('devicemotion', h);
-    return () => window.removeEventListener('devicemotion', h);
-  }, [shakeReady, onlinePhase, curYao, requestToss, hapticFeedback]);
+      if (jerk < 3) return;
+      if (now-lastImpulse > 350) power=0;
+      lastImpulse=now;
+      power=Math.min(1,power+Math.max(0,jerk-4)/19);
+      if (!reduced) scene.current?.nudge(Math.atan2(dy,dx),Math.min(1,jerk/18));
+      if (power >= .92) trigger();
+    }
+    window.addEventListener('devicemotion', motion);
+    return () => window.removeEventListener('devicemotion', motion);
+  },[shakeReady,done,busy,trigger,reduced]);
+
   useEffect(() => {
-    if (onlinePhase !== 'idle' || curYao >= 6) return;
-    const timer = setTimeout(() => {
-      triggerLockRef.current = false;
-      motionArmedRef.current = true;
-      motionStillSinceRef.current = 0;
-      lastMotionRef.current = null;
-      powerRef.current = 0;
-      setPower(0);
-      if (sceneRef.current) sceneRef.current.setShakePower(0);
-    }, TOSS_COOLDOWN_MS);
-    return () => clearTimeout(timer);
-  }, [onlinePhase, curYao]);
+    if (!busy) { locked.current=false; return; }
+    if (!coins) return;
+    let active = true;
+    const timers = [];
+    const later = (fn,time) => timers.push(setTimeout(fn,time));
+    function feedback(sound) {
+      try { audio.current?.[sound]?.(); } catch (_) {}
+    }
+    function finish() {
+      if (!active) return;
+      active=false;
+      timers.forEach(clearTimeout);
+      scene.current?.showResult(coins);
+      feedback('settle');
+      try { window.Haptic?.settle?.(); } catch (_) {}
+      onTossComplete(coins);
+    }
+    if (reduced || !scene.current) {
+      later(finish, reduced ? 180 : 650);
+    } else {
+      feedback('shake');
+      later(()=>feedback('pour'),490);
+      later(()=>feedback('spin'),1020);
+      later(finish,2450);
+      scene.current.toss(coins,finish);
+    }
+    return () => { active=false; timers.forEach(clearTimeout); };
+  },[coins,busy,onTossComplete,reduced]);
 
-  // trigger 3D toss when phase → 'shaking'
-  useEffect(() => {
-    if (onlinePhase === 'shaking' && !runningRef.current && sceneRef.current) {
-      runningRef.current = true;
-      powerRef.current = 0;
-      setPower(0);
-      sceneRef.current.setShakePower(0);
-      playSound('shake');
-      hapticFeedback('full');
-      const captured = coins; // capture before async
-      // Setup pour sound trigger during animation
-      if (audioRef.current) {
-        setTimeout(() => {
-          playSound('pour');
-        }, 820);
-        setTimeout(() => {
-          playSound('spin');
-        }, 1180);
-      }
-      sceneRef.current.toss(captured, result => {
-        finishToss(result || captured);
-      });
-      let finished = false;
-      const fallback = setTimeout(() => finishToss(captured), 3600);
-      function finishToss(res) {
-        if (finished) return;
-        finished = true;
-        clearTimeout(fallback);
-        runningRef.current = false;
-        triggerLockRef.current = true;
-        setLastCoins(res);
-        playSound('settle');
-        hapticFeedback('settle');
-        if (cbRef.current) cbRef.current(res);
-      }
-    }
-  }, [onlinePhase]);
-
-  // ── Desktop drag-to-shake handlers ──
-  const onPtrDown = useCallback(e => {
-    if (triggerLockRef.current || onlinePhase === 'shaking' || curYao >= 6) return;
-    audioRef.current?.resume?.();
-    dragRef.current = {
-      active: true,
-      lastX: e.clientX,
-      lastY: e.clientY,
-      velX: 0,
-      velY: 0
-    };
-  }, [onlinePhase, curYao]);
-  const onPtrMove = useCallback(e => {
-    const d = dragRef.current;
-    if (!d.active) return;
-    const dx = e.clientX - d.lastX,
-      dy = e.clientY - d.lastY;
-    d.velX = dx;
-    d.velY = dy;
-    d.lastX = e.clientX;
-    d.lastY = e.clientY;
-    const speed = Math.sqrt(dx * dx + dy * dy);
-    const np = Math.min(1, powerRef.current + speed * 0.028);
-    powerRef.current = np;
-    setPower(np);
-    hapticFeedback('power');
-    if (sceneRef.current) {
-      sceneRef.current.setShakePower(np);
-      sceneRef.current.setDragBias(Math.atan2(dy, dx));
-    }
-    if (np >= 0.94) {
-      dragRef.current.active = false;
-      requestToss('drag');
-    }
-  }, [requestToss]);
-  const onPtrUp = useCallback(e => {
-    if (!dragRef.current.active) return;
-    dragRef.current.active = false;
-    const {
-      velX,
-      velY
-    } = dragRef.current;
-    const speed = Math.sqrt(velX * velX + velY * velY);
-    if (sceneRef.current) sceneRef.current.setDragBias(Math.atan2(velY, velX));
-    if (onlinePhase !== 'shaking' && curYao < 6) {
-      if (powerRef.current > 0.65 || speed > 14) requestToss('drag');
-    }
-  }, [onlinePhase, curYao, requestToss]);
-  const done = curYao >= 6;
-  const isShaking = onlinePhase === 'shaking';
-  const isCharged = power >= 0.92;
-  const lt = lastResult ? YAO_TYPE_INFO[lastResult] : null;
-  const RC = 70,
-    RR = 58,
-    RS = 7;
-  const circ = 2 * Math.PI * RR;
-  return /*#__PURE__*/React.createElement("div", {
-    style: {
-      display: 'flex',
-      flexDirection: 'column',
-      alignItems: 'center'
-    }
-  }, /*#__PURE__*/React.createElement("div", {
-    style: {
-      position: 'relative',
-      width: 280,
-      height: 270
-    }
-  }, !done && shakeReady && /*#__PURE__*/React.createElement("div", {
-    style: {
-      position: 'absolute',
-      left: '50%',
-      top: 16,
-      transform: 'translateX(-50%)',
-      width: RC * 2,
-      height: RC * 2,
-      zIndex: 8,
-      pointerEvents: 'none'
-    }
-  }, /*#__PURE__*/React.createElement("svg", {
-    width: RC * 2,
-    height: RC * 2,
-    viewBox: `0 0 ${RC * 2} ${RC * 2}`
-  }, /*#__PURE__*/React.createElement("circle", {
-    cx: RC,
-    cy: RC,
-    r: RR,
-    fill: "none",
-    stroke: "rgba(180,140,30,0.13)",
-    strokeWidth: RS
-  }), /*#__PURE__*/React.createElement("circle", {
-    cx: RC,
-    cy: RC,
-    r: RR,
-    fill: "none",
-    stroke: isCharged ? '#F0C840' : '#C8941A',
-    strokeWidth: RS,
-    strokeDasharray: `${circ * power} ${circ}`,
-    strokeDashoffset: circ * 0.25,
-    strokeLinecap: "round",
-    style: {
-      transition: 'stroke-dasharray 0.08s ease, stroke 0.18s',
-      filter: isCharged ? 'drop-shadow(0 0 7px #F0C840)' : 'none'
-    }
-  }), power > 0.06 && /*#__PURE__*/React.createElement("text", {
-    x: RC,
-    y: RC + 6,
-    textAnchor: "middle",
-    fill: isCharged ? '#F0C840' : '#C8941A',
-    fontSize: "15",
-    fontWeight: "700",
-    fontFamily: "-apple-system,sans-serif"
-  }, Math.round(power * 100), "%"))), !isShaking && !done && power < 0.05 && /*#__PURE__*/React.createElement("div", {
-    style: {
-      position: 'absolute',
-      width: 140,
-      height: 140,
-      left: '50%',
-      top: 44,
-      transform: 'translateX(-50%)',
-      borderRadius: '50%',
-      pointerEvents: 'none',
-      zIndex: 1
-    }
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "ripple-ring"
-  }), /*#__PURE__*/React.createElement("div", {
-    className: "ripple-ring"
-  }), /*#__PURE__*/React.createElement("div", {
-    className: "ripple-ring"
-  })), /*#__PURE__*/React.createElement("div", {
-    ref: mountRef,
-    onClick: () => !isShaking && !done && !dragRef.current.active && requestToss('tap'),
-    onPointerDown: onPtrDown,
-    onPointerMove: onPtrMove,
-    onPointerUp: onPtrUp,
-    onPointerLeave: onPtrUp,
-    style: {
-      position: 'absolute',
-      inset: 0,
-      zIndex: 2,
-      cursor: !isShaking && !done ? 'grab' : 'default',
-      touchAction: 'none'
-    }
-  }), done && /*#__PURE__*/React.createElement("div", {
-    style: {
-      position: 'absolute',
-      inset: 0,
-      display: 'flex',
-      flexDirection: 'column',
-      alignItems: 'center',
-      justifyContent: 'center',
-      gap: 8,
-      zIndex: 3,
-      background: 'rgba(253,250,245,0.78)'
-    }
-  }, /*#__PURE__*/React.createElement("svg", {
-    width: "48",
-    height: "48",
-    viewBox: "0 0 48 48",
-    fill: "none"
-  }, /*#__PURE__*/React.createElement("circle", {
-    cx: "24",
-    cy: "24",
-    r: "22",
-    fill: C.goldBg,
-    stroke: C.goldBorder,
-    strokeWidth: "1.5"
-  }), /*#__PURE__*/React.createElement("text", {
-    x: "24",
-    y: "31",
-    textAnchor: "middle",
-    fill: C.gold,
-    fontSize: "20",
-    fontFamily: "'Noto Serif SC',serif",
-    fontWeight: "700"
-  }, "\u5366")), /*#__PURE__*/React.createElement("p", {
-    style: {
-      fontSize: 15,
-      fontWeight: 600,
-      color: C.primary
-    }
-  }, "\u516D\u723B\u5DF2\u6210"))), lastCoins && !isShaking && !done && /*#__PURE__*/React.createElement("div", {
-    style: {
-      display: 'flex',
-      justifyContent: 'center',
-      marginTop: -14,
-      marginBottom: 0
-    }
-  }, /*#__PURE__*/React.createElement("div", {
-    style: {
-      display: 'inline-flex',
-      alignItems: 'center',
-      gap: 8,
-      padding: '8px 12px',
-      borderRadius: 18,
-      background: 'rgba(255,250,241,0.88)',
-      border: `1px solid ${C.border}`,
-      boxShadow: '0 6px 14px rgba(120,84,26,0.06)'
-    }
-  }, lastCoins.map((isHeads, i) => /*#__PURE__*/React.createElement("div", {
-    key: `compact-${i}`,
-    style: {
-      width: 28,
-      height: 28,
-      borderRadius: '50%',
-      background: isHeads ? 'linear-gradient(135deg,#D4B050,#9A6E20)' : C.goldBg,
-      border: isHeads ? 'none' : `1px solid ${C.goldBorder}`,
-      display: 'flex',
-      alignItems: 'center',
-      justifyContent: 'center',
-      fontSize: 13,
-      fontWeight: 700,
-      fontFamily: "'Noto Serif SC',serif",
-      color: isHeads ? '#fff' : C.gold
-    }
-  }, isHeads ? '正' : '反')), lastResult && /*#__PURE__*/React.createElement("div", {
-    style: {
-      display: 'inline-flex',
-      alignItems: 'center',
-      padding: '0 12px',
-      height: 28,
-      borderRadius: 16,
-      background: C.goldBg,
-      border: `1px solid ${C.goldBorder}`,
-      color: C.gold,
-      fontSize: 13,
-      fontWeight: 700,
-      whiteSpace: 'nowrap'
-    }
-  }, lastResult, "\u70B9 / ", YAO_TYPE_INFO[lastResult]?.name))), false && lastCoins && !isShaking && !done && /*#__PURE__*/React.createElement("div", {
-    style: {
-      display: 'flex',
-      justifyContent: 'center',
-      marginTop: -10,
-      marginBottom: -2
-    }
-  }, lastCoins.map((isHeads, i) => /*#__PURE__*/React.createElement("div", {
-    key: i,
-    style: {
-      display: 'flex',
-      alignItems: 'center'
-    }
-  }, /*#__PURE__*/React.createElement("div", {
-    style: {
-      width: 29,
-      height: 29,
-      borderRadius: '50%',
-      background: isHeads ? 'linear-gradient(135deg,#D4B050,#9A6E20)' : C.goldBg,
-      border: isHeads ? 'none' : `1.5px solid ${C.goldBorder}`,
-      display: 'flex',
-      alignItems: 'center',
-      justifyContent: 'center',
-      fontSize: 14,
-      fontWeight: 700,
-      fontFamily: "'Noto Serif SC',serif",
-      color: isHeads ? '#fff' : C.gold
-    }
-  }, isHeads ? '正' : '反'))), lastResult && /*#__PURE__*/React.createElement("div", {
-    style: {
-      display: 'inline-flex',
-      alignItems: 'center',
-      justifyContent: 'center',
-      gap: 4,
-      marginLeft: 8,
-      padding: '0 12px',
-      height: 30,
-      borderRadius: 16,
-      background: C.goldBg,
-      border: `1px solid ${C.goldBorder}`,
-      whiteSpace: 'nowrap'
-    }
-  }, /*#__PURE__*/React.createElement("span", {
-    style: {
-      fontSize: 14,
-      fontWeight: 700,
-      color: C.gold
-    }
-  }, lastResult, "\u70B9"), /*#__PURE__*/React.createElement("span", {
-    style: {
-      fontSize: 13,
-      color: C.gold,
-      fontWeight: 700
-    }
-  }, "\xB7 ", YAO_TYPE_INFO[lastResult]?.name))), isShaking && /*#__PURE__*/React.createElement("p", { role: 'status', style: { fontSize: 14, color: C.text2, textAlign: 'center', marginTop: 10 } }, '正在投币，请等待本爻完成后再投下一爻。'), !isShaking && !done && /*#__PURE__*/React.createElement("div", {
-    style: {
-      textAlign: 'center',
-      marginTop: 2,
-      minHeight: 22,
-      display: 'flex',
-      flexDirection: 'column',
-      alignItems: 'center',
-      justifyContent: 'center',
-      gap: 4
-    }
-  }, shakeReady ? /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("p", {
-    style: {
-      fontSize: 12,
-      color: C.text2,
-      fontWeight: 500,
-      lineHeight: 1.35
-    }
-  }, isCharged ? '充能完成，自动起卦' : power > 0.35 ? '加速摇动中…' : '拖动 / 摇机 / 点龟起卦'), power > 0.05 && /*#__PURE__*/React.createElement("div", {
-    style: {
-      display: 'flex',
-      gap: 5
-    }
-  }, [0.25, 0.5, 0.75, 1.0].map(v => /*#__PURE__*/React.createElement("div", {
-    key: `compact-power-${v}`,
-    style: {
-      width: 7,
-      height: 7,
-      borderRadius: '50%',
-      background: power >= v ? C.gold : C.border,
-      transition: 'background 0.12s',
-      boxShadow: power >= v && power > 0.8 ? `0 0 5px ${C.gold}` : 'none'
-    }
-  })))) : /*#__PURE__*/React.createElement("div", {
-    style: {
-      display: 'flex',
-      flexDirection: 'column',
-      alignItems: 'center',
-      gap: 5
-    }
-  }, /*#__PURE__*/React.createElement("p", {
-    style: {
-      fontSize: 12,
-      color: C.text2,
-      lineHeight: 1.35
-    }
-  }, "\u62D6\u52A8\u6216\u70B9\u9F9F\u8D77\u5366"), /*#__PURE__*/React.createElement("button", {
-    onClick: onEnableShake,
-    style: {
-      background: 'none',
-      border: `1px solid ${C.goldBorder}`,
-      padding: '5px 18px',
-      borderRadius: 20,
-      fontSize: 12,
-      color: C.gold,
-      cursor: 'pointer',
-      fontFamily: 'inherit'
-    }
-  }, "\u5F00\u542F\u6447\u4E00\u6447"))), isShaking && /*#__PURE__*/React.createElement("p", {
-    style: {
-      fontSize: 13,
-      color: C.text2,
-      fontWeight: 500,
-      textAlign: 'center',
-      marginTop: 2
-    }
-  }, "\u94DC\u94B1\u6EDA\u51FA\u4E2D\u2026"), /*#__PURE__*/React.createElement("div", {
-    style: {
-      display: 'none',
-      textAlign: 'center',
-      marginTop: 2,
-      minHeight: 30,
-      flexDirection: 'column',
-      alignItems: 'center',
-      justifyContent: 'center',
-      gap: 4
-    }
-  }, !isShaking && !done && (shakeReady ? /*#__PURE__*/React.createElement("div", {
-    style: {
-      display: 'flex',
-      flexDirection: 'column',
-      alignItems: 'center',
-      gap: 4
-    }
-  }, /*#__PURE__*/React.createElement("p", {
-    style: {
-      fontSize: 12,
-      color: C.text2,
-      fontWeight: 500,
-      lineHeight: 1.35
-    }
-  }, isCharged ? '🔥 充能完成，自动起卦！' : power > 0.35 ? '⚡ 加速摇动…' : '拖动 / 摇手机充能，点击即刻起卦'), power > 0.05 && /*#__PURE__*/React.createElement("div", {
-    style: {
-      display: 'flex',
-      gap: 5
-    }
-  }, [0.25, 0.5, 0.75, 1.0].map(v => /*#__PURE__*/React.createElement("div", {
-    key: v,
-    style: {
-      width: 7,
-      height: 7,
-      borderRadius: '50%',
-      background: power >= v ? C.gold : C.border,
-      transition: 'background 0.12s',
-      boxShadow: power >= v && power > 0.8 ? `0 0 5px ${C.gold}` : 'none'
-    }
-  })))) : /*#__PURE__*/React.createElement("div", {
-    style: {
-      display: 'flex',
-      flexDirection: 'column',
-      alignItems: 'center',
-      gap: 6
-    }
-  }, /*#__PURE__*/React.createElement("p", {
-    style: {
-      fontSize: 13,
-      color: C.text2
-    }
-  }, "\u62D6\u52A8\u6216\u70B9\u51FB\u9F9F\u7532\u5373\u53EF\u8D77\u5366"), /*#__PURE__*/React.createElement("button", {
-    onClick: onEnableShake,
-    style: {
-      background: 'none',
-      border: `1px solid ${C.goldBorder}`,
-      padding: '5px 18px',
-      borderRadius: 20,
-      fontSize: 12,
-      color: C.gold,
-      cursor: 'pointer',
-      fontFamily: 'inherit'
-    }
-  }, "\uD83D\uDCF1 \u5F00\u542F\u6447\u4E00\u6447"))), isShaking && /*#__PURE__*/React.createElement("p", {
-    style: {
-      fontSize: 14,
-      color: C.text2,
-      fontWeight: 500
-    }
-  }, "\u94DC\u94B1\u6EDA\u51FA\u2026")));
-}
-
-/* ─── Hexagram lines visual ─── */
-function HexLines({
-  results,
-  large
-}) {
-  const W = large ? 92 : 60,
-    H = large ? 5 : 4,
-    G = large ? 10 : 7,
-    SP = large ? 12 : 8;
-  return /*#__PURE__*/React.createElement("div", {
-    style: {
-      display: 'flex',
-      flexDirection: 'column',
-      gap: SP,
-      alignItems: 'center'
-    }
-  }, [5, 4, 3, 2, 1, 0].map(i => {
-    const r = results[i];
-    const t = r ? YAO_TYPE_INFO[r.value] : null;
-    const col = r ? t.dynamic ? C.gold : large ? 'rgba(255,255,255,0.88)' : C.text : C.border;
-    return /*#__PURE__*/React.createElement("div", {
-      key: i,
-      style: {
-        display: 'flex',
-        gap: G,
-        width: W
-      }
-    }, t?.isYin ? /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("div", {
-      style: {
-        flex: 1,
-        height: H,
-        background: col,
-        borderRadius: H / 2,
-        transition: 'background 0.3s'
-      }
-    }), /*#__PURE__*/React.createElement("div", {
-      style: {
-        flex: 1,
-        height: H,
-        background: col,
-        borderRadius: H / 2,
-        transition: 'background 0.3s'
-      }
-    })) : /*#__PURE__*/React.createElement("div", {
-      style: {
-        flex: 1,
-        height: H,
-        background: col,
-        borderRadius: H / 2,
-        transition: 'background 0.3s'
-      }
-    }));
-  }));
-}
-
-/* ─── Online Cast ─── */
-function OnlineCast({
-  results,
-  curYao,
-  phase,
-  coins,
-  onToss,
-  onTossComplete,
-  shakeReady,
-  onEnableShake,
-  lastResult
-}) {
-  return /*#__PURE__*/React.createElement("div", {
-    style: {
-      background: C.surface,
-      borderRadius: 18,
-      padding: '20px 20px 22px',
-      boxShadow: C.shadow
-    }
-  }, /*#__PURE__*/React.createElement("div", {
-    style: {
-      display: 'flex',
-      justifyContent: 'center',
-      gap: 7,
-      marginBottom: 14
-    }
-  }, [0, 1, 2, 3, 4, 5].map(i => /*#__PURE__*/React.createElement("div", {
-    key: i,
-    style: {
-      width: 8,
-      height: 8,
-      borderRadius: '50%',
-      background: i < curYao ? C.primary : i === curYao ? C.gold : C.border,
-      transition: 'background 0.3s'
-    }
-  }))), /*#__PURE__*/React.createElement(ShakeScene, {
-    onlinePhase: phase,
-    coins: coins,
-    curYao: curYao,
-    onTrigger: onToss,
-    onTossComplete: onTossComplete,
-    shakeReady: shakeReady,
-    onEnableShake: onEnableShake,
-    lastResult: lastResult
-  }), results.length > 0 && /*#__PURE__*/React.createElement("div", {
-    style: {
-      marginTop: 6,
-      paddingTop: 10,
-      borderTop: `1px solid ${C.border}`
-    }
-  }, /*#__PURE__*/React.createElement("p", {
-    style: {
-      fontSize: 11,
-      color: C.text3,
-      textAlign: 'center',
-      marginBottom: 8,
-      letterSpacing: 1
-    }
-  }, "\u5366\u8C61\u6210\u5F62"), /*#__PURE__*/React.createElement(HexLines, {
-    results: results,
-    large: false
-  })));
+  const previous = results[count-1];
+  const spinning = busy && !!coins;
+  const enable = async () => {
+    if (!await onEnableShake()) setDenied(true);
+  };
+  const manual = count===0;
+  const back = () => {
+    if (busy) return;
+    if (count && !confirm('离开后将清除本次起卦记录，确定离开？')) return;
+    onBack();
+  };
+  const hint = done || spinning ? '' : waiting ? '停一下，再摇动' :
+    denied ? '未获摇动权限，可点按起卦' : shakeReady ? '轻摇手机，或点下方按钮' : '点龟甲或下方按钮';
+  return el('main',{className:'ink-screen ink-cast'},
+    el(InkHeader,{title:'摇卦',back,action:busy?null:manual?onManual:()=>confirm('清除这次起卦记录并重新提问？') && onReset(),label:manual?'手动起卦':'重来'}),
+    el('h2',{className:'ink-question'+(question.length>24?' long':'')},question),
+    el('p',{className:'ink-count'},done?'六爻已成':('第'+'一二三四五六'[count]+'爻')),
+    el('div',{className:'ink-stage'+(spinning?' rolling':'')},
+      el('div',{className:'ink-mount',ref:mount}),
+      flat && el('div',{className:'ink-flat'},el('img',{className:'ink-tray',src:'../images/liuyao-tray.webp',alt:''}),previous && !spinning && el('div',null,previous.coins.map((face,i)=>
+        el('img',{key:i,alt:face?'正':'反',src:'../images/liuyao-coins/qianlong-coin-'+(face?'front':'back')+'.webp'})))),
+      el('button',{className:'ink-gesture','aria-label':'点按或拖动龟甲摇一爻',disabled:busy||done,
+        onPointerDown:e=>{
+          if (!e.isPrimary || e.button!==0) return;
+          drag.current={id:e.pointerId,x:e.clientX,y:e.clientY};
+          e.currentTarget.setPointerCapture?.(e.pointerId);
+        },
+        onPointerMove:e=>{
+          const d=drag.current;
+          if (!d || d.id!==e.pointerId) return;
+          const x=e.clientX-d.x,y=e.clientY-d.y, power=Math.hypot(x,y)/54;
+          if (!reduced) scene.current?.nudge(Math.atan2(y,x),Math.min(1,power));
+          if (power>=1) trigger();
+        },
+        onPointerUp:e=>{if(drag.current?.id===e.pointerId) trigger();},
+        onPointerCancel:()=>{drag.current=null;},
+        onClick:e=>{if(e.detail===0) trigger();}
+      })),
+    el('div',{className:'ink-status','aria-live':'polite'},previous && !spinning ?
+      YAO_LABELS[count-1]+'　'+previous.coins.map(c=>c?'正':'反').join('  ')+'　'+previous.value+' '+YAO_TYPES[previous.value].name : '　'),
+    el('div',{className:'ink-track','aria-label':'已完成 '+count+' 爻'},YAO_LABELS.map((label,i)=>
+      el('div',{className:i===count?'current':'',key:label},inkLine(results[i]?.value,false,results[i]?.value||0),label))),
+    el('div',{className:'ink-hint'},hint,
+      !shakeReady && !denied && !done && typeof DeviceMotionEvent!=='undefined' &&
+        el('button',{disabled:busy,onClick:enable},'开启摇一摇')),
+    el('div',{className:'ink-foot'},el('button',{className:'ink-main',onClick:done?onRead:trigger,disabled:busy},
+      done?'查看卦象解读':busy?'摇卦中…':'摇一爻')));
 }
 
 /* ─── Manual Cast (compact — hex + labels inline) ─── */
@@ -2233,21 +1277,11 @@ function CastStep({
   question,
   method,
   setMethod,
-  onlineResults,
-  onlineCur,
-  onlinePhase,
-  onlineCoins,
-  onToss,
-  onTossComplete,
-  lastResult,
   manualResults,
   onManualConfirm,
-  onManualUndo,
-  shakeReady,
-  onEnableShake
+  onManualUndo
 }) {
-  const canSwitch = onlineResults.length === 0 && manualResults.length === 0;
-  const shouldCollapseMode = method === 'coin' && onlineResults.length > 0;
+  const canSwitch = manualResults.length === 0;
   return /*#__PURE__*/React.createElement("div", {
     style: {
       flex: 1,
@@ -2297,7 +1331,7 @@ function CastStep({
       textOverflow: 'ellipsis',
       whiteSpace: 'nowrap'
     }
-  }, question)), !shouldCollapseMode && /*#__PURE__*/React.createElement("div", {
+  }, question)), /*#__PURE__*/React.createElement("div", {
     style: {
       background: C.surface,
       borderRadius: 15,
@@ -2346,17 +1380,7 @@ function CastStep({
         fontFamily: 'inherit'
       }
     }, m === 'coin' ? '在线投币' : '手动起卦');
-  }))), method === 'coin' ? /*#__PURE__*/React.createElement(OnlineCast, {
-    results: onlineResults,
-    curYao: onlineCur,
-    phase: onlinePhase,
-    coins: onlineCoins,
-    onToss: onToss,
-    onTossComplete: onTossComplete,
-    shakeReady: shakeReady,
-    onEnableShake: onEnableShake,
-    lastResult: lastResult
-  }) : /*#__PURE__*/React.createElement(ManualCast, {
+  }))), React.createElement(ManualCast, {
     results: manualResults,
     onConfirmYao: onManualConfirm,
     onUndoLast: onManualUndo
@@ -2364,33 +1388,6 @@ function CastStep({
 }
 
 /* ─── Typing Text ─── */
-function TypingText({
-  text,
-  speed = 18
-}) {
-  const [len, setLen] = useState(0);
-  useEffect(() => {
-    setLen(0);
-  }, [text]);
-  useEffect(() => {
-    if (len < text.length) {
-      const t = setTimeout(() => setLen(l => l + 1), speed);
-      return () => clearTimeout(t);
-    }
-  }, [len, text, speed]);
-  return /*#__PURE__*/React.createElement("span", {
-    style: {
-      whiteSpace: 'pre-wrap'
-    }
-  }, text.slice(0, len), len < text.length && /*#__PURE__*/React.createElement("span", {
-    style: {
-      animation: 'pulse 0.7s infinite',
-      color: C.gold
-    }
-  }, "\u258E"));
-}
-
-/* ─── Result Step ─── */
 function makeLiuyaoFollowupContext({ recordId, question, vals, results, reading = '' }) {
   const chart = buildLiuyaoReadingPayload({ question, vals, results }).chartData;
   const movingText = chart.dynamicLines.map(line => line.label).join('、') || '无动爻';
@@ -2400,6 +1397,8 @@ function makeLiuyaoFollowupContext({ recordId, question, vals, results, reading 
     summaryLine: movingText,
     createdAt: chart.generatedAt,
     castAtText: chart.generatedAt,
+    primaryOriginalText: Object.values(window.YUETIAN_ZHOUYI_ORIGINALS?.[chart.hex.number] || {}).join('\n'),
+    changedOriginalText: Object.values(window.YUETIAN_ZHOUYI_ORIGINALS?.[chart.changedHex?.number] || {}).join('\n'),
     primaryText: `第${chart.hex.number}卦 ${chart.hex.fullName}`,
     changedText: chart.changedHex ? `第${chart.changedHex.number}卦 ${chart.changedHex.fullName}` : '',
     movingText,
@@ -2408,294 +1407,167 @@ function makeLiuyaoFollowupContext({ recordId, question, vals, results, reading 
   };
 }
 
-function ResultStep({
-  vals,
-  question,
-  results
-}) {
-  const hex = getHexInfo(vals);
-  const dyn = getDynamic(vals);
-  const chHex = dyn.length > 0 ? getChangedHex(vals) : null;
-  const fallbackAi = genAIText(hex, chHex, dyn, question);
-  const [ai, setAi] = useState('');
-  const [loadingAi, setLoadingAi] = useState(true);
-  const [aiError, setAiError] = useState('');
-  const [followupId] = useState(makeUuid);
-  const openFollowup = () => {
-    const context = makeLiuyaoFollowupContext({ recordId: followupId, question, vals, results, reading: ai });
-    try {
-      sessionStorage.setItem('wentian-xudashi-context-v1', JSON.stringify(context));
-      window.location.href = './wentian-app.html#screen-4';
-    } catch {
-      setAiError('暂时无法接入追问，请保留本页并稍后重试。');
-    }
-  };
-  useEffect(() => {
-    let alive = true;
-    setAi('');
-    setAiError('');
-    setLoadingAi(true);
-    fetchLiuyaoReading({
-      question,
-      vals,
-      results
-    }).then(data => {
-      if (!alive) return;
-      setAi(flattenReadingResponse(data, fallbackAi) || fallbackAi);
-      trackLiuyaoFeatureEvent('completed', `第${hex.number}卦 ${hex.name} · AI解读完成`, {
-        hexagram: `${hex.number} ${hex.name}`,
-        mode: results?.some(item => Array.isArray(item?.coins)) ? 'online_coin' : 'manual'
-      }, `result:${hex.number}:${vals.join('-')}`);
-    }).catch(() => {
-      if (!alive) return;
-      setAiError('后台解卦暂时繁忙，先显示基础解读。');
-      setAi(fallbackAi);
-      trackLiuyaoFeatureEvent('completed', `第${hex.number}卦 ${hex.name} · 基础解读完成`, {
-        hexagram: `${hex.number} ${hex.name}`,
-        mode: results?.some(item => Array.isArray(item?.coins)) ? 'online_coin' : 'manual'
-      }, `result:${hex.number}:${vals.join('-')}`);
-    }).finally(() => {
-      if (alive) setLoadingAi(false);
+const readingCache = new WeakMap();
+function shelfKey() {
+  const session = JSON.parse(localStorage.getItem('wentian-app-auth-session-v1') || 'null');
+  return 'liuyao-saved-v1:' + (session?.user?.id || 'guest');
+}
+function savedReadings() {
+  try {
+    const items=JSON.parse(localStorage.getItem(shelfKey()) || '[]');
+    return items.filter(x=>x.results?.length===6 && x.results.every(row=>YAO_TYPES[row.value] && row.coins?.length===3));
+  } catch (_) { return []; }
+}
+function Shelf({onSelect,back}) {
+  const records=savedReadings();
+  return el('main',{className:'ink-screen'},
+    el(InkHeader,{title:'本机收藏',back}),
+    el('div',{className:'ink-scroll ink-shelf'},records.map(item=>
+      el('button',{key:item.id,onClick:()=>onSelect(item)},el('b',null,item.question),
+        el('span',null,getHexInfo(item.results.map(r=>r.value)).fullName+'　'+new Date(item.at).toLocaleDateString()))),
+    !records.length && '还没有收藏的卦象'));
+}
+
+function ResultStep({question,results,back,record,method}) {
+  const vals=results.map(item=>item.value);
+  const hex=getHexInfo(vals), dyn=getDynamic(vals), changed=dyn.length?getChangedHex(vals):null;
+  const [entry]=useState(()=>{
+    if (record) return record;
+    if (!readingCache.has(results)) readingCache.set(results,{id:makeUuid(),question,results,at:Date.now(),mode:method==='manual'?'manual':'online_coin'});
+    return readingCache.get(results);
+  });
+  const [tab,setTab]=useState(0);
+  const [saved,setSaved]=useState(()=>savedReadings().some(r=>r.id===entry.id));
+  const [notice,setNotice]=useState('');
+  const [reading,setReading]=useState(entry.reading || '');
+  const [failure,setFailure]=useState(!!entry.failed);
+  const [retry,setRetry]=useState(0);
+  const [loading,setLoading]=useState(!entry.reading);
+  const scroll=useRef(null);
+  const tabs=useRef(null);
+  useEffect(()=>{
+    if (entry.reading) return;
+    let active=true;
+    setLoading(true);
+    setFailure(false);
+    // A return from the same six completed casts reuses the pending request or its answer.
+    if (!entry.pending) entry.pending=fetchLiuyaoReading({question,vals,results}).then(data=>{
+      const text=flattenReadingResponse(data,'');
+      if (!text) throw new Error('empty');
+      entry.reading=text;
+      entry.failed=false;
+    }).catch(()=>{
+      entry.reading=genAIText(hex,changed,dyn,question);
+      entry.failed=true;
+    }).finally(()=>{
+      delete entry.pending;
+      trackLiuyaoFeatureEvent('completed','第'+hex.number+'卦 '+hex.name+(entry.failed?' · 基础解读完成':' · AI解读完成'),{
+        hexagram:hex.number+' '+hex.name,mode:entry.mode||'online_coin'
+      },'result:'+entry.id);
     });
-    return () => {
-      alive = false;
-    };
-  }, [question, vals.join('-')]);
-  return /*#__PURE__*/React.createElement("div", {
-    style: {
-      flex: 1,
-      padding: '20px 20px 32px',
-      display: 'flex',
-      flexDirection: 'column',
-      gap: 14
-    }
-  }, /*#__PURE__*/React.createElement("div", {
-    style: {
-      background: `linear-gradient(160deg,${C.primaryDark} 0%,${C.primary} 50%,#B06030 100%)`,
-      borderRadius: 20,
-      padding: '30px 24px 28px',
-      display: 'flex',
-      flexDirection: 'column',
-      alignItems: 'center',
-      boxShadow: '0 8px 28px rgba(60,15,8,0.22)'
-    }
-  }, /*#__PURE__*/React.createElement(HexLines, {
-    results: vals.map(v => ({
-      value: v
-    })),
-    large: true
-  }), /*#__PURE__*/React.createElement("div", {
-    style: {
-      marginTop: 22,
-      textAlign: 'center'
-    }
-  }, /*#__PURE__*/React.createElement("div", {
-    style: {
-      fontSize: 11,
-      color: 'rgba(255,255,255,0.42)',
-      letterSpacing: 2
-    }
-  }, "\u7B2C ", hex.number, " \u5366"), /*#__PURE__*/React.createElement("h2", {
-    style: {
-      fontSize: 38,
-      fontWeight: 700,
-      fontFamily: "'Noto Serif SC',serif",
-      letterSpacing: 8,
-      color: '#fff',
-      marginTop: 6,
-      marginBottom: 4
-    }
-  }, hex.name), /*#__PURE__*/React.createElement("div", {
-    style: {
-      fontSize: 14,
-      color: 'rgba(255,255,255,0.5)'
-    }
-  }, hex.fullName), /*#__PURE__*/React.createElement("div", {
-    style: {
-      display: 'flex',
-      gap: 16,
-      justifyContent: 'center',
-      marginTop: 12,
-      fontSize: 12,
-      color: 'rgba(255,255,255,0.35)'
-    }
-  }, /*#__PURE__*/React.createElement("span", null, TRIGRAM_NAMES[hex.upper], "\uFF08", TRIGRAM_NATURE[hex.upper], "\uFF09\u4E0A"), /*#__PURE__*/React.createElement("span", null, "\xB7"), /*#__PURE__*/React.createElement("span", null, TRIGRAM_NAMES[hex.lower], "\uFF08", TRIGRAM_NATURE[hex.lower], "\uFF09\u4E0B")))), chHex && /*#__PURE__*/React.createElement("div", {
-    style: {
-      background: C.surface,
-      borderRadius: 14,
-      padding: '14px 18px',
-      boxShadow: C.shadow,
-      display: 'flex',
-      alignItems: 'center',
-      gap: 12
-    }
-  }, /*#__PURE__*/React.createElement("div", {
-    style: {
-      flex: 1
-    }
-  }, /*#__PURE__*/React.createElement("div", {
-    style: {
-      fontSize: 11,
-      color: C.text3,
-      marginBottom: 3
-    }
-  }, "\u672C\u5366"), /*#__PURE__*/React.createElement("div", {
-    style: {
-      fontSize: 16,
-      fontWeight: 700,
-      fontFamily: "'Noto Serif SC',serif"
-    }
-  }, hex.name)), /*#__PURE__*/React.createElement("div", {
-    style: {
-      display: 'flex',
-      flexDirection: 'column',
-      alignItems: 'center',
-      gap: 5
-    }
-  }, /*#__PURE__*/React.createElement("svg", {
-    width: "20",
-    height: "20",
-    viewBox: "0 0 20 20",
-    fill: "none"
-  }, /*#__PURE__*/React.createElement("path", {
-    d: "M6 10h8M11 7l3 3-3 3",
-    stroke: C.gold,
-    strokeWidth: "1.6",
-    strokeLinecap: "round",
-    strokeLinejoin: "round"
-  })), /*#__PURE__*/React.createElement("div", {
-    style: {
-      display: 'flex',
-      gap: 4,
-      flexWrap: 'wrap',
-      justifyContent: 'center'
-    }
-  }, dyn.map(i => /*#__PURE__*/React.createElement("span", {
-    key: i,
-    style: {
-      fontSize: 10,
-      color: C.gold,
-      background: C.goldBg,
-      padding: '1px 6px',
-      borderRadius: 10,
-      border: `1px solid ${C.goldBorder}`
-    }
-  }, YAO_LABELS[i])))), /*#__PURE__*/React.createElement("div", {
-    style: {
-      flex: 1,
-      textAlign: 'right'
-    }
-  }, /*#__PURE__*/React.createElement("div", {
-    style: {
-      fontSize: 11,
-      color: C.text3,
-      marginBottom: 3
-    }
-  }, "\u53D8\u5366"), /*#__PURE__*/React.createElement("div", {
-    style: {
-      fontSize: 16,
-      fontWeight: 700,
-      fontFamily: "'Noto Serif SC',serif"
-    }
-  }, chHex.name))), /*#__PURE__*/React.createElement("div", {
-    style: {
-      background: C.surface,
-      borderRadius: 16,
-      padding: '18px 20px',
-      boxShadow: C.shadow
-    }
-  }, /*#__PURE__*/React.createElement("div", {
-    style: {
-      display: 'flex',
-      alignItems: 'center',
-      gap: 10,
-      marginBottom: 16
-    }
-  }, /*#__PURE__*/React.createElement("div", {
-    style: {
-      width: 34,
-      height: 34,
-      borderRadius: '50%',
-      background: 'linear-gradient(135deg,#D4B050,#9A6E20)',
-      display: 'flex',
-      alignItems: 'center',
-      justifyContent: 'center',
-      fontSize: 13,
-      fontWeight: 700,
-      color: '#fff'
-    }
-  }, "\u8BB8"), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
-    style: {
-      fontSize: 14,
-      fontWeight: 600,
-      color: C.text
-    }
-  }, "\u8BB8\u5927\u5E08 \u89E3\u5366"), /*#__PURE__*/React.createElement("div", {
-    style: {
-      fontSize: 11,
-      color: C.text3
-    }
-  }, "AI \u547D\u7406\u5206\u6790"))), loadingAi && !ai && /*#__PURE__*/React.createElement("div", {
-    style: {
-      display: 'flex',
-      alignItems: 'center',
-      gap: 8,
-      fontSize: 13,
-      color: C.text3,
-      lineHeight: 1.8,
-      marginBottom: 8
-    }
-  }, /*#__PURE__*/React.createElement("span", {
-    style: {
-      width: 7,
-      height: 7,
-      borderRadius: '50%',
-      background: C.gold,
-      boxShadow: '0 0 0 5px rgba(148,98,8,.10)',
-      animation: 'pulse 0.9s infinite'
-    }
-  }), "\u5927\u6A21\u578B\u6B63\u5728\u89E3\u5366\uFF0C\u8BF7\u7A0D\u7B49..."), aiError && /*#__PURE__*/React.createElement("div", {
-    style: {
-      fontSize: 12,
-      color: C.text3,
-      marginBottom: 8
-    }
-  }, aiError), /*#__PURE__*/React.createElement("div", {
-    style: {
-      fontSize: 14,
-      lineHeight: 2,
-      color: C.text
-    }
-  }, /*#__PURE__*/React.createElement(TypingText, {
-    text: ai,
-    speed: 18
-  }))), /*#__PURE__*/React.createElement("button", {
-    type: 'button', onClick: openFollowup, disabled: loadingAi,
-    style: { padding: '15px 20px', borderRadius: 14, border: 'none', background: C.primary, color: '#fff', fontSize: 17, fontWeight: 700, cursor: loadingAi ? 'wait' : 'pointer' }
-  }, '继续追问这卦'), /*#__PURE__*/React.createElement("p", {
-    style: { color: C.text2, fontSize: 13, lineHeight: 1.6, textAlign: 'center' }
-  }, '沿用本次卦象，不重新起卦；对话次数按账号权益计算。'), /*#__PURE__*/React.createElement("div", {
-    style: {
-      height: 8
-    }
-  }));
+    entry.pending.then(()=>{
+      if (!active) return;
+      setFailure(entry.failed);
+      setReading(entry.reading);
+      setLoading(false);
+    });
+    return ()=>{active=false;};
+  },[entry,retry]);
+  useEffect(()=>{
+    if (!notice) return;
+    const t=setTimeout(()=>setNotice(''),2100);
+    return ()=>clearTimeout(t);
+  },[notice]);
+
+  const save=()=>{
+    if (loading) {setNotice('解读完成后可收藏');return;}
+    try {
+      const rest=savedReadings().filter(r=>r.id!==entry.id);
+      if (!saved) rest.unshift(entry);
+      localStorage.setItem(shelfKey(),JSON.stringify(rest));
+      setNotice(saved?'已取消收藏':'已收藏到本机');
+      setSaved(!saved);
+    } catch (_) {setNotice('本机存储不可用');}
+  };
+  const follow=()=>{
+    const context=makeLiuyaoFollowupContext({recordId:entry.id,question,vals,results,reading});
+    context.castAtText=new Date(entry.at).toLocaleString('zh-CN',{hour12:false});
+    try {
+      sessionStorage.setItem('wentian-xudashi-context-v1',JSON.stringify(context));
+      window.location.href='./wentian-app.html#screen-4';
+    } catch (_) { setNotice('请允许浏览器存储后再追问'); }
+  };
+  const diagram=(info,isChanged)=>el('div',{className:'ink-hex'},
+    el('h3',null,(isChanged?'变卦':'本卦')+' · '+info.fullName),
+    el('div',{className:'ink-lines','aria-label':info.fullName},
+      [5,4,3,2,1,0].map(i=>inkLine(vals[i],isChanged,i))));
+  const originals=info=>{
+    const source=window.YUETIAN_ZHOUYI_ORIGINALS?.[info.number];
+    return el('section',{key:info.number},el('h3',null,'第'+info.number+'卦　'+info.fullName),
+      source ? el(React.Fragment,null,el('p',null,source.gua),el('p',null,source.xiang)) :
+        el('p',null,'原文未加载，请检查网络。'));
+  };
+  const ai=el('div',{className:'ink-reading','aria-live':'polite'},
+    loading ? el('p',{className:'ink-loading'},el('span',{className:'liuyao-thinking-dot'}),'许大师正在解读…') :
+    el(React.Fragment,null,
+      failure && el('div',{className:'ink-failure'},'解读暂未完成，先看卦象记录。',
+        el('button',{onClick:()=>{delete entry.reading;setRetry(n=>n+1);}},'重试')),
+      reading.split(/\n+/).filter(Boolean).map((line,i)=>{
+        const title=line.match(/^【(.+)】$/) || line.match(/^#{1,4}\s+(.+)/);
+        if(title) return el('h3',{key:i},title[1]);
+        return el('p',{key:i},line.split(/(\*\*[^*]+\*\*)/).map((part,n)=>n%2?el('strong',{key:n},part.slice(2,-2)):part));
+      })));
+  const details=el('div',{className:'ink-table'},results.map(({value,coins},i)=>
+    el('div',{className:YAO_TYPES[value].changes?'moving':'',key:i},el('b',null,YAO_LABELS[i]),inkLine(value),
+      el('span',null,value+' '+YAO_TYPES[value].name+YAO_TYPE_INFO[value].mark),el('span',null,coins.map(face=>face?'正':'反').join(' ')))));
+  return el('main',{className:'ink-screen'},
+    el(InkHeader,{title:'六爻详解',back,action:save,saved}),
+    notice && el('div',{role:'status',className:'ink-notice'},notice),
+    el('div',{className:'ink-scroll',ref:scroll},
+      el('h2',{className:'ink-question'+(question.length>24?' long':'')},question),
+      el('div',{className:'ink-land'},
+        el('div',{className:'ink-pair'},diagram(hex,false),
+          changed && el('svg',{width:32,height:26,viewBox:'0 0 32 26',fill:'none','aria-hidden':true},
+            el('path',{d:'M2 13h27M20 4l9 9-9 9',stroke:'currentColor',strokeWidth:2,strokeLinecap:'round',strokeLinejoin:'round'})),
+          changed && diagram(changed,true)),
+        el('p',{className:'ink-moving'},dyn.length?dyn.map(i=>YAO_LABELS[i]).join('、')+'动':'静卦 · 无动爻')),
+      el('div',{className:'ink-tabs',ref:tabs,role:'tablist','aria-label':'解读选项'},
+        ['许大师解读','周易原文','六爻明细'].map((name,i)=>el('button',{
+          key:name,id:'ink-tab-'+i,role:'tab','aria-selected':tab===i,'aria-controls':'ink-panel',
+          onClick:()=>{
+            if (tabs.current.getBoundingClientRect().top<=scroll.current.getBoundingClientRect().top+1) {
+              scroll.current.scrollTop=tabs.current.offsetTop;
+            }
+            setTab(i);
+          }
+        },name))),
+      el('div',{className:'ink-panel',role:'tabpanel',id:'ink-panel','aria-labelledby':'ink-tab-'+tab},
+        tab===0?ai:tab===1?el('div',null,originals(hex),changed&&originals(changed)):details)),
+    el('div',{className:'ink-foot'},
+      el('button',{className:'ink-main',disabled:loading,onClick:follow},
+        el('svg',{width:23,height:23,viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',strokeWidth:1.7,'aria-hidden':true},
+          el('path',{d:'M6 19l-3 2 1-5a9 9 0 1 1 4 3zM8 11h1m2 0h2m2 0h1'})),
+        '追问许大师')));
 }
 
 /* ─── Root App ─── */
 function App() {
   const [step, setStep] = useState(0);
+  const [selected,setSelected]=useState(null);
+  const [hasSaved,setHasSaved]=useState(()=>savedReadings().length>0);
+  const toStart=()=>{setHasSaved(savedReadings().length>0);setStep(0);};
   const [question, setQuestion] = useState('');
   const [method, setMethod] = useState('coin');
   const [onlineResults, setOnlineResults] = useState([]);
-  const [onlineCur, setOnlineCur] = useState(0);
+  const onlineCur = onlineResults.length;
   const [onlinePhase, setOnlinePhase] = useState('idle');
   const [onlineCoins, setOnlineCoins] = useState(null);
-  const [lastResult, setLastResult] = useState(null);
   const [manualResults, setManualResults] = useState([]);
   const [shakeReady, setShakeReady] = useState(false);
   const [quota, setQuota] = useState(() => ({ ...loadStoredQuota(), syncPending: true }));
   const [questionGate, setQuestionGate] = useState(null);
   const [reviewing, setReviewing] = useState(false);
+  const readOnce = useRef(false);
   const tossInFlightRef = useRef(false);
   const tossCooldownRef = useRef(null);
   useEffect(() => {
@@ -2743,13 +1615,21 @@ function App() {
     if (typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission === 'function') {
       try {
         const p = await DeviceMotionEvent.requestPermission();
-        if (p === 'granted') setShakeReady(true);
+        if (p === 'granted') {setShakeReady(true);return true;}
       } catch (e) {}
-    } else {
+    } else if (typeof DeviceMotionEvent !== 'undefined') {
       setShakeReady(true);
+      return true;
     }
+    return false;
   }, []);
   const handleBack = () => {
+    if (step === 1) {
+      if (manualResults.length && !confirm('离开后将清除本次起卦记录，确定离开？')) return;
+      handleReset();
+      setQuestion(question);
+      return;
+    }
     if (step > 0) {
       setStep(s => s - 1);
       return;
@@ -2763,14 +1643,12 @@ function App() {
   const handleReset = () => {
     tossInFlightRef.current = false;
     if (tossCooldownRef.current) clearTimeout(tossCooldownRef.current);
-    setStep(0);
+    toStart();
     setQuestion('');
     setMethod('coin');
     setOnlineResults([]);
-    setOnlineCur(0);
     setOnlinePhase('idle');
     setOnlineCoins(null);
-    setLastResult(null);
     setManualResults([]);
     setQuestionGate(null);
     setReviewing(false);
@@ -2810,10 +1688,8 @@ function App() {
       setQuestionGate(result);
       if (result?.allowed) {
         setOnlineResults([]);
-        setOnlineCur(0);
         setOnlinePhase('idle');
         setOnlineCoins(null);
-        setLastResult(null);
         setManualResults([]);
         setStep(1);
       }
@@ -2823,6 +1699,7 @@ function App() {
   }, [question, reviewing, quota]);
   const handleToss = useCallback(() => {
     if (tossInFlightRef.current || onlinePhase !== 'idle' || onlineCur >= 6 || step !== 1 || method !== 'coin') return;
+    readOnce.current = false;
     tossInFlightRef.current = true;
     const c = [Math.random() > 0.5, Math.random() > 0.5, Math.random() > 0.5];
     setOnlineCoins(c);
@@ -2834,19 +1711,7 @@ function App() {
     if (!tossInFlightRef.current) return;
     tossInFlightRef.current = false;
     const val = c.reduce((s, h) => s + (h ? 3 : 2), 0);
-    setLastResult(val);
-    setOnlineResults(p => {
-      if (p.length >= 6) return p;
-      const next = p.length + 1;
-      if (next >= 6) {
-        setTimeout(() => setStep(2), 700);
-      }
-      return [...p, {
-        coins: c,
-        value: val
-      }];
-    });
-    setOnlineCur(n => n + 1);
+    setOnlineResults(p => p.length < 6 ? [...p,{coins:c,value:val}] : p);
     setOnlineCoins(null);
     if (tossCooldownRef.current) clearTimeout(tossCooldownRef.current);
     tossCooldownRef.current = setTimeout(() => {
@@ -2854,11 +1719,23 @@ function App() {
       tossCooldownRef.current = null;
     }, TOSS_COOLDOWN_MS);
   }, []);
+  useEffect(()=>{
+    if (step!==1 || onlineCur!==6 || onlinePhase!=='idle' || readOnce.current) return;
+    const timer=setTimeout(()=>{readOnce.current=true;setStep(2);},520);
+    return ()=>clearTimeout(timer);
+  },[step,onlineCur,onlinePhase]);
   const handleManualConfirm = yaoObj => {
-    const newR = [...manualResults, yaoObj];
+    const newR = [...manualResults, {...yaoObj,manual:true}];
     setManualResults(newR);
   };
-  const vals = (method === 'coin' ? onlineResults : manualResults).map(r => r.value);
+  if (selected) return el(ResultStep,{record:selected,question:selected.question,results:selected.results,back:()=>setSelected(null)});
+  if (step===3) return el(Shelf,{back:toStart,onSelect:setSelected});
+  if (step===2) return el(ResultStep,{question,results:method==='coin'?onlineResults:manualResults,back:handleBack,method});
+  if (step===1 && method==='coin') return el(ShakeScene,{
+    onlinePhase,coins:onlineCoins,results:onlineResults,onTrigger:handleToss,onTossComplete:handleTossComplete,
+    question,shakeReady,onEnableShake:enableShake,onBack:handleBack,onManual:()=>setMethod('manual'),
+    onReset:handleReset,onRead:()=>{readOnce.current=true;setStep(2);}
+  });
   const titles = ['六爻占卜', '起卦', '解卦'];
   return /*#__PURE__*/React.createElement("div", {
     style: {
@@ -2873,8 +1750,8 @@ function App() {
   }, /*#__PURE__*/React.createElement(Header, {
     title: titles[step],
     onBack: handleBack,
-    rightLabel: step > 0 ? '重来' : undefined,
-    onRight: handleReset,
+    rightLabel: step > 0 ? '重来' : hasSaved ? '收藏' : undefined,
+    onRight: step > 0 ? ()=>{if (!manualResults.length || confirm('清除这次起卦记录并重新提问？')) handleReset();} : ()=>setStep(3),
     quota: quota
   }), /*#__PURE__*/React.createElement("div", {
     style: {
@@ -2899,18 +1776,9 @@ function App() {
     question: question,
     method: method,
     setMethod: setMethod,
-    onlineResults: onlineResults,
-    onlineCur: onlineCur,
-    onlinePhase: onlinePhase,
-    onlineCoins: onlineCoins,
-    onToss: handleToss,
-    onTossComplete: handleTossComplete,
-    lastResult: lastResult,
     manualResults: manualResults,
     onManualConfirm: handleManualConfirm,
-    onManualUndo: () => setManualResults(p => p.slice(0, -1)),
-    shakeReady: shakeReady,
-    onEnableShake: enableShake
+    onManualUndo: () => setManualResults(p => p.slice(0, -1))
   }), method === 'manual' && manualResults.length >= 6 && /*#__PURE__*/React.createElement("div", {
     style: {
       padding: '0 20px 28px'
@@ -2931,10 +1799,6 @@ function App() {
       boxShadow: '0 4px 18px rgba(107,29,16,0.3)',
       fontFamily: 'inherit'
     }
-  }, "\u67E5\u770B\u5366\u8C61\u89E3\u8BFB"))), step === 2 && /*#__PURE__*/React.createElement(ResultStep, {
-    vals: vals,
-    question: question,
-    results: method === 'coin' ? onlineResults : manualResults
-  })), /*#__PURE__*/React.createElement(TabBar, null));
+  }, "\u67E5\u770B\u5366\u8C61\u89E3\u8BFB")))), /*#__PURE__*/React.createElement(TabBar, null));
 }
 ReactDOM.createRoot(document.getElementById('root')).render(/*#__PURE__*/React.createElement(App, null));
