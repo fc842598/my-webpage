@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>阳宅居住方位 · 九宫安位 | 阅天AI 电脑预览</title>
+  <script>
+    (() => {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("view") === "desktop") return;
+      const ua = navigator.userAgent || "";
+      const target = "/pages/wentian-app.html#screen-42";
+      const isTouchMobile = /Android|webOS|iPhone|iPod|BlackBerry|IEMobile|Opera Mini|Mobile/i.test(ua);
+      const isIPadLike =
+        /iPad/i.test(ua) ||
+        (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+      const isNarrowViewport = () =>
+        (window.innerWidth || document.documentElement.clientWidth || 0) <= 900;
+      const shouldRedirect = () => isTouchMobile || isIPadLike || isNarrowViewport();
+      if (shouldRedirect()) {
+        window.location.replace(target);
+        return;
+      }
+      let redirected = false;
+      let resizeTimer = 0;
+      const maybeRedirect = () => {
+        if (redirected || !isNarrowViewport()) return;
+        redirected = true;
+        window.location.replace(target);
+      };
+      const handleResize = () => {
+        window.clearTimeout(resizeTimer);
+        resizeTimer = window.setTimeout(maybeRedirect, 120);
+      };
+      window.addEventListener("resize", handleResize, { passive: true });
+      window.matchMedia?.("(max-width: 900px)")?.addEventListener?.("change", (event) => {
+        if (event.matches) maybeRedirect();
+      });
+    })();
+  </script>
+  <link rel="icon" href="../images/wentian-prototype-assets/wentian-brand-logo-ai-gold-v1.webp">
+  <link rel="stylesheet" href="../css/yangzhai-preview.css?v=1">
+  <script defer src="../js/yangzhai-desktop-data.js?v=20260604b"></script>
+  <script defer src="../js/yangzhai-preview.js?v=1"></script>
+</head>
+<body>
+  <svg class="defs" aria-hidden="true" width="0" height="0"><defs>
+    <symbol id="cross" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="back" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+    <symbol id="compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M17 7l-3 7-7 3 3-7zM10 10l4 4"/></symbol>
+    <symbol id="guide" viewBox="0 0 24 24"><path d="M2 5q5-2 10 1 5-3 10-1v15q-5-2-10 1-5-3-10-1zM12 6v15"/></symbol>
+    <symbol id="bins" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/></symbol>
+    <symbol id="reset" viewBox="0 0 24 24"><path d="M3 3v6h6M3 9a9 9 0 1 1 .5 7"/></symbol>
+    <symbol id="fill" viewBox="0 0 24 24"><path d="M9 4q1 8 8 8-7 1-8 9-1-8-8-9 7 0 8-8ZM18 2q0 5 4 5-4 0-4 5 0-5-4-5 4 0 4-5ZM19 16v6m-3-3h6"/></symbol>
+    <symbol id="kitchen" viewBox="0 0 24 24"><path d="M2 9h20M4 9l1 10h14l1-10M8 9q0-6 8-6M2 13h2m16 0h2M7 21h10M9 14h6"/></symbol>
+    <symbol id="bath" viewBox="0 0 24 24"><path d="M4 12V6a3 3 0 0 1 6 0m-2 1h4M2 12h20l-2 7H4zM6 19l-1 2m13-2 1 2M9 9v.4m3-.4v.4"/></symbol>
+    <symbol id="living" viewBox="0 0 24 24"><path d="M5 11V7q0-2 2-2h10q2 0 2 2v4M6 15v-2a2 2 0 1 0-4 0v5h20v-5a2 2 0 1 0-4 0v2H6ZM5 19v2m14-2v2M12 5v7"/></symbol>
+  </defs></svg>
+  <header><div class="bar">
+    <a href="../index.html" class="brand"><img src="../images/wentian-prototype-assets/wentian-brand-logo-ai-gold-v1.webp" alt="">阅天</a>
+    <h1>阳宅居住方位</h1>
+    <nav>
+      <button data-open="directionModal"><svg><use href="#compass"/></svg>朝向判断</button>
+      <button data-open="startPlacement"><svg><use href="#guide"/></svg>安位步骤</button>
+      <a href="../index.html"><svg><use href="#back"/></svg>返回首页</a>
+    </nav>
+  </div></header>
+  <main id="workbench">
+    <section class="stage" aria-label="九宫安位，上南下北，左东右西">
+      <div class="dial">
+        <div class="ring" aria-hidden="true">
+          <div class="ticks"></div><div class="needle"></div>
+          <b>南</b><b>西</b><b>北</b><b>东</b>
+        </div>
+        <div id="palaceGrid" aria-label="九宫方位"></div>
+      </div>
+    </section>
+    <div class="panel">
+      <section id="pickerStage">
+        <div class="top"><h2>九宫安位</h2><button data-action="reset"><svg><use href="#reset"/></svg>重置</button></div>
+        <p class="hint">先选左侧宫位，再选择家人或空间，可多选。</p>
+        <div class="active" aria-live="polite">
+          <span id="activePalaceName"></span><span id="activePalaceRole"></span>
+          <button data-option="清空"><svg><use href="#bins"/></svg>清空本宫</button>
+        </div>
+        <h3>家人</h3>
+        <div id="optionGrid"></div>
+        <h3>空间</h3>
+        <div id="spaces"></div>
+        <div class="actions">
+          <button data-action="autofill"><svg><use href="#fill"/></svg>一键按长幼安位</button>
+          <button class="primary" data-action="analyze" disabled>生成解读<svg><use href="#arrow"/></svg></button>
+        </div>
+      </section>
+      <section id="results" hidden>
+        <div class="top"><h2>方位解读</h2><button data-action="edit"><svg><use href="#back"/></svg>返回安位</button></div>
+        <div class="paging"><span id="resultMeta"></span><button data-step="-1" aria-label="上一条"><svg><use href="#back"/></svg></button><button data-step="1" aria-label="下一条"><svg><use href="#arrow"/></svg></button></div>
+        <div id="locatorQueue"><select aria-label="切换解读"></select></div>
+        <div id="resultGrid" aria-live="polite" tabindex="0"></div>
+      </section>
+    </div>
+  </main>
+  <footer class="bar">
+    <div><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">粤ICP备2026055337号-1</a>　© 2026 阅天AI</div>
+    <p>仅供传统文化学习参考，请结合实际居住情况判断。</p>
+    <div><a href="privacy.html">隐私政策</a>　<a href="contact.html">联系我们</a></div>
+  </footer>
+  <dialog id="startPlacement" aria-labelledby="stepsHeading">
+    <button data-close aria-label="关闭"><svg><use href="#cross"/></svg></button>
+    <h2 id="stepsHeading">安位步骤</h2>
+    <div class="usage-guide-cards" aria-label="三步使用说明">
+                  <article class="usage-card">
+                    <img class="usage-card-image" src="../images/yangzhai-usage/yangzhai-usage-step-1.svg" alt="" loading="lazy" decoding="async">
+                    <span class="usage-card-sr">1 确认房屋朝向：取户型中心点，用罗盘或手机指南针定出正北。</span>
+                  </article>
+
+                  <article class="usage-card">
+                    <img class="usage-card-image" src="../images/yangzhai-usage/yangzhai-usage-step-2.webp" alt="" loading="lazy" decoding="async">
+                    <span class="usage-card-sr">2 放入实际居住角色：哪个方位是谁长期居住，就把角色放进对应宫位。</span>
+                  </article>
+
+                  <article class="usage-card">
+                    <img class="usage-card-image" src="../images/yangzhai-usage/yangzhai-usage-step-3.webp" alt="" loading="lazy" decoding="async">
+                    <span class="usage-card-sr">3 生成居住解读：看是否名位相等，再查看卦象提醒与调整方向。</span>
+                  </article>
+                </div>
+    <button data-close class="primary">开始安位<svg><use href="#arrow"/></svg></button>
+  </dialog>
+  <dialog id="directionModal" aria-labelledby="directionHelpTitle">
+    <button data-close aria-label="关闭"><svg><use href="#cross"/></svg></button>
+    <h2 id="directionHelpTitle">朝向怎么看</h2>
+    <p>九宫盘上南下北，左东右西。先用指南针找到正北，再将户型图对应到盘面。</p>
+    <ol class="direction-list">
+          <li><strong>1 先找房屋中心</strong><span>中心点就是判断方位的基准。</span></li>
+          <li><strong>2 再看各方位落点</strong><span>先定正北，再分出东、南、西、北和四角。</span></li>
+          <li><strong>3 最后按实际居住位置安人</strong><span>谁长期住在哪里，就放进对应宫位。</span></li></ol>
+    <button data-close class="primary">知道了</button>
+  </dialog>
+</body>
+</html>

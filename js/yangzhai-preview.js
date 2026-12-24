@@ -1,0 +1,448 @@
+(() => {
+  'use strict';
+  const $ = selector => document.querySelector(selector);
+  const desktopData = window.YUETIAN_YANGZHAI_DESKTOP_DATA || {};
+  const storageKey = 'yuetian-yangzhai-desktop-preview-v1';
+  // Same palace order, family mappings, text conversion and readings as yangzhai.html.
+  const palaces = [
+    { key: "xun", gua: "巽", dir: "东南", role: "长女位", defaultItem: "长女" },
+    { key: "li", gua: "离", dir: "正南", role: "二女位", defaultItem: "二女" },
+    { key: "kun", gua: "坤", dir: "西南", role: "母亲位", defaultItem: "母亲" },
+    { key: "zhen", gua: "震", dir: "正东", role: "长子位", defaultItem: "长子" },
+    { key: "center", gua: "中", dir: "中宫", role: "定位", defaultItem: "" },
+    { key: "dui", gua: "兑", dir: "正西", role: "三女位", defaultItem: "三女" },
+    { key: "gen", gua: "艮", dir: "东北", role: "三子位", defaultItem: "三子" },
+    { key: "kan", gua: "坎", dir: "正北", role: "二子位", defaultItem: "二子" },
+    { key: "qian", gua: "乾", dir: "西北", role: "父亲位", defaultItem: "父亲" }
+  ];
+
+  const options = [
+    { label: "父亲", short: "父", type: "family" },
+    { label: "母亲", short: "母", type: "family" },
+    { label: "长子", short: "长子", type: "family" },
+    { label: "长女", short: "长女", type: "family" },
+    { label: "二子", short: "二子", type: "family" },
+    { label: "二女", short: "二女", type: "family" },
+    { label: "三子", short: "三子", type: "family" },
+    { label: "三女", short: "三女", type: "family" },
+    { label: "爷爷（外公）", short: "爷爷", type: "family", elderKey: "grandpa", mappedLabel: "父亲" },
+    { label: "奶奶（外婆）", short: "奶奶", type: "family", elderKey: "grandma", mappedLabel: "母亲" },
+    { label: "厨房", short: "厨", type: "space" },
+    { label: "厕所", short: "厕", type: "space" },
+    { label: "客厅", short: "厅", type: "space" },
+    { label: "清空", short: "×", type: "clear" }
+  ];
+
+  const elderAgeDefaults = { grandpa: "65plus", grandma: "65plus" };
+  const elderRoleCopy = {
+    grandpa: {
+      familyClass: "父位类",
+      introNote: "现（爷爷、外公）居此位，65岁之前按父亲位解读。",
+      retirementNote: "65岁后应退位（不再担一家之主的角色），退居东北位为佳。"
+    },
+    grandma: {
+      familyClass: "母位类",
+      introNote: "现（奶奶、外婆）居此位，65岁之前按母亲位解读。",
+      retirementNote: "65岁后应退位（不再担一家之主的角色），退居东北位为佳。"
+    }
+  };
+
+  const defaultPlacements = {
+    xun: ["长女"],
+    li: ["二女"],
+    kun: ["母亲"],
+    zhen: ["长子"],
+    dui: ["三女"],
+    gen: ["三子"],
+    kan: ["二子"],
+    qian: ["父亲"]
+  };
+
+  const roleGua = desktopData.roleGua || { 父亲: "乾", 母亲: "坤", 长子: "震", 长女: "巽", 二子: "坎", 二女: "离", 三子: "艮", 三女: "兑" };
+  const hexPairs = {
+    "乾-乾": ["1", "乾为天", "父亲居西北角"], "坤-坤": ["2", "坤为地", "母亲居西南角"], "坎-震": ["3", "水雷屯", "二子居正东"], "艮-坎": ["4", "山水蒙", "三子居正北"],
+    "坎-乾": ["5", "水天需", "二子居西北角"], "乾-坎": ["6", "天水讼", "父亲居正北"], "坤-坎": ["7", "地水师", "母亲居正北"], "坎-坤": ["8", "水地比", "二子居西南角"],
+    "巽-乾": ["9", "风天小畜", "长女居西北角"], "乾-兑": ["10", "天泽履", "父亲居正西"], "坤-乾": ["11", "地天泰", "母亲居西北角"], "乾-坤": ["12", "天地否", "父亲居西南角"],
+    "乾-离": ["13", "天火同人", "父亲居正南"], "离-乾": ["14", "火天大有", "二女居西北角"], "坤-艮": ["15", "地山谦", "母亲居东北角"], "震-坤": ["16", "雷地豫", "长子居西南角"],
+    "兑-震": ["17", "泽雷随", "三女居正东"], "艮-巽": ["18", "山风蛊", "三子居东南角"], "坤-兑": ["19", "地泽临", "母亲居正西"], "巽-坤": ["20", "风地观", "长女居西南角"],
+    "离-震": ["21", "火雷噬嗑", "二女居正东"], "艮-离": ["22", "山火贲", "三子居正南"], "艮-坤": ["23", "山地剥", "三子居西南角"], "坤-震": ["24", "地雷复", "母亲居正东"],
+    "乾-震": ["25", "天雷无妄", "父亲居正东"], "艮-乾": ["26", "山天大畜", "三子居西北角"], "艮-震": ["27", "山雷颐", "三子居正东"], "兑-巽": ["28", "泽风大过", "三女居东南角"],
+    "坎-坎": ["29", "坎为水", "二子居正北"], "离-离": ["30", "离为火", "二女居正南"], "兑-艮": ["31", "泽山咸", "三女居东北角"], "震-巽": ["32", "雷风恒", "长子居东南角"],
+    "乾-艮": ["33", "天山遁", "父亲居东北角"], "震-乾": ["34", "雷天大壮", "长子居西北角"], "离-坤": ["35", "火地晋", "二女居西南角"], "坤-离": ["36", "地火明夷", "母亲居正南"],
+    "巽-离": ["37", "风火家人", "长女居正南"], "离-兑": ["38", "火泽睽", "二女居正西"], "坎-艮": ["39", "水山蹇", "二子居东北角"], "震-坎": ["40", "雷水解", "长子居正北"],
+    "艮-兑": ["41", "山泽损", "三子居正西"], "巽-震": ["42", "风雷益", "长女居正东"], "兑-乾": ["43", "泽天夬", "三女居西北角"], "乾-巽": ["44", "天风姤", "父亲居东南角"],
+    "兑-坤": ["45", "泽地萃", "三女居西南角"], "坤-巽": ["46", "地风升", "母亲居东南角"], "兑-坎": ["47", "泽水困", "三女居正北"], "坎-巽": ["48", "水风井", "二子居东南角"],
+    "兑-离": ["49", "泽火革", "三女居正南"], "离-巽": ["50", "火风鼎", "二女居东南角"], "震-震": ["51", "震为雷", "长子居正东"], "艮-艮": ["52", "艮为山", "三子居东北角"],
+    "巽-艮": ["53", "风山渐", "长女居东北角"], "震-兑": ["54", "雷泽归妹", "长子居正西"], "震-离": ["55", "雷火丰", "长子居正南"], "离-艮": ["56", "火山旅", "二女居东北角"],
+    "巽-巽": ["57", "巽为风", "长女居东南角"], "兑-兑": ["58", "兑为泽", "三女居正西"], "巽-坎": ["59", "风水涣", "长女居正北"], "坎-兑": ["60", "水泽节", "二子居正西"],
+    "巽-兑": ["61", "风泽中孚", "长女居正西"], "震-艮": ["62", "雷山小过", "长子居东北角"], "坎-离": ["63", "水火既济", "二子居正南"], "离-坎": ["64", "火水未济", "二女居正北"]
+  };
+
+  const spaceRules = desktopData.spaceRules || {
+    厨房: { preferredPalaces: ["kan", "dui"], text: "厨房为刀象，手机端逻辑保留为坎位或兑位更适配。" },
+    厕所: { preferredPalaces: [], text: "厕所主是非、口舌、官司、破财，宜避开重要主位。" },
+    客厅: { preferredPalaces: ["kun"], text: "客厅如客人，手机端逻辑保留为坤位更适配。" }
+  };
+  const hexIndex = desktopData.hexIndex || {};
+  const hexReadings = desktopData.hexReadings || {};
+  const sourceTitle = desktopData.sourceTitle || "倪海厦《地脉道》";
+
+  const getPalace = (key) => palaces.find((palace) => palace.key === key) || palaces[0];
+  const getOption = (label) => options.find((item) => item.label === label) || { label, short: label.slice(0, 1), type: "family" };
+  const getMappedLabel = (label) => getOption(label).mappedLabel || label;
+  const getElderAgeValue = (elderKey) => state.elderAges?.[elderKey] || elderAgeDefaults[elderKey] || "65plus";
+  const getDisplayLabel = (label, mode = "default") => {
+    const option = getOption(label);
+    if (!option.elderKey) return label;
+    if (mode === "pill") {
+      return option.short;
+    }
+    if (mode === "selection") {
+      return option.label;
+    }
+    if (mode === "tooltip") {
+      return option.label;
+    }
+    return option.label;
+  };
+  const getElderReadingLines = (label) => {
+    const option = getOption(label);
+    if (!option.elderKey) return [];
+    const copy = elderRoleCopy[option.elderKey];
+    return [copy.introNote];
+  };
+  const getElderClosingLines = (label) => {
+    const option = getOption(label);
+    if (!option.elderKey || getElderAgeValue(option.elderKey) === "under65") return [];
+    const copy = elderRoleCopy[option.elderKey];
+    return [copy.retirementNote];
+  };
+  const getItems = (key) => Array.isArray(state.placements[key]) ? state.placements[key] : [];
+  const getPlacementCount = () => Object.values(state.placements).reduce((total, items) => total + (Array.isArray(items) ? items.length : 0), 0);
+  const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
+  const formatReadingText = (text) => String(text || "")
+    .replace(/\s+/g, "")
+    .replace(/([：:])(?=[一二三四五六七八九十]、)/g, "$1\n")
+    .replace(/。(?=[一二三四五六七八九十]、)/g, "。\n")
+    .replace(/([，,])(?=[一二三四五六七八九十]、)/g, "$1\n")
+    .replace(/。(?=\S)/g, "。\n")
+    .trim();
+  const traditionalToSimplified = {
+    "與": "与", "為": "为", "須": "须", "長": "长", "變": "变", "將": "将", "則": "则", "時": "时",
+    "陽": "阳", "親": "亲", "從": "从", "勞": "劳", "怨": "怨", "連": "连", "適": "适", "齡": "龄",
+    "東": "东", "廣": "广", "產": "产", "讀": "读", "樂": "乐", "慶": "庆", "陳": "陈", "應": "应",
+    "歡": "欢", "於": "于", "後": "后", "歲": "岁", "離": "离", "馬": "马", "遠": "远", "廚": "厨",
+    "廁": "厕", "廳": "厅", "宮": "宫", "卦": "卦", "現": "现", "見": "见", "來": "来", "這": "这",
+    "個": "个", "內": "内", "會": "会", "幾": "几", "間": "间", "開": "开", "關": "关", "係": "系",
+    "職": "职", "業": "业", "財": "财", "貴": "贵", "賤": "贱", "買": "买", "賣": "卖", "進": "进",
+    "還": "还", "過": "过", "應": "应", "順": "顺", "斷": "断", "論": "论", "註": "注", "記": "记",
+    "點": "点", "國": "国", "獨": "独", "體": "体", "書": "书", "學": "学", "氣": "气", "無": "无",
+    "實": "实", "審": "审", "認": "认", "讓": "让", "說": "说", "語": "语", "讀": "读", "寫": "写",
+    "幫": "帮", "辦": "办", "對": "对", "當": "当", "當": "当", "條": "条", "號": "号", "萬": "万",
+    "區": "区", "壓": "压", "壽": "寿", "陰": "阴", "險": "险", "難": "难", "雙": "双", "單": "单",
+    "發": "发", "復": "复", "歸": "归", "臺": "台", "禮": "礼", "義": "义", "藝": "艺", "靈": "灵",
+    "雲": "云", "運": "运", "澤": "泽", "風": "风", "雷": "雷", "澤": "泽", "豫": "豫",
+    "厭": "厌", "煩": "烦", "興": "兴", "憂": "忧", "懼": "惧", "屢": "屡", "錯": "错", "恥": "耻"
+  };
+  Object.assign(traditionalToSimplified, {
+    "舉": "举", "達": "达", "級": "级", "晉": "晋", "領": "领", "導": "导", "統": "统", "責": "责",
+    "賢": "贤", "負": "负", "樣": "样", "義": "义", "戰": "战", "權": "权", "賺": "赚", "願": "愿",
+    "趨": "趋", "擺": "摆", "佈": "布", "顧": "顾", "兇": "凶", "異": "异", "潑": "泼", "婦": "妇",
+    "毆": "殴", "產": "产", "賭": "赌", "錢": "钱", "禍": "祸", "獄": "狱", "獲": "获", "謀": "谋",
+    "慮": "虑", "聽": "听", "擇": "择", "纏": "缠", "訟": "讼", "臥": "卧", "脫": "脱", "諸": "诸",
+    "禿": "秃", "豐": "丰", "祿": "禄", "對": "对", "強": "强", "親": "亲", "員": "员", "警": "警",
+    "醫": "医", "傳": "传", "綁": "绑", "綠": "绿", "綱": "纲", "經": "经", "緣": "缘", "線": "线",
+    "緊": "紧", "縣": "县", "總": "总", "績": "绩", "繼": "继", "續": "续", "纔": "才", "羅": "罗",
+    "擔": "担", "據": "据", "據": "据", "據": "据", "據": "据", "據": "据", "爭": "争", "爾": "尔",
+    "爐": "炉", "牽": "牵", "狀": "状", "獻": "献", "獵": "猎", "獸": "兽", "環": "环", "療": "疗",
+    "盡": "尽", "監": "监", "盤": "盘", "盧": "卢", "瞭": "了", "矯": "矫", "礙": "碍", "禪": "禅",
+    "穩": "稳", "窺": "窥", "竊": "窃", "築": "筑", "簡": "简", "糾": "纠", "約": "约", "紅": "红",
+    "級": "级", "紀": "纪", "納": "纳", "紛": "纷", "終": "终", "組": "组", "結": "结", "絕": "绝",
+    "給": "给", "絞": "绞", "絡": "络", "綁": "绑", "綜": "综", "綠": "绿", "維": "维", "綱": "纲",
+    "網": "网", "綿": "绵", "緊": "紧", "緒": "绪", "緩": "缓", "編": "编", "緣": "缘", "線": "线",
+    "縛": "缚", "縱": "纵", "縣": "县", "總": "总", "績": "绩", "繫": "系", "續": "续", "罵": "骂",
+    "羅": "罗", "罰": "罚", "聖": "圣", "聞": "闻", "聯": "联", "聲": "声", "聰": "聪", "肅": "肃",
+    "脅": "胁", "脈": "脉", "臉": "脸", "臟": "脏", "舊": "旧", "艱": "艰", "莊": "庄", "萬": "万",
+    "葉": "叶", "著": "着", "號": "号", "處": "处", "虛": "虚", "蟲": "虫", "蠱": "蛊", "衛": "卫",
+    "衝": "冲", "袞": "衮", "裝": "装", "製": "制", "複": "复", "褲": "裤", "覺": "觉", "觀": "观",
+    "規": "规", "視": "视", "覽": "览", "觸": "触", "訣": "诀", "該": "该", "詳": "详", "誤": "误",
+    "誌": "志", "誦": "诵", "誘": "诱", "語": "语", "誠": "诚", "誤": "误", "調": "调", "談": "谈",
+    "請": "请", "諒": "谅", "諸": "诸", "諾": "诺", "謀": "谋", "謂": "谓", "謙": "谦", "講": "讲",
+    "謝": "谢", "謠": "谣", "證": "证", "識": "识", "譯": "译", "議": "议", "護": "护", "變": "变",
+    "讓": "让", "豈": "岂", "豎": "竖", "豬": "猪", "貓": "猫", "貝": "贝", "負": "负", "貞": "贞",
+    "貫": "贯", "責": "责", "貯": "贮", "貴": "贵", "貸": "贷", "費": "费", "賀": "贺", "賁": "贲",
+    "賊": "贼", "賓": "宾", "賜": "赐", "賞": "赏", "賢": "贤", "賣": "卖", "質": "质", "賬": "账",
+    "賴": "赖", "賺": "赚", "贈": "赠", "贊": "赞", "趕": "赶", "趙": "赵", "跡": "迹", "踐": "践",
+    "躊": "踌", "躍": "跃", "躑": "踯", "軀": "躯", "車": "车", "軌": "轨", "軍": "军", "軟": "软",
+    "較": "较", "輔": "辅", "輕": "轻", "輩": "辈", "輪": "轮", "輯": "辑", "輸": "输", "轄": "辖",
+    "辭": "辞", "邊": "边", "遞": "递", "遷": "迁", "選": "选", "遺": "遗", "遲": "迟", "遼": "辽",
+    "邁": "迈", "還": "还", "邇": "迩", "郵": "邮", "鄉": "乡", "鄧": "邓", "鄭": "郑", "酈": "郦",
+    "醜": "丑", "醫": "医", "釀": "酿", "釋": "释", "釐": "厘", "針": "针", "鈔": "钞", "鈴": "铃",
+    "鉅": "巨", "鉛": "铅", "銅": "铜", "銘": "铭", "銳": "锐", "鋒": "锋", "錦": "锦", "錯": "错",
+    "錄": "录", "鍊": "炼", "鍋": "锅", "鎮": "镇", "鏡": "镜", "鐵": "铁", "鑑": "鉴", "鑰": "钥",
+    "長": "长", "門": "门", "閃": "闪", "閉": "闭", "開": "开", "閑": "闲", "間": "间", "閣": "阁",
+    "閩": "闽", "閱": "阅", "闆": "板", "闊": "阔", "關": "关", "闡": "阐", "闢": "辟", "隊": "队",
+    "階": "阶", "隨": "随", "隱": "隐", "雜": "杂", "雞": "鸡", "難": "难", "霧": "雾", "靈": "灵",
+    "靜": "静", "鞏": "巩", "韋": "韦", "韌": "韧", "韓": "韩", "韻": "韵", "頁": "页", "頂": "顶",
+    "項": "项", "順": "顺", "須": "须", "頌": "颂", "預": "预", "頑": "顽", "領": "领", "頗": "颇",
+    "頻": "频", "題": "题", "額": "额", "顏": "颜", "顯": "显", "願": "愿", "顧": "顾", "風": "风",
+    "颱": "台", "飄": "飘", "飛": "飞", "飯": "饭", "飲": "饮", "飾": "饰", "餘": "余", "館": "馆",
+    "饒": "饶", "馬": "马", "馮": "冯", "駐": "驻", "駕": "驾", "騎": "骑", "騙": "骗", "驚": "惊",
+    "驟": "骤", "體": "体", "鬧": "闹", "鬚": "须", "鬥": "斗", "魚": "鱼", "魯": "鲁", "鮮": "鲜",
+    "鳥": "鸟", "鳳": "凤", "鳴": "鸣", "鴻": "鸿", "鵬": "鹏", "麗": "丽", "麥": "麦", "黃": "黄",
+    "點": "点", "黨": "党", "齊": "齐", "齋": "斋", "齒": "齿", "齡": "龄", "龍": "龙", "龜": "龟"
+  });
+  const getHanVariant = () => {
+    const lang = `${document.documentElement.lang || navigator.language || "zh-CN"}`.toLowerCase();
+    return /hant|zh-tw|zh-hk|zh-mo/.test(lang) ? "traditional" : "simplified";
+  };
+  const simplifiedToTraditional = Object.entries(traditionalToSimplified).reduce((map, [traditional, simplified]) => {
+    if (!map[simplified]) map[simplified] = traditional;
+    return map;
+  }, {});
+  const convertHanText = (text, map) => [...String(text || "")].map((char) => map[char] || char).join("");
+  const toSimplified = (text) => convertHanText(text, traditionalToSimplified);
+  const toTraditional = (text) => convertHanText(text, simplifiedToTraditional);
+  const formatHanText = (text) => getHanVariant() === "traditional" ? toTraditional(text) : toSimplified(text);
+  const applyHanVariant = (root) => {
+    if (!root) return;
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach((node) => {
+      const converted = formatHanText(node.nodeValue);
+      if (converted !== node.nodeValue) node.nodeValue = converted;
+    });
+  };
+  const getHexEntry = (label, palace) => {
+    const upper = roleGua[getMappedLabel(label)];
+    if (!upper || !palace?.gua) return null;
+    const key = `${upper}-${palace.gua}`;
+    const indexed = hexIndex[key];
+    if (indexed) return indexed;
+    const legacy = hexPairs[key];
+    return legacy ? { no: legacy[0], name: legacy[1], index: legacy[2] } : null;
+  };
+  const getHexReading = (hex) => hex ? (hexReadings[Number(hex.no)] || null) : null;
+  const getReadingText = (reading) => reading?.original || reading?.summary || reading?.quote || "";
+  function buildResults() {
+    const results = [];
+    palaces
+      .filter((palace) => palace.key !== "center")
+      .forEach((palace) => getItems(palace.key).forEach((label) => {
+        const option = getOption(label);
+        const mappedLabel = getMappedLabel(label);
+        const readingLines = getElderReadingLines(label);
+        const displayLabel = getDisplayLabel(label, "default");
+        const number = results.length + 1;
+        const base = {
+          number,
+          palaceKey: palace.key,
+          palaceTitle: `${palace.gua}宫 · ${palace.dir}`,
+          palaceRole: palace.role,
+          label: displayLabel,
+          rawLabel: label
+        };
+        if (option.type === "space") {
+          const rule = spaceRules[label] || {};
+          const matched = (rule.preferredPalaces || []).includes(palace.key);
+          const text = formatHanText(formatReadingText(rule.original || `${rule.meaning || ""}${rule.preference || ""}`) || "空间象义待补。");
+          results.push({
+            ...base,
+            tag: matched ? "方位适配" : "位置待调",
+            title: `${label}在${palace.gua}宫 · ${palace.dir}`,
+            body: `${text}\n当前：${palace.gua}宫(${palace.dir})。`,
+            source: formatHanText(rule.source || sourceTitle)
+          });
+          return;
+        }
+        const hex = getHexEntry(label, palace);
+        const matched = mappedLabel === palace.defaultItem;
+        const reading = getHexReading(hex);
+        const originalText = formatHanText(formatReadingText(getReadingText(reading)));
+        const closingLines = getElderClosingLines(label);
+        const bodyLines = [...readingLines, hex ? (originalText || "原文待核。") : `已安位到${palace.dir}，该组合暂无索引。`, ...closingLines];
+        results.push({
+          ...base,
+          tag: matched ? "本位相合" : "卦象解读",
+          title: formatHanText(hex ? `${displayLabel}住${palace.gua}宫 · 第${hex.no}卦 ${hex.name}` : `${displayLabel}住${palace.gua}宫`),
+          body: `传统象义：${displayLabel}在${palace.dir}，对应${hex?.name || palace.role}，可作家庭分工与居住体验的观察提示。\n现实检查：先看采光、通风、动线、隐私和同住者的实际感受，再讨论是否调整。\n单一住宅方位不能判定婚姻破散、寿命或疾病；原文保留作传统文化学习，不是对居住者的断言。`,
+          original: bodyLines.join("\n"),
+          source: formatHanText(reading?.source || sourceTitle)
+        });
+      }));
+    return results;
+  }
+
+  const positions = palaces.filter(p => p.key !== 'center');
+  const families = options.filter(o => o.type === 'family');
+  const spaces = options.filter(o => o.type === 'space');
+  const portraits = ['fuqin','muqin','changzi','changnv','erzi','ernv','sanzi','sannv'];
+  const icons = ['kitchen','bath','living'];
+  const compass = {xun:315,li:0,kun:45,dui:90,qian:135,kan:180,gen:225,zhen:270};
+  const trigrams = {qian:7,dui:3,li:5,zhen:1,xun:6,kan:2,gen:4,kun:0};
+  const icon = name => `<svg aria-hidden="true"><use href="#${name}"/></svg>`;
+  const state = {active:'xun', placements:{}, elderAges:{...elderAgeDefaults}, analyzed:false, activeResult:0};
+  try {
+    const saved = JSON.parse(localStorage.getItem(storageKey));
+    if(saved && Object.hasOwn(compass,saved.active)) {
+      state.active = saved.active;
+      for (const {key} of positions) {
+        const items = saved.placements?.[key];
+        if (Array.isArray(items)) state.placements[key] = items.filter(label => options.some(o => o.type !== 'clear' && o.label === label));
+      }
+      state.analyzed = !!saved.analyzed && !!getPlacementCount();
+      if (Number.isInteger(saved.activeResult)) state.activeResult = saved.activeResult;
+    }
+  } catch { /* Browser storage is optional. */ }
+
+  const grid = $('#palaceGrid');
+  const resultGrid = $('#resultGrid');
+  const portrait = i => i < 8
+    ? `<img src="../images/wentian-prototype-assets/yangzhai-avatar-${portraits[i]}.webp" alt="">`
+    : `<span class="elder e${i}" aria-hidden="true"></span>`;
+  const trigram = key => `<svg class="gua" viewBox="0 0 28 21" aria-hidden="true">${[2,1,0].map((n,i) =>
+    `<path d="M0 ${3+i*7}${trigrams[key] & (1<<n) ? 'h28' : 'h11m6 0h11'}"/>`).join('')}</svg>`;
+  grid.innerHTML = palaces.map(p => p.key === 'center'
+    ? '<div class="center"><img src="../images/yangzhai-usage/preview-house.webp" alt="房屋中心"><b>中宫</b></div>'
+    : `<button class="palace-cell" data-palace="${p.key}">
+        <span class="palace-top"><strong>${p.dir}</strong><span>${trigram(p.key)}${p.gua}</span></span>
+        <span class="palace-role">${p.role}</span><span class="items"></span>
+       </button>`).join('');
+  for (const [selector,group] of [['#optionGrid',families],['#spaces',spaces]]) {
+    $(selector).innerHTML = group.map((o,i)=>`<button class="option-btn" data-option="${o.label}">
+      ${group===families ? portrait(i) : icon(icons[i])}<span>${o.label}</span></button>`).join('');
+  }
+
+  let bearing = 0;
+  let readings = [];
+  function render() {
+    readings = state.analyzed ? buildResults() : [];
+    if (!readings.length) state.analyzed = false;
+    if (!readings[state.activeResult]) state.activeResult = 0;
+    const current = readings[state.activeResult];
+    if (current) state.active = current.palaceKey;
+    const palace = getPalace(state.active);
+    $('#pickerStage').hidden = state.analyzed;
+    $('#results').hidden = !state.analyzed;
+    $('#workbench').classList.toggle('reading',state.analyzed);
+    bearing += ((compass[state.active] - bearing) % 360 + 540) % 360 - 180;
+    $('.needle').style.transform = 'rotate('+bearing+'deg)';
+    for (const p of positions) {
+      const cell = grid.querySelector('[data-palace="'+p.key+'"]');
+      const active = p.key === state.active;
+      const items = getItems(p.key);
+      cell.classList.toggle('is-active',active);
+      cell.setAttribute('aria-pressed', String(active));
+      cell.disabled = state.analyzed && !items.length;
+      cell.title = [p.dir,p.gua+'宫',...items].join(' · ');
+      const area = cell.querySelector('.items');
+      const selected = active && current ? current.rawLabel : items[0];
+      const others = items.filter(x=>x!==selected);
+      const visible = [selected,...others].slice(0,2);
+      area.classList.toggle('single',items.length===1);
+      const content = !items.length ? '<span class="plus">＋</span>' :
+        visible.map(label=>{
+          const index = readings.findIndex(r=>r.palaceKey===p.key && r.rawLabel===label);
+          const attrs = index<0 ? '' : 'data-result-index="'+index+'"';
+          const person = families.findIndex(o=>o.label===label);
+          const thumbnail = items.length!==1 ? '' : person>=0 ? portrait(person) : icon(icons[spaces.findIndex(o=>o.label===label)]);
+          return `<span class="chip ${index===state.activeResult?'now':''}" ${attrs}>${thumbnail}${escapeHtml(getDisplayLabel(label,'pill'))}</span>`;
+        }).join('') + (others.length>1 ? '<span class="more">+'+(others.length-1)+'</span>' : '');
+      if (area.dataset.html !== content) { area.innerHTML = content; area.dataset.html = content; }
+    }
+    if (current) showReading(current);
+    else {
+      $('#activePalaceName').innerHTML = trigram(palace.key)+palace.dir+' · '+palace.gua+'宫';
+      $('#activePalaceRole').textContent=palace.role;
+      const items = getItems(state.active);
+      document.querySelectorAll('.option-btn').forEach(btn=>{
+        btn.setAttribute('aria-pressed',String(items.includes(btn.dataset.option)));
+      });
+      $('[data-option="清空"]').disabled = !items.length;
+      $('[data-action="analyze"]').disabled = !getPlacementCount();
+    }
+    try { localStorage.setItem(storageKey,JSON.stringify(state)); } catch {}
+  }
+
+  function showReading(current) {
+    $('#resultMeta').textContent='第 '+current.number+' 条 / 共 '+readings.length+' 条';
+    document.querySelectorAll('[data-step]').forEach(b=>b.disabled=readings.length<2);
+    const choices = readings.map((item,i)=>`<option value="${i}">${item.number}. ${escapeHtml(item.label)}　·　${item.palaceTitle}</option>`).join('');
+    const queue = $('#locatorQueue select');
+    if (queue.innerHTML !== choices) queue.innerHTML = choices;
+    queue.value = String(state.activeResult);
+    const paragraphs = body=>body.split('\n').filter(Boolean).map(t=>'<p>'+escapeHtml(formatHanText(t))+'</p>').join('');
+    resultGrid.innerHTML = `<article class="reading-card">
+      <div class="tags"><span>${current.tag}</span><span>${current.palaceTitle}</span><span>${current.palaceRole}</span></div>
+      <h3>${escapeHtml(current.title)}</h3>${paragraphs(current.body)}
+      ${current.original ? '<details><summary>查看传统原文（不作个人结论）</summary>'+paragraphs(current.original)+'</details>' : ''}
+      <small>${escapeHtml(current.source)}</small></article>`;
+    resultGrid.scrollTop=0;
+  }
+
+  function chooseResult(index) {
+    if (!readings[index]) return;
+    state.activeResult=index;
+    render();
+  }
+  $('#locatorQueue').addEventListener('change',e=>chooseResult(Number(e.target.value)));
+  document.addEventListener('click', e=>{
+    const el=e.target.closest('button');
+    if (!el) return;
+    const {palace,option,action,step,open}=el.dataset;
+    if (open) return document.getElementById(open).showModal();
+    if ('close' in el.dataset) {
+      el.closest('dialog').close();
+      if (el.matches('#startPlacement .primary') && state.analyzed) {
+        state.analyzed=false;
+        render();
+        grid.querySelector('.is-active').focus();
+      }
+      return;
+    }
+    if (step) return chooseResult((state.activeResult+Number(step)+readings.length)%readings.length);
+    if (palace && state.analyzed) {
+      const target = e.target.closest('[data-result-index]');
+      return chooseResult(target ? Number(target.dataset.resultIndex) : readings.findIndex(r=>r.palaceKey===palace));
+    }
+    if (palace) state.active=palace;
+    else if (option) {
+      const items = new Set(getItems(state.active));
+      if (option==='清空') items.clear();
+      else if (items.has(option)) items.delete(option);
+      else items.add(option);
+      if (items.size) state.placements[state.active]=[...items];
+      else delete state.placements[state.active];
+    } else if (action==='reset') state.placements={};
+    else if (action==='autofill') state.placements=JSON.parse(JSON.stringify(defaultPlacements));
+    else if (action==='edit') state.analyzed=false;
+    else if (action==='analyze' && getPlacementCount()) {
+      state.analyzed=true;
+      state.activeResult=Math.max(0,buildResults().findIndex(r=>r.palaceKey===state.active));
+    } else return;
+    render();
+    if (['analyze','autofill'].includes(action) && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      // Sweep clockwise through occupied cells without delaying selection.
+      const ordered = [...grid.querySelectorAll('[data-palace]')].filter(cell=>getItems(cell.dataset.palace).length)
+        .sort((a,b)=>compass[a.dataset.palace]-compass[b.dataset.palace]);
+      ordered.forEach((cell,i)=>cell.animate([
+        {translate:'0 0',filter:'brightness(1)'},
+        {translate:'0 -6px',filter:'brightness(1.45) drop-shadow(0 1px 7px #ffcd62)'},
+        {translate:'0 0',filter:'brightness(1)'}
+      ],{duration:500,delay:i*80,easing:'ease-out'}));
+    }
+    if (action==='analyze') $('[data-action="edit"]').focus();
+    if (action==='edit') grid.querySelector('.is-active').focus();
+  });
+  for(const dialog of document.querySelectorAll('dialog')) {
+    dialog.addEventListener('click',e=>{
+      const r=dialog.getBoundingClientRect();
+      if(e.target===dialog && (e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)) dialog.close();
+    });
+  }
+  render();
+  if (['#startPlacement','#yangzhaiIntro','#directionGuide'].includes(location.hash)) {
+    $(location.hash==='#directionGuide'?'#directionModal':'#startPlacement').showModal();
+  }
+})();
