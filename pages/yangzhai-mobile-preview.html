@@ -17,9 +17,10 @@
     document.addEventListener("DOMContentLoaded", () => document.documentElement.classList.remove("starting"), { once:true });
   </script>
   <script defer src="../js/yangzhai-desktop-data.js?v=20260604b"></script>
-  <script defer src="../js/yangzhai-board.js?v=4"></script>
-  <link rel="stylesheet" href="../css/yangzhai-mobile-preview.css?v=4">
-  <script defer src="../js/yangzhai-mobile-preview.js?v=4"></script>
+  <script defer src="../js/yangzhai-mobile-draft.js?v=5"></script>
+  <script defer src="../js/yangzhai-board.js?v=5"></script>
+  <link rel="stylesheet" href="../css/yangzhai-mobile-preview.css?v=5">
+  <script defer src="../js/yangzhai-mobile-preview.js?v=5"></script>
 </head>
 <body>
   <div class="sky" aria-hidden="true"></div>
@@ -39,14 +40,17 @@
   </defs></svg>
   <header><div class="bar">
     <a href="wentian-app.html#screen-1" class="brand"><img src="../images/wentian-prototype-assets/wentian-brand-logo-ai-gold-v1.webp" alt="返回阅天首页"></a>
-    <h1>阳宅方位</h1>
+    <h1>阳宅方位</h1><span id="saveStatus" role="status"></span>
     <nav>
       <button data-open="startPlacement"><svg><use href="#guide"/></svg>帮助</button>
       <button id="moreTools" aria-haspopup="dialog" aria-label="更多操作"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 12h.1m6.9 0h.1m6.9 0h.1" stroke-width="3.8"/></svg></button>
     </nav>
   </div></header>
-  <main id="workbench">
-    <div id="question"><h2>点选方位</h2><svg aria-hidden="true"><use href="#arrow"/></svg></div>
+  <aside id="draftAlert" hidden role="alert">
+    <span></span><button id="syncDraft">同步</button><button id="useCurrent">用本页</button>
+  </aside>
+  <main id="workbench" class="needs-direction">
+    <div id="question"><h2>先对准正南</h2><svg aria-hidden="true"><use href="#arrow"/></svg></div>
     <section id="southGuide" hidden aria-label="指南针">
       <div class="south-state">
         <svg id="turnIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17a9 9 0 0 1 16-7m0-6v6h-6"/></svg>
@@ -67,11 +71,17 @@
         <div id="palaceGrid" aria-label="九宫方位"></div>
       </div>
     </section>
+    <button id="manualDirection" aria-haspopup="dialog">手动定向</button>
+    <div id="draftActions" hidden>
+      <button id="resumeDraft"><svg><use href="#undo"/></svg>继续上次<span></span></button>
+      <button id="deleteDraft" aria-label="删除上次记录"><svg><use href="#bins"/></svg></button>
+    </div>
     <button id="undoReset" hidden><svg><use href="#undo"/></svg>撤销清空</button>
     <div id="editor">
       <section id="pickerStage" aria-label="选择家人或房间">
         <div class="pickerHeading">
-          <h2 aria-live="polite" id="activePalaceName"></h2>
+          <h2 aria-live="polite"><span id="miniGrid" aria-hidden="true"></span><span id="activePalaceName"></span></h2>
+          <button id="clearPeople" hidden><svg><use href="#bins"/></svg>清空人员</button>
           <button data-action="undo" disabled><svg><use href="#undo"/></svg>撤销</button>
           <button id="collapsePicker" aria-label="收起选择"><svg><use href="#cross"/></svg></button>
         </div>
@@ -97,9 +107,9 @@
       </div>
       <div id="resultGrid" aria-live="polite"></div>
       <nav class="paging" aria-label="切换解读">
-        <button data-step="-1" aria-label="上一条"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+        <button data-step="-1" aria-label="上一条"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg>上一条</button>
         <div id="readingChoices" role="group" aria-label="选择家人或房间"></div>
-        <button data-step="1" aria-label="下一条"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+        <button data-step="1" aria-label="下一条"><span>下一条</span><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
       </nav>
     </section>
   </main>
@@ -108,6 +118,16 @@
     <p>仅供传统文化学习参考，请结合实际居住情况判断。</p>
     <div><a href="privacy.html">隐私政策</a>　<a href="contact.html">联系我们</a></div>
   </footer>
+  <dialog id="manualConfirm" aria-labelledby="manualTitle">
+    <button data-close aria-label="关闭"><svg><use href="#cross"/></svg></button>
+    <h2 id="manualTitle">手动定向</h2>
+    <p>站在家中间，让手机上沿朝向正南。</p>
+    <button class="primary" id="confirmSouth">已朝南，选方位</button>
+  </dialog>
+  <dialog id="placementConfirm" aria-labelledby="placementTitle">
+    <h2 id="placementTitle"></h2><p></p>
+    <div class="actions"><button data-close autofocus>取消</button><button class="primary" id="applyPlacement"></button></div>
+  </dialog>
   <dialog id="tools" aria-labelledby="toolsTitle">
     <button data-close aria-label="关闭"><svg><use href="#cross"/></svg></button>
     <h2 id="toolsTitle">更多操作</h2>
@@ -131,9 +151,9 @@
       </div>
       <div>
         <div class="steps">
-          <button data-demo="0"><b>一</b><span><strong>找到房屋中心</strong>站在家中间。方向不清楚时，点中间的指南针，平放手机跟着箭头转。</span></button>
-          <button data-demo="1"><b>二</b><span><strong>点方位，再选人</strong>看到“保持”就停下。父亲住西北，就点西北，再点父亲。同住可多选，再点取消。</span></button>
-          <button data-demo="2"><b>三</b><span><strong>查看解读</strong>点其他格子可继续添加。点“查看解读”读原文，左右滑动切换。</span></button>
+          <button data-demo="0"><b>一</b><span><strong>找到房屋中心</strong>站在家中间，点中间的“开始定向”，平放手机跟着箭头转。知道正南在哪也可以手动定向。</span></button>
+          <button data-demo="1"><b>二</b><span><strong>点方位，再选人</strong>看到“保持”就停下。父亲住西北，就点西北，再点父亲。同住可多选，第三人起要确认。</span></button>
+          <button data-demo="2"><b>三</b><span><strong>查看解读</strong>左右滑动可切换解读。下次打开点“继续上次”恢复本机记录。</span></button>
         </div>
         <button data-close class="primary">开始安排<svg><use href="#arrow"/></svg></button>
       </div>

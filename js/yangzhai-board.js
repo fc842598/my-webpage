@@ -283,8 +283,9 @@
   const trigrams = {qian:7,dui:3,li:5,zhen:1,xun:6,kan:2,gen:4,kun:0};
   const icon = name => `<svg aria-hidden="true"><use href="#${name}"/></svg>`;
   const state = {active:'xun', placements:{}, elderAges:{...elderAgeDefaults}, analyzed:false, activeResult:0};
+  const guided=mobilePreview && !!$('#draftActions');
   try {
-    const saved = JSON.parse(localStorage.getItem(storageKey));
+    const saved = !guided && JSON.parse(localStorage.getItem(storageKey));
     if(saved && positions.some(p=>p.key===saved.active)) {
       state.active = saved.active;
       for (const key of Object.keys(elderAgeDefaults)) {
@@ -331,6 +332,54 @@
   let readings = [];
   let lastReading;
   let activeKey;
+  function confirmPlacement(title,body,button,apply) {
+    const dialog=$('#placementConfirm');
+    $('#placementTitle').textContent=title;
+    dialog.querySelector('p').textContent=body;
+    const accept=$('#applyPlacement');
+    accept.textContent=button;
+    accept.onclick=()=>{dialog.close();apply()};
+    dialog.showModal();
+  }
+  function parseDraft(raw) {
+    let data;
+    try {data=JSON.parse(raw)} catch {return null}
+    const placements={};
+    for (const {key} of positions) {
+      const group=data?.placements?.[key];
+      if (!Array.isArray(group)) continue;
+      const items=[...new Set(group.filter(label=>options.some(o=>o.type!=='clear' && o.label===label)))];
+      if (items.length) placements[key]=items;
+    }
+    if (!Object.keys(placements).length) return null;
+    const elderAges={...elderAgeDefaults};
+    for (const key of Object.keys(elderAges)) if(data?.elderAges?.[key]==='under65') elderAges[key]='under65';
+    const active=Object.hasOwn(placements,data?.active) ? data.active : Object.keys(placements)[0];
+    return {placements,elderAges,active};
+  }
+  function restoreDraft(data) {
+    Object.assign(state, data || {placements:{},elderAges:{...elderAgeDefaults},active:'xun'},
+      {analyzed:false,activeResult:0});
+    undoStack.length=0;
+    directionChosen=!!data;
+    pending=null;
+    readings=[];
+    lastReading=null;
+    $('#workbench').classList.remove('picking');
+    render();
+    window.scrollTo(0,0);
+  }
+  const draft=guided ? window.createYangzhaiDraft({
+    key:storageKey, parse:parseDraft, restore:restoreDraft, confirm:confirmPlacement
+  }) : null;
+  if (guided) {
+    $('#miniGrid').innerHTML=palaces.map(()=>'<i></i>').join('');
+    $('#clearPeople').addEventListener('click',()=>{
+      const placements={...state.placements};
+      setItems(placements,state.active,new Set(getItems(state.active).filter(label=>getOption(label).type==='space')));
+      changePlacements(placements);
+    });
+  }
   function updateItems(area, items, selected) {
     if (mobilePreview) {
       const signature=items.join('|');
@@ -339,6 +388,13 @@
       const rooms=items.filter(label=>getOption(label).type==='space').length;
       const people=items.length-rooms;
       const summary=[people && people+'人',rooms && rooms+'室'].filter(Boolean).join(' · ');
+      if (guided && people) {
+        const names=items.filter(label=>getOption(label).type==='family');
+        const portraits=names.slice(0,2).map(label=>`<span class="chip" data-piece="${escapeHtml(label)}">${badge(label)}</span>`).join('');
+        const caption=items.length===1 ? getDisplayLabel(items[0],'pill') : summary;
+        area.innerHTML=`<span class="residents">${portraits}</span><span class="occupancy">${escapeHtml(caption)}</span>`;
+        return;
+      }
       area.innerHTML=!items.length ? '<span class="plus" aria-hidden="true">＋</span>' :
         items.length===1 ? `<span class="chip" data-piece="${escapeHtml(items[0])}">${escapeHtml(getDisplayLabel(items[0],'pill'))}</span>` :
         `<span class="occupancy">${summary}</span>`;
@@ -371,7 +427,10 @@
     $('#workbench').classList.toggle('reading',state.analyzed);
     if (activeKey !== state.active) {
       activeKey = state.active;
-      if (mobilePreview) $('#activePalaceName').textContent = palace.dir;
+      if (guided) {
+        $('#activePalaceName').textContent=palace.dir;
+        [...$('#miniGrid').children].forEach((node,i)=>node.classList.toggle('here',palaces[i]===palace));
+      } else if (mobilePreview) $('#activePalaceName').textContent = palace.dir;
       else {
         $('#activePalaceName').innerHTML = trigram(palace.key)+palace.dir+' · '+palace.gua+'宫';
         $('#activePalaceRole').textContent = palace.role;
@@ -399,6 +458,10 @@
       const next = !directionChosen ? 'direction' : !items.length ? 'person' : 'result';
       $('#pickerStage').dataset.next = next;
       if (mobilePreview) {
+        if (guided) {
+          $('#clearPeople').hidden=!items.some(label=>getOption(label).type==='family');
+          $('#clearPeople').setAttribute('aria-label','清空'+palace.dir+'的人员');
+        }
         $('#undoReset').hidden = directionChosen || !undoStack.length;
         if (!directionChosen) $('#workbench').classList.remove('picking');
         const ages=$('#ages');
@@ -423,7 +486,8 @@
       $('[data-action="analyze"]').disabled = !getPlacementCount();
       $('[data-action="undo"]').disabled = !undoStack.length;
     }
-    try { localStorage.setItem(storageKey,JSON.stringify(state)); } catch {}
+    if (draft) draft.update(state);
+    else { try { localStorage.setItem(storageKey,JSON.stringify(state)); } catch {} }
   }
 
   function analyze(restore = false) {
@@ -438,8 +502,8 @@
         choices.innerHTML=readings.map((item,i)=>{
           const name=getDisplayLabel(item.rawLabel,'pill');
           const dir=getPalace(item.palaceKey).dir;
-          const suffix=counts.get(item.rawLabel)>1 ? ' · '+dir : '';
-          return `<button data-reading="${i}" aria-pressed="false" aria-label="${escapeHtml(item.label)}，${dir}">${escapeHtml(name+suffix)}</button>`;
+          const suffix=counts.get(item.rawLabel)>1 ? '<small>'+dir+'</small>' : '';
+          return `<button data-reading="${i}" aria-pressed="false" aria-label="${escapeHtml(item.label)}，${dir}">${escapeHtml(name)}${suffix}</button>`;
         }).join('');
       } else {
         queue.replaceChildren(...readings.map((item,i)=>new Option(item.label+'　·　'+item.palaceTitle,i)));
@@ -450,7 +514,7 @@
     document.querySelectorAll('[data-step]').forEach(b=>b.disabled=readings.length<2);
   }
   function showReading(current) {
-    if (lastReading===current) return;
+    if (lastReading===current && !guided) return;
     lastReading = current;
     const paragraphs = current.body.split('\n').filter(Boolean).map(t=>'<p>'+escapeHtml(formatHanText(t))+'</p>').join('');
     const info = `<div class="tags"><span>${current.tag}</span><span>${current.palaceTitle}</span><span>${current.palaceRole}</span></div>
@@ -459,6 +523,16 @@
     if (mobilePreview) {
       $('#resultMeta').textContent = readings.length>1 ? current.number+' / '+readings.length : '';
       $('.paging').hidden=readings.length<2;
+      if (guided) {
+        const next=readings[(state.activeResult+1)%readings.length];
+        const nextButton=$('[data-step="1"]');
+        const pair=readings.length===2;
+        $('.paging').classList.toggle('pair',pair);
+        $('[data-step="-1"]').hidden=pair;
+        const nextText=pair ? '切换到 '+getDisplayLabel(next.rawLabel,'pill')+' · '+getPalace(next.palaceKey).dir : '下一条';
+        nextButton.querySelector('span').textContent=nextText;
+        nextButton.setAttribute('aria-label',nextText);
+      }
       const choices=$('#readingChoices');
       choices.querySelector('[aria-pressed="true"]')?.setAttribute('aria-pressed','false');
       const active=choices.children[state.activeResult];
@@ -471,7 +545,7 @@
       </article>`;
       // Recenter horizontally only. Scrolling the document would move the text.
       if (!choices.hidden) {
-        choices.scrollLeft=active.offsetLeft+(active.offsetWidth-choices.clientWidth)/2;
+        choices.scrollLeft=active.offsetLeft-Math.floor((choices.clientWidth/active.offsetWidth-1)/2+.01)*active.offsetWidth;
       }
       return;
     }
@@ -507,9 +581,31 @@
   function page(delta) {
     chooseResult((state.activeResult+delta+readings.length)%readings.length);
   }
-  function changePlacements(placements, active=state.active, chosen=true) {
+  function changePlacements(placements, active=state.active, chosen=true, confirmed=false, added=null) {
+    if (guided && !confirmed) {
+      const apply=()=>changePlacements(placements,active,chosen,true,added);
+      if (draft.beforeReplace(apply)) return;
+      const residents=labels=>labels.filter(label=>getOption(label).type==='family');
+      const before=residents(getItems(active));
+      const after=residents(placements[active] || []);
+      if (after.length>2 && after.length>before.length) {
+        const person=after.find(label=>!before.includes(label));
+        confirmPlacement(getPalace(active).dir+'已有 '+before.length+' 人',
+          person+'也住在这个方位吗？','确认同住',apply);
+        return;
+      }
+    }
+    if (added) fly(added,$('[data-option="'+added+'"]'),cells.get(active));
     if (JSON.stringify(state.placements) !== JSON.stringify(placements)) {
-      undoStack.push({placements:state.placements, active:state.active});
+      const previous={placements:state.placements, active:state.active};
+      if (guided) {
+        previous.elderAges={...state.elderAges};
+        const labels=Object.values(placements).flat();
+        for (const key of Object.keys(elderAgeDefaults)) {
+          if (!labels.some(label=>getOption(label).elderKey===key)) state.elderAges[key]=elderAgeDefaults[key];
+        }
+      }
+      undoStack.push(previous);
       if (undoStack.length>50) undoStack.shift();
       state.placements = placements;
       readings = [];
@@ -542,11 +638,10 @@
     if (label==='清空') items.clear();
     else if (items.has(label)) items.delete(label);
     else {
-      fly(label,$('[data-option="'+label+'"]'),cells.get(state.active));
       items.add(label);
     }
     setItems(placements,state.active,items);
-    changePlacements(placements);
+    changePlacements(placements,state.active,true,false,items.has(label) ? label : null);
   }
 
   // Capture only after a real drag. Ordinary clicks and keyboard selection stay native.
@@ -597,7 +692,7 @@
     if (document.body.hasPointerCapture(id)) document.body.releasePointerCapture(id);
     document.body.classList.remove('dragging');
     ghost.remove();
-    if (!drop || !to || to===from || dragTargetBlocked) return;
+    if (!drop || !to || to===from || dragTargetBlocked || (guided && $('#workbench').classList.contains('needs-direction'))) return;
     const placements = {...state.placements};
     if (from) setItems(placements,from,new Set(getItems(from).filter(x=>x!==label)));
     setItems(placements,to,new Set(getItems(to)).add(label));
@@ -746,6 +841,8 @@
       }
       return chooseResult(readings.findIndex(r=>r.palaceKey===palace && (!piece || r.rawLabel===piece)));
     }
+    if (guided && $('#workbench').classList.contains('needs-direction') &&
+        (palace || option || ['autofill','replaceAll'].includes(action))) return;
     if (palace) {
       if (mobilePreview) $('#workbench').classList.add('picking');
       state.active = palace;
