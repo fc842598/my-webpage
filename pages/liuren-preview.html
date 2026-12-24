@@ -6,7 +6,7 @@
   <meta name="robots" content="noindex,nofollow">
   <title>六壬掌诀 · 动作预览</title>
   <script>if (!location.hash) history.replaceState(null, "", "#screen-46");</script>
-  <script src="../js/config.js?v=20260710-api-origin-lock-v1"></script>
+  <script defer src="../js/config.js?v=20260710-api-origin-lock-v1"></script>
   <script defer src="../js/cities.js"></script>
   <script defer src="../js/lunarCalendar.js"></script>
   <script defer src="../js/vendor/lunar-javascript.js"></script>
@@ -32,8 +32,22 @@
   <script defer src="../js/reading-star-guide.js?v=20260909-star-v3"></script>
   <link rel="stylesheet" href="../css/liuren-preview.css?v=3">
   <script defer src="../js/liuren-preview.js?v=3"></script>
+  <style>
+    .lr-startup { margin:24vh auto 0; text-align:center; color:#492715; animation:lr-ready .16s .6s both }
+    .lr-startup strong { font:700 24px/1.5 serif }
+    .lr-startup a { display:block; padding:14px 24px; color:#8b3523; font-size:15px }
+    .lr-startup a:first-of-type { margin-top:20px; border-radius:28px; background:#a43c2c; color:white; text-decoration:none }
+    @keyframes lr-ready { from{opacity:0} to{opacity:1} }
+  </style>
 </head>
 <body class="notranslate" translate="no">
-  <div class="app-shell"><main class="app-main"><section class="view" id="view"></section></main></div>
+  <div class="app-shell"><main class="app-main"><section class="view" id="view">
+    <!-- The app replaces this initial content when its first screen is ready. -->
+    <div class="lr-startup">
+      <strong>六壬掌诀</strong>
+      <a href="../images/liuren-preview.mp4">▶　观看有声演示</a>
+      <a href="liuren-preview.html?v=4">重新加载互动预览</a>
+    </div>
+  </section></main></div>
 </body>
 </html>
