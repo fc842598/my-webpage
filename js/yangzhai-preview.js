@@ -277,12 +277,11 @@
   const positions = palaces.filter(p => p.key !== 'center');
   const families = options.filter(o => o.type === 'family');
   const spaces = options.filter(o => o.type === 'space');
-  const portraits = ['fuqin','muqin','changzi','changnv','erzi','ernv','sanzi','sannv'];
   const icons = ['kitchen','bath','living'];
   const compass = {xun:315,li:0,kun:45,dui:90,qian:135,kan:180,gen:225,zhen:270};
   const trigrams = {qian:7,dui:3,li:5,zhen:1,xun:6,kan:2,gen:4,kun:0};
   const icon = name => `<svg aria-hidden="true"><use href="#${name}"/></svg>`;
-  const state = {active:'xun', placements:{}, elderAges:{...elderAgeDefaults}, analyzed:false, activeResult:0};
+  let state = {active:'xun', placements:{}, elderAges:{...elderAgeDefaults}, analyzed:false, activeResult:0};
   try {
     const saved = JSON.parse(localStorage.getItem(storageKey));
     if(saved && Object.hasOwn(compass,saved.active)) {
@@ -299,9 +298,7 @@
   const grid = $('#palaceGrid');
   const resultGrid = $('#resultGrid');
   const queue = $('#locatorQueue select');
-  const portrait = i => i < 8
-    ? `<img draggable="false" src="../images/wentian-prototype-assets/yangzhai-avatar-${portraits[i]}.webp" alt="">`
-    : `<span class="elder e${i}" aria-hidden="true"></span>`;
+  const portrait = i => `<span class="face" style="background-position:${(i%5)*25}% ${i>=5?100:0}%" aria-hidden="true"></span>`;
   const trigram = key => `<svg class="gua" viewBox="0 0 28 21" aria-hidden="true">${[2,1,0].map((n,i) =>
     `<path d="M0 ${3+i*7}${trigrams[key] & (1<<n) ? 'h28' : 'h11m6 0h11'}"/>`).join('')}</svg>`;
   function badge(label) {
@@ -311,16 +308,16 @@
   function makeBoard(demo) {
     const tag = demo ? 'div' : 'button';
     return palaces.map(p => p.key === 'center'
-      ? '<div class="center"><img draggable="false" src="../images/yangzhai-usage/preview-house.webp" alt="房屋中心"><b>中宫</b></div>'
+      ? '<div class="center"><img draggable="false" src="../images/yangzhai-usage/preview-villa.webp" alt="房屋中心"><b>中宫</b></div>'
       : `<${tag} class="palace-cell" ${demo ? '' : 'data-palace="'+p.key+'"'}>
           <span class="palace-top"><strong>${p.dir}</strong><span>${trigram(p.key)}${p.gua}</span></span>
-          <span class="palace-role">${p.role}</span><span class="items"><span class="plus">＋</span></span>
+          <span class="palace-role">${p.role}</span><span class="items"></span><span class="cell-action"></span>
         </${tag}>`).join('');
   }
   grid.innerHTML = makeBoard(false);
   for (const [selector,group] of [['#optionGrid',families],['#spaces',spaces]]) {
     $(selector).innerHTML = group.map(o=>`<button class="option-btn" data-option="${o.label}">
-      ${badge(o.label)}<span>${o.label}</span></button>`).join('');
+      ${badge(o.label)}<span>${o.label.replace('（','(').replace('）',')')}</span></button>`).join('');
   }
 
   const cells = new Map([...grid.querySelectorAll('[data-palace]')].map(cell=>[cell.dataset.palace,cell]));
@@ -342,6 +339,15 @@
         (items.length>2 ? '<span class="more">+'+(items.length-2)+'</span>' : '');
     }
     for (const chip of area.querySelectorAll('.chip')) chip.classList.toggle('now',chip.dataset.piece===selected);
+  }
+  for (const [key,cell] of cells) {
+    const slot=palaces.indexOf(getPalace(key));
+    cell.style.setProperty('--gx',(50+(slot%3-1)*31.5)+'%');
+    cell.style.setProperty('--gy',(50+(Math.floor(slot/3)-1)*31.5)+'%');
+    const angle=compass[key]*Math.PI/180;
+    cell.style.setProperty('--x',(50+38.4*Math.sin(angle))+'%');
+    cell.style.setProperty('--y',(50-38.4*Math.cos(angle))+'%');
+    cell.style.setProperty('--i',compass[key]/45);
   }
   function render() {
     if (!readings[state.activeResult]) state.activeResult = 0;
@@ -365,6 +371,10 @@
       cell.classList.toggle('is-active',active);
       cell.setAttribute('aria-pressed', String(active));
       cell.disabled = state.analyzed && !items.length;
+      cell.classList.toggle('filled',!!items.length);
+      const prompt=state.analyzed ? (!items.length ? '未安排' : active ? '正在看' : '看解读 ›') : '';
+      const action=cell.querySelector('.cell-action');
+      if (action.textContent!==prompt) action.textContent=prompt;
       cell.title = [p.dir,p.gua+'宫',...items].join(' · ');
       updateItems(cell.querySelector('.items'),items,active && current ? current.rawLabel : null);
     }
@@ -374,17 +384,20 @@
       document.querySelectorAll('.option-btn').forEach(btn=>{
         btn.setAttribute('aria-pressed',String(items.includes(btn.dataset.option)));
       });
+      $('[data-option="清空"] span').textContent='清空'+palace.dir;
+      $('[data-action="reset"]').disabled=!getPlacementCount();
       $('[data-option="清空"]').disabled = !items.length;
       $('[data-action="analyze"]').disabled = !getPlacementCount();
       $('[data-action="undo"]').disabled = !undoStack.length;
     }
+    if (tour) return;
     try { localStorage.setItem(storageKey,JSON.stringify(state)); } catch {}
   }
 
   function analyze(restore = false) {
     if (!readings.length) {
       readings = buildResults();
-      queue.replaceChildren(...readings.map((item,i)=>new Option(item.number+'. '+item.label+'　·　'+item.palaceTitle,i)));
+      queue.replaceChildren(...readings.map((item,i)=>new Option(item.label+'　·　'+item.palaceTitle,i)));
     }
     state.analyzed = !!readings.length;
     if (!restore) state.activeResult = Math.max(0,readings.findIndex(r=>r.palaceKey===state.active));
@@ -395,6 +408,21 @@
     lastReading = current;
     $('#resultMeta').textContent = '第 '+current.number+' 条 / 共 '+readings.length+' 条';
     queue.value = String(state.activeResult);
+    $('#currentBadge').innerHTML=badge(current.rawLabel);
+    queue.disabled=readings.length===1;
+    $('.paging').hidden=readings.length<2;
+    $('.paging').classList.toggle('pair',readings.length===2);
+    $('.result-help span:last-child').textContent=readings.length>1?'点左侧方位或上方名单切换':'点“返回修改”可添加家人或房间';
+    for (const btn of document.querySelectorAll('[data-step]')) {
+      const target=readings[(state.activeResult+Number(btn.dataset.step)+readings.length)%readings.length];
+      const prev=btn.dataset.step==='-1';
+      btn.hidden=prev && readings.length===2;
+      const label=prev ? (state.activeResult===0?'最后一条':'上一条') :
+        (state.activeResult===readings.length-1?'回到第一条':'下一条');
+      btn.querySelector('span').firstChild.nodeValue=readings.length===2?'查看另一条':label;
+      btn.querySelector('b').textContent=target.label+' · '+getPalace(target.palaceKey).dir;
+    }
+    if (!reduced.matches && !tour) resultGrid.animate([{transform:'translateY(5px)'},{transform:'none'}],{duration:190,easing:'ease-out'});
     const paragraphs = current.body.split('\n').filter(Boolean).map(t=>'<p>'+escapeHtml(formatHanText(t))+'</p>').join('');
     resultGrid.innerHTML = `<article class="reading-card">
       <div class="tags"><span>${current.tag}</span><span>${current.palaceTitle}</span><span>${current.palaceRole}</span></div>
@@ -435,7 +463,10 @@
     const items = new Set(getItems(state.active));
     if (label==='清空') items.clear();
     else if (items.has(label)) items.delete(label);
-    else items.add(label);
+    else {
+      fly(label,$('[data-option="'+label+'"]'),cells.get(state.active));
+      items.add(label);
+    }
     setItems(placements,state.active,items);
     changePlacements(placements);
   }
@@ -446,7 +477,7 @@
   ghost.className = 'ghost';
   ghost.setAttribute('aria-hidden','true');
   document.addEventListener('pointerdown',e=>{
-    if (state.analyzed || drag || !e.isPrimary || e.button!==0) return;
+    if (tour || document.querySelector('dialog[open]') || state.analyzed || drag || !e.isPrimary || e.button!==0) return;
     const piece = e.target.closest('.option-btn,[data-piece]');
     if (!piece) return;
     drag = {id:e.pointerId, x:e.clientX, y:e.clientY, piece,
@@ -497,12 +528,19 @@
 
   const demoGrid = $('.demo-grid');
   demoGrid.innerHTML = makeBoard(true);
+  palaces.forEach(({key},i)=>{
+    if (!cells.has(key)) return;
+    const node=demoGrid.children[i];
+    node.style.cssText=cells.get(key).style.cssText;
+    updateItems(node.querySelector('.items'),[],null);
+  });
   function selectButton(selector,active) {
     for (const button of document.querySelectorAll(selector)) button.setAttribute('aria-pressed',String(button===active));
   }
   function demoStep(step) {
     selectButton('[data-demo]',$('[data-demo="'+step+'"]'));
     const northWest = demoGrid.lastElementChild;
+    demoGrid.classList.toggle('round',$('.dial').classList.contains('raised'));
     demoGrid.querySelector('.center').classList.toggle('highlight',step===0);
     northWest.classList.toggle('is-active',step>0);
     updateItems(northWest.querySelector('.items'),step ? ['父亲'] : [],null);
@@ -529,8 +567,134 @@
     render();
     cells.get(state.active).focus({preventScroll:true});
   }
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let tour = null;
+  function fly(label,from,to) {
+    if (reduced.matches || !from || !to) return;
+    const a=from.getBoundingClientRect(), b=to.getBoundingClientRect();
+    const token = document.createElement('div');
+    token.className='flight';
+    token.setAttribute('aria-hidden','true');
+    token.innerHTML=badge(label);
+    document.body.append(token);
+    const x=a.x+a.width/2, y=a.y+a.height/2, dx=b.x+b.width/2-x, dy=b.y+b.height/2-y;
+    token.style.left=x+'px';
+    token.style.top=y+'px';
+    const arc=token.animate([
+      {transform:'translate(0,0) scale(.65)'},
+      {transform:'translate('+dx*.48+'px,'+(dy*.5-58)+'px) scale(1.12)',offset:.45},
+      {transform:'translate('+dx+'px,'+dy+'px) scale(.48)'}
+    ],{duration:tour?620:370,easing:'cubic-bezier(.2,.5,.28,1)'});
+    arc.onfinish=arc.oncancel=()=>token.remove();
+  }
+
+  // Preview changes never write to the user's placement record or undo stack.
+  const tourKey='yuetian-yangzhai-preview-tour-seen';
+  function markFirstVisit() {
+    try {
+      if (localStorage.getItem(tourKey)) return false;
+      localStorage.setItem(tourKey,'1');
+      return true;
+    } catch { return false; }
+  }
+  function stopTour() {
+    if (!tour) return;
+    tour.timers.forEach(clearTimeout);
+    $('.spot')?.classList.remove('spot');
+    document.querySelectorAll('.flight').forEach(n=>n.remove());
+    document.body.classList.remove('touring');
+    $('#tour').hidden=true;
+    for (const node of document.querySelectorAll('header,main,footer')) node.inert=false;
+    state=tour.original;
+    const {scroll,returnFocus}=tour;
+    tour=null;
+    readings=[];
+    lastReading=null;
+    if (state.analyzed) analyze(true);
+    render();
+    resultGrid.scrollTop=scroll;
+    if (returnFocus) $('#replay').focus({preventScroll:true});
+  }
+  function playTour(manual=false) {
+    if (tour || document.querySelector('dialog[open]')) return;
+    tour={original:state,scroll:resultGrid.scrollTop,timers:[],returnFocus:manual};
+    state={...state,placements:{},active:'xun',analyzed:false,activeResult:0};
+    readings=[];
+    render();
+    for (const node of document.querySelectorAll('header,main,footer')) node.inert=true;
+    $('#tour').hidden=false;
+    document.body.classList.add('touring');
+    $('#skip').focus({preventScroll:true});
+    const after=(ms,fn)=>tour.timers.push(setTimeout(fn,ms));
+    const pointer=$('.pointer');
+    function focusOn(selector,text) {
+      $('.spot')?.classList.remove('spot');
+      pointer.style.display=selector?'block':'none';
+      pointer.classList.remove('pressing');
+      if (selector) {
+        const el=$(selector);
+        el.classList.add('spot');
+        const r=el.getBoundingClientRect();
+        pointer.style.left=(r.x+r.width*.74)+'px';
+        pointer.style.top=(r.y+r.height*.72)+'px';
+        pointer.classList.add('pressing');
+      }
+      $('#tour strong').textContent=text;
+    }
+    focusOn(null,'看看如何安排家人、查看解读');
+    after(1350,()=>{
+      state.active='qian';
+      render();
+      focusOn('[data-palace=qian]','先点房间的方位，例如西北');
+    });
+    after(3000,()=>{
+      focusOn('[data-option=父亲]','再点住在这里的人，例如父亲');
+    });
+    after(3450,()=>fly('父亲',$('[data-option=父亲]'),cells.get('qian')));
+    after(3990,()=>{
+      state.placements={qian:['父亲']};
+      render();
+    });
+    after(4380,()=>{
+      focusOn('[data-option=母亲]','也可以把母亲拖到西南');
+    });
+    after(4840,()=>fly('母亲',$('[data-option=母亲]'),cells.get('kun')));
+    after(5360,()=>{
+      state.placements.kun=['母亲'];
+      render();
+    });
+    after(5750,()=>{
+      focusOn('[data-action=analyze]','点「查看解读」，就能看到原文');
+    });
+    after(7100,()=>{
+      analyze();
+      render();
+      focusOn('[data-step="1"]','点「查看另一条」，切换到母亲的解读');
+    });
+    after(8650,()=>{
+      page(1);
+      focusOn('#locatorQueue','也可以从名单里直接选人');
+    });
+    after(10200,stopTour);
+  }
+  $('#replay').addEventListener('click',()=>playTour(true));
+  $('#skip').addEventListener('click',stopTour);
+  window.addEventListener('pagehide',stopTour);
+  function confirmChange(action) {
+    const clear=action==='reset';
+    const count=getPlacementCount();
+    $('#confirmTitle').textContent=clear?'清空所有方位？':'按长幼重新安排？';
+    $('#confirmBody').textContent=(clear?'将移除全部 '+count+' 项安排。':'将用 8 位家人的默认方位替换现在的 '+count+' 项安排，包括已选房间。')+'可以点“撤销上一步”恢复。';
+    $('#accept').textContent=clear?'全部清空':'重新安排';
+    $('#accept').dataset.action=clear?'clearAll':'replaceAll';
+    $('#confirm').showModal();
+  }
   queue.addEventListener('change',()=>chooseResult(Number(queue.value)));
   document.addEventListener('keydown',e=>{
+    if (tour) {
+      if (e.key==='Escape') stopTour();
+      return;
+    }
     if (drag && e.key==='Escape') return endDrag(e);
     if (drag || document.querySelector('dialog[open]') || e.target.matches('select,input,textarea')) return;
     if ((e.ctrlKey||e.metaKey) && !e.shiftKey && e.key.toLowerCase()==='z' && !state.analyzed) {
@@ -561,6 +725,12 @@
     if (step) return page(Number(step));
     if (palace && state.analyzed) {
       const piece = e.target.closest('[data-piece]')?.dataset.piece;
+      if (e.target.closest('.more')) {
+        for (let n=1;n<readings.length;n++) {
+          const index=(state.activeResult+n)%readings.length;
+          if (readings[index].palaceKey===palace && !el.querySelector('[data-piece="'+readings[index].rawLabel+'"]')) return chooseResult(index);
+        }
+      }
       if (!piece && palace===state.active) return;
       return chooseResult(readings.findIndex(r=>r.palaceKey===palace && (!piece || r.rawLabel===piece)));
     }
@@ -569,8 +739,11 @@
       render();
     } else if (option) toggle(option);
     else if (action==='undo') undo();
-    else if (action==='reset') changePlacements({});
-    else if (action==='autofill') changePlacements(defaultPlacements);
+    else if (action==='reset' || (action==='autofill' && getPlacementCount())) confirmChange(action);
+    else if (action==='clearAll' || action==='replaceAll' || action==='autofill') {
+      $('#confirm').close();
+      changePlacements(action==='clearAll'?{}:defaultPlacements);
+    }
     else if (action==='edit') edit();
     else if (action==='analyze' && getPlacementCount()) {
       analyze();
@@ -586,7 +759,8 @@
   }
   if (state.analyzed) analyze(true);
   render();
+  const firstVisit=markFirstVisit();
   if (['#startPlacement','#yangzhaiIntro','#directionGuide'].includes(location.hash)) {
     openGuide(location.hash==='#directionGuide'?'directionModal':'startPlacement');
-  }
+  } else if (firstVisit && !reduced.matches) playTour();
 })();
