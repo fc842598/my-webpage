@@ -43,7 +43,7 @@
   <link rel="preload" as="image" href="../images/yangzhai-usage/preview-sky.webp">
   <link rel="preload" as="image" href="../images/yangzhai-usage/preview-faces.webp">
   <link rel="preload" as="image" href="../images/yangzhai-usage/preview-villa.webp">
-  <link rel="stylesheet" href="../css/yangzhai-preview.css?v=3">
+  <link rel="stylesheet" href="../css/yangzhai-preview.css?v=4">
   <style>.starting body > :is(header,main,footer){visibility:hidden}</style>
   <script>
     // Show the night sky until the deferred script has built the board and selected the opening view.
@@ -51,20 +51,12 @@
     document.addEventListener("DOMContentLoaded", () => document.documentElement.classList.remove("starting"), { once:true });
   </script>
   <script defer src="../js/yangzhai-desktop-data.js?v=20260604b"></script>
-  <script defer src="../js/yangzhai-preview.js?v=3"></script>
+  <script defer src="../js/yangzhai-preview.js?v=4"></script>
 </head>
 <body>
   <div class="sky" aria-hidden="true"></div>
-  <svg class="pointer" aria-hidden="true" viewBox="0 0 28 30"><path d="m2 2 22 13-10 2 6 9-5 2-5-10-7 7z"/></svg>
-  <aside id="tour" hidden aria-label="操作演示">
-    <span>操作演示</span><strong aria-live="polite"></strong>
-    <button id="skip">跳过演示 <svg><use href="#cross"/></svg></button>
-    <i></i>
-  </aside>
   <svg class="defs" aria-hidden="true" width="0" height="0"><defs>
     <symbol id="play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4z" fill="currentColor"/></symbol>
-    <symbol id="cube" viewBox="0 0 24 24"><path d="m12 2 10 5v10l-10 5-10-5V7zM2 7l10 5 10-5M12 12v10"/></symbol>
-    <symbol id="flat" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></symbol>
     <symbol id="undo" viewBox="0 0 24 24"><path d="M9 5 3 11l6 6M3 11h11q7 0 7 8"/></symbol>
     <symbol id="cross" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
     <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
@@ -81,12 +73,8 @@
   <header><div class="bar">
     <a href="../index.html" class="brand"><img src="../images/wentian-prototype-assets/wentian-brand-logo-ai-gold-v1.webp" alt="">阅天</a>
     <h1>阳宅居住方位</h1>
-    <div class="segment" aria-label="九宫盘视角">
-      <button data-view="raised" aria-pressed="true"><svg><use href="#cube"/></svg>立体罗盘</button>
-      <button data-view="flat" aria-pressed="false"><svg><use href="#flat"/></svg>九宫格</button>
-    </div>
     <nav>
-      <button id="replay"><svg><use href="#play"/></svg>重播演示</button>
+      <button id="replay"><svg><use href="#play"/></svg><span>重播开场</span></button>
       <button data-open="directionModal"><svg><use href="#compass"/></svg>怎么看方向</button>
       <button data-open="startPlacement"><svg><use href="#guide"/></svg>使用说明</button>
       <a href="../index.html"><svg><use href="#back"/></svg>返回首页</a>
@@ -94,11 +82,7 @@
   </div></header>
   <main id="workbench">
     <section class="stage" aria-label="九宫安位，上南下北，左东右西">
-      <div class="dial raised">
-        <div class="ring" aria-hidden="true">
-          <div class="ticks"></div><div class="needle"></div>
-          <div class="orbit"></div><div class="axis"></div>
-        </div>
+      <div class="dial">
         <div id="palaceGrid" aria-label="九宫方位"></div>
       </div>
     </section>
@@ -107,12 +91,13 @@
         <div class="top"><h2>家人和房间</h2>
           <button data-action="undo" title="撤销上一步（Ctrl + Z）" disabled><svg><use href="#undo"/></svg>撤销上一步</button>
           <button data-action="reset"><svg><use href="#bins"/></svg>全部清空</button></div>
-        <p class="hint">先点左边的方位，再点下方的家人或房间。</p>
+        <p class="hint">按实际居住位置安排，也可以拖动头像到左边。</p>
         <div class="active" aria-live="polite">
+          <span id="firstHint"><svg><use href="#back"/></svg><span></span></span>
           <span id="activePalaceName"></span><span id="activePalaceRole"></span>
           <button data-option="清空"><svg><use href="#bins"/></svg><span>清空此处</span></button>
         </div>
-        <h3>谁住在这里？<small>可多选，再点一次移除</small></h3>
+        <h3><svg class="chooseArrow" aria-hidden="true"><use href="#arrow"/></svg>谁住在这里？<small>可多选，再点一次移除</small></h3>
         <div id="optionGrid"></div>
         <h3>这里是什么房间？</h3>
         <div id="spaces"></div>
@@ -188,7 +173,7 @@
       <div>
         <ol class="direction-list">
           <li><strong>1　先找房屋中心</strong><span>图中的红点是判断方位的基准。</span></li>
-          <li><strong>2　把正北对准盘面下方</strong><span>用指南针找到正北。如果户型图上北下南，就把图转半圈，和罗盘对齐。</span></li>
+          <li><strong>2　把正北对准盘面下方</strong><span>用指南针找到正北。如果户型图上北下南，就把图转半圈，和九宫格对齐。</span></li>
           <li><strong>3　按实际居住位置安位</strong><span id="planHint" aria-live="polite"></span></li>
         </ol>
         <button data-close class="primary">知道了</button>

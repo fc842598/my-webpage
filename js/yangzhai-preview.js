@@ -278,13 +278,12 @@
   const families = options.filter(o => o.type === 'family');
   const spaces = options.filter(o => o.type === 'space');
   const icons = ['kitchen','bath','living'];
-  const compass = {xun:315,li:0,kun:45,dui:90,qian:135,kan:180,gen:225,zhen:270};
   const trigrams = {qian:7,dui:3,li:5,zhen:1,xun:6,kan:2,gen:4,kun:0};
   const icon = name => `<svg aria-hidden="true"><use href="#${name}"/></svg>`;
-  let state = {active:'xun', placements:{}, elderAges:{...elderAgeDefaults}, analyzed:false, activeResult:0};
+  const state = {active:'xun', placements:{}, elderAges:{...elderAgeDefaults}, analyzed:false, activeResult:0};
   try {
     const saved = JSON.parse(localStorage.getItem(storageKey));
-    if(saved && Object.hasOwn(compass,saved.active)) {
+    if(saved && positions.some(p=>p.key===saved.active)) {
       state.active = saved.active;
       for (const {key} of positions) {
         const items = saved.placements?.[key];
@@ -322,12 +321,13 @@
 
   const cells = new Map([...grid.querySelectorAll('[data-palace]')].map(cell=>[cell.dataset.palace,cell]));
   const undoStack = [];
-  let bearing = 0;
+  let directionChosen = !!getPlacementCount();
+  let pending = null;
   let readings = [];
   let lastReading;
   let activeKey;
   function updateItems(area, items, selected) {
-    // Keep existing pieces in place while switching views and paging the text.
+    // Keep existing pieces in place while paging the text.
     const visible = items.slice(0,2);
     if (selected && !visible.includes(selected)) visible[1] = selected;
     const signature = visible.join('|') + ':' + items.length;
@@ -342,12 +342,7 @@
   }
   for (const [key,cell] of cells) {
     const slot=palaces.indexOf(getPalace(key));
-    cell.style.setProperty('--gx',(50+(slot%3-1)*31.5)+'%');
-    cell.style.setProperty('--gy',(50+(Math.floor(slot/3)-1)*31.5)+'%');
-    const angle=compass[key]*Math.PI/180;
-    cell.style.setProperty('--x',(50+38.4*Math.sin(angle))+'%');
-    cell.style.setProperty('--y',(50-38.4*Math.cos(angle))+'%');
-    cell.style.setProperty('--i',compass[key]/45);
+    cell.style.setProperty('--i',slot%3+Math.floor(slot/3));
   }
   function render() {
     if (!readings[state.activeResult]) state.activeResult = 0;
@@ -359,14 +354,12 @@
     $('#workbench').classList.toggle('reading',state.analyzed);
     if (activeKey !== state.active) {
       activeKey = state.active;
-      bearing += ((compass[activeKey] - bearing) % 360 + 540) % 360 - 180;
-      $('.needle').style.transform = 'rotate('+bearing+'deg)';
       $('#activePalaceName').innerHTML = trigram(palace.key)+palace.dir+' · '+palace.gua+'宫';
       $('#activePalaceRole').textContent = palace.role;
     }
     for (const p of positions) {
       const cell = cells.get(p.key);
-      const active = p.key === state.active;
+      const active = directionChosen && p.key === state.active;
       const items = getItems(p.key);
       cell.classList.toggle('is-active',active);
       cell.setAttribute('aria-pressed', String(active));
@@ -381,8 +374,15 @@
     if (current) showReading(current);
     else {
       const items = getItems(state.active);
+      const count = getPlacementCount();
+      const next = !directionChosen ? 'direction' : !items.length ? 'person' : 'result';
+      $('#pickerStage').dataset.next = next;
+      $('#firstHint span').textContent = pending ? '点左边的方位，放入'+pending : '先点左边的方位，选房间的位置';
+      $('.hint').textContent = !directionChosen ? '按实际居住位置安排，也可以拖动头像到左边。' :
+        !items.length ? '已选'+palace.dir+'，请点下方的家人或房间。' :
+        '已安排 '+count+' 项。可继续选方位，或点下方“查看解读”。';
       document.querySelectorAll('.option-btn').forEach(btn=>{
-        btn.setAttribute('aria-pressed',String(items.includes(btn.dataset.option)));
+        btn.setAttribute('aria-pressed',String(pending===btn.dataset.option || items.includes(btn.dataset.option)));
       });
       $('[data-option="清空"] span').textContent='清空'+palace.dir;
       $('[data-action="reset"]').disabled=!getPlacementCount();
@@ -390,7 +390,6 @@
       $('[data-action="analyze"]').disabled = !getPlacementCount();
       $('[data-action="undo"]').disabled = !undoStack.length;
     }
-    if (tour) return;
     try { localStorage.setItem(storageKey,JSON.stringify(state)); } catch {}
   }
 
@@ -422,7 +421,7 @@
       btn.querySelector('span').firstChild.nodeValue=readings.length===2?'查看另一条':label;
       btn.querySelector('b').textContent=target.label+' · '+getPalace(target.palaceKey).dir;
     }
-    if (!reduced.matches && !tour) resultGrid.animate([{transform:'translateY(5px)'},{transform:'none'}],{duration:190,easing:'ease-out'});
+    if (!reduced.matches) resultGrid.animate([{transform:'translateY(5px)'},{transform:'none'}],{duration:190,easing:'ease-out'});
     const paragraphs = current.body.split('\n').filter(Boolean).map(t=>'<p>'+escapeHtml(formatHanText(t))+'</p>').join('');
     resultGrid.innerHTML = `<article class="reading-card">
       <div class="tags"><span>${current.tag}</span><span>${current.palaceTitle}</span><span>${current.palaceRole}</span></div>
@@ -438,19 +437,23 @@
   function page(delta) {
     chooseResult((state.activeResult+delta+readings.length)%readings.length);
   }
-  function changePlacements(placements, active=state.active) {
+  function changePlacements(placements, active=state.active, chosen=true) {
     if (JSON.stringify(state.placements) !== JSON.stringify(placements)) {
       undoStack.push({placements:state.placements, active:state.active});
       if (undoStack.length>50) undoStack.shift();
       state.placements = placements;
       readings = [];
     }
+    pending = null;
+    directionChosen = chosen;
     state.active = active;
     render();
   }
   function undo() {
     if (!undoStack.length || state.analyzed) return;
     Object.assign(state,undoStack.pop());
+    directionChosen = !!getPlacementCount();
+    pending = null;
     readings = [];
     render();
   }
@@ -459,6 +462,11 @@
     else delete placements[key];
   }
   function toggle(label) {
+    if (!directionChosen) {
+      pending = pending===label ? null : label;
+      render();
+      return;
+    }
     const placements = {...state.placements};
     const items = new Set(getItems(state.active));
     if (label==='清空') items.clear();
@@ -477,7 +485,7 @@
   ghost.className = 'ghost';
   ghost.setAttribute('aria-hidden','true');
   document.addEventListener('pointerdown',e=>{
-    if (tour || document.querySelector('dialog[open]') || state.analyzed || drag || !e.isPrimary || e.button!==0) return;
+    if (document.querySelector('dialog[open]') || state.analyzed || drag || !e.isPrimary || e.button!==0) return;
     const piece = e.target.closest('.option-btn,[data-piece]');
     if (!piece) return;
     drag = {id:e.pointerId, x:e.clientX, y:e.clientY, piece,
@@ -531,7 +539,6 @@
   palaces.forEach(({key},i)=>{
     if (!cells.has(key)) return;
     const node=demoGrid.children[i];
-    node.style.cssText=cells.get(key).style.cssText;
     updateItems(node.querySelector('.items'),[],null);
   });
   function selectButton(selector,active) {
@@ -540,7 +547,6 @@
   function demoStep(step) {
     selectButton('[data-demo]',$('[data-demo="'+step+'"]'));
     const northWest = demoGrid.lastElementChild;
-    demoGrid.classList.toggle('round',$('.dial').classList.contains('raised'));
     demoGrid.querySelector('.center').classList.toggle('highlight',step===0);
     northWest.classList.toggle('is-active',step>0);
     updateItems(northWest.querySelector('.items'),step ? ['父亲'] : [],null);
@@ -568,7 +574,7 @@
     cells.get(state.active).focus({preventScroll:true});
   }
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  let tour = null;
+  let openingTimer;
   function fly(label,from,to) {
     if (reduced.matches || !from || !to) return;
     const a=from.getBoundingClientRect(), b=to.getBoundingClientRect();
@@ -584,11 +590,10 @@
       {transform:'translate(0,0) scale(.65)'},
       {transform:'translate('+dx*.48+'px,'+(dy*.5-58)+'px) scale(1.12)',offset:.45},
       {transform:'translate('+dx+'px,'+dy+'px) scale(.48)'}
-    ],{duration:tour?620:370,easing:'cubic-bezier(.2,.5,.28,1)'});
+    ],{duration:370,easing:'cubic-bezier(.2,.5,.28,1)'});
     arc.onfinish=arc.oncancel=()=>token.remove();
   }
 
-  // Preview changes never write to the user's placement record or undo stack.
   const tourKey='yuetian-yangzhai-preview-tour-seen';
   function markFirstVisit() {
     try {
@@ -597,89 +602,23 @@
       return true;
     } catch { return false; }
   }
-  function stopTour() {
-    if (!tour) return;
-    tour.timers.forEach(clearTimeout);
-    $('.spot')?.classList.remove('spot');
-    document.querySelectorAll('.flight').forEach(n=>n.remove());
-    document.body.classList.remove('touring');
-    $('#tour').hidden=true;
-    for (const node of document.querySelectorAll('header,main,footer')) node.inert=false;
-    state=tour.original;
-    const {scroll,returnFocus}=tour;
-    tour=null;
-    readings=[];
-    lastReading=null;
-    if (state.analyzed) analyze(true);
-    render();
-    resultGrid.scrollTop=scroll;
-    if (returnFocus) $('#replay').focus({preventScroll:true});
+  // The opening only animates the actual board. It never changes a placement.
+  const replay=$('#replay');
+  function stopOpening() {
+    if (!openingTimer) return;
+    clearTimeout(openingTimer);
+    openingTimer=null;
+    document.body.classList.remove('opening');
+    replay.querySelector('span').textContent='重播开场';
   }
-  function playTour(manual=false) {
-    if (tour || document.querySelector('dialog[open]')) return;
-    tour={original:state,scroll:resultGrid.scrollTop,timers:[],returnFocus:manual};
-    state={...state,placements:{},active:'xun',analyzed:false,activeResult:0};
-    readings=[];
-    render();
-    for (const node of document.querySelectorAll('header,main,footer')) node.inert=true;
-    $('#tour').hidden=false;
-    document.body.classList.add('touring');
-    $('#skip').focus({preventScroll:true});
-    const after=(ms,fn)=>tour.timers.push(setTimeout(fn,ms));
-    const pointer=$('.pointer');
-    function focusOn(selector,text) {
-      $('.spot')?.classList.remove('spot');
-      pointer.style.display=selector?'block':'none';
-      pointer.classList.remove('pressing');
-      if (selector) {
-        const el=$(selector);
-        el.classList.add('spot');
-        const r=el.getBoundingClientRect();
-        pointer.style.left=(r.x+r.width*.74)+'px';
-        pointer.style.top=(r.y+r.height*.72)+'px';
-        pointer.classList.add('pressing');
-      }
-      $('#tour strong').textContent=text;
-    }
-    focusOn(null,'看看如何安排家人、查看解读');
-    after(1350,()=>{
-      state.active='qian';
-      render();
-      focusOn('[data-palace=qian]','先点房间的方位，例如西北');
-    });
-    after(3000,()=>{
-      focusOn('[data-option=父亲]','再点住在这里的人，例如父亲');
-    });
-    after(3450,()=>fly('父亲',$('[data-option=父亲]'),cells.get('qian')));
-    after(3990,()=>{
-      state.placements={qian:['父亲']};
-      render();
-    });
-    after(4380,()=>{
-      focusOn('[data-option=母亲]','也可以把母亲拖到西南');
-    });
-    after(4840,()=>fly('母亲',$('[data-option=母亲]'),cells.get('kun')));
-    after(5360,()=>{
-      state.placements.kun=['母亲'];
-      render();
-    });
-    after(5750,()=>{
-      focusOn('[data-action=analyze]','点「查看解读」，就能看到原文');
-    });
-    after(7100,()=>{
-      analyze();
-      render();
-      focusOn('[data-step="1"]','点「查看另一条」，切换到母亲的解读');
-    });
-    after(8650,()=>{
-      page(1);
-      focusOn('#locatorQueue','也可以从名单里直接选人');
-    });
-    after(10200,stopTour);
+  function playOpening() {
+    if (openingTimer) return stopOpening();
+    document.body.classList.add('opening');
+    replay.querySelector('span').textContent='跳过开场';
+    openingTimer=setTimeout(stopOpening,2400);
   }
-  $('#replay').addEventListener('click',()=>playTour(true));
-  $('#skip').addEventListener('click',stopTour);
-  window.addEventListener('pagehide',stopTour);
+  replay.addEventListener('click',playOpening);
+  window.addEventListener('pagehide',stopOpening);
   function confirmChange(action) {
     const clear=action==='reset';
     const count=getPlacementCount();
@@ -691,10 +630,7 @@
   }
   queue.addEventListener('change',()=>chooseResult(Number(queue.value)));
   document.addEventListener('keydown',e=>{
-    if (tour) {
-      if (e.key==='Escape') stopTour();
-      return;
-    }
+    if (e.key==='Escape') stopOpening();
     if (drag && e.key==='Escape') return endDrag(e);
     if (drag || document.querySelector('dialog[open]') || e.target.matches('select,input,textarea')) return;
     if ((e.ctrlKey||e.metaKey) && !e.shiftKey && e.key.toLowerCase()==='z' && !state.analyzed) {
@@ -709,11 +645,9 @@
   document.addEventListener('click', e=>{
     const el = e.target.closest('button');
     if (!el) return;
-    const {palace,option,action,step,open,view,demo,north} = el.dataset;
-    if (view) {
-      selectButton('[data-view]',el);
-      return $('.dial').classList.toggle('raised',view==='raised');
-    }
+    if (el===replay) return;
+    stopOpening();
+    const {palace,option,action,step,open,demo,north} = el.dataset;
     if (open) return openGuide(open);
     if (demo!=null) return demoStep(Number(demo));
     if (north) return orient(north);
@@ -734,15 +668,17 @@
       if (!piece && palace===state.active) return;
       return chooseResult(readings.findIndex(r=>r.palaceKey===palace && (!piece || r.rawLabel===piece)));
     }
-    if (palace && state.active!==palace) {
+    if (palace) {
       state.active = palace;
-      render();
+      directionChosen = true;
+      if (pending) toggle(pending);
+      else render();
     } else if (option) toggle(option);
     else if (action==='undo') undo();
     else if (action==='reset' || (action==='autofill' && getPlacementCount())) confirmChange(action);
     else if (action==='clearAll' || action==='replaceAll' || action==='autofill') {
       $('#confirm').close();
-      changePlacements(action==='clearAll'?{}:defaultPlacements);
+      changePlacements(action==='clearAll'?{}:defaultPlacements, state.active, action!=='clearAll');
     }
     else if (action==='edit') edit();
     else if (action==='analyze' && getPlacementCount()) {
@@ -762,5 +698,5 @@
   const firstVisit=markFirstVisit();
   if (['#startPlacement','#yangzhaiIntro','#directionGuide'].includes(location.hash)) {
     openGuide(location.hash==='#directionGuide'?'directionModal':'startPlacement');
-  } else if (firstVisit && !reduced.matches) playTour();
+  } else if (firstVisit && !reduced.matches) playOpening();
 })();
