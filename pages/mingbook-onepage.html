@@ -179,7 +179,9 @@
   <script defer src="../src/ziping/runtime.js"></script>
   <script defer src="../js/ai-piming.js?v=20260814-membership-v1"></script>
   <script defer src="../js/ai-chat.js?v=20260710-api-origin-lock-v1"></script>
-  <script defer src="../js/mingbook-onepage.js?v=20261223-chart-time"></script>
+  <link rel="stylesheet" href="../css/report-pdf.css?v=20261224">
+  <script defer src="../js/report-pdf.js?v=20261224"></script>
+  <script defer src="../js/mingbook-onepage.js?v=20261224-report"></script>
   <link rel="stylesheet" href="../css/reading-star-guide.css?v=20260909-star-v3">
   <script defer src="../js/reading-star-guide.js?v=20260909-star-v3"></script>
 </head>
@@ -524,8 +526,8 @@
             </div>
             <p id="mbpBookProgressHint">等待客户确认排盘后开始生成。</p>
           </div>
-          <button type="button" class="mbp-pdf-pack-btn" id="mbpExportPdf" aria-describedby="mbpPdfHint"><span>打包深度报告</span><small>PDF</small></button>
-          <p class="mbp-pdf-hint" id="mbpPdfHint">生成后可下载客户版命盘解读</p>
+          <button type="button" class="mbp-pdf-pack-btn" id="mbpExportPdf" aria-describedby="mbpPdfHint"><span>下载报告</span><small>PDF</small></button>
+          <p class="mbp-pdf-hint" id="mbpPdfHint">排盘后即可下载，无需截图</p>
         </aside>
 
         <div class="mbp-chapters" id="mbpChapters">

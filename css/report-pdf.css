@@ -1,0 +1,24 @@
+dialog.yt-report-progress {
+  position:fixed; z-index:2147483646; inset:0; margin:auto;
+  box-sizing:border-box; width:min(340px,calc(100% - 40px)); height:fit-content;
+  padding:24px; border:0; border-radius:18px; background:#fffdf9; color:#222d28;
+  box-shadow:0 16px 70px #14161240; text-align:left;
+  font:15px/1.5 -apple-system,BlinkMacSystemFont,"Microsoft YaHei",sans-serif;
+}
+.yt-report-progress::backdrop { background:rgba(12,16,14,.48); }
+.yt-report-progress h2 { margin:0 0 18px; color:inherit; font-weight:600; font-size:20px; line-height:1.5; letter-spacing:0; }
+.yt-report-progress div { display:flex; justify-content:space-between; font-size:14px; color:#5a635e; }
+.yt-report-progress progress { display:block; margin:10px 0 18px; width:100%; height:7px; border:0; border-radius:8px; overflow:hidden; background:#ebe6dc; accent-color:#235947; }
+.yt-report-progress progress::-webkit-progress-bar { background:#ebe6dc; }
+.yt-report-progress progress::-webkit-progress-value { background:#235947; border-radius:8px; }
+dialog.yt-report-progress button { cursor:pointer; width:100%; min-height:44px; border-radius:10px; border:1px solid #dedbd4; background:transparent; color:#49544d; font:inherit; }
+
+.wentian-chart-ai-panel .wentian-chart-ai-head { justify-content:space-between; align-items:center; }
+.wentian-chart-ai-head .yt-chart-download {
+  display:inline-flex; align-items:center; justify-content:center; gap:5px;
+  min-height:38px; padding:0 12px; border-radius:20px; border:1px solid #e7c47788;
+  font-size:13px; font-weight:600; font-family:inherit;
+  color:#ffdf91; background:#f1d47d12; cursor:pointer;
+}
+.mbp-book-cover #mbpExportPdf { padding-inline:10px; gap:7px; }
+.mbp-book-cover #mbpExportPdf span { flex:0 0 auto; white-space:nowrap; font-size:16px; }

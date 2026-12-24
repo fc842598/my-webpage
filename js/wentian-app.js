@@ -2117,8 +2117,6 @@ const WENTIAN_PAYMENT_POLL_MS = 3500;
 const WENTIAN_GOOGLE_ENABLED = true;
 const WENTIAN_CHART_AI_STORAGE_KEY = "wentian-app-chart-ai-v2";
 const WENTIAN_HTML2PDF_URL = "../vendor/html2pdf/html2pdf.bundle.min.js?v=20260521-local-vendor";
-const WENTIAN_PDF_PAGE_WIDTH = 430;
-const WENTIAN_PDF_PAGE_HEIGHT = 764;
 const WENTIAN_CHART_SPECIAL_MODULES = ["shengong", "hunyin", "jiankang", "caiyun", "shiye"];
 const WENTIAN_CHART_SPECIAL_META = {
   shengong: { no: "01", label: "身宫", key: "事业牵引" },
@@ -5179,7 +5177,7 @@ function getWentianAiTitle(data, fallback = "AI解读") {
   return (title && !/^[a-z_]+$/i.test(title) ? title : fallback).slice(0, 24) || fallback;
 }
 
-function getWentianAiSections(data) {
+function getWentianAiSections(data, paragraphLimit = 6) {
   if (isWentianEnglishMode() && isWentianAiResultChinese(data)) {
     return [getWentianEnglishAiLanguageNotice(getWentianAiTitle(data, "AI Reading"))];
   }
@@ -5192,11 +5190,11 @@ function getWentianAiSections(data) {
       content: cleanWentianAiText(section?.content || section?.body || section?.summary || ""),
     })).filter((section) => section.title || section.content);
   }
-  const text = cleanWentianAiText(card.body || card.summary || card.text || normalized?.finalAnswer || normalized?.content || "");
+  const text = cleanWentianAiText(card.body || card.summary || card.text || card.content || normalized?.finalAnswer || normalized?.content || "");
   if (!text) return [];
   const chunks = text.split(/\n{2,}/).map((item) => item.trim()).filter(Boolean);
   return chunks.length > 1
-    ? chunks.slice(0, 6).map((chunk, index) => ({ title: index ? "解读" : (getWentianAiTitle(data, "解读")), content: chunk }))
+    ? chunks.slice(0, paragraphLimit).map((chunk, index) => ({ title: index ? "解读" : (getWentianAiTitle(data, "解读")), content: chunk }))
     : [{ title: getWentianAiTitle(data, "解读"), content: text }];
 }
 
@@ -5236,15 +5234,6 @@ function getWentianGeneratedModuleCount() {
     if (task.module === "current_luck") return hasWentianLuckAiResult();
     return !!wentianChartAiState.results?.[task.module];
   }).length;
-}
-
-function isWentianMingbookPdfReady() {
-  syncWentianChartAiStateFromStorage();
-  if (!wentianChartAiState.userStarted) return false;
-  const chapters = getWentianChartAiChapters();
-  return wentianChartAiState.status !== "running"
-    && chapters.length > 0
-    && chapters.every((chapter) => chapter.ready);
 }
 
 function getWentianAiTask(moduleKey) {
@@ -7181,112 +7170,34 @@ function buildWentianPdfChartGrid(saved) {
           <div><dt>时辰</dt><dd>${escapeHtml(getWentianPdfShichen(saved))}</dd></div>
           <div><dt>四柱</dt><dd>${escapeHtml(getWentianPdfPillars(saved) || "未排入")}</dd></div>
           <div><dt>四化</dt><dd>${escapeHtml(getWentianPdfMutagens(saved))}</dd></div>
-          <div><dt>真太阳时</dt><dd>${escapeHtml(chartData.solarTime || chartData.birthDate || "未填")}</dd></div>
+          <div><dt>真太阳时</dt><dd>${escapeHtml(chartData.solarTime || "未填")}</dd></div>
         </dl>
       </section>
     </div>
   `;
 }
 
-function buildWentianPdfTextCards(sections, fallbackTitle, fallbackText, limit = 5) {
-  const list = (sections || []).filter((section) => section.title || section.content).slice(0, limit);
-  const safeList = list.length ? list : [{ title: fallbackTitle, content: fallbackText }];
-  return safeList.map((section) => `
-    <section class="wentian-pdf-text-card">
-      <strong>${escapeHtml(section.title || fallbackTitle)}</strong>
-      <p>${renderWentianSafeInlineMarkdown(cleanWentianAiText(section.content || fallbackText || "等待生成。"))}</p>
-    </section>
-  `).join("");
-}
-
-function buildWentianPdfChapterBody(chapter) {
-  const results = wentianChartAiState.results || {};
-  if (chapter.action === "specials") {
-    const labels = { shengong: "身宫", hunyin: "婚姻", jiankang: "健康", caiyun: "财运", shiye: "事业" };
-    const sections = WENTIAN_CHART_SPECIAL_MODULES.map((moduleKey) => ({
-      title: `${labels[moduleKey] || moduleKey}详解`,
-      content: getWentianAiSummary(results[moduleKey], 260) || "等待单独批命生成。",
-    }));
-    return buildWentianPdfTextCards(sections, "五宫详解", chapter.placeholder, 5);
-  }
-  if (chapter.action === "curve") {
-    return buildWentianPdfTextCards([{
-      title: "人生曲线",
-      content: wentianChartAiState.curveGenerated
-        ? "已生成人生曲线，用于查看关键年份、高低点与阶段节奏。"
-        : "等待生成人生曲线，用于查看关键年份、高低点与阶段节奏。",
-    }], "人生曲线", chapter.placeholder, 1);
-  }
-  if (chapter.action === "advice") {
-    const sections = getWentianAdviceRows().map(([title, content]) => ({ title, content }));
-    return buildWentianPdfTextCards(sections, "行动建议", chapter.placeholder, 3);
-  }
-  const result = chapter.module ? results[chapter.module] : null;
-  return buildWentianPdfTextCards(getWentianAiSections(result), chapter.title, chapter.placeholder, 5);
-}
-
-function buildWentianPdfChapters() {
-  syncWentianChartAiStateFromStorage();
-  return getWentianChartAiChapters().map((chapter, index) => `
-    <article class="wentian-pdf-chapter">
-      <header>
-        <span>卷${["一", "二", "三", "四", "五", "六"][index] || index + 1}</span>
-        <h3>${escapeHtml(chapter.title)}</h3>
-      </header>
-      <div class="wentian-pdf-chapter-body">
-        ${buildWentianPdfChapterBody(chapter)}
-      </div>
-    </article>
-  `).join("");
-}
-
 function buildWentianMobilePdfReportElement(saved) {
-  const generatedAt = formatWentianPdfNow();
-  const form = saved?.form || {};
-  const gender = (form.gender || saved?.chartData?.gender) === "female" ? "女命" : "男命";
   const report = document.createElement("article");
-  report.className = "wentian-pdf-report";
-  report.innerHTML = `
-    <header class="wentian-pdf-cover">
-      <div class="wentian-pdf-brand">
-        <img src="../images/wentian-prototype-assets/wentian-brand-logo-ai-gold-v1.webp" alt="">
-        <div><b>阅天AI</b><span>紫微斗数命盘</span></div>
-      </div>
-      <div class="wentian-pdf-cover-main">
-        <span>命主专属 · 深度解读</span>
-        <h1>紫微命盘<br>深度报告</h1>
-        <strong>${escapeHtml(getWentianArchiveResolvedName(saved))}</strong>
-        <p>${escapeHtml(gender)} · ${escapeHtml(formatWentianPdfBirthText(saved))}<br>${escapeHtml(form.city || saved?.chartData?.city || "未填地点")}</p>
-      </div>
-      <ol class="wentian-pdf-toc">
-        <li><b>01</b><span>命盘资料</span></li>
-        <li><b>02</b><span>原局命盘</span></li>
-        <li><b>03</b><span>命格总览</span></li>
-        <li><b>04</b><span>专题批命</span></li>
-        <li><b>05</b><span>十年大限</span></li>
-        <li><b>06</b><span>小限流年</span></li>
-        <li><b>07</b><span>人生曲线</span></li>
-        <li><b>08</b><span>行动建议</span></li>
-      </ol>
-      <div class="wentian-pdf-cover-foot">
-        <span>${escapeHtml(saved?.chart?.fiveElementsClass || saved?.chartData?.fiveElementsClass || "紫微命盘")}</span>
-        <b>生成于 ${escapeHtml(generatedAt)}</b>
-      </div>
-    </header>
-    <section class="wentian-pdf-section wentian-pdf-basic-section">
-      <div class="wentian-pdf-section-kicker">01 · 命盘资料</div>
-      <h2>基础资料</h2>
-      <div class="wentian-pdf-basic-grid">${buildWentianPdfBasicCards(saved, generatedAt)}</div>
-    </section>
-    <section class="wentian-pdf-section wentian-pdf-chart-section">
-      <div class="wentian-pdf-section-kicker">02 · 原局命盘</div>
-      <h2>十二宫命盘</h2>
-      ${buildWentianPdfChartGrid(saved)}
-    </section>
-    <section class="wentian-pdf-reading">
-      <div class="wentian-pdf-chapters">${buildWentianPdfChapters()}</div>
-    </section>
-  `;
+  const results = wentianChartAiState.results || {};
+  const topics = { shengong:"身宫", hunyin:"婚姻", jiankang:"健康", caiyun:"财运", shiye:"事业" };
+  const chapters = wentianChartAiState.userStarted ? getWentianChartAiChapters() : [];
+  const volumes = chapters.filter(chapter=>chapter.ready).map(chapter=>{
+    const cards = chapter.modules.map(key=>{
+      const result = key === "current_luck" ? getWentianLuckAiResultForSelected() || results[key] : results[key];
+      if (!result || result._error) return "";
+      const sections = getWentianAiSections(result, Infinity);
+      return sections.map(({title,content})=>{
+        const heading = [topics[key],title === "解读" ? "" : title].filter(Boolean).join(" · ");
+        return `<section class="wentian-pdf-text-card"><strong>${escapeHtml(heading)}</strong>
+          <p>${renderWentianSafeInlineMarkdown(content)}</p></section>`;
+      }).join("");
+    }).join("");
+    return `<article class="wentian-pdf-chapter">
+      <header><span>${chapter.vol}</span><h3>${escapeHtml(chapter.title)}</h3></header>
+      ${cards}</article>`;
+  }).join("");
+  report.innerHTML = buildWentianPdfBasicCards(saved,formatWentianPdfNow()) + buildWentianPdfChartGrid(saved) + volumes;
   return report;
 }
 
@@ -7298,218 +7209,34 @@ function setWentianMobilePdfStatus(message = "", mode = "") {
   status.classList.toggle("is-error", mode === "error");
 }
 
-function fitWentianPdfBlocksToPages(report, pageHeight) {
-  report.querySelectorAll(".wentian-pdf-text-card").forEach((card) => {
-    card.style.marginTop = "";
-  });
-  report.querySelectorAll(".wentian-pdf-chapter").forEach((chapter) => {
-    chapter.style.height = "auto";
-    chapter.style.minHeight = `${pageHeight}px`;
-    chapter.querySelectorAll(".wentian-pdf-text-card").forEach((card) => {
-      const chapterTop = chapter.getBoundingClientRect().top;
-      const cardRect = card.getBoundingClientRect();
-      const cardTop = Math.max(0, cardRect.top - chapterTop);
-      const cardHeight = Math.ceil(cardRect.height);
-      const pageOffset = cardTop % pageHeight;
-      if (cardHeight < pageHeight - 64 && pageOffset + cardHeight > pageHeight - 44) {
-        card.style.marginTop = `${Math.ceil(pageHeight - pageOffset + 24)}px`;
-      }
-    });
-  });
-  const blocks = report.querySelectorAll(
-    ".wentian-pdf-cover, .wentian-pdf-basic-section, .wentian-pdf-chart-section, .wentian-pdf-chapter"
-  );
-  blocks.forEach((block) => {
-    block.style.height = "auto";
-    block.style.minHeight = `${pageHeight}px`;
-    const measuredHeight = Math.max(
-      block.scrollHeight || 0,
-      Math.ceil(block.getBoundingClientRect().height || 0),
-      pageHeight
-    );
-    const pageCount = Math.max(1, Math.ceil(measuredHeight / pageHeight));
-    block.style.height = `${pageCount * pageHeight}px`;
-    block.style.minHeight = "0";
-  });
-}
-
-function getWentianPdfBlockRenderOptions(blockHeight, pageWidth, pageHeight) {
-  return {
-    margin: [0, 0, 0, 0],
-    image: { type: "jpeg", quality: 0.96 },
-    html2canvas: {
-      scale: 2,
-      useCORS: true,
-      backgroundColor: "#f7f2e9",
-      width: pageWidth,
-      height: blockHeight,
-      windowWidth: pageWidth,
-      windowHeight: blockHeight,
-      x: 0,
-      y: 0,
-      scrollX: 0,
-      scrollY: 0,
-    },
-    jsPDF: { unit: "px", format: [pageWidth, pageHeight], orientation: "portrait" },
-    pagebreak: { mode: [] },
-  };
-}
-
-async function waitForWentianPdfReportAssets(report) {
-  if (document.fonts?.ready) {
-    await document.fonts.ready.catch(() => {});
-  }
-  await Promise.all(Array.from(report.querySelectorAll("img")).map((img) => {
-    if (img.complete) return Promise.resolve();
-    return new Promise((resolve) => {
-      img.addEventListener("load", resolve, { once: true });
-      img.addEventListener("error", resolve, { once: true });
-    });
-  }));
-}
-
-function createWentianPdfPageFrame(report, block, pageIndex, pageWidth, pageHeight) {
-  const host = report.parentElement;
-  if (!host) throw new Error("PDF export host is unavailable.");
-  const frame = document.createElement("div");
-  frame.className = "wentian-pdf-report";
-  frame.setAttribute("aria-hidden", "true");
-  Object.assign(frame.style, {
-    position: "relative",
-    width: `${pageWidth}px`,
-    height: `${pageHeight}px`,
-    minHeight: `${pageHeight}px`,
-    overflow: "hidden",
-    background: "#f7f2e9",
-  });
-  const clone = block.cloneNode(true);
-  Object.assign(clone.style, {
-    position: "absolute",
-    left: "0",
-    top: `${-pageIndex * pageHeight}px`,
-    width: `${pageWidth}px`,
-    margin: "0",
-  });
-  frame.appendChild(clone);
-  host.appendChild(frame);
-  return frame;
-}
-
-async function saveWentianPdfReportByBlocks(html2pdf, report, filename, pageWidth, pageHeight) {
-  const blocks = Array.from(report.querySelectorAll(
-    ".wentian-pdf-cover, .wentian-pdf-basic-section, .wentian-pdf-chart-section, .wentian-pdf-chapter"
-  ));
-  if (!blocks.length) throw new Error("PDF report is empty.");
-  const firstWorker = html2pdf()
-    .set(getWentianPdfBlockRenderOptions(pageHeight, pageWidth, pageHeight))
-    .from(blocks[0])
-    .toPdf();
-  const pdf = await firstWorker.get("pdf");
-  const totalPages = blocks.reduce((total, block) => {
-    const blockHeight = Math.max(pageHeight, Math.ceil(block.getBoundingClientRect().height));
-    return total + Math.max(1, Math.round(blockHeight / pageHeight));
-  }, 0);
-  let outputPageNumber = 1;
-  for (const block of blocks.slice(1)) {
-    const blockHeight = Math.max(pageHeight, Math.ceil(block.getBoundingClientRect().height));
-    const pageCount = Math.max(1, Math.round(blockHeight / pageHeight));
-    for (let pageIndex = 0; pageIndex < pageCount; pageIndex += 1) {
-      const frame = createWentianPdfPageFrame(report, block, pageIndex, pageWidth, pageHeight);
-      let canvas;
-      try {
-        canvas = await html2pdf()
-          .set(getWentianPdfBlockRenderOptions(pageHeight, pageWidth, pageHeight))
-          .from(frame)
-          .toCanvas()
-          .get("canvas");
-      } finally {
-        frame.remove();
-      }
-      const context = canvas.getContext("2d");
-      if (!context) throw new Error("PDF canvas is unavailable.");
-      outputPageNumber += 1;
-      const canvasScale = canvas.width / pageWidth;
-      context.save();
-      context.setTransform(1, 0, 0, 1, 0, 0);
-      context.strokeStyle = "#d9c9ad";
-      context.lineWidth = 0.5 * canvasScale;
-      context.beginPath();
-      context.moveTo(24 * canvasScale, (pageHeight - 29) * canvasScale);
-      context.lineTo((pageWidth - 24) * canvasScale, (pageHeight - 29) * canvasScale);
-      context.stroke();
-      context.fillStyle = "#8e774c";
-      context.font = `${7 * canvasScale}px Arial, sans-serif`;
-      context.textBaseline = "alphabetic";
-      context.textAlign = "left";
-      context.fillText("YUETIAN AI", 24 * canvasScale, (pageHeight - 16) * canvasScale);
-      context.textAlign = "right";
-      context.fillText(
-        `${String(outputPageNumber).padStart(2, "0")} / ${String(totalPages).padStart(2, "0")}`,
-        (pageWidth - 24) * canvasScale,
-        (pageHeight - 16) * canvasScale
-      );
-      context.restore();
-      pdf.addPage([pageWidth, pageHeight], "portrait");
-      pdf.addImage(canvas.toDataURL("image/jpeg", 0.96), "JPEG", 0, 0, pageWidth, pageHeight, undefined, "FAST");
-      canvas.width = 1;
-      canvas.height = 1;
-    }
-  }
-  pdf.setProperties({
-    title: filename.replace(/\.pdf$/i, ""),
-    author: "Yuetian AI",
-    creator: "Yuetian AI",
-  });
-  pdf.save(filename);
-}
-
 async function downloadWentianMingbookPdf() {
+  if (window.YuetianReportPdf?.busy) return;
   const saved = getWentianDisplayChartState();
-  const btn = view.querySelector('[data-action="wentian-open-mingbook-onepage"]');
-  const originalText = btn?.textContent || translateWentianText("下载PDF");
-  if (!saved) {
-    setWentianMobilePdfStatus("请先完成排盘。", "error");
+  if (saved?.chart?.palaces?.length !== 12 || saved.isDefaultDemo) {
+    setWentianMobilePdfStatus("请先完成排盘。","error");
     return;
   }
-  if (!isWentianMingbookPdfReady()) {
-    setWentianMobilePdfStatus("解读完成后才能下载PDF。", "error");
-    return;
-  }
-  if (btn) {
-    btn.disabled = true;
-    btn.textContent = translateWentianText("正在打包PDF…");
-  }
-  setWentianMobilePdfStatus("正在打包PDF…", "ready");
-  const host = document.createElement("div");
-  host.className = "wentian-pdf-export-host";
-  document.body.classList.add("is-wentian-pdf-exporting");
+  syncWentianChartAiStateFromStorage();
+  if (wentianChartAiState.status === "running") return;
+  const buttons = view.querySelectorAll('[data-action="wentian-open-mingbook-onepage"]');
+  buttons.forEach(button=>button.disabled=true);
   try {
-    const report = buildWentianMobilePdfReportElement(saved);
-    host.appendChild(report);
-    document.body.appendChild(host);
-    await new Promise((resolve) => window.requestAnimationFrame(resolve));
-    await waitForWentianPdfReportAssets(report);
-    fitWentianPdfBlocksToPages(report, WENTIAN_PDF_PAGE_HEIGHT);
-    const html2pdf = await loadWentianHtml2Pdf();
-    const filename = `${safeWentianPdfFileName(saved?.form?.name || "个人命盘")}-${formatWentianPdfDateKey(saved)}-紫微命盘深度报告.pdf`;
-    await saveWentianPdfReportByBlocks(
-      html2pdf,
-      report,
-      filename,
-      WENTIAN_PDF_PAGE_WIDTH,
-      WENTIAN_PDF_PAGE_HEIGHT
-    );
-    setWentianMobilePdfStatus("PDF已开始下载。", "ready");
+    const type = wentianChartAiState.userStarted && hasWentianChartAiResults() ? "紫微命盘深度报告" : "紫微命盘";
+    const filename = `${safeWentianPdfFileName(saved?.form?.name || "个人命盘")}-${formatWentianPdfDateKey(saved)}-${type}.pdf`;
+    const curve = wentianChartAiState.results?.life_curve;
+    await window.YuetianReportPdf.download({
+      prefix:"wentian", load:loadWentianHtml2Pdf, filename,
+      build:()=>buildWentianMobilePdfReportElement(saved),
+      curve:()=>curve ? buildWentianLifeCurveData(getWentianChartPayload(),curve)?.scores : null,
+    });
+    setWentianMobilePdfStatus("PDF已开始下载。","ready");
   } catch (error) {
-    console.error(error);
-    setWentianMobilePdfStatus("PDF下载失败，请检查网络后重试。", "error");
+    const cancelled = error.name === "AbortError";
+    if (!cancelled) console.error(error);
+    wentianHtml2PdfPromise = null;
+    setWentianMobilePdfStatus(cancelled ? getWentianCompactText("已取消，可重新下载","Cancelled") : "PDF下载失败，请检查网络后重试。",cancelled?"":"error");
   } finally {
-    document.body.classList.remove("is-wentian-pdf-exporting");
-    host.remove();
-    if (btn) {
-      btn.disabled = false;
-      btn.textContent = originalText;
-    }
+    buttons.forEach(button=>button.disabled=false);
   }
 }
 
@@ -22753,7 +22480,7 @@ function sourceZiweiAiDecodePanel() {
   const chapterTotal = chapters.length || 6;
   const chapterDoneCount = chapters.filter((chapter) => chapter.ready).length;
   const isComplete = chapterDoneCount >= chapterTotal;
-  const pdfReady = isComplete && !isRunning;
+  const pdfReady = !isRunning && getWentianDisplayChartState()?.chart?.palaces?.length === 12;
   const runningTask = isRunning ? getWentianAiTask(wentianChartAiState.runningModule) : null;
   const runningChapterIndex = runningTask
     ? chapters.findIndex((chapter) => chapter.modules.includes(runningTask.module))
@@ -22764,7 +22491,7 @@ function sourceZiweiAiDecodePanel() {
       `Generating volume ${runningChapterIndex + 1}/${chapterTotal}`
     )
     : "";
-  const pdfLabel = getWentianCompactText(pdfReady ? "下载PDF" : "解读完下载", pdfReady ? "Download PDF" : "After reading");
+  const pdfLabel = getWentianCompactText(isRunning ? "解读中" : hasResults ? "下载报告 PDF" : "下载命盘 PDF", isRunning ? "Reading…" : "Download PDF");
   const coinProgressDeg = chapterTotal ? Math.round((chapterDoneCount / chapterTotal) * 360) : 0;
   const coinMainLabel = getWentianCompactText(isRunning ? "生成" : (isComplete ? "已完" : "总批"), isRunning ? "Making" : (isComplete ? "Done" : "Read"));
   const coinSubLabel = getWentianCompactText(isRunning ? "中" : (isComplete ? "成" : "命"), isRunning ? "Report" : (isComplete ? "All" : "Chart"));
@@ -22787,6 +22514,7 @@ function sourceZiweiAiDecodePanel() {
         <div>
           <span class="wentian-chart-ai-kicker"><i aria-hidden="true"></i>AI 命盘解读</span>
         </div>
+        ${pdfReady ? `<button class="yt-chart-download" type="button" data-action="wentian-open-mingbook-onepage"><svg width="16" height="16" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.6" fill="none" aria-hidden="true"><path d="M10 2v11M5 8l5 5 5-5M3 13v4h14v-4"/></svg>${escapeHtml(pdfLabel)}</button>` : ""}
       </header>
       ${wentianChartAiState.error ? `<p class="wentian-chart-ai-error">${escapeHtml(wentianChartAiState.error)}</p>` : ""}
       ${showFinalBoard ? "" : `<div class="wentian-chart-ai-hero">
@@ -22812,7 +22540,7 @@ function sourceZiweiAiDecodePanel() {
       </div>`}
       <div class="wentian-chart-ai-actions">
         <button type="button" class="wentian-chart-ai-secondary" data-route="screen-4">追问</button>
-        <button type="button" class="wentian-chart-ai-secondary" data-action="wentian-open-mingbook-onepage" ${pdfReady ? "" : "disabled"}>${escapeHtml(pdfLabel)}</button>
+
       </div>
       <p class="wentian-chart-ai-pdf-status" data-wentian-pdf-status></p>
       ${showFinalBoard ? renderWentianFinalVolumeBoard(chapters, {
@@ -22842,7 +22570,7 @@ function renderWentianChartMoreButton() {
 
 function renderWentianChartMoreMenu() {
   if (!wentianChartMoreOpen) return "";
-  const pdfReady = isWentianMingbookPdfReady();
+  const pdfReady = getWentianDisplayChartState()?.chart?.palaces?.length === 12 && wentianChartAiState.status !== 'running';
   return `
     ${figButton("source-27-more-mask", 0, 0, 390, getWentianZiweiScreenHeight(), 'data-action="wentian-chart-more-close" aria-label="收起命盘工具"', "", "z-index:82;")}
     ${figBox("source-27-more-menu", 204, 92, 168, 188, "", "border:1px solid #ead8b4;border-radius:18px;background:linear-gradient(180deg,#fffdf8 0%,#fff5e5 100%);box-shadow:0 18px 42px rgba(77,49,24,.22);z-index:92;")}
@@ -22850,8 +22578,8 @@ function renderWentianChartMoreMenu() {
     ${figButton("source-27-more-edit-hit", 224, 114, 126, 34, 'data-action="wentian-chart-current-edit" aria-label="修改当前命盘资料"', "", "z-index:94;")}
     ${figText("source-27-more-menu-switch", "切换档案", 224, 162, 126, 14, "#8f4f3d", 900, "center", "z-index:93;")}
     ${figButton("source-27-more-switch-hit", 224, 152, 126, 34, 'data-route="screen-25" aria-label="切换命盘档案"', "", "z-index:94;")}
-    ${figText("source-27-more-menu-pdf", pdfReady ? "下载报告" : "解读完可下载", 224, 200, 126, 14, pdfReady ? "#8f4f3d" : "#b9a27c", 900, "center", "z-index:93;")}
-    ${figButton("source-27-more-pdf-hit", 224, 190, 126, 34, pdfReady ? 'data-action="wentian-open-mingbook-onepage" aria-label="下载命盘报告"' : 'disabled aria-disabled="true" aria-label="解读完成后才能下载报告"', "", "z-index:94;")}
+    ${figText("source-27-more-menu-pdf", pdfReady ? "下载 PDF" : wentianChartAiState.status === "running" ? "解读中" : "请先排盘", 224, 200, 126, 14, pdfReady ? "#8f4f3d" : "#b9a27c", 900, "center", "z-index:93;")}
+    ${figButton("source-27-more-pdf-hit", 224, 190, 126, 34, pdfReady ? 'data-action="wentian-open-mingbook-onepage" aria-label="下载命盘报告"' : 'disabled aria-disabled="true" aria-label="暂不可下载报告"', "", "z-index:94;")}
     ${figText("source-27-more-menu-close", "关闭", 224, 238, 126, 14, "#8c857a", 900, "center", "z-index:93;")}
     ${figButton("source-27-more-close-hit", 224, 228, 126, 34, 'data-action="wentian-chart-more-close" aria-label="关闭命盘工具"', "", "z-index:94;")}
   `;
@@ -24983,7 +24711,11 @@ document.addEventListener("click", (event) => {
     return;
   }
   if (action === "wentian-open-mingbook-onepage") {
-    wentianChartMoreOpen = false;
+    if (wentianChartMoreOpen) {
+      wentianChartMoreOpen = false;
+      view.querySelectorAll('[data-node-id^="source-27-more-"]:not([data-node-id="source-27-more-hit"]):not([data-node-id="source-27-more-pill"])').forEach(node => node.remove());
+      view.querySelector('[data-action="wentian-chart-more-toggle"]')?.setAttribute("aria-expanded","false");
+    }
     downloadWentianMingbookPdf();
     return;
   }
