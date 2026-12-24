@@ -1,0 +1,161 @@
+/* Only the mobile conversation uses the unscaled visual viewport. */
+.xu-mobile {
+  --xu-paper: #efefed;
+  --xu-bar: #f8f8f7;
+  --xu-ink: #1a1b1a;
+  --xu-muted: #696e6c;
+  --xu-line: #dedfdd;
+  --xu-green: #087c48;
+  --xu-mine: #a7eb86;
+  position:fixed; inset:0 0 auto; height:100dvh; max-width:760px; margin:auto;
+  display:flex; flex-direction:column; overflow:hidden; isolation:isolate;
+  background:var(--xu-paper); color:var(--xu-ink); text-align:left;
+  font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+}
+.xu-mobile :where(button,textarea) {
+  margin:0; border:0; border-radius:0; box-shadow:none; padding:0;
+  color:inherit; background:none; font:inherit; -webkit-tap-highlight-color:transparent;
+}
+.xu-mobile button { cursor:pointer; touch-action:manipulation; }
+.xu-mobile button:active:not(:disabled) { filter:brightness(.94); }
+.xu-mobile :focus-visible { outline:2px solid var(--xu-green); outline-offset:-2px; }
+.xu-mobile svg { fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+.xu-bar {
+  display:grid; grid-template-columns:1fr auto 1fr; align-items:center; flex:none;
+  padding:env(safe-area-inset-top,0px) 6px 0; border-bottom:1px solid var(--xu-line);
+  min-height:calc(58px + env(safe-area-inset-top,0px));
+}
+.xu-bar button,.xu-toggle { width:44px; height:44px; display:grid; place-items:center; }
+.xu-bar button:last-child { justify-self:end; }
+.xu-name { text-align:center; }
+.xu-name h1 { margin:0; font-size:17px; font-weight:600; line-height:24px; }
+.xu-name small { display:flex; align-items:center; gap:5px; justify-content:center; color:var(--xu-muted); font-size:12px; line-height:17px; }
+.xu-name i { width:6px; height:6px; border-radius:50%; background:#20a76a; }
+.xu-mobile .xu-reference {
+  position:relative; inset:auto; flex:none; display:grid; grid-template-columns:minmax(0,1fr);
+  gap:2px; width:100%; height:auto; min-height:44px; margin:0; padding:8px 42px 8px 16px;
+  background:#fcfcfb; border:none; border-radius:0; box-shadow:none; text-align:left;
+}
+.xu-mobile .xu-reference::after,.xu-options button::after {
+  content:""; position:absolute; top:50%; right:20px; width:7px; height:7px;
+  border:solid #929693; border-width:1.5px 1.5px 0 0; transform:translateY(-50%) rotate(45deg);
+}
+.xu-mobile .xu-reference strong,.xu-mobile .xu-reference em {
+  min-width:0; display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+  font-size:15px; line-height:21px; font-weight:550; color:var(--xu-ink);
+}
+.xu-mobile .xu-reference em { color:var(--xu-muted); font-size:13px; font-weight:400; font-style:normal; line-height:18px; }
+.xu-mobile .xu-reference em:empty { display:none; }
+.xu-mobile .xu-chart { grid-template-columns:minmax(0,1fr) auto; align-items:center; }
+.xu-thread { flex:1; min-height:0; position:relative; }
+.xu-mobile .wentian-chat-log {
+  position:absolute; inset:0; width:100%; height:100%; padding:20px 12px 4px;
+  overflow:auto; overflow-anchor:none; scrollbar-width:thin; -webkit-overflow-scrolling:touch;
+}
+.xu-mobile .wentian-chat-msg,
+.xu-mobile .wentian-chat-msg.is-assistant:not(.is-user):not(.is-system) {
+  width:fit-content; max-width:calc(100% - 72px); margin:0 0 18px 48px;
+  padding:10px 13px; border:none; border-radius:6px; background:#fff; color:var(--xu-ink);
+  font-size:16px; line-height:1.6; overflow-wrap:anywhere; box-shadow:none; user-select:text;
+}
+.xu-mobile .wentian-chat-msg.is-user {
+  margin:0 48px 18px auto; background:var(--xu-mine); white-space:pre-wrap;
+}
+.xu-mobile .wentian-chat-msg.is-assistant:not(.is-user):not(.is-system)::before,
+.xu-mobile .wentian-chat-msg.is-user::after {
+  width:38px; height:38px; border-radius:6px; box-shadow:none; top:0;
+}
+.xu-mobile .wentian-chat-msg.is-assistant:not(.is-user):not(.is-system)::before { left:-48px; }
+.xu-mobile .wentian-chat-msg.is-user::after {
+  right:-48px; color:#2f5a50; background:#d0e1db; font-size:16px; font-weight:600;
+}
+.xu-mobile .is-assistant.wentian-chat-msg::after,.xu-mobile .is-user.wentian-chat-msg::before {
+  content:""; width:10px; height:10px; position:absolute; top:15px;
+  transform:rotate(45deg); border-radius:1px; background:inherit; left:-4px;
+}
+.xu-mobile .is-user.wentian-chat-msg::before { left:auto; right:-4px; }
+.xu-mobile .wentian-chat-msg.is-system {
+  background:transparent; max-width:95%; padding:0 6px; font-size:14px; margin:0 auto 18px; color:#94442a;
+}
+.xu-mobile .wentian-chat-thinking { white-space:normal; font-size:14px; color:var(--xu-muted); }
+.xu-mobile .wentian-chat-thinking i { flex:none; background:var(--xu-green); }
+.xu-mobile .wentian-chat-scroll-bottom {
+  inset:auto 12px 12px auto; height:40px; padding:0 14px; border:0; border-radius:20px; background:white;
+  box-shadow:0 1px 7px #0002; color:var(--xu-green); font-size:14px; font-weight:500;
+}
+.xu-mobile .wentian-chat-scroll-bottom:not(.is-visible) { visibility:hidden; }
+.xu-mobile .wentian-chat-pay-cta { background:var(--xu-green); border-radius:6px; color:white; box-shadow:none; }
+.xu-dock { flex:none; padding-bottom:env(safe-area-inset-bottom,0px); background:var(--xu-bar); }
+.xu-topics {
+  display:flex; gap:6px; overflow-x:auto; padding:6px 10px 10px; background:var(--xu-paper);
+  scrollbar-width:none; overscroll-behavior-x:contain;
+}
+.xu-topics::-webkit-scrollbar { display:none; }
+.xu-topics button {
+  background:#fff; border-radius:18px; padding:0 9px; height:36px; white-space:nowrap;
+  flex:1 0 auto; font-size:14px; color:#414946;
+}
+.xu-compose { display:flex; align-items:flex-end; padding:8px 12px 4px 2px; border-top:1px solid var(--xu-line); }
+.xu-mobile #wentian-chat-input {
+  display:block; flex:1; min-width:0; min-height:42px; padding:9px 11px; line-height:24px;
+  border:0; border-radius:6px; background:#fff; resize:none; font-size:16px; outline:none;
+}
+.xu-mobile #wentian-chat-input::placeholder { color:#818783; }
+.xu-mobile #wentian-chat-send {
+  border-radius:6px; min-width:62px; padding:0 10px; margin:0 0 1px 8px; height:40px;
+  font-weight:550; font-size:15px; background:var(--xu-green); color:white;
+}
+.xu-mobile #wentian-chat-send:disabled { color:#78817a; background:#e4e8e5; cursor:default; }
+.xu-dock small { display:block; text-align:center; color:var(--xu-muted); font-size:10px; line-height:18px; padding-bottom:2px; }
+.xu-editing .xu-topics,.xu-short .xu-topics,.xu-short .xu-reference em { display:none; }
+.xu-editing .xu-dock,.xu-short .xu-dock { padding-bottom:0; }
+.xu-short .xu-bar { min-height:44px; padding-top:0; }
+.xu-short .xu-name { display:flex; align-items:center; gap:7px; }
+.xu-short .xu-reference { min-height:36px; padding-block:7px; }
+.xu-dialog {
+  position:fixed; inset:auto 0 0; width:100%; max-width:760px; max-height:82dvh;
+  margin:0 auto; padding:0 0 max(14px,env(safe-area-inset-bottom,0px));
+  border:none; border-radius:18px 18px 0 0; color:inherit; background:#fff;
+  overflow:auto; overscroll-behavior:contain;
+}
+.xu-dialog::backdrop { background:#13181561; }
+.xu-dialog .wentian-chat-context-mask,.xu-dialog .wentian-chat-context-handle { display:none; }
+.xu-dialog .wentian-chat-context-sheet { position:static; max-height:none; width:100%; padding:0; border:0; background:#fff; box-shadow:none; }
+.xu-dialog .wentian-chat-context-rows { padding:0 18px; gap:0; }
+.xu-dialog .wentian-chat-context-rows article {
+  background:none; border:0; padding:14px 0; border-radius:0; border-top:1px solid #eee;
+  display:grid; grid-template-columns:65px 1fr; gap:10px; align-items:baseline;
+}
+.xu-dialog .wentian-chat-context-rows strong { font-size:15px; font-weight:500; color:inherit; overflow-wrap:anywhere; }
+.xu-dialog .wentian-chat-context-rows span { color:var(--xu-muted); font-size:14px; }
+.xu-dialog header,.xu-dialog .wentian-chat-context-sheet header {
+  position:sticky; top:0; padding:0 10px 0 18px; z-index:2; display:flex; align-items:center;
+  justify-content:space-between; background:#fff; font-size:17px; min-height:56px; margin:0;
+}
+.xu-dialog header button,.xu-dialog .wentian-chat-context-sheet header button {
+  width:44px; height:44px; border:0; background:none; color:var(--xu-muted); font-size:26px; font-weight:400;
+}
+.xu-categories { display:flex; gap:6px; flex-wrap:wrap; padding:0 14px 12px; }
+.xu-categories button { flex:1 0 auto; font-size:14px; padding:9px; border-radius:7px; background:#f3f4f3; }
+.xu-categories button[aria-pressed=true] { color:var(--xu-green); background:#e7f5ed; font-weight:600; }
+.xu-options button {
+  display:block; position:relative; padding:14px 40px 14px 0; text-align:left; margin:0 18px;
+  width:calc(100% - 36px); border-top:1px solid #ededed; font-size:15px; line-height:1.6;
+}
+.xu-empty .wentian-chat-msg button {
+  width:100%; padding:12px 0 2px; border-top:1px solid #ededed; color:var(--xu-green); text-align:left;
+}
+@media (prefers-reduced-motion:reduce) {
+  .xu-mobile .wentian-chat-thinking i { animation:none; }
+}
+
+.xu-mobile .wentian-chat-msg.is-typing::after { animation:none; margin:0; }
+.xu-dialog header small { margin-left:10px; margin-right:auto; color:var(--xu-muted); font-size:13px; }
+.xu-mobile .xu-topics button:disabled { opacity:.55; }
+.xu-mobile .xu-options button:active { background:#f6f6f6; }
+.xu-mobile .xu-categories button[aria-pressed=true] { box-shadow:inset 0 -2px var(--xu-green); }
+.xu-mobile .wentian-chat-msg.is-user::after { font-weight:500; }
+@media(max-width:359px) {
+  .xu-topics,.xu-categories { gap:4px; padding-inline:6px; }
+  .xu-topics button,.xu-categories button { padding-inline:5px; font-size:13px; }
+}

@@ -1494,6 +1494,14 @@ function ResultStep({question,results,back,record,method}) {
     context.castAtText=new Date(entry.at).toLocaleString('zh-CN',{hour12:false});
     try {
       sessionStorage.setItem('wentian-xudashi-context-v1',JSON.stringify(context));
+      // Some mobile browsers evict the result page while the chat is open.
+      // Keep only a reference in history and a single, tab-local snapshot.
+      try {
+        sessionStorage.setItem('liuyao-chat-return', JSON.stringify({
+          owner:shelfKey(), entry:{...entry,reading}, fromShelf:!!record
+        }));
+        history.replaceState({...history.state,liuyaoReturn:entry.id},'');
+      } catch (_) { /* Chat still works without a restoration cache. */ }
       window.location.href='./wentian-app.html#screen-4';
     } catch (_) { setNotice('请允许浏览器存储后再追问'); }
   };
@@ -1551,23 +1559,39 @@ function ResultStep({question,results,back,record,method}) {
 }
 
 /* ─── Root App ─── */
+function takeChatReturn() {
+  try {
+    const id=history.state?.liuyaoReturn;
+    if (!id || performance.getEntriesByType('navigation')[0]?.type!=='back_forward') return null;
+    const saved=JSON.parse(sessionStorage.getItem('liuyao-chat-return') || 'null');
+    const entry=saved?.entry;
+    if (entry?.id!==id || saved.owner!==shelfKey() || !entry.reading ||
+        !Array.isArray(entry.results) || entry.results.length!==6 ||
+        !entry.results.every(row=>YAO_TYPES[row.value] && Array.isArray(row.coins) && row.coins.length===3)) return null;
+    sessionStorage.removeItem('liuyao-chat-return');
+    readingCache.set(entry.results,entry);
+    return saved;
+  } catch (_) { return null; }
+}
 function App() {
-  const [step, setStep] = useState(0);
-  const [selected,setSelected]=useState(null);
+  const [restored]=useState(takeChatReturn);
+  const cast=restored?.fromShelf ? null : restored?.entry;
+  const [step, setStep] = useState(restored?.fromShelf?3:cast?2:0);
+  const [selected,setSelected]=useState(restored?.fromShelf?restored.entry:null);
   const [hasSaved,setHasSaved]=useState(()=>savedReadings().length>0);
   const toStart=()=>{setHasSaved(savedReadings().length>0);setStep(0);};
-  const [question, setQuestion] = useState('');
-  const [method, setMethod] = useState('coin');
-  const [onlineResults, setOnlineResults] = useState([]);
+  const [question, setQuestion] = useState(cast?.question || '');
+  const [method, setMethod] = useState(cast?.mode==='manual'?'manual':'coin');
+  const [onlineResults, setOnlineResults] = useState(method==='coin' && cast ? cast.results : []);
   const onlineCur = onlineResults.length;
   const [onlinePhase, setOnlinePhase] = useState('idle');
   const [onlineCoins, setOnlineCoins] = useState(null);
-  const [manualResults, setManualResults] = useState([]);
+  const [manualResults, setManualResults] = useState(method==='manual' && cast ? cast.results : []);
   const [shakeReady, setShakeReady] = useState(false);
   const [quota, setQuota] = useState(() => ({ ...loadStoredQuota(), syncPending: true }));
   const [questionGate, setQuestionGate] = useState(null);
   const [reviewing, setReviewing] = useState(false);
-  const readOnce = useRef(false);
+  const readOnce = useRef(!!cast);
   const tossInFlightRef = useRef(false);
   const tossCooldownRef = useRef(null);
   useEffect(() => {

@@ -1017,8 +1017,8 @@ function sourceArchiveScreenV2(screen) {
   `;
 }
 
-function renderWentianChatContextSheet(chatContext) {
-  if (!wentianXuChat.contextSheetOpen || !chatContext) return "";
+function renderWentianChatContextSheet(chatContext, open = wentianXuChat.contextSheetOpen) {
+  if (!open || !chatContext) return "";
   if (isWentianEnglishUi()) {
     const type = chatContext.type;
     const titleMap = {
@@ -1378,6 +1378,131 @@ function getWentianChatFaqModeForRender() {
     : "initial";
 }
 
+// The chat needs the visual viewport, not the 390px scaled design canvas.
+function mobileXuHeader(quotaLabel, hasChat = true) {
+  const en = isWentianEnglishUi();
+  return `<header class="xu-bar">
+    <button type="button" ${hasChat ? 'data-action="back"' : 'data-route="screen-1"'} aria-label="${en ? 'Back' : hasChat ? '返回' : '返回首页'}">
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 3.5 7 12l8.5 8.5"/></svg>
+    </button>
+    <div class="xu-name"><h1>${en ? "Master Xu" : "许大师"}</h1>
+      ${hasChat ? `<small><i aria-label="${en ? "Online" : "在线"}"></i><span data-node-id="source-4-left">${quotaLabel.includes("--") ? (en ? "Online" : "在线") : escapeHtml(quotaLabel)}</span></small>` : ""}
+    </div>
+    ${hasChat ? `<button type="button" data-route="screen-9" aria-label="${en ? "Conversation history" : "对话记录"}">
+      <svg width="23" height="23" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v5h5M3.2 9a9 9 0 1 1 .4 7M12 7v5l3 2"/></svg>
+    </button>` : ""}
+  </header>`;
+}
+
+function mobileXuChat({chatContext, contextQuestion, contextTitle, contextSummary, profileText, faqGroups, inputPlaceholder, quotaLabel}) {
+  const en = isWentianEnglishUi();
+  const close = en ? "Close" : "关闭";
+  const topics = en ? "Topics" : "常问";
+  const caption = contextTitle.replace(/^六爻占卜[：:]/, "").replace(" 之 ", " → ");
+  const moving = chatContext?.type === "liuyao" && /爻$/.test(contextSummary) && contextSummary !== "无动爻" ? contextSummary + "动" : contextSummary;
+  const summary = [caption, moving].filter((v,i,a) => v && v !== contextQuestion && a.indexOf(v) === i).join(" · ");
+  const topicButtons = faqGroups.map((group, i) =>
+    `<button type="button" data-xu-topic="${i}" aria-haspopup="dialog">${escapeHtml(group.label)}</button>`).join("");
+  return `<section class="xu-mobile" data-node-id="screen-4">
+    ${mobileXuHeader(quotaLabel)}
+    ${chatContext ? `<button type="button" class="xu-reference wentian-chat-context-card" data-action="wentian-chat-context-open" aria-haspopup="dialog">
+      <strong>${escapeHtml(contextQuestion)}</strong><em>${escapeHtml(summary)}</em>
+    </button>` : `<button type="button" class="xu-reference xu-chart" data-route="screen-5">
+      <strong data-node-id="source-4-profile-text" data-wentian-i18n-skip="true">${escapeHtml(profileText)}</strong>
+      <em>${en ? "Switch chart" : "切换命盘"}</em></button>`}
+    <div class="xu-thread">
+      <div id="wentian-chat-messages" class="wentian-chat-log" tabindex="0" role="log" aria-live="polite" aria-label="${en ? "Conversation" : "聊天记录"}"></div>
+      <button id="wentian-chat-scroll-bottom" class="wentian-chat-scroll-bottom" type="button" data-action="wentian-chat-scroll-bottom">${en ? "Latest" : "回到底部"}</button>
+    </div>
+    <footer class="xu-dock">
+      <div class="xu-topics" aria-label="${topics}">${topicButtons}</div>
+      <div class="xu-compose">
+        <button class="xu-toggle" type="button" data-xu-topic="0" aria-label="${topics}" aria-haspopup="dialog">
+          <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 18 2.5 21l.8-5.3A9.3 9.3 0 0 1 12 2.5c5.4 0 9.5 3.8 9.5 9S17.4 20.6 12 20.6A10 10 0 0 1 5 18Z"/><path d="M9.5 9a2.5 2.5 0 1 1 3.7 2.2Q12 12 12 13.1m0 2.8v.1"/></svg>
+        </button>
+        <textarea id="wentian-chat-input" aria-label="${en ? "Message" : "输入问题"}" rows="1" placeholder="${en ? "Message" : inputPlaceholder}" autocomplete="off"></textarea>
+        <button id="wentian-chat-send" type="button" data-action="wentian-chat-send" disabled>${en ? "Send" : "发送"}</button>
+      </div>
+      <small>${en ? "AI-generated · For reference only" : "内容由AI生成，仅供娱乐参考"}</small>
+    </footer>
+    <dialog class="xu-dialog xu-faq" aria-label="${topics}">
+      <header><b>${topics}</b><small>${en ? "Tap a question to send" : "点选问题直接发送"}</small><button type="button" data-xu-dismiss aria-label="${close}">×</button></header>
+      <div class="xu-categories">${topicButtons}</div>
+      ${faqGroups.map((group,i) => `<div class="xu-options" data-xu-list="${i}" hidden>
+        ${group.items.map(([label,prompt]) => {
+          const text = en ? getWentianChatFaqEnglishPrompt(group.label,label,prompt) : prompt;
+          return `<button type="button" data-wentian-prompt="${escapeHtml(prompt)}" data-wentian-prompt-en="${escapeHtml(text)}">${escapeHtml(text || label)}</button>`;
+        }).join("")}</div>`).join("")}
+    </dialog>
+    ${chatContext ? `<dialog class="xu-dialog xu-details" aria-label="${en ? "Reading details" : "查看详情"}">${renderWentianChatContextSheet(chatContext,true)}</dialog>` : ""}
+  </section>`;
+}
+
+function fitMobileXuChat(chat) {
+  const viewport = window.visualViewport;
+  if (viewport?.scale > 1.01) return;
+  const height = Math.round(viewport?.height || window.innerHeight);
+  const top = Math.round(viewport?.offsetTop || 0);
+  const log = chat.querySelector(".wentian-chat-log");
+  const follow = log && !wentianXuChat.userPinned;
+  const changed = chat.style.height !== height + "px";
+  chat.style.height = height + "px";
+  chat.style.top = top + "px";
+  chat.classList.toggle("xu-short", height < 475);
+  if (changed && chat.querySelector("textarea")) syncWentianChatFaqLayout();
+  if (follow) log.scrollTop = log.scrollHeight;
+}
+
+function initMobileXuChat(chat, input) {
+  const faq = chat.querySelector(".xu-faq");
+  const details = chat.querySelector(".xu-details");
+  const log = chat.querySelector(".wentian-chat-log");
+  input.value = wentianXuChat.draft || "";
+  input.addEventListener("input", () => { wentianXuChat.draft = input.value; });
+  input.addEventListener("focus", () => {
+    chat.classList.add("xu-editing");
+    fitMobileXuChat(chat);
+  });
+  input.addEventListener("blur", () => {
+    chat.classList.remove("xu-editing");
+    fitMobileXuChat(chat);
+  });
+  log.addEventListener("click", () => input.blur());
+  for (const dialog of chat.querySelectorAll("dialog")) {
+    dialog.addEventListener("click", event => {
+      if (event.target === dialog && event.clientY < dialog.getBoundingClientRect().top) dialog.close();
+      if (event.target.closest("[data-xu-dismiss]")) dialog.close();
+    });
+  }
+  chat.addEventListener("click", event => {
+    const target = event.target.closest("[data-xu-topic]");
+    if (!target) return;
+    const index = target.dataset.xuTopic;
+    faq.querySelectorAll("[data-xu-topic]").forEach(button =>
+      button.setAttribute("aria-pressed", String(button.dataset.xuTopic === index)));
+    faq.querySelectorAll("[data-xu-list]").forEach(list => {
+      list.hidden = list.dataset.xuList !== index;
+      list.scrollTop = 0;
+    });
+    if (!faq.open) faq.showModal();
+    faq.querySelector('[aria-pressed="true"]').focus({preventScroll:true});
+  });
+  if (details) {
+    const opener = chat.querySelector(".xu-reference");
+    opener.addEventListener("click", event => {
+      event.stopPropagation();
+      details.showModal();
+    });
+    details.addEventListener("click", event => {
+      if (event.target.closest('[data-action="wentian-chat-context-close"]')) {
+        event.stopPropagation();
+        details.close();
+      }
+    });
+  }
+  fitMobileXuChat(chat);
+}
+
 function sourceAiChatScreen(screen) {
   const chatContext = getWentianXuChatContext();
   const isEn = isWentianEnglishUi();
@@ -1674,6 +1799,9 @@ function sourceAiChatScreen(screen) {
   const quotaLabel = getWentianGenerationSafety() ? getWentianGenerationSafetyLabel() : isWentianEnglishUi()
     ? (quotaRemaining === "--" ? "Quota" : `${quotaRemaining} left`)
     : `余${quotaRemaining}次`;
+  if (isWentianMobileKeyboardViewport()) {
+    return mobileXuChat({chatContext, contextQuestion, contextTitle, contextSummary, profileText, faqGroups, inputPlaceholder, quotaLabel});
+  }
   return `
     ${figBox("source-4-bg", 0, 0, 390, 892, "", "background:#fbf7ef;")}
     ${figBox("source-4-header", 0, 0, 390, 88, "", "background:#f8f3ea;box-shadow:0 1px 0 rgba(110,82,38,.08);")}
@@ -11399,15 +11527,16 @@ function resetWentianXuChatRuntime() {
   wentianXuChat.autoScroll = true;
   wentianXuChat.userPinned = false;
   wentianXuChat.contextSheetOpen = false;
+  wentianXuChat.draft = "";
   wentianXuChat.faqMode = "initial";
   wentianXuChat.suppressNextFaqFocus = false;
 }
 
 function getWentianXuChatContext() {
-  if (wentianXuChat.context && (wentianXuChat.context.type === "liuyao" || wentianXuChat.context.type === "hepan" || wentianXuChat.context.type === "liuren")) return wentianXuChat.context;
+  if (wentianXuChat.context && (wentianXuChat.context.type === "yijing" || wentianXuChat.context.type === "liuyao" || wentianXuChat.context.type === "hepan" || wentianXuChat.context.type === "liuren")) return wentianXuChat.context;
   try {
     const parsed = JSON.parse(sessionStorage.getItem(WENTIAN_XU_CONTEXT_KEY) || "null");
-    if ((parsed?.type === "liuyao" || parsed?.type === "hepan" || parsed?.type === "liuren") && isWentianUuid(parsed.recordId)) {
+    if ((parsed?.type === "yijing" || parsed?.type === "liuyao" || parsed?.type === "hepan" || parsed?.type === "liuren") && isWentianUuid(parsed.recordId)) {
       wentianXuChat.context = parsed;
       return parsed;
     }
@@ -12218,6 +12347,21 @@ function expandWentianChatFaqFromInput() {
 }
 
 function syncWentianChatFaqLayout() {
+  const mobile = document.querySelector(".xu-mobile");
+  if (mobile) {
+    const field = mobile.querySelector("#wentian-chat-input");
+    if (!field) return;
+    field.style.height = "auto";
+    const max = Math.min(120, Math.max(60, mobile.clientHeight * .26));
+    field.style.height = Math.min(max, field.scrollHeight) + "px";
+    field.style.overflowY = field.scrollHeight > max ? "auto" : "hidden";
+    mobile.querySelector("#wentian-chat-send").disabled = wentianXuChat.loading || !field.value.trim();
+    if (!wentianXuChat.userPinned) {
+      const box = mobile.querySelector(".wentian-chat-log");
+      box.scrollTop = box.scrollHeight;
+    }
+    return;
+  }
   const phone = document.querySelector('.figma-phone[data-node-id="screen-4"]');
   const starters = document.querySelector(".wentian-chat-starters");
   const faqTitle = document.querySelector('[data-node-id="source-4-faq-title"]');
@@ -12461,6 +12605,7 @@ function getWentianChatUserAvatarText() {
   const account = getWentianAuthDisplay();
   const archive = getCurrentWentianArchive();
   const display = getWentianArchiveDisplay(archive);
+  if (!account.loggedIn && !archive && document.querySelector(".xu-mobile")) return isWentianEnglishUi() ? "Me" : "我";
   const label = account.loggedIn ? account.initial : (display.name || account.initial || "我");
   return String(label || "我").trim().slice(0, 1) || "我";
 }
@@ -12474,6 +12619,7 @@ function updateWentianChatScrollButton() {
   const btn = document.getElementById("wentian-chat-scroll-bottom");
   if (!btn) return;
   btn.classList.toggle("is-visible", !!wentianXuChat.userPinned);
+  btn.tabIndex = wentianXuChat.userPinned ? 0 : -1;
 }
 
 function syncWentianChatScrollState() {
@@ -12505,7 +12651,11 @@ function bindWentianChatScrollBox() {
   box.addEventListener("scroll", syncWentianChatScrollState, { passive: true });
   const pauseFollowing = () => { wentianXuChat.autoScroll = false; wentianXuChat.userPinned = true; };
   box.addEventListener("wheel", (event) => { if (event.deltaY < 0) pauseFollowing(); }, { passive: true });
-  box.addEventListener("touchstart", pauseFollowing, { passive: true });
+  let touchY = 0;
+  box.addEventListener("touchstart", event => { touchY = event.touches[0]?.clientY || 0; }, { passive:true });
+  box.addEventListener("touchmove", event => {
+    if (event.touches[0]?.clientY > touchY + 5 && box.scrollHeight > box.clientHeight) pauseFollowing();
+  }, { passive:true });
   box.addEventListener("keydown", (event) => { if (["PageUp", "Home", "ArrowUp"].includes(event.key)) pauseFollowing(); });
 }
 
@@ -12514,12 +12664,22 @@ function renderWentianMessages(options = {}) {
   if (!box) return;
   const previousTop = box.scrollTop;
   const shouldStick = options.forceScroll || (!wentianXuChat.userPinned && (wentianXuChat.autoScroll || isWentianChatNearBottom(box)));
-  box.innerHTML = wentianXuChat.messages.map((message) => {
-    const role = message.role === "user" ? "user" : message.role === "system" ? "system" : "assistant";
-    const avatar = role === "user" ? ` data-avatar="${escapeHtml(getWentianChatUserAvatarText())}"` : "";
-    const pendingClass = message.pending ? "is-pending" : "";
-    return `<div class="wentian-chat-msg is-${role} ${message.typing ? "is-typing" : ""} ${pendingClass}"${avatar}>${renderWentianChatMessageContent(message, role)}</div>`;
-  }).join("");
+  // While typing, leave previous bubbles (including selections) alone.
+  const tail = wentianXuChat.messages[wentianXuChat.messages.length - 1];
+  if (tail && box.lastElementChild?.classList.contains("is-typing") &&
+      box._typingMessage === tail && box.childElementCount === wentianXuChat.messages.length) {
+    const bubble = box.lastElementChild;
+    bubble.classList.toggle("is-typing", !!tail.typing);
+    bubble.innerHTML = renderWentianChatMessageContent(tail, "assistant");
+  } else {
+    box._typingMessage = tail?.typing && box.closest(".xu-mobile") ? tail : null;
+    box.innerHTML = wentianXuChat.messages.map((message) => {
+      const role = message.role === "user" ? "user" : message.role === "system" ? "system" : "assistant";
+      const avatar = role === "user" ? ` data-avatar="${escapeHtml(getWentianChatUserAvatarText())}"` : "";
+      const pendingClass = message.pending ? "is-pending" : "";
+      return `<div class="wentian-chat-msg is-${role} ${message.typing ? "is-typing" : ""} ${pendingClass}"${avatar}>${renderWentianChatMessageContent(message, role)}</div>`;
+    }).join("");
+  }
   bindWentianChatScrollBox();
   if (shouldStick) scrollWentianChatToBottom(!!options.forceScroll);
   else { box.scrollTop = previousTop; updateWentianChatScrollButton(); }
@@ -12554,6 +12714,10 @@ function startWentianTyping(message) {
     }
   });
   const fullText = message.fullText || "";
+  if (document.querySelector(".xu-mobile") && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    finishWentianTyping();
+    return;
+  }
   let index = 0;
   const tick = () => {
     if (!wentianXuChat.messages.includes(message)) return;
@@ -12597,7 +12761,8 @@ function setWentianChatBusy(busy) {
   const input = document.getElementById("wentian-chat-input");
   const send = document.getElementById("wentian-chat-send");
   if (input) input.disabled = busy;
-  if (send) send.disabled = busy;
+  if (send) send.disabled = busy || (!!send.closest(".xu-mobile") && !input?.value.trim());
+  document.querySelectorAll(".xu-mobile [data-xu-topic]").forEach(btn => { btn.disabled = busy; });
 }
 
 function getWentianXuModeText(mode, phase = "ready") {
@@ -12619,6 +12784,9 @@ function getWentianXuOpeningText(payload = getWentianXuChatPayload()) {
     if (payload.mode === "yijing") return "I have this hexagram reading loaded. Ask your follow-up in English.";
     return "I am here. Ask about your chart.";
   }
+  if (document.querySelector(".xu-mobile") && payload.divinationContext) {
+    return ({liuyao:"这卦你还想问什么？", hepan:"关于你们的相处，还想聊什么？", liuren:"这件事你还想了解什么？", yijing:"这组卦你想先看哪一方面？"})[payload.mode];
+  }
   if (payload.mode === "liuyao") return getLiuyaoXuOpeningMessage(payload.divinationContext);
   if (payload.mode === "hepan") return getHepanXuOpeningMessage(payload.divinationContext);
   if (payload.mode === "liuren") return getLiurenXuOpeningMessage(payload.divinationContext);
@@ -12630,8 +12798,20 @@ function canStartWentianXuChat() {
   return !!(getWentianSavedChart() || getWentianXuChatContext());
 }
 
-function sourceWentianChatEmptyScreen() {
+function sourceWentianChatEmptyScreen(mobile = false) {
   const hasArchives = getWentianArchiveList().length > 0;
+  if (mobile) {
+    return `<section class="xu-mobile xu-empty">
+      ${mobileXuHeader("",false)}
+      <div class="xu-thread"><div class="wentian-chat-log">
+        <div class="wentian-chat-msg is-assistant">
+          <p>${hasArchives ? getWentianCompactText("这次想看谁的命盘？", "Whose chart would you like to discuss?") : getWentianCompactText("先填写出生资料，排好命盘就可以问我了。", "Create a chart with your birth details to start chatting.")}</p>
+          ${hasArchives ? `<button data-route="screen-5" type="button">${getWentianCompactText("选择已有档案","Select a saved profile")}</button>` : ""}
+          <button data-route="screen-26" type="button">${getWentianCompactText("新建命盘","Create a chart")}</button>
+        </div>
+      </div></div>
+    </section>`;
+  }
   return `<section class="wentian-chat-empty-page">
     <button type="button" data-route="screen-1">${getWentianCompactText("返回首页", "Back to home")}</button>
     <article>
@@ -12719,7 +12899,10 @@ async function sendWentianXuChat(promptText = "") {
   const message = (promptText || input?.value || "").trim();
   if (!message) return;
   if (input) {
-    input.value = "";
+    if (!promptText || !input.closest(".xu-mobile")) {
+      input.value = "";
+      wentianXuChat.draft = "";
+    }
     syncWentianChatFaqLayout();
     if (isWentianMobileKeyboardViewport()) input.blur();
   }
@@ -12819,12 +13002,18 @@ function initWentianXuChat() {
     if (footEl) footEl.textContent = `日主：${sizhu.dayStem || "—"}    生肖：${saved.chartData?.zodiac || "—"}`;
   }
 
-  send.onclick = () => sendWentianXuChat();
+  const chat = input.closest(".xu-mobile");
+  if (chat) {
+    initMobileXuChat(chat, input);
+    setWentianChatBusy(wentianXuChat.loading);
+  } else {
+    send.onclick = () => sendWentianXuChat();
+    input.addEventListener("focus", expandWentianChatFaqFromInput);
+    input.addEventListener("click", expandWentianChatFaqFromInput);
+  }
   input.addEventListener("input", syncWentianChatFaqLayout);
-  input.addEventListener("focus", expandWentianChatFaqFromInput);
-  input.addEventListener("click", expandWentianChatFaqFromInput);
   input.onkeydown = (event) => {
-    if (event.key === "Enter" && (event.metaKey || event.ctrlKey)) {
+    if (!event.isComposing && event.key === "Enter" && (event.metaKey || event.ctrlKey)) {
       event.preventDefault();
       sendWentianXuChat();
     }
@@ -12846,7 +13035,7 @@ function renderWentianChatHistoryRecords() {
     if (message.role === "user") records.push({ question: message, replies: [] });
     else if (records.length && !message.opening && !message.pending) records[records.length - 1].replies.push(message);
   });
-  if (!records.length) return `<p class="wentian-history-empty">${getWentianCompactText("当前档案暂无对话记录", "No conversations for this chart yet")}</p>`;
+  if (!records.length) return `<p class="wentian-history-empty">${getWentianXuChatContext() ? getWentianCompactText("还没有追问记录", "No follow-ups yet") : getWentianCompactText("当前档案暂无对话记录", "No conversations for this chart yet")}</p>`;
   return records.slice(-10).reverse().map(({ question, replies }) => {
     const date = question.createdAt ? new Date(question.createdAt) : null;
     const time = date && !Number.isNaN(date.getTime()) ? date.toLocaleString(isWentianEnglishMode() ? "en-US" : "zh-CN") : "";
@@ -12858,6 +13047,10 @@ function renderWentianChatHistoryRecords() {
 }
 
 function returnWentianChatFromHistory() {
+  if (isWentianMobileKeyboardViewport() && state.stack.at(-1) === "screen-4" && history.length > 1) {
+    history.back();
+    return;
+  }
   while (["screen-4", "screen-9"].includes(state.stack[state.stack.length - 1])) state.stack.pop();
   navigate("screen-4", false);
 }
@@ -12865,7 +13058,7 @@ function returnWentianChatFromHistory() {
 function sourceWentianChatHistoryScreen() {
   return `<section class="wentian-history-page">
     <header><button type="button" data-action="wentian-chat-history-back">${getWentianCompactText("返回对话", "Back to chat")}</button><h1>${getWentianCompactText("对话记录", "Conversation history")}</h1></header>
-    <p>${getWentianCompactText("当前档案 · 最近10条提问，点击展开完整回答", "Current chart · Last 10 questions. Tap to read each reply.")}</p>
+    <p>${getWentianXuChatContext() ? getWentianCompactText("本次对话 · 最近10条提问", "Last 10 questions in this conversation") : getWentianCompactText("当前档案 · 最近10条提问，点击展开完整回答", "Current chart · Last 10 questions. Tap to read each reply.")}</p>
     <div id="wentian-history-status" role="status"></div>
     <div id="wentian-history-records">${renderWentianChatHistoryRecords()}</div>
     <button type="button" data-action="wentian-chat-history-retry">${getWentianCompactText("刷新记录", "Refresh history")}</button>
@@ -22725,6 +22918,7 @@ function sourceZiweiMingpanScreen(saved = getWentianDisplayChartState()) {
 
 function renderConvertedScreen(no) {
   const screen = convertedByNo.get(no) || convertedByNo.get(1);
+  if (screen.no === 4 && isWentianMobileKeyboardViewport() && !canStartWentianXuChat()) return sourceWentianChatEmptyScreen(true);
   if ((screen.no === 3 && !getWentianSavedChart()) || ([4, 6, 7].includes(screen.no) && !canStartWentianXuChat())) {
     return sourceWentianChatEmptyScreen();
   }
@@ -22751,6 +22945,7 @@ function renderConvertedScreen(no) {
     `, 844, "converted source-screen", true);
   }
   if (screen.no === 4) {
+    if (isWentianMobileKeyboardViewport()) return sourceAiChatScreen(screen);
     return figPhone(`screen-${screen.no}`, `${String(screen.no).padStart(2, "0")} ${screen.title}`, `
       ${sourceAiChatScreen(screen)}
       ${convertedFlowHotspots(screen)}
@@ -23577,6 +23772,8 @@ function scheduleWentianShortPageLayout(screenNo) {
 }
 
 function fitActivePhoneShell() {
+  const chat = view.querySelector(".xu-mobile");
+  if (chat) return fitMobileXuChat(chat);
   const wrap = view.querySelector(".phone-wrap");
   const phone = view.querySelector(".figma-phone");
   if (!wrap || !phone) return;
@@ -24128,6 +24325,7 @@ document.addEventListener("click", (event) => {
   }
   const promptButton = event.target.closest("[data-wentian-prompt]");
   if (promptButton) {
+    promptButton.closest(".xu-faq")?.close();
     promptButton.closest(".wentian-chat-faq-group")?.removeAttribute("open");
     window.setTimeout(syncWentianChatFaqLayout, 0);
     const faqPrompt = isWentianEnglishMode()
@@ -24396,6 +24594,12 @@ document.addEventListener("click", (event) => {
     return;
   }
   if (action === "back") {
+    if (state.route === "screen-4" && !state.stack.length && view.querySelector(".xu-mobile") &&
+        getWentianXuChatContext()?.type === "liuyao" && window.history.length > 1 &&
+        document.referrer.split(/[?#]/)[0] === new URL("./liuyao-v2.html", location.href).href) {
+      window.history.back();
+      return;
+    }
     setLiuyaoCasterModalOpen(false);
     if (state.route === "screen-43") {
       returnToPreviousWentianRoute("screen-42");
