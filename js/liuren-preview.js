@@ -128,10 +128,32 @@
     const pos=read(POSITION,Float32Array);
     const bone=read(JOINTS_0,Uint8Array),weight=read(WEIGHTS_0,Float32Array);
     const index=read(attr.indices,Uint16Array);
+    // Reshape around the original skeleton, retaining pad depth and joint reach.
+    function contour(p,idx){
+      const b=bone[idx];
+      if(b>=6 && (b-6)%5<3){
+        const root=6+Math.floor((b-6)/5)*5;
+        const end=joints[root+3],start=joints[root];
+        const z=clip((p.y-start.y)/(end.y-start.y));
+        const center=mix(start.x,end.x,z);
+        const mid=joints[root+1];
+        const crease=Math.exp(-Math.pow((p.y-mid.y)/4.4,2));
+        p.x=center+(p.x-center)*(1-ease(z*3)*(.048+.09*z-.041*crease));
+      } else if(b===2 || b===3){
+        const main=v().subVectors(joints[4],joints[2]).normalize();
+        const offset=v().subVectors(p,joints[2]);
+        const side=v(-main.y,main.x,0).normalize();
+        const amount=ease(offset.dot(main)/36);
+        p.addScaledVector(side,-offset.dot(side)*.098*amount);
+      }
+      const narrow=ease((-p.y-30)/48);
+      p.x=mix(p.x,(p.x-4)*.80+4,narrow);
+      return p;
+    }
     // Weld duplicated texture seams. One subdivision pass rounds the silhouette.
     const vertices=[],lookup=new Map(),faces=[],edges=[];
     const remap=Array.from({length:pos.length/3},(_,i)=>{
-      const p=local(pos.subarray(3*i,3*i+3));
+      const p=contour(local(pos.subarray(3*i,3*i+3)),4*i);
       const key=p.toArray().map(n=>n.toFixed(3)).join('/');
       if(!lookup.has(key)){
         lookup.set(key,vertices.length);
@@ -220,13 +242,13 @@
     }));
     const X=v(1,0,0), Z=v(0,0,1);
     const rad=T.MathUtils.degToRad;
-    const relaxed=[5,2,4,3.2];
+    const relaxed=[3.7,2.4,5.4,3.7];
     function angles(n,f){
       const own=owners[n] ?? f;
       if(n>=0 && own===f)return poses[n].slice(6);
       const near=Math.abs(f-own)===1;
       const coupling=n<0 ? 0 : (isTip(n) ? 1 : .39)*(near ? 1 : .46);
-      const a=(n<0?4:7)+f*1.65+coupling*(f===3?22:f===2?18:14);
+      const a=(n<0?4:7)+f*1.95+coupling*(f===3?22:f===2?18:14);
       return [rad(a),rad(a*1.12),rad(a*.51),rad(relaxed[f]+coupling*(f-own)*1.5)];
     }
     const targets=poses.map((_,n)=>relaxed.map((_,f)=>angles(n,f)));
@@ -277,6 +299,166 @@
     }
     return {mesh,move,position};
   }
+  // The fold map is sampled in the rest pose. Both sides of each fold
+  // taper to the skin, so the creases stay attached while fingers curl.
+  function palmLines(T){
+    const c=document.createElement('canvas');
+    c.width=c.height=512;
+    const pen=c.getContext('2d');
+    pen.fillStyle='#808080';pen.fillRect(0,0,512,512);
+    pen.translate(256,256);pen.scale(4,-4);pen.lineCap='round';
+    function fold(curve,size,strength){
+      const path=new Path2D(curve);
+      for(const [dy,w,l,a] of [[0,2.3,0,.18],[.46,1.25,255,.39],[0,1,28,1],[-.48,.7,0,.16]]){
+        pen.save();pen.translate(0,dy*size);
+        pen.strokeStyle='rgb('+[l,l,l].join(',')+')';
+        pen.globalAlpha=strength*a;pen.lineWidth=size*w;pen.stroke(path);
+        pen.restore();
+      }
+    }
+    [
+      ['M-30 -4 C-13 -12 -3 -32 -9 -54 Q-11 -65 -5 -72',.89,.69],
+      ['M-27 -6 Q-6 -22 24 -32 Q32 -34 36 -41',.86,.59],
+      ['M-13 0 Q4 -12 17 -12 T43 -21',.95,.66],
+      ['M-2 -70 Q6 -73 26 -68',.66,.39],
+      ['M-17 -76 Q-3 -73 21 -78',.78,.49],
+      ['M-5 -11 Q11 -19 20 -15',.35,.53],
+      ['M9 -11 Q15 -6 25 -7',.5,.43],
+      ['M-7 -17 Q7 -11 8 -4',.4,.46],
+      ['M2 -58 Q8 -34 4 -24 T7 5',.55,.40],
+      ['M-5 -38 Q-3 -58 -8 -63',.42,.46],
+      ['M-25 -7 Q-3 -26 -11 -48',.35,.57],
+      ['M32 -21 Q21 -29 20 -49',.4,.54],
+      ['M26 -42 Q9 -54 6 -65',.48,.48],
+      ['M-24 -3 Q-32 -8 -36 -18',.76,.49],
+      ['M-28 10 Q-21 5 -12 8',.88,.62],
+      ['M-5 9 Q1 7 11 11',.72,.55],
+      ['M15 5 Q23 1 32 4',.78,.53],
+      ['M34 -4 Q41 -7 47 -6',.56,.54],
+      ['M-76 -10 Q-67 -3 -61 5',.85,.6],
+      ['M-54 -36 Q-44 -29 -39 -15',.65,.53]
+    ].forEach(row=>fold(...row));
+    for(const [x,y,w,angle] of [[-19,44,7,.03],[-18,68,6,.03],[6,48,7,-.06],[9,76,6,-.05],
+       [30,37,7,-.16],[36,62,6,-.19],[46,18,6,-.21],[52,37,5,-.26]]){
+      pen.save();pen.translate(x,y);pen.rotate(angle);
+      fold('M-'+w+' .8 Q-2 -1 '+w+' .2',.88,.81);
+      fold('M-'+(w-1)+' -.6 Q0 -2 '+(w-2)+' -1',.55,.62);
+      fold('M-3 .2 Q0 1.1 5 1.5',.46,.37);
+      pen.restore();
+    }
+    const tex=new T.CanvasTexture(c);
+    tex.flipY=true;
+    return tex;
+  }
+  // A small cloth texture wrapped round a pleated elliptical cuff. The fine
+  // embroidery follows the weave when the wrist rolls.
+  function makeSleeve(T){
+    const tex=document.createElement('canvas');
+    tex.width=1536;tex.height=384;
+    const g=tex.getContext('2d');
+    const gold=g.createLinearGradient(0,0,0,260);
+    for(const [t,c] of [[0,'#c2803c'],[.18,'#ffe5a1'],[.47,'#db9958'],[.66,'#ffe39a'],[1,'#bd854d']])gold.addColorStop(t,c);
+    g.fillStyle='#266064';g.fillRect(0,0,1536,384);
+    // Satin piping, woven border and a darker body below it.
+    for(const [y,h,col] of [[0,8,gold],[8,5,'#784929'],[13,8,'#174145'],[21,3,gold],
+        [153,4,gold],[157,8,'#123c40'],[165,7,gold],[172,212,'#133c40']]){
+      g.fillStyle=col;g.fillRect(0,y,1536,h);
+    }
+    function petal(x,y,angle,w,h,fill){
+      g.save();g.translate(x,y);g.rotate(angle);
+      g.beginPath();g.moveTo(0,0);
+      g.bezierCurveTo(-w*.8,-h*.21,-w,-h*.76,0,-h);
+      g.bezierCurveTo(w,-h*.67,w*.85,-h*.24,0,0);
+      if(fill){g.fillStyle=fill;g.fill();}
+      g.stroke();g.restore();
+    }
+    for(let k=0;k<=6;k++){
+      g.save();g.translate(256*k,0);
+      g.strokeStyle=gold;g.fillStyle=gold;g.lineWidth=3.2;
+      for(const dir of [-1,1]){
+        g.save();g.scale(dir,1);
+        g.stroke(new Path2D('M0 127 C50 155 79 74 103 65 Q117 56 128 57'));
+        g.stroke(new Path2D('M15 127 Q69 145 96 110 C123 72 74 86 88 104'));
+        petal(58,108,1.44,8,26,'#ffc979');
+        petal(73,92,-.20,7,30,'#d59752');
+        petal(0,107,1.09,12,54,'#efb768');
+        petal(0,107,.59,12,53,'#397475');
+        g.beginPath();g.arc(107,118,4,0,Math.PI*2);g.fill();
+        g.restore();
+      }
+      petal(0,107,0,16,67,'#e8aa60');
+      petal(0,102,0,6,40,'#fff3bc');
+      g.beginPath();g.arc(0,115,5.5,0,Math.PI*2);g.fill();
+      for(let i=0;i<8;i++){
+        g.save();g.translate(i*32,43);g.rotate(.785);
+        g.fillRect(-2.8,-2.8,5.6,5.6);g.restore();
+      }
+      g.globalAlpha=.28;g.strokeStyle='#7dac95';
+      for(let i=0;i<4;i++){
+        const x=i*64;
+        g.beginPath();g.moveTo(x,179);g.lineTo(x+47,253);g.lineTo(x,330);g.lineTo(x-47,253);g.closePath();g.stroke();
+      }
+      g.restore();
+    }
+    const silk=new T.CanvasTexture(tex);
+    silk.flipY=false;silk.wrapS=T.RepeatWrapping;
+    const sleeve=new T.Group();
+    // Stations are depth below seam, transverse radius, front-to-back radius.
+    function shell(stations,lining){
+      const p=[],uv=[],faces=[],around=120;
+      stations.forEach(([y,w,h],row)=>{
+        for(let i=0;i<=around;i++){
+          const a=(i/around-.5)*Math.PI*2,c=Math.cos(a),s=Math.sin(a);
+          const flutes=.45*Math.sin(a*11+.015*y)+.35*Math.cos(a*7-.014*y)+.2*Math.cos(18*a);
+          const fold=(lining ? .6 : 1.25+.055*y)*flutes;
+          p.push(s*(w+fold),-y-1.4*Math.sin(3*a+.7)+.46*flutes,c*(h+fold));
+          uv.push(i/around,Math.min(1,Math.max(0,y/51)));
+          if(i && row){
+            const b=row*(around+1)+i;
+            faces.push(b-1,b,b-around-1,b-1,b-around-1,b-around-2);
+          }
+        }
+      });
+      const geom=new T.BufferGeometry();
+      geom.setAttribute('position',new T.Float32BufferAttribute(p,3));
+      geom.setAttribute('uv',new T.Float32BufferAttribute(uv,2));
+      geom.setIndex(faces);geom.computeVertexNormals();
+      const mat=new T.ShaderMaterial({
+        uniforms:{pattern:{value:silk},lining:{value:lining}},
+        side:T.DoubleSide,
+        vertexShader:`
+          varying vec3 N;
+          varying vec2 cloth;
+          void main(){
+            N=normalMatrix*normal;
+            cloth=uv;
+            gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
+          }`,
+        fragmentShader:`
+          varying vec3 N;
+          varying vec2 cloth;
+          uniform sampler2D pattern;
+          uniform bool lining;
+          void main(){
+            vec3 n=normalize(N);
+            vec3 c=lining?vec3(.99,.889,.71):texture2D(pattern,cloth).rgb;
+            float gleam=smoothstep(.42,.83,c.r);
+            vec3 L=normalize(vec3(-.6,.58,.68));
+            float diffuse=max(.0,dot(n,L));
+            float spec=pow(max(.0,dot(n,normalize(vec3(-.33,.12,1.)))),20.);
+            float weave=.018*sin(cloth.x*1750.);
+            vec3 shade=c*(.48+diffuse*.63+weave)+vec3(1.,.91,.72)*spec*(.12+gleam*.24);
+            gl_FragColor=vec4(shade,1.);
+          }`
+      });
+      sleeve.add(new T.Mesh(geom,mat));
+    }
+    shell([[-2,28,22],[-5,29,24],[-6.3,31,25],[-6,32,26],[-5.3,33,27],[7,35,29]],true);
+    shell([[3,32,27],[.4,33,28],[0,35,29],[.7,36,30],[1.6,36.3,30],[3,36,29.7],
+      [12,38,30],[20,40,31],[22,40.6,31.8],[23,41,32],[24,40.8,32],[29,45,35],[46,52,41],[70,57,46]],false);
+    return sleeve;
+  }
+
   function makeStage(T,data){
     const model=rig(T,data);
     const renderer=new T.WebGLRenderer({alpha:true,antialias:true,powerPreference:'low-power'});
@@ -284,7 +466,7 @@
     camera.position.z=400;
     const material=new T.ShaderMaterial({
       uniforms:{
-        knuckle:{value:new T.Vector3()},tip:{value:new T.Vector3()},roll:{value:0}
+        creases:{value:palmLines(T)},knuckle:{value:new T.Vector3()},tip:{value:new T.Vector3()},roll:{value:0}
       },
       vertexShader:`
         attribute float occlusion;
@@ -300,13 +482,17 @@
           shade=occlusion;
           N=normalMatrix*normal;
           P=(modelMatrix*vec4(position,1.)).xyz;
-          // Keep the wrist connected when the palm tilts to show a pinch.
-          P.y-=smoothstep(61.,107.,-skinPoint.y)*63.;
+          // Let the forearm stay inside the cuff while the palm pitches.
+          float wrist=smoothstep(41.,84.,-skinPoint.y);
+          vec3 arm=vec3(-.89*position.x,position.y-4.,position.z);
+          P=mix(P,arm,wrist);
+          P.y-=smoothstep(82.,111.,-skinPoint.y)*35.;
           gl_Position=projectionMatrix*viewMatrix*vec4(P,1.);
         }`,
       fragmentShader:`
         varying vec3 skinPoint;
         varying vec3 obj;
+        uniform sampler2D creases;
         uniform vec3 knuckle;
         uniform vec3 tip;
         uniform float roll;
@@ -318,27 +504,25 @@
         varying float shade;
         void main(){
           vec3 n=normalize(N);
-          vec3 l=normalize(vec3(-.62,.55,.87));
-          float light=clamp(dot(l,n)*.49+.48,0.,1.);
+          vec3 l=normalize(vec3(-.66,.67,.78));
+          float light=clamp(dot(l,n)*.52+.456,0.,1.);
           float rim=pow(1.-max(n.z,0.),2.);
-          vec3 color=mix(vec3(.416,.196,.128),vec3(.987,.764,.64),light);
-          float pink=smoothstep(32.,82.,skinPoint.y)+.40*smoothstep(20.,36.,abs(skinPoint.x));
-          color+=vec3(.014,-.052,-.034)*pink;
-          color+=.089*vec3(1.,.78,.68)*pow(max(0.,dot(normalize(l+vec3(0.,0.,1.)),n)),28.);
-          color+=rim*vec3(.33,.173,.12);
-          color+=.014*(fract(sin(dot(floor(skinPoint.xy*4.),vec2(12.99,78.23)))*43758.5)-.5);
+          vec3 color=mix(vec3(.39,.15,.115),vec3(1.,.795,.693),light);
+          float pink=smoothstep(30.,95.,skinPoint.y)+.53*smoothstep(20.,36.,abs(skinPoint.x));
+          color+=vec3(.014,-.075,-.058)*pink;
+          color+=.078*vec3(1.,.87,.80)*pow(max(0.,dot(normalize(l+vec3(0.,0.,1.)),n)),31.);
+          color+=rim*vec3(.355,.164,.093);
+          color+=.021*(fract(sin(dot(floor(skinPoint.xy*4.),vec2(12.99,78.23)))*43758.5)-.5);
           // Fine palm folds follow their rest coordinates rather than sliding.
           vec2 p=skinPoint.xy;
-          float fingerX=p.x-.18*p.y;
-          float pip=fingerX < -11. ? 44. : (fingerX < 13. ? 48. : (fingerX<33. ? 37. : 18.));
-          float dip=fingerX < -11. ? 68. : (fingerX < 13. ? 76. : (fingerX<33. ? 62. : 37.));
-          float fingers=crease(p.y-pip+.69*sin(p.x*.24))+.78*crease(p.y-dip+.55*sin(p.x*.24));
-          float back=1.-smoothstep(0.,.9,abs(n.x));
-          color+=back*.028*vec3(1.,.73,.64)*smoothstep(8.,32.,p.y);
-          float palm=crease(p.y+11.+p.x*.27+.009*p.x*p.x)
-                      +crease(p.y+24.+.30*p.x-.007*p.x*p.x)
-                      +crease(length((p+vec2(35.,46.))*vec2(1.25,.91))-37.);
-          color*=1.-(.125*fingers+.052*palm)*smoothstep(-5.,8.,skinPoint.z);
+          float palmSide=smoothstep(-6.,6.,skinPoint.z);
+          float detail=texture2D(creases,p/128.+.5).r-.502;
+          color+=vec3(.37,.38,.32)*detail*palmSide;
+          float cushion=length((p-vec2(-4.,-17.))*vec2(.92,1.15));
+          color-=vec3(.058,.077,.066)*exp(-cushion*cushion/471.)*palmSide;
+          float thumbPad=length((p-vec2(-23.,-40.))*vec2(1.6,1.));
+          color+=vec3(.075,.030,.018)*exp(-thumbPad*thumbPad/414.)*palmSide;
+          color+=vec3(.02,-.029,-.012)*smoothstep(29.,48.,p.x)*palmSide;
           vec3 axis=normalize(tip-knuckle);
           vec3 across=normalize(cross(axis,vec3(.0,.0,1.)));
           vec3 top=cross(across,axis);
@@ -346,24 +530,28 @@
           vec2 uv=vec2(dot(delta,axis),dot(delta,across));
           float front=smoothstep(.5,4.,dot(delta,top));
           float contact=(1.-smoothstep(-52.,-42.,skinPoint.x))*roll*front*(1.-smoothstep(10.,16.,abs(uv.y)));
-          vec2 r=abs(uv-vec2(9.,0.))-vec2(2.05,1.05);
+          vec2 r=abs(uv-vec2(9.8,0.))-vec2(2.8,.87);
           float nail=length(max(r,0.))+min(max(r.x,r.y),0.)-4.35;
           color*=1.-contact*.13*crease(uv.x+1.9+.026*uv.y*uv.y);
           color*=1.-contact*.20*exp(-nail*nail*2.3);
-          vec3 shell=mix(vec3(.78,.383,.293),vec3(1.,.818,.769),.27+.44*light);
-          shell+=.11*exp(-pow(abs(uv.y+2.4),2.)*.6)+.11*smoothstep(13.,15.,uv.x);
+          vec3 shell=mix(vec3(.57,.105,.125),vec3(.998,.754,.655),.155+.40*light);
+          shell+=.22*exp(-pow(abs(uv.y+2.4),2.)*.9)+.13*smoothstep(14.,16.5,uv.x);
+          shell+=.13*(1.-smoothstep(3.2,5.1,length(uv-vec2(1.,0.))));
           color=mix(color,shell,(1.-smoothstep(-.9,.2,nail))*contact);
-          color=mix(color,vec3(.51,.23,.14),smoothstep(80.,123.,-P.y));
-          gl_FragColor=vec4(color*shade,1.-smoothstep(79.,121.,-P.y));
+          float cuff=smoothstep(68.,87.,-P.y-.115*P.x);
+          color*=mix(vec3(1.),vec3(.84,.69,.61),cuff);
+          gl_FragColor=vec4(color*shade,1.);
         }`,
-      transparent:true
+      transparent:false
     });
     const hand=new T.Mesh(model.mesh,material);
     hand.frustumCulled=false;
     // Palm towards the viewer: the left thumb is on the viewer's right.
-    hand.scale.set(-.958,1,1);
+    hand.scale.set(-.89,1,1);
     hand.position.set(-3,-4,0);
     scene.add(hand);
+    const sleeve=makeSleeve(T);
+    scene.add(sleeve);
     const canvas=renderer.domElement;
     canvas.className='lr-art';canvas.setAttribute('aria-hidden','true');
     const degrees=[.08,.235,.185,.13,-.06,.06];
@@ -373,7 +561,10 @@
       const yaw=k=>k<0 ? -.35 : degrees[k];
       const pitch=k=>k<0 ? -.03 : isTip(k) ? -.734 : -.255;
       hand.rotation.set(mix(pitch(i),pitch(j),t),mix(yaw(i),yaw(j),t),mix(i<0 ? .014 : 0,j<0 ? .014 : 0,t));
-      hand.position.x=-3-6*mix(+isTip(i),+isTip(j),t);
+      hand.position.x=-1-3*mix(+isTip(i),+isTip(j),t);
+      const bend=mix(+isTip(i),+isTip(j),t);
+      sleeve.position.set(-3-2*bend,-85+2*bend,-2);
+      sleeve.rotation.set(.21+.075*bend,-.072+hand.rotation.y*.38,-.095+.048*bend);
       material.uniforms.knuckle.value.copy(pose[3]);
       material.uniforms.tip.value.copy(pose[4]);
       material.uniforms.roll.value=mix(i<0?0:1,j<0?0:1,t);
@@ -398,72 +589,131 @@
 
   // Projected from the same open hand. Slow connections and non-WebGL
   // browsers get the same six points while the cards and audio keep time.
-  const openPoints=[[326.1,273.3],[326.3,88.5],[254.2,73],[187.7,112.4],[227.6,288.4],[274.9,271.5]];
+  const openPoints=[[327.2,273.4],[323.5,88.6],[261.3,73.3],[201.4,112.9],[236.8,288.6],[280.4,271.7]];
   function showBoard(board,animation){
-      const art=stage;
-      const img=board.querySelector('img');
-      if(img && !img.src.endsWith('/liuren-left-palm.webp'))img.src='../images/wentian-prototype-assets/liuren-left-palm.webp';
-      board.classList.add('lr-motion');
-      const size=Math.round(Math.min(724,board.clientWidth*Math.max(1.45,devicePixelRatio)));
-      if(art){
+    let art=stage;
+    const img=board.querySelector('img');
+    if(img && !img.src.endsWith('/liuren-silk-palm.webp'))img.src='../images/wentian-prototype-assets/liuren-silk-palm.webp';
+    board.classList.add('lr-motion');
+    const size=Math.round(Math.min(724,board.clientWidth*Math.max(1.45,devicePixelRatio)));
+    if(art){
+      art.resize(size);
+      board.prepend(art.canvas);
+    }
+    const buttons=Array.from(board.querySelectorAll('.liuren-palace-button'));
+    const lines=document.createElementNS('http://www.w3.org/2000/svg','svg');
+    lines.setAttribute('viewBox','0 0 600 600');
+    lines.setAttribute('aria-hidden','true');
+    lines.innerHTML='<defs><radialGradient id="lr-flare"><stop stop-color="#fff6bc"/><stop offset=".27" stop-color="#ffb431" stop-opacity=".78"/><stop offset="1" stop-color="#ffab25" stop-opacity="0"/></radialGradient></defs>'+
+      buttons.map(()=>'<g><path class="lr-route"/><path class="lr-spark" pathLength="1"/><circle class="lr-bloom" r="30" fill="url(#lr-flare)"/><circle class="lr-ring"/><circle class="lr-dot" r="5"/><circle class="lr-glint" r="3.8"/></g>').join('');
+    lines.classList.add('lr-lines');
+    const orbit=document.createElement('div');
+    orbit.className='lr-orbit';
+    board.append(orbit,lines);
+    audioFx.button(board);
+    const settled=buttons.findIndex(b=>b.classList.contains('is-final'));
+    const rows=[403,258,112,125,280,420];
+    const marks=buttons.map((btn,n)=>{
+      btn.style.setProperty('--row',rows[n]/6+'%');
+      const g=lines.children[n+1];
+      return {g,parts:g.children,hit:-Infinity};
+    });
+    let current=-1, prior=-1, changedAt=-Infinity;
+    const locate=(el,x,y)=>{
+      el.setAttribute('cx',x.toFixed(2));el.setAttribute('cy',y.toFixed(2));
+    };
+    function draw(i,j,t,lift,press,contact,now=0,landed=false){
+      // Finish loading mid-cast without restarting the count on a slow connection.
+      if(!art && stage){
+        art=stage;
         art.resize(size);
         board.prepend(art.canvas);
       }
-      const buttons=Array.from(board.querySelectorAll('.liuren-palace-button'));
-      const lines=document.createElementNS('http://www.w3.org/2000/svg','svg');
-      lines.setAttribute('viewBox','0 0 600 600');
-      lines.setAttribute('aria-hidden','true');
-      lines.innerHTML=buttons.map(()=>'<g><path/><circle r="5"/></g>').join('');
-      lines.classList.add('lr-lines');
-      board.append(lines);
-      audioFx.button(board);
-      const settled=buttons.findIndex(b=>b.classList.contains('is-final'));
-      function draw(i,j,t,lift,press,contact){
-        if(art && !art.lost)art.draw(i,j,t,lift,press);
-        buttons.forEach((btn,n)=>{
-          const active=contact===n;
-          btn.classList.toggle('lr-touch',active);
-          btn.style.setProperty('--pressure',active ? press.toFixed(2) : 0);
-          const g=lines.children[n];
-          g.classList.toggle('lit',active);
-          const [x,y]=art && !art.lost ? art.point(n) : openPoints[n];
-          const side=n<3,sy=side ? [399,271,143][n] : [166,294,422][n-3];
-          const sx=side?481:119, el=side?449:151;
-          g.children[0].setAttribute('d',`M${sx} ${sy}H${el}L${x} ${y}`);
-          g.children[1].setAttribute('cx',x);
-          g.children[1].setAttribute('cy',y);
-        });
+      if(art && !art.lost)art.draw(i,j,t,lift,press);
+      if(landed){
+        prior=current;
+        changedAt=now;
+        current=contact;
+        marks[current].hit=now;
       }
-      if(!animation || reduced.matches){
-        draw(-1,-1,1,0,0,settled);
-        if(settled>=0 && reduced.matches)audioFx.sound(0,true);
-        return;
-      }
-      const {keys,duration}=animation;
-      const origin=performance.now();
-      let n=0, lastTouch=-1, samples=0;
-      const frame=now=>{
-        if(!board.isConnected)return;
-        const time=now-origin;
-        if(++samples===10 && time>490 && size>410){
-          if(art && !art.lost)art.resize(410);
+      buttons.forEach((btn,n)=>{
+        // Keep the previous label legible until the next fingertip touches.
+        const {g,parts,hit}=marks[n];
+        const elapsed=now-hit;
+        const travel=clip(elapsed/174);
+        const active=current===n;
+        const light=active ? .53+.47*ease(elapsed/125) : n===prior ? 1-ease((now-changedAt)/206) : 0;
+        btn.classList.toggle('lr-touch',contact===n);
+        btn.classList.toggle('lr-current',active);
+        btn.style.setProperty('--light',light.toFixed(3));
+        btn.style.opacity=animation && current>=0 ? (.63+.37*light).toFixed(3) : '1';
+        g.classList.toggle('lit',active);
+        g.style.opacity=animation && current>=0 ? (.085+.915*light).toFixed(3) : '.93';
+        const [x,y]=art && !art.lost ? art.point(n) : openPoints[n];
+        const [path,spark,bloom,ring,dot,glint]=parts;
+        const right=n<3,tx=right?484:116,ty=rows[n]-8;
+        const cx=mix(x,tx,.54),cy=mix(y,ty,.85)+(n===2?-48:n===5?14:0);
+        const route=`M${x} ${y} Q${cx} ${cy} ${tx} ${ty}`;
+        path.setAttribute('d',route);
+        locate(dot,x,y);
+        const pulse=clip(elapsed/242);
+        const visible=pulse<1;
+        ring.style.opacity=bloom.style.opacity=visible?String(1-pulse):'0';
+        if(visible){
+          locate(bloom,x,y);locate(ring,x,y);
+          ring.setAttribute('r',7+ease(pulse)*26);
         }
-        // Give each contact at least one frame even if the GPU missed a beat.
-        if(n+1<keys.length && time>=keys[n+1].start && lastTouch===n)n++;
-        const key=keys[n],back=time>duration-550 && n===keys.length-1;
-        const overdue=lastTouch<n && time>key.start+key.duration;
-        const t=back ? (time-duration+550)/550 : overdue ? .76 : (time-key.start)/key.duration;
-        const landed=t>=.70 && lastTouch!==n;
-        if(landed)lastTouch=n;
-        const progress=ease((t-.015)/.683);
-        const press=back?0:ease((t-.50)/.20)*(1-ease((t-.81)/.19));
-        const prev=n ? keys[n-1].index : -1;
-        draw(back?key.index:prev,back?-1:key.index,progress,
-          Math.sin(Math.PI*progress),press,back||t>=.70 ? key.index : -1);
-        if(landed)audioFx.sound(n,n===keys.length-1);
-        if(time<duration && !reduced.matches) requestAnimationFrame(frame);
-      };
-      frame(origin);
+        spark.style.opacity=glint.style.opacity=travel<1?String(1-ease((travel-.79)/.21)):'0';
+        if(travel<1){
+          const u=1-travel;
+          spark.setAttribute('d',route);
+          spark.setAttribute('stroke-dashoffset',.25-travel);
+          locate(glint,u*u*x+2*u*travel*cx+travel*travel*tx,u*u*y+2*u*travel*cy+travel*travel*ty);
+        }
+      });
+    }
+    if(!animation || reduced.matches){
+      draw(-1,-1,1,0,0,settled);
+      if(settled>=0){
+        const source=buttons[settled];
+        const verdict=document.createElement('div');
+        verdict.className='lr-verdict';
+        verdict.setAttribute('aria-hidden','true');
+        verdict.innerHTML='<span></span><strong></strong><em></em>';
+        verdict.firstChild.textContent=document.documentElement.lang==='en'?'Result':'落宫';
+        for(const tag of ['strong','em']){
+          verdict.querySelector(tag).textContent=source.querySelector(tag).textContent;
+        }
+        board.append(verdict);
+        if(reduced.matches)audioFx.sound(0,true);
+      }
+      return;
+    }
+    const {keys,duration}=animation;
+    const origin=performance.now();
+    let n=0, lastTouch=-1, samples=0;
+    const frame=now=>{
+      if(!board.isConnected)return;
+      const time=now-origin;
+      samples++;
+      if(samples===9 && time>380 && size>398 && art && !art.lost)art.resize(398);
+      if(samples===18 && time>1100 && size>334 && art && !art.lost)art.resize(334);
+      // Give each contact at least one frame even if the GPU missed a beat.
+      if(n+1<keys.length && time>=keys[n+1].start && lastTouch===n)n++;
+      const key=keys[n],back=time>duration-550 && n===keys.length-1;
+      const overdue=lastTouch<n && time>key.start+key.duration;
+      const t=back ? (time-duration+550)/550 : overdue ? .76 : (time-key.start)/key.duration;
+      const landed=t>=.70 && lastTouch!==n;
+      if(landed)lastTouch=n;
+      const progress=ease((t-.015)/.683);
+      const press=back?0:ease((t-.50)/.20)*(1-ease((t-.81)/.19));
+      const prev=n ? keys[n-1].index : -1;
+      draw(back?key.index:prev,back?-1:key.index,progress,
+        Math.sin(Math.PI*progress),press,back||t>=.70 ? key.index : -1,time,landed);
+      if(landed)audioFx.sound(n,n===keys.length-1);
+      if(time<duration && !reduced.matches) requestAnimationFrame(frame);
+    };
+    frame(origin);
   }
 
   // Use the original calendar, palace order, results and navigation.
@@ -474,7 +724,7 @@
     ? originalTime(result) : rhythm(result).duration;
   window.renderLiurenPath = (result,reveal,options)=>{
     run=options?.animate ? rhythm(result) : null;
-    return originalPath(result,reveal,options).replace('liuren-hand-board-base.webp','liuren-left-palm.webp');
+    return originalPath(result,reveal,options).replace('liuren-hand-board-base.webp','liuren-silk-palm.webp');
   };
   function mount(){
     const board=document.querySelector('#liuren-path .liuren-hand-board:not(.lr-motion)');
@@ -484,7 +734,7 @@
       showBoard(board,animation);
     } catch {
       stage=null;
-      board.querySelectorAll('.lr-art,.lr-lines,.lr-audio').forEach(el=>el.remove());
+      board.querySelectorAll('.lr-art,.lr-lines,.lr-orbit,.lr-audio').forEach(el=>el.remove());
       showBoard(board,animation);
     }
   }

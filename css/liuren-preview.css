@@ -1,61 +1,111 @@
-/* Six cards remain in their original counting order. */
+/* Standalone left-palm study. The original numerals, names and readings
+   are rendered by the app, in the original palace order. */
 .liuren-hand-board.lr-motion {
-  aspect-ratio:1;
-  background:radial-gradient(ellipse at 50% 45%,#684326 0,#382318 52%,#20140f 94%);
-  box-shadow:inset 0 0 0 1px #ae7945,0 10px 22px #432d1b22;
+  aspect-ratio:1; isolation:isolate; container-type:inline-size;
+  background:radial-gradient(ellipse at 53% 56%,#6b4328 0,#392317 39%,#201410 74%,#170e0c 100%);
+  box-shadow:inset 0 0 0 1px #84552c,0 12px 26px #432d1b24;
 }
-.liuren-hand-board.lr-motion img { display:block; width:100%; animation:none; }
+.liuren-hand-board.lr-motion img {display:block;position:relative;z-index:1;width:100%;animation:none}
 .liuren-hand-board.lr-motion .lr-art ~ img,.lr-motion .liuren-palace-pulses {display:none}
-.lr-motion::before,.lr-motion::after {
+.lr-motion::before,.lr-motion::after,.lr-motion .lr-orbit {
   position:absolute;content:'';pointer-events:none;inset:6px;
-  border:1px solid #d3a05b48;border-radius:14px;
+  border:1px solid #daa4564d;border-radius:14px;
 }
 .lr-motion::after {
-  inset:12%;border-radius:50%;border:1px solid #dba66040;
-  box-shadow:0 0 0 4px #0000,0 0 0 5px #ecb9651a,inset 0 0 0 13px #0000,inset 0 0 0 14px #edb75a21;
+  inset:19.5%;border-radius:50%;border:1px solid #ffd18531;
+  box-shadow:0 0 0 4px #23140a1f,0 0 0 5px #ffcf7621,inset 0 0 0 8px #0000,inset 0 0 0 9px #edb75a1a;
+}
+.lr-motion .lr-orbit {
+  inset:18%;border:0;border-radius:50%;
+  background:repeating-conic-gradient(#f8bf6d50 0 .38deg,transparent .38deg 4deg);
+  -webkit-mask:radial-gradient(closest-side,transparent 94%,#000 95%,#000 97%,transparent 98%);
+  mask:radial-gradient(closest-side,transparent 94%,#000 95%,#000 97%,transparent 98%);
 }
 .lr-motion .lr-art,.lr-motion .lr-lines {position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
-.lr-motion .lr-lines path {stroke:#ecc07996;fill:none;stroke-width:1.5}
-.lr-motion .lr-lines circle {stroke:#603719;fill:#ffda89;stroke-width:1.5}
-.lr-motion .lr-lines .lit path {stroke:#ffce69;stroke-width:2.5}
-.lr-motion .lr-lines .lit circle {fill:#ffefb2;stroke:#be441c;stroke-width:3;r:5px}
-.liuren-hand-board.lr-motion .liuren-palace-button {
+.lr-motion .lr-lines path {fill:none;stroke-linecap:round}
+.lr-motion .lr-route {stroke:#f4c279aa;stroke-width:1.4}
+.lr-motion .lr-spark {stroke:#fff3b9;stroke-width:3;stroke-dasharray:.25 1.2}
+.lr-motion .lr-dot {stroke:#783f28;fill:#ffe094;stroke-width:1.6}
+.lr-motion .lr-ring {fill:none;stroke:#ffe298;stroke-width:2}
+.lr-motion .lit .lr-route {stroke:#ffd88a;stroke-width:1.9}
+.lr-motion .lit .lr-dot {fill:#fff7c1;stroke:#b23b19;stroke-width:2.5}
+.lr-motion .lr-glint {fill:#fffad2;stroke:#ffe995;stroke-width:1.5}
+.lr-motion .liuren-palace-layer{z-index:2}
+.liuren-hand-board.lr-motion .liuren-palace-button,
+.liuren-hand-board.lr-motion.is-revealed .liuren-palace-button.is-final {
+  --light:0;
   opacity:1;animation:none;filter:none;
-  transform:translate(-50%,-50%) scale(calc(1 - var(--pressure,0)*.06));
-  left:87%;height:14%;min-height:37px;width:15%;min-width:36px;
-  display:grid;grid-template-columns:1fr 1fr;align-content:center;gap:3px 0;
-  padding:2px 3px;color:#fbe9c4;border-radius:9px;border:1px solid #cd995155;
-  box-shadow:inset 0 1px #ffebc11a;
-  background:linear-gradient(155deg,#593622,#392116);
+  transform:translate(-50%,-50%) scale(calc(1 + var(--light)*.11));transform-origin:center;
+  width:19%;height:15%;display:grid;grid-template-columns:1fr 1fr;
+  align-content:center;gap:5px 0;left:var(--column,87.5%);top:var(--row);
+  padding:0;color:#efcf99;border:0;box-shadow:none;border-radius:0;
+  background:none;isolation:isolate;
 }
-.lr-motion .liuren-palace-button::before,.lr-motion .liuren-palace-button::after {display:none}
-.liuren-hand-board.lr-motion .liuren-palace-button:nth-child(n+4){left:13%}
-.liuren-hand-board.lr-motion .liuren-palace-button:nth-child(1){top:66.5%}
-.liuren-hand-board.lr-motion .liuren-palace-button:nth-child(2){top:45.17%}
-.liuren-hand-board.lr-motion .liuren-palace-button:nth-child(3){top:23.83%}
-.liuren-hand-board.lr-motion .liuren-palace-button:nth-child(4){top:27.67%}
-.liuren-hand-board.lr-motion .liuren-palace-button:nth-child(5){top:49%}
-.liuren-hand-board.lr-motion .liuren-palace-button:nth-child(6){top:70.33%}
+.liuren-hand-board.lr-motion .liuren-palace-button:nth-child(n+4){--column:12.5%}
+.lr-motion .liuren-palace-button::after{display:none}
+.lr-motion .liuren-palace-button::before {
+  inset:-30% -35%;border:0;z-index:-1;
+  background:radial-gradient(ellipse,#e49a344f,transparent 69%);
+  opacity:var(--light);
+}
 .liuren-hand-board.lr-motion .liuren-palace-button strong {
-  grid-area:1/1/2/3; margin:0; font:700 15px/1.1 "Songti SC","Noto Serif CJK SC",serif;
+  grid-area:1/1/2/3;margin:0; font:700 17px/1.14 "Songti SC","Noto Serif CJK SC","STSong",serif;
+  font-size:clamp(14px,5.1cqw,20px);letter-spacing:.09em;padding-left:.09em;
+  transition:color .14s ease-out;text-shadow:0 2px 3px #1b0909,0 0 10px rgba(255,190,67,var(--light));white-space:nowrap;
 }
 .liuren-hand-board.lr-motion .liuren-palace-button i,
 .liuren-hand-board.lr-motion .liuren-palace-button em {
-  color:#edc285; font-size:10px;line-height:1;background:none;width:auto;height:auto;margin:0;
+  transition:color .14s ease-out;color:#d2a569;font-size:10px;line-height:1;font-weight:500;
+  font-style:normal;background:none;width:auto;height:auto;border-radius:0;margin:0;
 }
-.liuren-hand-board.lr-motion .liuren-palace-button.lr-touch {
-  color:#431d08;background:linear-gradient(140deg,#fff2cd,#ecb45d);
-  border-color:#ffeca7;box-shadow:0 0 15px #ffc25963,0 2px 4px #19090066;
+.liuren-hand-board.lr-motion .liuren-palace-button i {
+  font-family:Georgia,serif;font-size:11px;justify-self:end;padding:0 6px 0 0;border-right:1px solid #e2b66a78;
 }
-.liuren-hand-board.lr-motion .lr-touch i,.liuren-hand-board.lr-motion .lr-touch em {color:#884322}
-html[lang="en"] .liuren-hand-board.lr-motion .liuren-palace-button strong {font:700 9px/1.1 sans-serif}
-html[lang="en"] .liuren-hand-board.lr-motion .liuren-palace-button em {font-size:7px}
+.liuren-hand-board.lr-motion .liuren-palace-button em {justify-self:start;padding-left:6px}
+.liuren-hand-board.lr-motion .liuren-palace-button.lr-current { color:#fff4c0 }
+.liuren-hand-board.lr-motion .lr-current em,.liuren-hand-board.lr-motion .lr-current i { color:#ffda89 }
+html[lang="en"] .liuren-hand-board.lr-motion .liuren-palace-button strong {font:600 10px/1.1 sans-serif;letter-spacing:0;padding:0}
+html[lang="en"] .liuren-hand-board.lr-motion .liuren-palace-button em {font-size:8px;padding-left:3px}
+html[lang="en"] .liuren-hand-board.lr-motion .liuren-palace-button i {font-size:9px;padding-right:3px}
+html[lang="en"] .liuren-hand-board.lr-motion .liuren-palace-button {grid-template-columns:29% 71%}
 
-.lr-motion.is-casting .lr-lines g:not(.lit) { opacity:.12 }
-.lr-motion.is-casting .liuren-palace-button:not(.lr-touch){opacity:.8}
-.lr-motion.is-revealed .lr-lines g:not(.lit) {opacity:.42}
-.liuren-hand-board.lr-motion.is-revealed .liuren-palace-button.is-final {animation:none}
-
+.lr-verdict {
+  position:absolute;inset:0;z-index:3;pointer-events:none;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  color:#ffdc9f;background:radial-gradient(closest-side,#301910eb 0%,#2a170fd9 65%,#1d100cbb 100%);
+  animation:lr-veil .55s ease-out both;
+}
+.lr-verdict::before,.lr-verdict::after {
+  content:"";position:absolute;inset:20%;border-radius:50%;border:1px solid #efbd645e;
+  box-shadow:0 0 24px #ffc26615,inset 0 0 28px #f7c76b11;animation:lr-focus .72s cubic-bezier(.18,.7,.32,1) both;
+}
+.lr-verdict::after{inset:21.4%;border-color:#ffd59d28}
+.lr-verdict span {display:flex;align-items:center;gap:12px;letter-spacing:.32em;padding-left:.32em;font:500 13px/1.3 "Songti SC",serif}
+.lr-verdict span::before,.lr-verdict span::after {content:"";width:31px;height:1px;background:linear-gradient(90deg,transparent,#ffd386)}
+.lr-verdict span::after{transform:rotate(180deg)}
+.lr-verdict strong {
+  font:700 44px/1.2 "Songti SC","Noto Serif CJK SC","STSong",serif; font-size:14cqw;
+  letter-spacing:.12em;padding-left:.12em;color:#ffdfa1;margin:9px 0 13px;
+  text-shadow:0 0 22px #ffac403b,0 3px 4px #280c07;
+  animation:lr-name .48s .06s ease-out both;
+}
+.lr-verdict em {
+  font:600 15px/1 "Songti SC",serif; color:#ffefcd;border:1px solid #e9916c;
+  background:#a33620;box-shadow:inset 0 0 0 2px #942c1d;border-radius:5px;
+  padding:5px 6px;transform:rotate(-5deg)
+}
+html[lang="en"] .lr-verdict strong {font-size:7.5cqw;letter-spacing:.01em;padding:0}
+html[lang="en"] .lr-verdict em {font-size:12px}
+.lr-motion.is-revealed .liuren-palace-layer,.lr-motion.is-revealed .lr-lines {opacity:0}
+.liuren-hand-board.lr-motion.is-revealed .lr-art,.liuren-hand-board.lr-motion.is-revealed img{animation:lr-back .48s ease-out both}
+@keyframes lr-focus {from{opacity:0;transform:scale(1.28)}to{opacity:1;transform:scale(1)}}
+@keyframes lr-veil {from{opacity:0}to{opacity:1}}
+@keyframes lr-name {from{opacity:0;transform:translateY(9px) scale(.92)}to{opacity:1;transform:none}}
+@keyframes lr-back {from{opacity:1}to{opacity:0}}
+@media(prefers-reduced-motion:reduce){
+  .lr-motion.is-revealed .lr-art,.lr-motion.is-revealed img{opacity:0}
+  .liuren-hand-board.lr-motion * {animation:none!important;transition:none!important}
+}
 .lr-motion .lr-audio {
   position:absolute; z-index:5; bottom:3.5%; right:5.5%; width:40px; height:40px;
   display:grid; place-items:center; padding:0; border:0; border-radius:50%;
