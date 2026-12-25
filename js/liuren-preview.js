@@ -597,18 +597,110 @@
   // Projected from the same open hand. Slow connections and non-WebGL
   // browsers get the same six points while the cards and audio keep time.
   const openPoints=[[272.8,273.4],[276.5,88.6],[338.7,73.3],[398.6,112.9],[363.2,288.6],[319.6,271.7]];
+  // Left-hand contact positions rendered from this same rig, for non-WebGL devices.
+  const posePoints=[
+    [[252.6,267.9],[247.7,89.1],[308.7,79.3],[362.7,109.3],[348.3,281.6],[303.6,270.6]],
+    [[252.8,271.9],[226.1,196.9],[287.8,83.7],[343.4,93.6],[347.3,261.2],[304.2,263.4]],
+    [[256.5,266.5],[243.4,100.1],[275.4,189.7],[344.5,110.3],[349.6,267.1],[303.7,267.9]],
+    [[258.8,261.8],[254.4,99.3],[313.3,82.5],[334.1,207.7],[349.1,267.9],[309.8,263.1]],
+    [[258.8,268.8],[261.4,88.3],[327.1,80.1],[362,103.8],[352.2,282],[309.6,270.7]],
+    [[253.7,272],[251.2,93.8],[295.9,71.9],[363.8,120.1],[349.1,284.4],[302.5,267.4]]
+  ];
   const poster='liuren-silk-palm.webp?v=5';
+  // The time, process, reading, advice, copy data and chat are still supplied
+  // by the original screen. Only adjust the surrounding controls here.
+  function arrange(board,result,animation,settled){
+    const panel=board.closest('.liuren-panel');
+    const en=isWentianEnglishUi();
+    const find=s=>panel.querySelector(s);
+    const header=panel.parentElement;
+    header.querySelector('[data-node-id="lr46-back-hit"]')?.setAttribute('aria-label',en?'Back':'返回');
+    header.querySelector('[data-node-id="lr46-tutorial-hit"]')?.setAttribute('aria-label',en?'Help':'教程');
+    panel.dataset.phase=animation ? 'counting' : settled>=0 ? 'done' : 'ready';
+    const time=find('.liuren-preview strong');
+    if(time)time.textContent=formatWentianDateTime(result.date);
+    const picker=find('.liuren-time-picker');
+    if(picker){
+      const now=picker.querySelector('[data-action="liuren-use-now"]');
+      now.className='lr-clock';
+      now.textContent=en ? 'Refresh' : '重新取时';
+      picker.replaceWith(now);
+    }
+    const start=find('[data-liuren-start-text]');
+    if(!animation)start.textContent=settled>=0 ? (en?'Replay':'重看推演') : (en?'Start':'开始起课');
+    const prompt=find('.is-waiting .liuren-summary');
+    if(prompt)prompt.textContent=en?'Focus on one question. Ask it once.':'心中默念一件事，一事一问';
+    find('.liuren-reset-action').textContent=animation ? (en?'Cancel':'取消起课') : (en?'Reset':'重新定念');
+    const totals=[result.lunar.month,result.lunar.day,result.hourNumber];
+    const summary=find('.liuren-process-head');
+    if(summary){
+      summary.querySelector('strong').textContent=en
+        ? formatLiurenLunarCompactEn(result.lunar,result.hourName)
+        : formatLiurenLunarBrief(result.lunar,result.hourName);
+      summary.querySelector('em').textContent=getLiurenVisualSequence(result).length+(en?' taps':' 次');
+      panel.querySelectorAll('.liuren-process-step').forEach((row,i)=>{
+        const note=document.createElement('b');
+        note.className='lr-taps';
+        note.textContent=en ? totals[i]+(totals[i]===1?' tap':' taps') : '点 '+totals[i]+' 次';
+        row.append(note);
+      });
+      const rule=document.createElement('p');
+      rule.className='lr-rule';
+      rule.textContent=en?'Every count includes the first tap before moving.':'每段起点先点一次，再按步数移动。';
+      find('.liuren-process-list').prepend(rule);
+      summary.parentElement.addEventListener('toggle',scheduleLiurenScreenLayout);
+    }
+    const track=find('#liuren-track');
+    const labels=en ? ['Month','Day','Hour'] : ['月令','日辰','时辰'];
+    const indexes=[result.monthPalaceIndex,result.dayPalaceIndex,result.palaceIndex];
+    const cells=totals.map((total,i)=>{
+      const col=document.createElement('div');
+      col.className='lr-leg';
+      const label=document.createElement('span'),value=document.createElement('strong');
+      label.textContent=labels[i];
+      value.textContent=total+(en?(total===1?' tap':' taps'):' 次');
+      col.append(label,value);
+      return col;
+    });
+    track.replaceChildren(...cells);
+    const advance=(leg,done)=>{
+      const cell=cells[leg];
+      cell.classList.toggle('counting',!done);
+      if(done){
+        cell.classList.add('arrived');
+        cell.lastChild.textContent=getLiurenPalaceDisplay(indexes[leg]).name;
+      }
+    };
+    if(settled>=0)cells.forEach((_,i)=>advance(i,true));
+    scheduleLiurenScreenLayout();
+    return advance;
+  }
+
   function showBoard(board,animation){
     let art=stage;
     const img=board.querySelector('img');
-    if(img && !img.src.endsWith('/'+poster))img.src='../images/wentian-prototype-assets/'+poster;
+    const buttons=Array.from(board.querySelectorAll('.liuren-palace-button'));
+    const finalIndex=buttons.findIndex(btn=>btn.classList.contains('is-final'));
+    const advance=arrange(board,shownResult,animation,finalIndex);
+    let points=openPoints;
+    if(!art && animation){
+      // Avoid a gap on devices without WebGL when a new finger pose lands.
+      for(let n=0;n<posePoints.length;n++){
+        const frame=new Image();
+        frame.src='../images/wentian-prototype-assets/liuren-pose-'+n+'.webp';
+      }
+    }
+    function staticPose(index){
+      if(index<0 || !img || points===posePoints[index])return;
+      points=posePoints[index];
+      img.src='../images/wentian-prototype-assets/liuren-pose-'+index+'.webp';
+    }
     board.classList.add('lr-motion');
     const size=Math.round(Math.min(724,board.clientWidth*Math.max(1.45,devicePixelRatio)));
     if(art){
       art.resize(size);
       board.prepend(art.canvas);
     }
-    const buttons=Array.from(board.querySelectorAll('.liuren-palace-button'));
     const lines=document.createElementNS('http://www.w3.org/2000/svg','svg');
     lines.setAttribute('viewBox','0 0 600 600');
     lines.setAttribute('aria-hidden','true');
@@ -619,7 +711,7 @@
     orbit.className='lr-orbit';
     board.append(orbit,lines);
     audioFx.button(board);
-    const settled=buttons.findIndex(b=>b.classList.contains('is-final'));
+
     const rows=[403,258,112,125,280,420];
     const marks=buttons.map((btn,n)=>{
       btn.style.setProperty('--row',rows[n]/6+'%');
@@ -629,7 +721,7 @@
     const step=animation?.interval || 320;
     const trail=Math.min(265,step*.8);
     const fade=Math.min(310,step*1.18);
-    let current=-1;
+    let current=-1,currentStep=-1;
     const locate=(el,x,y)=>{
       el.setAttribute('cx',x.toFixed(2));el.setAttribute('cy',y.toFixed(2));
     };
@@ -640,15 +732,16 @@
         art.resize(size);
         board.prepend(art.canvas);
       }
+      const ending=finalIndex>=0 || (animation && currentStep===animation.keys.length-1 && contact>=0);
       if(art && !art.lost){
-        if(reduced.matches) {
+        if(reduced.matches && !ending){
           if(!art.staticPose)art.draw(-1,-1,1,0,0);
           art.staticPose=true;
-        } else {
+        }else{
           art.staticPose=false;
           art.draw(i,j,t,lift,press);
         }
-      }
+      } else if(ending || (landed && !reduced.matches))staticPose(contact);
       if(landed){
         if(current>=0)marks[current].left=now;
         current=contact;
@@ -665,10 +758,10 @@
         btn.classList.toggle('lr-touch',contact===n);
         btn.classList.toggle('lr-current',active);
         btn.style.setProperty('--light',light.toFixed(3));
-        btn.style.opacity=animation && current>=0 ? (.63+.37*light).toFixed(3) : '1';
+        btn.style.opacity=current>=0 ? (.63+.37*light).toFixed(3) : '1';
         g.classList.toggle('lit',active);
-        g.style.opacity=animation && current>=0 ? (.085+.915*light).toFixed(3) : '.93';
-        const [x,y]=art && !art.lost ? art.point(n) : openPoints[n];
+        g.style.opacity=current>=0 ? (.085+.915*light).toFixed(3) : '.93';
+        const [x,y]=art && !art.lost ? art.point(n) : points[n];
         const [path,spark,bloom,ring,dot,glint]=parts;
         const right=n>=3,tx=right?484:116,ty=rows[n]-8;
         const cx=mix(x,tx,.54),cy=mix(y,ty,.85)+(n===2?-48:n===5?14:0);
@@ -693,19 +786,15 @@
       });
     }
     if(!animation){
-      draw(-1,-1,1,0,0,settled);
-      if(settled>=0){
-        const source=buttons[settled];
-        const verdict=document.createElement('div');
-        verdict.className='lr-verdict';
-        verdict.setAttribute('aria-hidden','true');
-        verdict.innerHTML='<span></span><strong></strong><em></em>';
-        verdict.firstChild.textContent=document.documentElement.lang==='en'?'Result':'落宫';
-        for(const tag of ['strong','em']){
-          verdict.querySelector(tag).textContent=source.querySelector(tag).textContent;
-        }
-        board.append(verdict);
+      // Hold the exact last pose including pad contact and the lit leader.
+      if(finalIndex>=0){
+        current=finalIndex;
+        marks[current].hit=0;
       }
+      draw(finalIndex,finalIndex,1,0,finalIndex>=0?1:0,finalIndex,720);
+      board.addEventListener('lr-model-ready',()=>{
+        draw(finalIndex,finalIndex,1,0,finalIndex>=0?1:0,finalIndex,720);
+      },{once:true});
       return;
     }
     const {keys,duration}=animation;
@@ -714,7 +803,10 @@
     const phases=en ? ['Month','Day','Hour'] : ['数月','数日','数时'];
     function count(n){
       if(!counter)return;
-      const label=phases[keys[Math.max(n,0)].leg];
+      const leg=keys[Math.max(n,0)].leg;
+      const label=phases[leg];
+      advance(leg,n>=0 && keys[n+1]?.leg!==leg);
+      counter.parentElement.style.setProperty('--progress',100*(n+1)/keys.length+'%');
       const total=(n+1)+' / '+keys.length;
       counter.textContent=label+(en ? ' · '+total+' taps' : ' · 已点 '+total+' 次');
     }
@@ -731,16 +823,16 @@
       if(samples===18 && time>1100 && size>334 && art && !art.lost)art.resize(334);
       // Give each contact at least one frame even if the GPU missed a beat.
       if(n+1<keys.length && time>=keys[n+1].start && lastTouch===n)n++;
-      const key=keys[n],back=time>duration-350 && lastTouch===keys.length-1;
+      const key=keys[n];
       const landed=time>=key.hit && lastTouch!==n;
       if(landed)lastTouch=n;
-      const t=clip(back ? (time-duration+350)/350 : (time-key.start)/key.travel);
+      currentStep=n;
+      const t=clip((time-key.start)/key.travel);
       const progress=ease(t);
-      const press=(n || back ? 1-ease(t/.24) : 0)+(back ? 0 : ease((t-.7)/.3));
+      const press=(n ? 1-ease(t/.24) : 0)+ease((t-.7)/.3);
       const prev=n ? keys[n-1].index : -1;
-      const lift=Math.sin(Math.PI*progress)*(!back && prev===key.index ? 1.6 : 1);
-      draw(back?key.index:prev,back?-1:key.index,progress,
-        lift,press,lastTouch===n ? key.index : -1,time,landed);
+      const lift=Math.sin(Math.PI*progress)*(prev===key.index ? 1.6 : 1);
+      draw(prev,key.index,progress,lift,press,lastTouch===n ? key.index : -1,time,landed);
       if(landed){
         count(n);
         audioFx.sound(n,n===keys.length-1);
@@ -755,7 +847,7 @@
   // Only this standalone page replaces the fixed timeout with a completion
   // callback. A reset, navigation or new cast invalidates the previous run.
   const originalPath=window.renderLiurenPath;
-  let run=null,stage=null;
+  let run=null,stage=null,shownResult=null;
   window.getLiurenVisualDurationMs=result=>rhythm(result).duration;
   window.calculateLiurenFromInputs=()=>{
     cancelLiurenReveal();
@@ -779,12 +871,14 @@
     };
   };
   window.renderLiurenPath = (result,reveal,options)=>{
+    shownResult=result;
     run=options?.animate ? rhythm(result) : null;
     return originalPath(result,reveal,options).replace('liuren-hand-board-base.webp',poster);
   };
   function mount(){
     const board=document.querySelector('#liuren-path .liuren-hand-board:not(.lr-motion)');
     if(!board)return;
+    if(!shownResult)shownResult=getLiurenResultByDate(getLiurenInputDate());
     const animation=board.classList.contains('is-casting') ? run : null;
     try {
       showBoard(board,animation);
@@ -802,11 +896,6 @@
     fetch('../vendor/liuren-hand/right.glb').then(r=>r.arrayBuffer())
   ]).then(([T,data])=>{
     stage=makeStage(T,data);
-    const board=document.querySelector('#liuren-path .lr-motion.is-idle');
-    if(board){
-      stage.resize(Math.round(Math.min(724,board.clientWidth*Math.max(1.45,devicePixelRatio))));
-      board.prepend(stage.canvas);
-      stage.draw(-1,-1,1,0,0);
-    }
+    document.querySelector('#liuren-path .lr-motion')?.dispatchEvent(new Event('lr-model-ready'));
   }).catch(()=>{stage=null;});
 })();
