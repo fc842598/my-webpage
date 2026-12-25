@@ -1,4 +1,4 @@
-/* Standalone left-palm study. The original numerals, names and readings
+/* Mobile left palm. The original palace names and readings
    are rendered by the app, in the original palace order. */
 [data-liuren-start-text]{font-variant-numeric:tabular-nums}
 .liuren-hand-board.lr-motion {
@@ -59,14 +59,11 @@
   transition:color .14s ease-out;color:#d2a569;font-size:10px;line-height:1;font-weight:500;
   font-style:normal;background:none;width:auto;height:auto;border-radius:0;margin:0;
 }
-.liuren-hand-board.lr-motion .liuren-palace-button i {
-  font-family:Georgia,serif;font-size:11px;justify-self:end;padding:0 6px 0 0;border-right:1px solid #e2b66a78;
-}
-.liuren-hand-board.lr-motion .liuren-palace-button em {justify-self:start;padding-left:6px}
+.liuren-hand-board.lr-motion .liuren-palace-button em {grid-column:1/-1;justify-self:center;padding:0;font-size:13px;font-weight:600}
 .liuren-hand-board.lr-motion .liuren-palace-button.lr-current { color:#fff4c0 }
 .liuren-hand-board.lr-motion .lr-current em,.liuren-hand-board.lr-motion .lr-current i { color:#ffda89 }
 html[lang="en"] .liuren-hand-board.lr-motion .liuren-palace-button strong {font:600 10px/1.1 sans-serif;letter-spacing:0;padding:0}
-html[lang="en"] .liuren-hand-board.lr-motion .liuren-palace-button em {font-size:8px;padding-left:3px}
+html[lang="en"] .liuren-hand-board.lr-motion .liuren-palace-button em {font-size:10px;padding:0}
 html[lang="en"] .liuren-hand-board.lr-motion .liuren-palace-button i {font-size:9px;padding-right:3px}
 html[lang="en"] .liuren-hand-board.lr-motion .liuren-palace-button {grid-template-columns:29% 71%}
 
@@ -124,35 +121,23 @@ html[lang="en"] .liuren-hand-board.lr-motion .liuren-palace-button {grid-templat
 .liuren-panel .liuren-preview em{font-size:13px;font-weight:500;color:#866044}
 .liuren-panel .lr-clock{
   display:flex;align-items:center;justify-content:center;gap:6px;height:44px;
-  color:var(--rust);font:600 13px/1 sans-serif;border:none;background:transparent;padding:0 4px
+  color:#852f1c;font:650 14px/1 sans-serif;border:1px solid #d4a17b;border-radius:13px;background:#ffebd4;padding:0 13px;box-shadow:0 2px 4px #8d492413
 }
+.liuren-panel .lr-clock:active{background:#f4d3b3;transform:translateY(1px)}
 .lr-clock::before{
   content:'';display:inline-block;width:16px;height:16px;
   background:center/contain no-repeat url("data:image/svg+xml,%3Csvg viewBox='0 0 24 24' fill='none' stroke='%23993822' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M21 4v6h-6M21 10a9 9 0 1 0-1 7'/%3E%3C/svg%3E")
 }
 #liuren-path{order:1}
 .liuren-panel .liuren-hand-board{margin:0}
-.liuren-panel .liuren-track{
-  display:grid;order:2;position:relative;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;
-  background:linear-gradient(180deg,#f3e4cc66,#fffaf1);border:1px solid #e8d4b1;
-  border-top:none;border-radius:0 0 18px 18px;margin: -20px 5px 0;
-  padding:36px 0 14px;z-index:0;
-}
 #liuren-path{position:relative;z-index:1}
-.lr-leg{display:grid;justify-items:center;text-align:center;gap:4px;position:relative;color:#846247}
-.lr-leg+.lr-leg:before{content:"";position:absolute;left:0;top:4px;bottom:4px;border-left:1px solid #dec9a6}
-.lr-leg span{font-size:12px;line-height:16px;letter-spacing:.1em}
-.lr-leg strong{font-size:16px;line-height:23px;font-weight:600;color:#543725}
-.lr-leg.arrived strong{font:700 19px/23px "STSong","Songti SC",serif;letter-spacing:.05em}
-.lr-leg.counting strong,.lr-leg.counting,.lr-leg:last-child.arrived strong{color:var(--rust)}
-.lr-leg.counting::after{content:"";position:absolute;bottom:-14px;width:46px;height:3px;background:#b85736;border-radius:8px}
-html[lang=en] .lr-leg strong{font-size:13px;letter-spacing:0}
+#liuren-track{display:none}
 .liuren-panel #liuren-result{order:3}
 .liuren-panel #liuren-process{order:4}
 .liuren-panel .liuren-start{order:5}
 .liuren-panel .liuren-actions{order:6}
 .liuren-panel .liuren-result-card.is-waiting{
-  background:none;margin:0;padding:19px 0 3px;text-align:center;border:0;box-shadow:none
+  background:none;margin:0;padding:20px 0 4px;text-align:center;border:0;box-shadow:none
 }
 .liuren-panel .is-waiting .liuren-result-top,.liuren-panel .liuren-casting-card{display:none}
 .liuren-panel .is-waiting .liuren-summary{
@@ -166,7 +151,7 @@ html[lang=en] .lr-leg strong{font-size:13px;letter-spacing:0}
   height:50px;border-radius:15px;border:1px solid #9c361f;
   color:#fff7e9;background:linear-gradient(160deg,#bf5135,#982f1e);
   box-shadow:inset 0 0 0 3px #ad3c28,inset 0 0 0 4px #fbd6a350,0 7px 14px #98351f21;
-  font-size:17px;font-weight:650;letter-spacing:.08em;
+  font-size:18px;font-weight:650;letter-spacing:.08em;
 }
 .liuren-panel .liuren-start:disabled{
   cursor:default;opacity:1;letter-spacing:0;margin-top:20px;

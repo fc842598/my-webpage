@@ -1,8 +1,18 @@
-// Isolated preview. Joint coordinates in mm, palm facing +Z. Source mesh:
+// Mobile Liuren. Joint coordinates in mm, palm facing +Z. Source mesh:
 // @webxr-input-profiles/assets 1.0.20, dist/profiles/generic-hand/right.glb.
 // MIT copyright 2019 Amazon, see ../vendor/liuren-hand/LICENSE.
-(() => {
+(function installLiurenPalm(){
   'use strict';
+  // Only initialize the rig and sounds after entering the Liuren screen.
+  if(!document.getElementById('liuren-path')){
+    const firstVisit=new MutationObserver(()=>{
+      if(!document.getElementById('liuren-path'))return;
+      firstVisit.disconnect();
+      installLiurenPalm();
+    });
+    firstVisit.observe(document.getElementById('view'),{childList:true,subtree:true});
+    return;
+  }
   const clip=x=>Math.max(0,Math.min(1,x));
   const ease=x=>(x=clip(x),x*x*(3-2*x));
   const mix=(a,b,t)=>a+(b-a)*t;
@@ -623,7 +633,7 @@
     if(picker){
       const now=picker.querySelector('[data-action="liuren-use-now"]');
       now.className='lr-clock';
-      now.textContent=en ? 'Refresh' : '重新取时';
+      now.textContent=en ? 'Refresh' : '更新到现在';
       picker.replaceWith(now);
     }
     const start=find('[data-liuren-start-text]');
@@ -650,38 +660,16 @@
       find('.liuren-process-list').prepend(rule);
       summary.parentElement.addEventListener('toggle',scheduleLiurenScreenLayout);
     }
-    const track=find('#liuren-track');
-    const labels=en ? ['Month','Day','Hour'] : ['月令','日辰','时辰'];
-    const indexes=[result.monthPalaceIndex,result.dayPalaceIndex,result.palaceIndex];
-    const cells=totals.map((total,i)=>{
-      const col=document.createElement('div');
-      col.className='lr-leg';
-      const label=document.createElement('span'),value=document.createElement('strong');
-      label.textContent=labels[i];
-      value.textContent=total+(en?(total===1?' tap':' taps'):' 次');
-      col.append(label,value);
-      return col;
-    });
-    track.replaceChildren(...cells);
-    const advance=(leg,done)=>{
-      const cell=cells[leg];
-      cell.classList.toggle('counting',!done);
-      if(done){
-        cell.classList.add('arrived');
-        cell.lastChild.textContent=getLiurenPalaceDisplay(indexes[leg]).name;
-      }
-    };
-    if(settled>=0)cells.forEach((_,i)=>advance(i,true));
     scheduleLiurenScreenLayout();
-    return advance;
   }
 
   function showBoard(board,animation){
     let art=stage;
     const img=board.querySelector('img');
     const buttons=Array.from(board.querySelectorAll('.liuren-palace-button'));
+    buttons.forEach(button=>button.querySelector('i')?.remove());
     const finalIndex=buttons.findIndex(btn=>btn.classList.contains('is-final'));
-    const advance=arrange(board,shownResult,animation,finalIndex);
+    arrange(board,shownResult,animation,finalIndex);
     let points=openPoints;
     if(!art && animation){
       // Avoid a gap on devices without WebGL when a new finger pose lands.
@@ -805,7 +793,6 @@
       if(!counter)return;
       const leg=keys[Math.max(n,0)].leg;
       const label=phases[leg];
-      advance(leg,n>=0 && keys[n+1]?.leg!==leg);
       counter.parentElement.style.setProperty('--progress',100*(n+1)/keys.length+'%');
       const total=(n+1)+' / '+keys.length;
       counter.textContent=label+(en ? ' · '+total+' taps' : ' · 已点 '+total+' 次');
@@ -844,7 +831,7 @@
   }
 
   // Keep the calendar, input handling and result rendering in the app.
-  // Only this standalone page replaces the fixed timeout with a completion
+  // The hand animation replaces the fixed timeout with a completion
   // callback. A reset, navigation or new cast invalidates the previous run.
   const originalPath=window.renderLiurenPath;
   let run=null,stage=null,shownResult=null;
