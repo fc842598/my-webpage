@@ -104,7 +104,7 @@
 .office-compare :is(td,th){padding:6px 2px}
 .office-compare .diff{background:#faecd8;color:#8a3823;font-weight:600}
 
-.room-map .room-grip{position:absolute;width:15%;height:15%;transform:translate(-50%,-50%);touch-action:none;cursor:grab;user-select:none}
+.room-map .room-grip{position:absolute;width:13%;height:13%;transform:translate(-50%,-50%);touch-action:none;cursor:grab;user-select:none}
 .room-map .moving{transition:transform .1s ease-out;cursor:grabbing;filter:drop-shadow(0 0 6px #ffe18f)}
 .room-map button{transition:background .18s,color .18s,box-shadow .18s}
 .room-map button[data-mark]:not([data-mark=""]){background:#31594d;color:#ffdf9c}
@@ -129,3 +129,15 @@
 .trial-actions button{background:#f2e7d8;color:#70432a}
 .trial-actions button:last-child{background:#a43822;color:white}
 .trial-actions button:disabled{opacity:.5}
+
+.room-map button[data-dir]{width:54px;height:50px;border-color:transparent;background:transparent;font-size:17px;color:#fff1cb}
+.room-map button[data-dir="1"]{color:#ff9a7c}
+.room-map button[data-mark]:not([data-mark=""]){background:#31594d;color:#ffdf9c;border-color:#e6ba76}
+.room-map button[data-mark][aria-pressed=true]{background:#ffdfa0;color:#4c2a16}
+.room-map button[data-mark]:not([data-mark=""])::after{font-size:12px}
+.office-sensor{display:flex;align-items:center;justify-content:space-between;gap:4px;font-size:14px;min-height:48px;color:#604735}
+.office-sensor button{background:#e1eee6;color:#164c41;font-weight:700;padding:0 13px;min-height:42px;border-radius:13px;border:0}
+.office-sensor button:disabled{background:none;color:#775c43}
+.room-picker .office-sensor+.primary{margin-top:3px}
+.room-picker .room-tip{margin:10px 0}
+.room-map .room-needle{pointer-events:none}

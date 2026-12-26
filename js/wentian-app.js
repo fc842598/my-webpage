@@ -19504,64 +19504,50 @@ function officePlan() {
     <div class="room-map">
       <svg viewBox="0 0 340 340" aria-hidden="true">
         <defs>
-          <radialGradient id="office-light"><stop stop-color="#fff4bc" stop-opacity=".87"/><stop offset="1" stop-color="#f3b45d" stop-opacity="0"/></radialGradient>
-          <linearGradient id="office-leather" x2=".8" y2="1"><stop stop-color="#637574"/><stop offset=".45" stop-color="#233a3d"/><stop offset="1" stop-color="#112426"/></linearGradient>
-          <linearGradient id="office-walnut" x2=".5" y2="1"><stop stop-color="#efbd83"/><stop offset=".5" stop-color="#bc6e37"/><stop offset="1" stop-color="#713217"/></linearGradient>
-          <linearGradient id="oak" x2="0.75" y2="1"><stop stop-color="#fff1c6"/><stop offset="1" stop-color="#c7915e"/></linearGradient>
-          <linearGradient id="glass" x2="0" y2="1"><stop stop-color="#89c8bf"/><stop offset="1" stop-color="#eff7de"/></linearGradient>
-          <pattern id="boards" width="30" height="16" patternUnits="userSpaceOnUse"><path d="M0 0H30M0 0V16M0 8H30M15 8V16" fill="none" stroke="#884626" stroke-opacity=".18"/></pattern>
+          <pattern id="officeGrid" width="20" height="20" x="10" y="10" patternUnits="userSpaceOnUse">
+            <path d="M20 0H0V20" fill="none" stroke="#ade9d9" stroke-opacity=".12"/>
+          </pattern>
+          <radialGradient id="roomFan"><stop stop-color="#ebc57a" stop-opacity="0"/><stop offset="1" stop-color="#ebc57a" stop-opacity=".32"/></radialGradient>
         </defs>
-        <circle cx="170" cy="170" r="129" fill="none" stroke="#c8a76e" stroke-opacity=".35"/>
-        <circle cx="170" cy="170" r="123" fill="none" stroke="#ffd79c" stroke-opacity=".6" stroke-width="4" stroke-dasharray="1 7.05"/>
-        <path class="room-bearing" fill="url(#office-light)" d="M170 170 112 30H228Z" opacity="0"/>
-        <ellipse cx="170" cy="206" rx="113" ry="81" fill="#031716" opacity=".54"/>
-        <g transform="translate(170 181) scale(1 .76) rotate(12)">
-          <rect x="-89" y="-76" width="178" height="178" fill="#754828"/>
-          <rect x="-89" y="-89" width="178" height="178" fill="url(#oak)"/>
-          <rect x="-89" y="-89" width="178" height="178" fill="url(#boards)"/>
-          <rect x="-51" y="-34" width="102" height="68" rx="4" fill="#39605a" stroke="#ffedbf" stroke-width="3"/>
-          <rect x="-46" y="-29" width="92" height="58" rx="3" fill="none" stroke="#d9b77c"/>
+        <rect width="340" height="340" fill="url(#officeGrid)"/>
+        <g transform="translate(170 170)" fill="none">
+          <circle r="115" stroke="#d3ba86" stroke-opacity=".54"/>
+          <circle r="103" stroke="#d3ba86" stroke-opacity=".26"/>
+          ${Array.from({length:120},(_,i)=>`<path transform="rotate(${i*3})" d="M0 -114v${i%15===0?12:i%5===0?7:3}" stroke="${i===0?"#fc8770":"#ffe1a6"}" opacity="${i%5===0?1:.48}"/>`).join("")}
+          <path d="M-103 0H103M0-103V103M-73-73L73 73M73-73L-73 73" stroke="#b9dac9" stroke-width=".8" stroke-dasharray="2 4" opacity=".55"/>
+          <rect x="-74" y="-74" width="148" height="148" rx="3" stroke="#c9e6cf" stroke-opacity=".48" stroke-width="2"/>
+          <path d="M-51-74H-19M18-74H50M74-48V-15M-74 9V45M-32 74H8" stroke="#b5e4d8" stroke-width="3"/>
+          <path d="M-74-29H-37V-74M74 33H46V74M-74 45H-43V74" stroke="#bddbcc" opacity=".33"/>
         </g>
-        <path d="M101 101V59L276 87V129Z" fill="url(#glass)" stroke="#f4dbad" stroke-width="4"/>
-        <path d="M101 101V59L64 191V233Z" fill="#b68e60" stroke="#f4dbad" stroke-width="4"/>
-        <g transform="matrix(1 .16 0 1 103 61)" opacity=".55">
-          <path d="M0 38V22h14v-6h8v22h6V12h14v26h8V24h10V9h12v29h5V18h10v20h8V12h19v26h6V20h12v18h7V9h11v29h6V23h14v15Z" fill="#6b9998"/>
-          <path d="M30 17h9m-9 5h9m23-8h8m-8 6h8m27-4h14m-14 6h14m30-9h7m-7 6h7" stroke="#f6f4d5" stroke-width="2" stroke-dasharray="2 2"/>
+        <path class="room-bearing" fill="url(#roomFan)" d="M170 170L126 64A115 115 0 0 1 214 64Z" opacity="0"/>
+        <path class="room-path" stroke="#ffd891" fill="none" stroke-width="1.5" stroke-dasharray="4 5"/>
+        <g transform="translate(170 170)">
+          ${Array.from({length:8},(_,i)=>`<g transform="rotate(${i*45})"><path d="M-5 0L0 -${i%2?23:35}L5 0Z" fill="${i===0?"#ff785b":"#ffe3ad"}"/><path d="M0 0V-${i%2?23:35}L5 0Z" fill="${i===0?"#b53f29":"#907a54"}"/></g>`).join("")}
+          <path d="M-4-116L0-124 4-116Z" fill="#ff785b"/>
         </g>
-        <path d="M106 103L72 216M114 104L80 217M122 105L88 218" stroke="#4a2e15" opacity=".16" stroke-width="3"/>
-        <path d="M107 104L270 130 186 230 69 211Z" fill="url(#office-light)" opacity=".48"/>
-        <path d="M145 67v41m44-34v41m44-34v41" stroke="#fff3cf" stroke-width="3"/>
-        <path d="M107 68l27 4-17 22-10-2zm44 6 14 2-16 20z" fill="#fff" opacity=".45"/>
-        <path d="M64 233l175 28 37-132" fill="none" stroke="#ffecca" stroke-width="3"/>
-        <g transform="translate(91 215) scale(.84)"><ellipse rx="12" ry="5" fill="#65331955"/><path d="M-9-17H9L6 0H-6Z" fill="#fff1cb"/><path d="M0-15Q-24-21-12-34Q0-33 0-15M0-15Q0-43 15-36Q19-23 0-15" fill="#397b52"/><path d="M0-15Q-13-45 1-49Q12-38 0-15" fill="#77a450"/></g>
-        <path class="room-path" fill="none" stroke="#fff6b7" stroke-width="3" stroke-dasharray="5 5"/>
-        <g class="room-door"><circle r="23" fill="transparent"/><circle r="19" fill="#964227" stroke="#ffdf97" stroke-width="2"/><path d="M-8 10V-10H7V10M-7-9L3-6V12L-7 9Z" stroke="#fff4d3" fill="#c26638" stroke-width="2"/><circle cx="0" cy="2" r="1.5" fill="white"/></g>
+        <g class="room-door"><circle r="16" fill="#9c402b" stroke="#ffe1a0" stroke-width="1.5"/><path d="M-7 8V-9H7V8M-6-8L3-5V10L-6 8Z" stroke="#fff5df" fill="#ca7047" stroke-width="1.6"/><circle cx="0" cy="2" r="1.3" fill="white"/></g>
         <g class="room-desk">
-          <rect x="-31" y="-32" width="63" height="55" fill="transparent"/>
-          <ellipse cy="12" rx="34" ry="11" fill="#361c1260"/>
-          <g transform="translate(4 -14) rotate(8)">
-            <rect x="-13" y="-15" width="26" height="24" rx="7" fill="url(#office-leather)" stroke="#f6cc89"/>
-            <rect x="-10" y="-12" width="20" height="9" rx="3" fill="#152927" stroke="#7e8e7c"/>
-            <path d="M-15 1v8m30-8v8" stroke="#302016" stroke-width="4"/>
-          </g>
-          <path d="M-30-6L18 1V18L-30 11Z" fill="url(#office-walnut)"/>
-          <path d="M-27-2L14 4V15L-27 9Z" fill="#582d1a" stroke="#d8954a"/>
-          <path d="M-24 4L11 9" stroke="#956443" stroke-width="8" stroke-dasharray="1 2"/>
-          <path d="M18 1L30-14V4L18 18Z" fill="#472518"/>
-          <path d="M-30-6L-18-21 30-14 18 1Z" fill="url(#oak)" stroke="#ffedc5" stroke-width="1.4"/>
-          <path d="M-14-6L-5-17 18-14 9-3Z" fill="#274641"/>
-          <path d="M-9-9L8-7 13-13-4-15Z" fill="#b7bdb1"/>
-          <path d="M-9-9L8-7 8 2-9 0Z" fill="#354347" stroke="#f7e3bd"/>
-          <path d="M-21-9l5-7 7 1-5 7Z" fill="#fff9dd"/>
-          <ellipse cx="19" cy="-10" rx="3.5" ry="2" fill="#653917"/>
-          <path d="M19-10V-22l-6-2" stroke="#745023" stroke-width="1.8" fill="none"/>
-          <path d="M9-21q4-10 9 0Z" fill="#476d54" stroke="#ffefaa"/>
-          <circle cx="13" cy="-21" r="11" fill="url(#office-light)"/>
+          <rect x="-15" y="1" width="30" height="17" rx="7" fill="#192e2a" stroke="#fbdfab"/>
+          <rect x="-21" y="-14" width="42" height="20" rx="3" fill="#c4854c" stroke="#ffdea1" stroke-width="1.5"/>
+          <path d="M-18-10H18M-18 2H18" stroke="#ffdb99" opacity=".5"/>
+          <rect x="-9" y="-12" width="18" height="13" rx="2" fill="#254644" stroke="#ffedc8"/>
+          <path d="M-6-3H6" stroke="#adcac0" stroke-width="2"/>
+          <circle cx="15" cy="-6" r="3" fill="#fff2da"/>
         </g>
+        <g class="room-needle" opacity="0">
+          <path d="M170 170V52" stroke="#0a2824" stroke-width="4"/>
+          <path d="M170 170V52" stroke="#77ffdb" stroke-width="1.8"/>
+          <path d="M164 60L170 47 176 60 170 57Z" fill="#77ffdb" stroke="#133c37"/>
+        </g>
+        <circle cx="170" cy="170" r="5" fill="#163632" stroke="#ffe5b0" stroke-width="2"/>
       </svg>
       <span class="room-grip" data-move="0" aria-hidden="true"></span>
       <span class="room-grip" data-move="1" aria-hidden="true"></span>
-      ${OFFICE_LAYOUT_TRIGRAMS.map(({direction},i)=>`<button type="button" data-dir="${i}" style="--x:${[18,50,82,90,82,50,18,10][i]}%;--y:${[16,8,16,50,84,92,84,50][i]}%">${direction}</button>`).join("")}
+      ${OFFICE_LAYOUT_TRIGRAMS.map(({direction},i)=>`<button type="button" data-dir="${i}" style="--x:${[20.8,50,79.2,91.3,79.2,50,20.8,8.7][i]}%;--y:${[20.8,8.7,20.8,50,79.2,91.3,79.2,50][i]}%">${direction}</button>`).join("")}
+    </div>
+    <div class="office-sensor">
+      <span>上北 · 下南 · 左西 · 右东</span>
+      <button type="button">开启指南针</button>
     </div>
     <button type="button" class="office-layout-button primary" data-action="office-layout-query">查看布局</button>
     <div class="room-tools"><button type="button" data-undo>撤销上一步</button><button type="button" data-clear>清空本次</button></div>
@@ -19582,11 +19568,11 @@ function sourceOfficeLayoutGuideScreen() {
     <section class="office-layout-guide-grid">
       <article class="office-layout-guide-step"><i>01</i><div><strong>先确定办公室大门朝向和老板位置</strong><p>外卦看大门朝向，内卦看老板位。先把这两个点定住，再谈布局是否顺手。</p></div></article>
       <article class="office-layout-guide-step"><i>02</i><div><strong>可用手机指南针或平面图判断</strong><p>站在门内面朝门外，读出门向。再以办公室中心为起点，朝老板座位看，读出座位方位。</p></div></article>
-      <article class="office-layout-guide-step"><i>03</i><div><strong>确认两个方位，再查看布局</strong><p>点方位或拖动图里的门、桌子，松手后自动对齐。结果页可以试换座位，确认后才会更新。</p></div></article>
+      <article class="office-layout-guide-step"><i>03</i><div><strong>确认两个方位，再查看布局</strong><p>点方位文字或对应扇区，也可以拖动门和桌子，松手后自动对齐。结果页可以试换座位，确认后才会更新。</p></div></article>
     </section>
     <section class="office-layout-panel">
       <h3>不会确定方位？</h3>
-      <p class="office-layout-copy">图上为北、右为东。门标记表示朝向，桌子表示座位所在方位。示意图不代表实际距离。</p>
+      <p class="office-layout-copy">上北下南，左西右东。手机平放，顶端指向要测的方向。绿色指针表示手机朝向，点“选用”确认。没有读数也可直接点图上的方位。</p>
       <div class="office-layout-buttons">
         <button type="button" class="office-layout-button primary" data-route="screen-50">返回办公室布局</button>
       </div>
@@ -19656,13 +19642,98 @@ function sourceOfficeLayoutResultScreen() {
   `, "", "", { backAttrs: 'data-route="screen-50" aria-label="返回"' });
 }
 
+// OFFICE_LAYOUT_TRIGRAMS starts at northwest and proceeds clockwise.
+function officeDirectionIndex(degrees){
+  return (Math.round(normalizeCompassHeading(degrees)/45)+1)%8;
+}
+let stopOfficeCompass=null;
+function bindOfficeCompass(panel,onPick){
+  const sensor=panel.querySelector(".office-sensor");
+  const text=sensor.querySelector("span");
+  const button=sensor.querySelector("button");
+  const needle=panel.querySelector(".room-needle");
+  const api=window.DeviceOrientationEvent;
+  let heading=null, timer, closed=false, listening=false;
+  function reset(message){
+    clearTimeout(timer);
+    heading=null;
+    needle.setAttribute("opacity","0");
+    text.textContent=message;
+    button.textContent="重试指南针";
+    button.disabled=false;
+  }
+  function read(event){
+    if(closed||document.hidden)return;
+    let value;
+    if(Number.isFinite(event.webkitCompassHeading)){
+      const accuracy=event.webkitCompassAccuracy;
+      if(Number.isFinite(accuracy)&&(accuracy<0||accuracy>45)){
+        reset("请平放手机，校准指南针");
+        return;
+      }
+      value=event.webkitCompassHeading;
+    }else if((event.absolute||event.type==="deviceorientationabsolute")&&Number.isFinite(event.alpha)){
+      value=360-event.alpha;
+    }else return;
+    const angle=window.screen.orientation?.angle??window.orientation??0;
+    const raw=normalizeCompassHeading(value+angle);
+    if(raw===null)return;
+    const delta=getCompassDeltaDegrees(heading,raw);
+    heading=heading===null||Math.abs(delta)>12?raw:normalizeCompassHeading(heading+delta*.45);
+    const degrees=Math.round(heading)%360;
+    const direction=OFFICE_LAYOUT_TRIGRAMS[officeDirectionIndex(degrees)].direction;
+    needle.setAttribute("opacity","1");
+    needle.setAttribute("transform","rotate("+heading+" 170 170)");
+    const label="手机朝向  "+direction+" · "+degrees+"°";
+    if(text.textContent!==label)text.textContent=label;
+    if(button.textContent!=="选用"+direction)button.textContent="选用"+direction;
+    button.disabled=false;
+    clearTimeout(timer);
+    timer=setTimeout(()=>reset("读数暂停，请轻转手机"),10000);
+  }
+  async function start(){
+    button.disabled=true;
+    button.textContent="测向中…";
+    try{
+      if(typeof api.requestPermission==="function"&&await api.requestPermission()!=="granted"){
+        reset("未授权，可直接点方位");
+        return;
+      }
+      if(closed)return;
+      window.addEventListener("deviceorientationabsolute",read,true);
+      window.addEventListener("deviceorientation",read,true);
+      listening=true;
+      clearTimeout(timer);
+      timer=setTimeout(()=>reset("暂无读数，可直接点方位"),3500);
+    }catch{reset("未获取方向，可直接点方位");}
+  }
+  function visibility(){
+    if(listening&&document.hidden)reset("请平放手机测向");
+  }
+  button.onclick=()=>{
+    if(heading===null)start();
+    else onPick(officeDirectionIndex(Math.round(heading)));
+  };
+  document.addEventListener("visibilitychange",visibility);
+  if(!api||!window.isSecureContext)button.hidden=true;
+  else if(typeof api.requestPermission!=="function")start();
+  return ()=>{
+    closed=true;
+    clearTimeout(timer);
+    window.removeEventListener("deviceorientationabsolute",read,true);
+    window.removeEventListener("deviceorientation",read,true);
+    document.removeEventListener("visibilitychange",visibility);
+  };
+}
+
 function initOfficeLayoutHomeScreen(){
   const panel=document.querySelector(".room-picker");
-  if(!panel)return;
+  if(!panel||panel.dataset.bound)return;
+  panel.dataset.bound="1";
   const fields=["outerTrigram","innerTrigram"];
   const edits=[];
   let step=officeLayoutState.outerTrigram ? 1 : 0;
-  const at=(i,r)=>[170+Math.sin((i-1)*Math.PI/4)*r,180-Math.cos((i-1)*Math.PI/4)*r*.79];
+  const at=(i,r)=>[170+Math.sin((i-1)*Math.PI/4)*r,170-Math.cos((i-1)*Math.PI/4)*r];
   function paint(preview){
     const indices=fields.map(field=>OFFICE_LAYOUT_TRIGRAMS.findIndex(t=>t.gua===officeLayoutState[field]));
     if(preview)indices[preview.field]=preview.index;
@@ -19680,7 +19751,7 @@ function initOfficeLayoutHomeScreen(){
     panel.querySelector("[data-clear]").disabled=indices.every(i=>i<0);
     const ready=canQueryOfficeLayout();
     const tip=preview?(preview.field?"座位":"门向")+" · "+OFFICE_LAYOUT_TRIGRAMS[preview.index].direction+"，松手确定":
-      ready?"拖动门或桌子，或点方位调整"+(step?"座位":"门向"):step?"从办公室中心看，老板坐在哪一方？":"站在门内向外看，大门朝哪一方？";
+      ready?"点方位或拖动"+(step?"桌子调整座位":"门调整门向"):step?"从办公室中心看，点选座位方位":"站在门内朝外看，点选大门朝向";
     const prompt=panel.querySelector(".room-tip");
     if(prompt.textContent!==tip)prompt.textContent=tip;
     const bearing=panel.querySelector(".room-bearing");
@@ -19690,19 +19761,19 @@ function initOfficeLayoutHomeScreen(){
     const label=preview?"松手确定方位":ready?"查看布局 · "+getOfficeLayoutReading().hexName:step?"请选择座位方位":"请选择大门朝向";
     if(action.textContent!==label)action.textContent=label;
     action.disabled=!ready;
-    const door=at(indices[0],103),seat=indices[1]<0?[170,180]:at(indices[1],indices[0]===indices[1]?34:62);
+    const door=at(indices[0],96),seat=at(indices[1],indices[0]===indices[1]?48:60);
     for(const [cls,pos] of [["door",door],["desk",seat]]){
       const el=panel.querySelector(".room-"+cls);
       el.style.transform="translate("+pos[0]+"px,"+pos[1]+"px)";
-      const hidden=cls==="door"&&indices[0]<0;
+      const hidden=indices[cls==="door"?0:1]<0;
       el.style.opacity=hidden?0:1;
       const grip=panel.querySelector(cls==="door"?'[data-move="0"]':'[data-move="1"]');
       grip.hidden=hidden;
       grip.style.left=(pos[0]/3.4)+"%";
-      grip.style.top=((pos[1]-(cls==="desk"?5:0))/3.4)+"%";
+      grip.style.top=(pos[1]/3.4)+"%";
       el.classList.toggle("moving",grip.classList.contains("moving"));
     }
-    panel.querySelector(".room-path").setAttribute("d",indices.every(i=>i>=0)?"M"+door.join(" ")+" Q170 180 "+seat.join(" "):"");
+    panel.querySelector(".room-path").setAttribute("d",indices.every(i=>i>=0)?"M"+door.join(" ")+" L"+seat.join(" "):"");
   }
   function choose(index){
     const gua=OFFICE_LAYOUT_TRIGRAMS[index].gua;
@@ -19714,11 +19785,27 @@ function initOfficeLayoutHomeScreen(){
   }
   const map=panel.querySelector(".room-map");
   let drag=null;
+  stopOfficeCompass=bindOfficeCompass(panel,index=>{
+    if(!drag){choose(index);paint();}
+  });
+  function sector(event){
+    const rect=map.getBoundingClientRect();
+    const x=(event.clientX-rect.left)/rect.width-.5;
+    const y=(event.clientY-rect.top)/rect.height-.5;
+    return Math.hypot(x,y)<.09?-1:officeDirectionIndex(Math.atan2(x,-y)*180/Math.PI);
+  }
+  map.addEventListener("click",event=>{
+    if(event.target.closest("button,.room-grip"))return;
+    const index=sector(event);
+    if(index<0)return;
+    choose(index);
+    paint();
+  });
   map.addEventListener("pointerdown",e=>{
     const piece=e.target.closest("[data-move]");
     if(!piece||drag||!e.isPrimary||e.button!==0)return;
     const field=Number(piece.dataset.move);
-    if(!field&&!officeLayoutState.outerTrigram)return;
+    if(!officeLayoutState[fields[field]])return;
     drag={field,id:e.pointerId,x:e.clientX,y:e.clientY,prev:step,index:-1};
     step=field;
     piece.setPointerCapture(e.pointerId);
@@ -19726,11 +19813,9 @@ function initOfficeLayoutHomeScreen(){
     paint();
   });
   map.addEventListener("pointermove",e=>{
-    if(!drag||drag.id!==e.pointerId||Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<7)return;
-    const rect=map.getBoundingClientRect();
-    const x=(e.clientX-rect.left)/rect.width-.5;
-    const y=(e.clientY-rect.top)/rect.height-180/340;
-    const index=Math.hypot(x,y)<.09?-1:(Math.round(Math.atan2(x,-y)*4/Math.PI)+9)%8;
+    if(!drag||drag.id!==e.pointerId)return;
+    if(drag.index<0&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<7)return;
+    const index=sector(e);
     if(index===drag.index)return;
     drag.index=index;
     paint(index<0?null:drag);
@@ -19747,7 +19832,7 @@ function initOfficeLayoutHomeScreen(){
   for(const type of ["pointerup","pointercancel","lostpointercapture"])map.addEventListener(type,finish);
   panel.addEventListener("click",e=>{
     const btn=e.target.closest("button");
-    if(!btn)return;
+    if(!btn||drag)return;
     if(btn.hasAttribute("data-step"))step=Number(btn.dataset.step);
     else if(btn.hasAttribute("data-dir")){
       choose(Number(btn.dataset.dir));
@@ -23939,6 +24024,7 @@ function navigate(route, push = true, syncHash = true) {
     if (push && route !== state.route) state.stack.push(state.route);
     state.route = route;
     if (route !== "screen-27") wentianChartMoreOpen = false;
+    if (stopOfficeCompass) {stopOfficeCompass();stopOfficeCompass=null;}
     if (screen.no !== 42 && yangzhaiCompassHandler) stopYangzhaiCompass();
     if (route !== "screen-38") wentianLogoutConfirmOpen = false;
     if (routeKicker) routeKicker.textContent = translateWentianText("阅天AI");
