@@ -476,6 +476,7 @@
       .form-shell .panel-head{margin-bottom:12px}
       .form-shell .panel-head h2{font-size:24px}
       .contact-form{gap:12px}
+      .contact-form [aria-invalid=true]{outline:2px solid #d0774a}
       .contact-form textarea{min-height:115px}
     }
   </style>
@@ -629,25 +630,44 @@
         return dataUrl;
       }
 
+      let imagePending = false;
+      let sending = false;
+      let imageRevision = 0;
+      function updateSubmit() {
+        submitBtn.disabled = imagePending || sending;
+        submitBtn.textContent = sending ? '提交中…' : imagePending ? '正在处理截图…' : '提交';
+        if (uploadInput) uploadInput.disabled = sending;
+      }
       if (uploadInput) {
         uploadInput.addEventListener('change', async function (event) {
+          const revision = ++imageRevision;
           const file = event.target && event.target.files ? event.target.files[0] : null;
           uploadedImageDataUrl = '';
           uploadedImageName = '';
+          imagePending = !!file;
+          updateSubmit();
           if (!file) {
             setUploadMeta('支持 PNG / JPG / WebP，系统会自动压缩后上传。');
             return;
           }
           setUploadMeta('正在处理截图...', 'ready');
           try {
-            uploadedImageDataUrl = await compressEvidenceImage(file);
+            const result = await compressEvidenceImage(file);
+            if (revision !== imageRevision) return;
+            uploadedImageDataUrl = result;
             uploadedImageName = file.name || 'contact-screenshot.jpg';
             setUploadMeta('截图已就绪，提交时会一并上传。', 'ready');
           } catch (error) {
+            if (revision !== imageRevision) return;
             uploadInput.value = '';
             uploadedImageDataUrl = '';
             uploadedImageName = '';
             setUploadMeta(error && error.message ? error.message : '截图处理失败', 'error');
+          } finally {
+            if (revision === imageRevision) {
+              imagePending = false;
+              updateSubmit();
+            }
           }
         });
       }
@@ -655,6 +675,7 @@
       form.addEventListener('submit', async function (event) {
         event.preventDefault();
 
+        if (sending || imagePending) return;
         const payload = {
           issueType: 'service',
           contact: trimValue(form.contact.value),
@@ -670,12 +691,18 @@
         };
 
         if (!payload.contact || !payload.title || !payload.message) {
+          const missing = !payload.contact ? 'contactValue' : !payload.title ? 'issueTitle' : 'message';
+          const field = document.getElementById(missing);
+          field.setAttribute('aria-invalid', 'true');
+          field.addEventListener('input', () => field.removeAttribute('aria-invalid'), { once: true });
+          field.focus();
+          field.scrollIntoView({block:'center'});
           setStatus('请先填写联系方式、问题标题和详细描述。', 'error');
           return;
         }
 
-        submitBtn.disabled = true;
-        submitBtn.textContent = '提交中...';
+        sending = true;
+        updateSubmit();
         setStatus(uploadedImageDataUrl ? '正在提交并上传截图，请稍候...' : '正在提交，请稍候...', 'neutral');
 
         try {
@@ -698,8 +725,8 @@
         } catch (error) {
           setStatus(error && error.message ? error.message : '提交失败，请稍后再试。', 'error');
         } finally {
-          submitBtn.disabled = false;
-          submitBtn.textContent = '提交';
+          sending = false;
+          updateSubmit();
         }
       });
     }());

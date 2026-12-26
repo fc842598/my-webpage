@@ -8839,7 +8839,7 @@ const WENTIAN_I18N_EN_EXTRA = {
   "仅支持一男一女，且不能选择同一个人": "Only one male and one female, not the same person",
   "选择两张档案后开始合盘": "Choose two files to start",
   "请选择两个盘": "Choose two profiles",
-  "还差一个盘还没选": "One more chart is needed",
+  "再选一位即可合盘": "One more chart is needed",
   "查看合盘结果": "View compatibility",
   "开始合盘": "Start Compatibility",
   "选择合盘档案": "Choose Compatibility Files",
@@ -14103,8 +14103,9 @@ function sourceMembershipScreen() {
     ${figBox("wt33-bg", 0, 0, 390, 844, "", "background:#fbf7ef;")}
     ${wentianBackPill("wt33", 18, 42, 'data-action="wentian-return-previous" data-fallback-route="screen-31" aria-label="返回"')}
     ${figText("wt33-title", isEn ? "Checking access" : "正在确认活动与权益", 24, 170, 342, 20, "#25211d", 800, "center")}
-    ${figText("wt33-loading", isEn ? "If loading takes too long, try again." : "请稍候；若长时间未显示，可重新加载。", 24, 218, 342, 15, "#756d63", 500, "center")}
-    <a href="./wentian-app.html#screen-33" style="position:absolute;left:120px;top:280px;width:150px;text-align:center;font-size:17px;color:#8f3d30">${isEn ? "Reload" : "重新加载"}</a>
+    ${figText("wt33-loading", isEn ? "If loading takes too long, try again." : "正在同步会员状态，请稍候", 24, 218, 342, 15, "#756d63", 500, "center")}
+    <div class="access-progress" role="progressbar" aria-label="${isEn?"Checking access":"正在确认权益"}"></div>
+    <button type="button" class="access-retry" data-action="retry-access">${isEn ? "Retry" : "重新加载"}</button>
   `;
   if (member.isMember || member.campaignActive) return sourceActiveMembershipScreen(member, isEn);
   const campaignActive = !!wentianMemberState.campaign?.active;
@@ -14493,7 +14494,7 @@ function sourceMineScreenV2(screen) {
     ${figBox("source-31-plan-banner-v2", 16, 330, 358, 66, "", "border-radius:22px;background:linear-gradient(135deg,#2e2937 0%,#1b1824 100%);box-shadow:0 12px 24px rgba(36,25,18,.15);")}
     ${figText("source-31-plan-banner-icon-v2", "\u265B", 34, 349, 24, 16, "#f4d59a", 700, "center")}
     ${figText("source-31-plan-banner-title-v2", member.campaignActive ? (isEn ? "Free Access" : "免费会员权益") : (member.isMember ? escapeHtml(member.title) : "月卡与权益"), 68, 346, 150, 18, "#fff8ef", 800)}
-    ${figText("source-31-plan-banner-sub-v2", wentianMemberState.campaign?.active
+    ${figText("source-31-plan-banner-sub-v2", !wentianMemberState.loaded ? (isEn?"Checking access…":"正在确认权益…") : wentianMemberState.campaign?.active
       ? (isEn ? "¥9.9/month · Free now" : "¥9.9/月 · 推广月免费")
       : (member.isMember ? escapeHtml(member.subtitle) : "¥9.9 开通深度解读"), 68, 369, 172, 12, "#d7cab8", 700)}
     ${figBox("source-31-plan-banner-cta-v2", 262, 344, 92, 38, "", "border-radius:19px;background:linear-gradient(180deg,#f6d8a3,#efc681);")}
@@ -14890,7 +14891,7 @@ function getWentianHepanHint(archives, selectedIds, validation) {
   if (selectedIds.length >= 2) return validation.message;
   if (!archives.length) return "先新建一份档案，保存后再添加另一位";
   if (archives.length === 1) return selectedIds.length ? "再添加一位即可合盘" : "先选下方档案，再添加另一位";
-  if (selectedIds.length === 1) return "还差一个盘还没选";
+  if (selectedIds.length === 1) return "再选一位即可合盘";
   return "请选择两个盘";
 }
 
@@ -14971,8 +14972,27 @@ function sourceHepanTypeScreen() {
   `;
 }
 
+document.addEventListener("input",event=>{
+  if(!event.target.matches(".pair-search input"))return;
+  const input=event.target;
+  const terms=input.value.toLowerCase().trim().split(/\s+/);
+  const list=input.closest(".wentian-hepan-list");
+  let matches=0;
+  for(const option of list.querySelectorAll(".wentian-hepan-option")){
+    const text=option.querySelector(".wentian-hepan-copy").textContent.toLowerCase();
+    option.hidden=!terms.every(term=>text.includes(term));
+    if(!option.hidden)matches++;
+  }
+  input.nextElementSibling.hidden=matches>0;
+  list.scrollTop=0;
+});
+
 function renderPairSlots(archives,ids){
   const en=isWentianEnglishUi();
+  if(!archives.length)return `
+    <div class="pair-slot"><span class="pair-orb" aria-hidden="true">①</span><b>${en?"First person":"第一位"}</b><small>${en?"Create a profile":"先建档案"}</small></div>
+    <div class="pair-link" aria-hidden="true">✦</div>
+    <div class="pair-slot"><span class="pair-orb" aria-hidden="true">②</span><b>${en?"Second person":"第二位"}</b><small>${en?"Add next":"保存后添加"}</small></div>`;
   const available=archives.some(a=>!ids.includes(a.id));
   const slots=[0,1].map(i=>{
     const record=archives.find(a=>a.id===ids[i]);
@@ -15009,6 +15029,7 @@ function sourceHepanSelectScreen() {
     </div>
     <div class="pair-slots ${archives.length?"":"empty"}">${renderPairSlots(archives,selectedIds)}</div>
     <div class="wentian-hepan-list" data-node-id="wt11-list">
+      ${visibleArchives.length>4 ? `<div class="pair-search"><input type="search" aria-label="搜索档案" placeholder="${isWentianEnglishUi()?"Name or birth year":"搜索姓名或出生年份"}"><span role="status" hidden>${isWentianEnglishUi()?"No matches":"未找到档案"}</span></div>` : ""}
       ${visibleArchives.map((archive, index) => {
         const item = getWentianArchiveDisplay(archive);
         const selected = selectedIds.includes(archive.id);
@@ -15040,8 +15061,8 @@ function sourceHepanSelectScreen() {
         `;
       }).join("")}
     </div>
-    <div class="wentian-hepan-footer" data-node-id="wt11-footer">
-      <button class="wentian-hepan-secondary" type="button" data-action="wentian-hepan-new-archive">+ 新建档案</button>
+    <div class="wentian-hepan-footer ${archives.length?"":"pair-first"}" data-node-id="wt11-footer">
+      <button class="wentian-hepan-secondary" type="button" data-action="wentian-hepan-new-archive">${archives.length?"+ 新建档案":"为第一位建档"}</button>
       <button class="wentian-hepan-primary" type="button" data-action="wentian-hepan-confirm" ${ready ? "" : "disabled"}>开始合盘</button>
       <p class="${ready ? "is-ready" : selectedIds.length >= 2 ? "is-error" : ""}">${escapeHtml(hint)}</p>
     </div>
@@ -19402,7 +19423,7 @@ function officePlan() {
       ${OFFICE_LAYOUT_TRIGRAMS.map(({direction},i)=>`<button type="button" data-dir="${i}" style="--x:${[18,50,82,90,82,50,18,10][i]}%;--y:${[16,8,16,50,84,92,84,50][i]}%">${direction}</button>`).join("")}
     </div>
     <button type="button" class="office-layout-button primary" data-action="office-layout-query">查看布局</button>
-    <button type="button" class="room-clear" data-action="office-layout-reset">清空本次</button>
+    <div class="room-tools"><button type="button" data-undo>撤销上一步</button><button type="button" data-clear>清空本次</button></div>
   </div>`;
 }
 
@@ -19496,6 +19517,7 @@ function initOfficeLayoutHomeScreen(){
   const panel=document.querySelector(".room-picker");
   if(!panel)return;
   const fields=["outerTrigram","innerTrigram"];
+  const edits=[];
   let step=officeLayoutState.outerTrigram ? 1 : 0;
   const at=(i,r)=>[170+Math.sin((i-1)*Math.PI/4)*r,180-Math.cos((i-1)*Math.PI/4)*r*.79];
   function paint(){
@@ -19504,9 +19526,16 @@ function initOfficeLayoutHomeScreen(){
       tab.setAttribute("aria-pressed",String(i===step));
       tab.querySelector("b").textContent=OFFICE_LAYOUT_TRIGRAMS[indices[i]]?.direction || "待选";
     });
-    panel.querySelectorAll("[data-dir]").forEach((btn,i)=>btn.setAttribute("aria-pressed",String(indices[step]===i)));
+    panel.querySelectorAll("[data-dir]").forEach((btn,i)=>{
+      btn.setAttribute("aria-pressed",String(indices[step]===i));
+      const tag = [indices[0]===i?"门":"",indices[1]===i?"座":""].filter(Boolean).join("·");
+      btn.dataset.mark=tag;
+      btn.setAttribute("aria-label",OFFICE_LAYOUT_TRIGRAMS[i].direction+(tag?" · "+tag:""));
+    });
+    panel.querySelector("[data-undo]").disabled=!edits.length;
+    panel.querySelector("[data-clear]").disabled=indices.every(i=>i<0);
     const ready=canQueryOfficeLayout();
-    panel.querySelector(".room-tip").textContent=ready?"点上方选项可修改方位":step?"点选老板座位所在方位":"点选大门朝向";
+    panel.querySelector(".room-tip").textContent=ready?(step?"点方位可调整座位":"点方位可调整门向"):step?"点选老板座位所在方位":"点选大门朝向";
     panel.querySelector('[data-action="office-layout-query"]').disabled=!ready;
     const door=at(indices[0],99),seat=indices[1]<0?[170,180]:at(indices[1],indices[0]===indices[1]?41:64);
     for(const [cls,pos] of [["door",door],["desk",seat]]){
@@ -19521,8 +19550,22 @@ function initOfficeLayoutHomeScreen(){
     if(!btn)return;
     if(btn.hasAttribute("data-step"))step=Number(btn.dataset.step);
     else if(btn.hasAttribute("data-dir")){
-      updateOfficeLayoutField(fields[step],OFFICE_LAYOUT_TRIGRAMS[Number(btn.dataset.dir)].gua);
+      const gua=OFFICE_LAYOUT_TRIGRAMS[Number(btn.dataset.dir)].gua;
+      if(officeLayoutState[fields[step]]!==gua){
+        edits.push({step,state:{...officeLayoutState}});
+        updateOfficeLayoutField(fields[step],gua);
+      }
       if(!canQueryOfficeLayout())step=1-step;
+    }else if(btn.hasAttribute("data-undo") && edits.length){
+      const last=edits.pop();
+      step=last.step;
+      officeLayoutState={...last.state,cases:officeLayoutState.cases};
+      saveOfficeLayoutState();
+    }else if(btn.hasAttribute("data-clear")){
+      edits.push({step,state:{...officeLayoutState}});
+      officeLayoutState={...createOfficeLayoutState(),cases:officeLayoutState.cases};
+      step=0;
+      saveOfficeLayoutState();
     }else return;
     paint();
   });
@@ -24503,8 +24546,29 @@ document.addEventListener("click", (event) => {
     saveWentianHepanTimeEdit();
     return;
   }
+  if (action === "retry-access") {
+    const retry=event.target.closest("button");
+    retry.disabled=true;
+    retry.textContent=isWentianEnglishUi()?"Checking…":"正在重试…";
+    hydrateWentianMemberStatus({rerender:true}).then(()=>{
+      if(state.route!=="screen-33" || !retry.isConnected)return;
+      if(wentianMemberState.loaded)navigatePreservingScroll("screen-33",false);
+      else {
+        retry.disabled=false;
+        retry.textContent=isWentianEnglishUi()?"Try again":"连接失败，点此重试";
+      }
+    });
+    return;
+  }
   if (action === "pair-choose") {
     const list=document.querySelector(".wentian-hepan-list");
+    const search=list?.querySelector(".pair-search input");
+    if(search){
+      search.value="";
+      search.dispatchEvent(new Event("input",{bubbles:true}));
+      search.focus();
+      return;
+    }
     const pick=list?.querySelector('.wentian-hepan-option:not(.is-selected) .wentian-hepan-select');
     if(pick){
       pick.focus({preventScroll:true});

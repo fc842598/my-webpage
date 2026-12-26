@@ -18,3 +18,10 @@
 .pocket-library nav button{width:31%}
 .pocket-library nav button:disabled{opacity:.5}
 }
+@media(max-width:760px){
+ .pocket-library nav>button{width:auto;padding:0 7px;font-size:13px}
+ .pocket-library nav form{display:flex;align-items:center;gap:5px;margin:0;font-variant-numeric:tabular-nums}
+ .pocket-library nav input{box-sizing:border-box;width:47px;height:44px;font-size:16px;color:#ffebbe;background:#251f16;border:1px solid #756647;border-radius:10px;text-align:center;appearance:textfield}
+ .pocket-library nav input::-webkit-inner-spin-button{appearance:none}
+ .pocket-library nav form button{color:#84e4c9;width:auto;background:none;border:none;padding:0 4px}
+}

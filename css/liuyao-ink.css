@@ -131,3 +131,5 @@ body:has(.ink-screen) { background:var(--paper); }
 .shell-caption{font:600 14px/24px 'Noto Serif SC',serif;letter-spacing:.14em}
 @media(max-height:720px){.shell-window{height:112px}.quiet-shell{margin-bottom:4px}.quiet-question>p:first-of-type{font-size:20px!important}}
 @media(max-height:550px){.quiet-shell{display:none}}
+
+.quiet-question .question-example{padding:8px 6px;margin:-8px -6px;border:0;background:transparent;color:#974324;font:inherit;font-size:14px;font-weight:600;cursor:pointer}

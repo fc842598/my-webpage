@@ -762,6 +762,8 @@ function QuestionStep({
   gateMessage,
   quota
 }) {
+  const en=document.documentElement.lang==='en'||new URLSearchParams(location.search).get('lang')==='en';
+  const field=useRef(null);
   const valid = question.trim().length >= 4;
   const quotaInfo = normalizeQuota(quota);
   const disabled = reviewing || quotaInfo.syncPending || (!quotaInfo.syncError && (!valid || quotaInfo.remaining <= 0));
@@ -788,7 +790,7 @@ function QuestionStep({
       color: C.text2,
       marginBottom: 18
     }
-  }, "静下心，写下你最想问的一件事。"), /*#__PURE__*/React.createElement("div", {
+  }, en?"Focus on one question.":"静下心，写下你最想问的一件事。"), /*#__PURE__*/React.createElement("div", {
     style: {
       background: C.surface,
       borderRadius: 16,
@@ -800,6 +802,7 @@ function QuestionStep({
       flexShrink: 0
     }
   }, /*#__PURE__*/React.createElement("textarea", {
+    ref: field,
     value: question,
     onChange: e => setQuestion(e.target.value),
     placeholder: "\u4F8B\u5982\uFF1A\u8FD9\u5468\u9762\u8BD5\u80FD\u987A\u5229\u901A\u8FC7\u5417\uFF1F",
@@ -822,10 +825,19 @@ function QuestionStep({
   }), /*#__PURE__*/React.createElement("div", {
     style: {
       display: 'flex',
-      justifyContent: 'flex-end',
+      justifyContent: 'space-between',
+      alignItems:'center',
       marginTop: 6
     }
-  }, /*#__PURE__*/React.createElement("span", {
+  }, !question ? React.createElement("button", {
+    type:"button",className:"question-example",disabled:reviewing,
+    onClick:()=>{
+      const sample=en?"Will I pass my interview this week?":"这周面试能顺利通过吗？";
+      setQuestion(sample);
+      field.current?.focus();
+      requestAnimationFrame(()=>field.current?.select());
+    }
+  },en?"Use example":"填入示例") : React.createElement("span",{style:{fontSize:12,color:C.text2}},!valid?(en?"At least 4 characters":"至少写 4 个字"):""), /*#__PURE__*/React.createElement("span", {
     style: {
       fontSize: 12,
       color: valid ? C.gold : C.text3,

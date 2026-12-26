@@ -28,10 +28,11 @@
     const all=Array.from(rows.values());
     ui=document.createElement('section');
     ui.className='pocket-library';
-    ui.innerHTML='<h2>查找文章</h2><div class="lib-tools"><input type="search" aria-label="搜索标题或摘要" placeholder="输入星曜、宫位或问题"><select aria-label="选择分类"><option value="">全部分类</option></select></div><div class="lib-info"><span role="status"></span><button type="button">清除筛选</button></div><div class="lib-results"></div><nav aria-label="文章翻页"><button type="button">上一页</button><span></span><button type="button">下一页</button></nav>';
+    ui.innerHTML='<h2>查找文章</h2><div class="lib-tools"><input type="search" aria-label="搜索标题或摘要" placeholder="输入星曜、宫位或问题"><select aria-label="选择分类"><option value="">全部分类</option></select></div><div class="lib-info"><span role="status"></span><button type="button">清除筛选</button></div><div class="lib-results"></div><nav aria-label="文章翻页"><button type="button">上一页</button><form><input type="number" inputmode="numeric" min="1" enterkeyhint="go" aria-label="跳转页码" required><span></span><button type="submit" aria-label="前往指定页">跳转</button></form><button type="button">下一页</button></nav>';
     const input=ui.querySelector('input'), select=ui.querySelector('select');
     const reset=ui.querySelector('.lib-info button'), results=ui.querySelector('.lib-results');
-    const [prev,next]=ui.querySelectorAll('nav button');
+    const [prev,next]=ui.querySelectorAll('nav > button');
+    const jump=ui.querySelector('nav input');
     for(const topic of topics)select.add(new Option(topic,topic));
     const size=12;
     let page=1,hits=all;
@@ -42,7 +43,8 @@
       reset.hidden=!input.value&&!select.value;
       prev.disabled=page===1;next.disabled=page===pages;
       ui.querySelector('nav').hidden=pages===1;
-      ui.querySelector('nav span').textContent=page+' / '+pages;
+      jump.value=page; jump.max=pages;
+      ui.querySelector('nav span').textContent='/ '+pages;
       results.replaceChildren(...hits.slice((page-1)*size,page*size).map(row=>{
         const a=document.createElement('a'),small=document.createElement('small'),title=document.createElement('b');
         a.href=row.href;small.textContent=(select.value||row.tag)+(row.date?' · '+row.date.slice(0,10):'');
@@ -59,9 +61,17 @@
     select.addEventListener('change',()=>filter());
     reset.onclick=()=>{input.value='';select.value='';filter();input.focus()};
     function flip(delta){page+=delta;draw();ui.scrollIntoView({block:'start'})}
+    jump.onfocus=()=>jump.select();
+    jump.form.onsubmit=e=>{
+      e.preventDefault();
+      const target=jump.valueAsNumber;
+      if(!Number.isInteger(target)||target<1||target>Number(jump.max))return;
+      jump.blur();
+      flip(target-page);
+    };
     prev.onclick=()=>flip(-1);next.onclick=()=>flip(1);
     const saved=history.state?.library;
-    if(saved){input.value=saved.q;select.value=saved.topic;}
+    if(saved){input.value=saved.q;select.value=topics.has(saved.topic)?saved.topic:'';}
     filter(saved?.page||1);
     intro.before(ui);
     intro.parentElement.classList.add('lib-ready');

@@ -2410,8 +2410,8 @@ ${items.map((article, index) => `          <article class="article-card" data-in
   <script type="application/ld+json">
   ${JSON.stringify({ "@context": "https://schema.org", "@type": "ItemList", name: "紫微斗数结构读盘文章索引", itemListElement: itemList }, null, 2)}
   </script>
-  <link rel="stylesheet" href="../css/mobile-library.css?v=20261226">
-  <script defer src="../js/mobile-library.js?v=20261226"></script>
+  <link rel="stylesheet" href="../css/mobile-library.css?v=20261226b">
+  <script defer src="../js/mobile-library.js?v=20261226b"></script>
 </head>
 <body class="article-index-page">
   <header class="site-header">
