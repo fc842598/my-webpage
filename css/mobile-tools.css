@@ -103,3 +103,29 @@
 .office-compare{width:100%;text-align:center;font-size:14px;border-collapse:collapse;color:#604b3b}
 .office-compare :is(td,th){padding:6px 2px}
 .office-compare .diff{background:#faecd8;color:#8a3823;font-weight:600}
+
+.room-map .room-grip{position:absolute;width:15%;height:15%;transform:translate(-50%,-50%);touch-action:none;cursor:grab;user-select:none}
+.room-map .moving{transition:transform .1s ease-out;cursor:grabbing;filter:drop-shadow(0 0 6px #ffe18f)}
+.room-map button{transition:background .18s,color .18s,box-shadow .18s}
+.room-map button[data-mark]:not([data-mark=""]){background:#31594d;color:#ffdf9c}
+.room-map button[data-mark][aria-pressed=true]{background:#ffdfa0;color:#4c2a16}
+.room-tip{font-size:14px}
+.room-picker .room-tabs button[aria-pressed=true]{background:linear-gradient(125deg,#214e48,#112e2d);color:#ffe6b2;border-color:#204840;box-shadow:0 3px 8px #183e3526}
+.room-tabs button[aria-pressed=true] small{color:#fff4dd}
+[data-node-id="office52-scroll"] .office-layout-summary-card{position:relative}
+.trial-launch{position:absolute;z-index:2;right:12px;top:12px;padding:0 12px;height:42px;font-size:14px;color:#fff4d6;border:1px solid #edd2a18a;border-radius:16px;background:#3d241e73;cursor:pointer}
+.office-trial{margin:auto;padding:20px;border:0;border-radius:24px;background:#fffbf3;color:#422c1a;width:min(92vw,370px);box-sizing:border-box;max-height:90dvh;overflow:auto;overscroll-behavior:contain}
+.office-trial::backdrop{background:#1a1815a3;backdrop-filter:blur(4px)}
+.office-trial h3{margin:0;font-size:21px}
+.office-trial p{margin:6px 0 14px;color:#73543d;font-size:14px}
+.trial-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:9px;border-radius:18px;background:#153633}
+.trial-grid span{grid-area:2/2;place-self:center;color:#c7dcd4;font-size:13px}
+.office-trial button{font:inherit;font-size:16px;cursor:pointer;border-radius:12px;min-height:48px;border:0}
+.trial-grid button{color:#fff2d8;background:#295049}
+.trial-grid small{display:block;font-size:11px}
+.trial-grid button[aria-pressed=true]{background:#ffe2a2;color:#50301b;font-weight:700}
+.trial-view{margin:12px 0}
+.trial-actions{display:grid;grid-template-columns:1fr 1.65fr;gap:10px}
+.trial-actions button{background:#f2e7d8;color:#70432a}
+.trial-actions button:last-child{background:#a43822;color:white}
+.trial-actions button:disabled{opacity:.5}
