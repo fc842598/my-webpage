@@ -25,3 +25,10 @@
  .pocket-library nav input::-webkit-inner-spin-button{appearance:none}
  .pocket-library nav form button{color:#84e4c9;width:auto;background:none;border:none;padding:0 4px}
 }
+
+@media(max-width:760px){
+ .lib-results a[data-last] small:before{content:"上次打开";background:#21453b;color:#a3efcf;padding:3px 6px;border-radius:6px;margin-right:8px}
+ .lib-results a[data-last]{background:#16342b55}
+ .pocket-library .lib-return{background:none;border:0;color:#a8e7d1;margin-top:8px}
+ .lib-results:empty~.lib-return{display:none}
+}

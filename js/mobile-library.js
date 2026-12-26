@@ -36,6 +36,18 @@
     for(const topic of topics)select.add(new Option(topic,topic));
     const size=12;
     let page=1,hits=all;
+    let lastRead=history.state?.library?.lastRead;
+    function remember(){
+      try{history.replaceState({...history.state,library:{q:input.value,topic:select.value,page,lastRead}},'')}catch{}
+    }
+    results.addEventListener('click',e=>{
+      const link=e.target.closest('a');
+      if(!link)return;
+      results.querySelector('[data-last]')?.removeAttribute('data-last');
+      link.dataset.last='';
+      lastRead=link.href;
+      remember();
+    });
     function draw(){
       const pages=Math.max(1,Math.ceil(hits.length/size));
       page=Math.min(Math.max(1,page),pages);
@@ -48,16 +60,21 @@
       results.replaceChildren(...hits.slice((page-1)*size,page*size).map(row=>{
         const a=document.createElement('a'),small=document.createElement('small'),title=document.createElement('b');
         a.href=row.href;small.textContent=(select.value||row.tag)+(row.date?' · '+row.date.slice(0,10):'');
+        if(row.href===lastRead)a.dataset.last="";
         title.textContent=row.title;a.append(small,title);return a;
       }));
-      history.replaceState({...history.state,library:{q:input.value,topic:select.value,page}},'');
+      remember();
     }
     function filter(start=1){
       const words=input.value.toLowerCase().trim().split(/\s+/);
       hits=all.filter(row=>(!select.value||row.topics.has(select.value))&&words.every(w=>row.text.includes(w)));
       page=start;draw();
     }
-    input.addEventListener('input',()=>filter());
+    input.addEventListener('input',event=>{if(!event.isComposing)filter()});
+    input.addEventListener('compositionend',()=>filter());
+    input.addEventListener('keydown',event=>{
+      if(event.key==='Enter'&&!event.isComposing){input.blur();filter();ui.scrollIntoView({block:'start'})}
+    });
     select.addEventListener('change',()=>filter());
     reset.onclick=()=>{input.value='';select.value='';filter();input.focus()};
     function flip(delta){page+=delta;draw();ui.scrollIntoView({block:'start'})}
@@ -69,12 +86,21 @@
       jump.blur();
       flip(target-page);
     };
+    const top=document.createElement('button');
+    top.type='button';
+    top.className='lib-return';
+    top.textContent='↑ 返回搜索';
+    top.onclick=()=>{ui.scrollIntoView({block:'start'});input.focus({preventScroll:true})};
+    ui.append(top);
     prev.onclick=()=>flip(-1);next.onclick=()=>flip(1);
     const saved=history.state?.library;
     if(saved){input.value=saved.q;select.value=topics.has(saved.topic)?saved.topic:'';}
     filter(saved?.page||1);
     intro.before(ui);
     intro.parentElement.classList.add('lib-ready');
+    if(performance.getEntriesByType('navigation')[0]?.type==='back_forward'){
+      requestAnimationFrame(()=>results.querySelector('[data-last]')?.scrollIntoView({block:'center'}));
+    }
   }
   mount();
   mobile.addEventListener('change',mount);

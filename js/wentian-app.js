@@ -7705,12 +7705,41 @@ function saveWentianHepanSelectedIds(ids) {
   } catch (_err) {}
 }
 
+function chooseHepanReplacement(archives,ids,id) {
+  if(document.querySelector(".pair-replace"))return;
+  const en=isWentianEnglishUi();
+  const name=key=>escapeHtml(getWentianArchiveDisplay(archives.find(item=>item.id===key)).name);
+  const dialog=document.createElement("dialog");
+  dialog.className="pair-replace";
+  dialog.setAttribute("aria-labelledby","pair-question");
+  dialog.innerHTML=`<form method="dialog">
+    <strong id="pair-question">${en?"Who should "+name(id)+" replace?":"用「"+name(id)+"」替换谁？"}</strong>
+    ${ids.map((key,i)=>`<button value="${i}"><span>${en?"Person "+(i+1):i?"第二位":"第一位"}</span>${name(key)}</button>`).join("")}
+    <button value="cancel" autofocus>${en?"Cancel":"取消"}</button>
+  </form>`;
+  dialog.addEventListener("click",event=>event.stopPropagation());
+  dialog.onclose=()=>{
+    dialog.remove();
+    if(!["0","1"].includes(dialog.returnValue)||state.route!=="screen-11")return;
+    const current=getWentianArchiveList();
+    const selected=getWentianHepanSelectedIds(current);
+    if(ids.some((key,i)=>selected[i]!==key)||!current.some(a=>a.id===id))return;
+    const next=selected.slice();
+    next[Number(dialog.returnValue)]=id;
+    saveWentianHepanSelectedIds(next);
+    if(!refreshWentianHepanSelectionView(current,next))navigate("screen-11",false);
+  };
+  document.body.appendChild(dialog);
+  dialog.showModal();
+}
+
 function toggleWentianHepanArchive(id) {
   const archives = getWentianArchiveList();
   if (!archives.some((archive) => archive.id === id)) return;
   let ids = getWentianHepanSelectedIds(archives);
   if (ids.includes(id)) ids = ids.filter((item) => item !== id);
-  else ids = ids.length >= 2 ? [ids[1], id].filter(Boolean) : [...ids, id];
+  else if(ids.length>=2)return chooseHepanReplacement(archives,ids,id);
+  else ids = [...ids,id];
   saveWentianHepanSelectedIds(ids);
   if (!refreshWentianHepanSelectionView(archives, ids)) navigate("screen-11", false);
 }
@@ -19158,7 +19187,7 @@ function loadOfficeLayoutState() {
 
 function saveOfficeLayoutState() {
   try {
-    if (typeof localStorage === "undefined") return;
+    if (typeof localStorage === "undefined") return false;
     localStorage.setItem(OFFICE_LAYOUT_STORAGE_KEY, JSON.stringify({
       version: OFFICE_LAYOUT_STATE_VERSION,
       outerTrigram: officeLayoutState.outerTrigram,
@@ -19169,7 +19198,8 @@ function saveOfficeLayoutState() {
       statusText: officeLayoutState.statusText,
       statusTone: officeLayoutState.statusTone,
     }));
-  } catch (_err) {}
+    return true;
+  } catch (_err) {return false;}
 }
 
 function isOfficeLayoutRoute(route = state.route) {
@@ -19295,19 +19325,24 @@ function resetOfficeLayoutCurrent() {
   navigate("screen-50", false);
 }
 
-function persistOfficeLayoutCaseIfNeeded() {
-  if (!officeLayoutState.saveCase || !officeLayoutState.outerTrigram || !officeLayoutState.innerTrigram) return null;
-  const existing = officeLayoutState.cases.find((item) => item.id === officeLayoutState.activeCaseId) || null;
+function saveCurrentOfficeCase() {
+  if (!canQueryOfficeLayout()) return null;
+  const existing = matchingOfficeCase();
+  if(existing)return existing;
+  if(officeLayoutState.cases.length>=OFFICE_LAYOUT_MAX_CASES)return null;
+  const previous=officeLayoutState;
   const entry = {
-    id: existing?.id || makeWentianUuid(),
+    id: makeWentianUuid(),
     title: buildOfficeLayoutCaseTitle(),
     outerTrigram: officeLayoutState.outerTrigram,
     innerTrigram: officeLayoutState.innerTrigram,
-    createdAt: existing?.createdAt || new Date().toISOString(),
+    createdAt: new Date().toISOString(),
   };
-  officeLayoutState.cases = normalizeOfficeLayoutCases([entry, ...officeLayoutState.cases.filter((item) => item.id !== entry.id)]);
-  officeLayoutState.activeCaseId = entry.id;
-  saveOfficeLayoutState();
+  officeLayoutState={...previous,cases:[entry,...previous.cases],activeCaseId:entry.id};
+  if(!saveOfficeLayoutState()){
+    officeLayoutState=previous;
+    return null;
+  }
   return entry;
 }
 
@@ -19325,11 +19360,14 @@ function loadOfficeLayoutCase(caseId, openResult = false) {
 }
 
 function deleteOfficeLayoutCase(caseId) {
+  const previous={...officeLayoutState};
   officeLayoutState.cases = officeLayoutState.cases.filter((item) => item.id !== caseId);
   if (officeLayoutState.activeCaseId === caseId) officeLayoutState.activeCaseId = "";
-  setOfficeLayoutStatus("本地案例已删除。", "warn");
-  saveOfficeLayoutState();
-  refreshOfficeLayoutView();
+  if(!saveOfficeLayoutState()){
+    officeLayoutState=previous;
+    return false;
+  }
+  return true;
 }
 
 function splitOfficeLayoutParagraphs(text) {
@@ -19348,16 +19386,49 @@ function renderOfficeLayoutDirectionOptions(selected = "") {
   ].join("");
 }
 
-function renderOfficeLayoutCaseList() {
-  if (!officeLayoutState.cases.length) {
-    return '<div class="office-layout-empty">还没有保存的办公室案例。<br>勾选“保存案例”后查询，下次可以直接重新打开。</div>';
-  }
+function matchingOfficeCase(){
+  const {outerTrigram,innerTrigram,cases}=officeLayoutState;
+  return cases.find(c=>c.outerTrigram===outerTrigram&&c.innerTrigram===innerTrigram);
+}
+
+document.addEventListener("toggle",event=>{
+  const details=event.target;
+  if(!details.open||!details.matches(".office-shelf details"))return;
+  const panel=details.closest(".office-layout-scroll");
+  if(!panel)return;
+  const scale=panel.getBoundingClientRect().height/panel.offsetHeight;
+  const delta=details.getBoundingClientRect().top-panel.getBoundingClientRect().top;
+  if(scale>0 && delta>0)panel.scrollTop+=delta/scale;
+},true);
+
+function officeShelf(result=false,expanded=false){
+  const saved=matchingOfficeCase();
+  const count=officeLayoutState.cases.length;
+  return `<div class="office-shelf">
+    ${result?`<button type="button" data-action="office-save" ${saved?"disabled":""}>${saved?"✓ 已存到本机":"保存到本机"}</button>`:""}
+    ${count?`<details ${expanded?"open":""}><summary>本机方案 · ${count}${result?"　查看对照":""}</summary>${renderOfficeLayoutCaseList(result)}</details>`:""}
+    <span role="status"></span>
+  </div>`;
+}
+
+function officeComparison(item){
+  const current=getOfficeLayoutReading();
+  const other=getOfficeLayoutReading(item.outerTrigram,item.innerTrigram);
+  const rows=[["门向",getOfficeLayoutTrigramMeta(current.outerTrigram).direction,getOfficeLayoutTrigramMeta(other.outerTrigram).direction],
+    ["座位",getOfficeLayoutTrigramMeta(current.innerTrigram).direction,getOfficeLayoutTrigramMeta(other.innerTrigram).direction],
+    ["卦象",current.hexName,other.hexName]];
+  return `<table class="office-compare"><thead><tr><th>对照</th><th>当前</th><th>已存</th></tr></thead><tbody>${rows.map(([key,a,b])=>`<tr class="${a===b?"":"diff"}"><th>${key}</th><td>${escapeHtml(a)}</td><td>${escapeHtml(b)}</td></tr>`).join("")}</tbody></table>`;
+}
+
+function renderOfficeLayoutCaseList(result=false) {
+  if(!officeLayoutState.cases.length)return "";
   return `
     <div class="office-layout-case-list">
       ${officeLayoutState.cases.map((item) => `
         <article class="office-layout-case">
           <div class="office-layout-case-title">${escapeHtml(item.title)}</div>
           <div class="office-layout-case-meta">${escapeHtml(formatOfficeLayoutCaseDate(item.createdAt) || "本地保存")}</div>
+          ${result?(matchingOfficeCase()===item?"<small>当前方案</small>":officeComparison(item)):""}
           <div class="office-layout-case-actions">
             <button type="button" class="office-layout-case-action" data-action="office-layout-load-case" data-case-id="${item.id}">载入</button>
             <button type="button" class="office-layout-case-action" data-action="office-layout-view-case" data-case-id="${item.id}">看结果</button>
@@ -19428,7 +19499,7 @@ function officePlan() {
 }
 
 function sourceOfficeLayoutHomeScreen(){
-  return sourceOfficeLayoutFrame("office50","办公室布局",officePlan(),"说明","screen-51");
+  return sourceOfficeLayoutFrame("office50","办公室布局",officePlan()+officeShelf(),"说明","screen-51");
 }
 
 function sourceOfficeLayoutGuideScreen() {
@@ -19494,6 +19565,7 @@ function sourceOfficeLayoutResultScreen() {
       <div class="office-layout-preview-meta">
         ${(reading.focusTags || []).map((tag) => `<span class="office-layout-chip">${escapeHtml(tag)}</span>`).join("")}
       </div>
+      ${officeShelf(true)}
     </section>
     <section class="office-layout-panel office-layout-rich-card">
       <h4>布局建议</h4>
@@ -19579,7 +19651,6 @@ function submitOfficeLayoutQuery() {
     refreshOfficeLayoutView();
     return;
   }
-  persistOfficeLayoutCaseIfNeeded();
   setOfficeLayoutStatus("已生成办公室布局结果。", "ok");
   saveOfficeLayoutState();
   trackWentianFeatureEvent("office_layout", "completed", `${officeLayoutState.outerTrigram}门向 · ${officeLayoutState.innerTrigram}老板位`, {
@@ -24426,9 +24497,24 @@ document.addEventListener("click", (event) => {
     if (caseId) loadOfficeLayoutCase(caseId, true);
     return;
   }
-  if (earlyAction === "office-layout-delete-case") {
-    const caseId = earlyActionTarget.dataset.caseId || "";
-    if (caseId) deleteOfficeLayoutCase(caseId);
+  if(earlyAction==="office-save"||earlyAction==="office-layout-delete-case"){
+    const shelf=earlyActionTarget.closest(".office-shelf");
+    if(!shelf)return;
+    const status=shelf.querySelector("[role=status]");
+    if(earlyAction==="office-save"){
+      if(officeLayoutState.cases.length>=OFFICE_LAYOUT_MAX_CASES){
+        status.textContent="本机最多保存 6 个方案，请先删除一个。";
+        return;
+      }
+      const entry=saveCurrentOfficeCase();
+      if(!entry){status.textContent="未能保存，请检查浏览器存储权限。";return;}
+    }else{
+      const id=earlyActionTarget.dataset.caseId;
+      const item=officeLayoutState.cases.find(c=>c.id===id);
+      if(!item||!window.confirm("删除本机方案「"+item.title+"」？"))return;
+      if(!deleteOfficeLayoutCase(id)){status.textContent="删除失败，请重试。";return;}
+    }
+    shelf.outerHTML=officeShelf(state.route==="screen-52",!!shelf.querySelector("details[open]"));
     return;
   }
   const routeButton = event.target.closest("[data-route]");

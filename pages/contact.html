@@ -466,6 +466,9 @@
         font-size: 18px;
       }
     }
+    #evidencePreview:not([hidden]){display:flex;align-items:center;gap:12px}
+    #evidencePreview img{object-fit:contain;border-radius:10px;background:#8882}
+    #removeEvidence{border:1px solid currentColor;color:inherit;background:transparent;border-radius:12px;min-height:44px;padding:0 14px;cursor:pointer}
     .ticket-mobile{display:none}
     @media(max-width:760px){
       .ticket-mobile{display:inline}.ticket-desktop{display:none}
@@ -538,6 +541,10 @@
           <div class="field">
             <label for="evidenceImage">截图上传 <span>可选</span></label>
             <input id="evidenceImage" name="evidenceImage" type="file" accept="image/png,image/jpeg,image/webp">
+            <div id="evidencePreview" hidden>
+              <img alt="待提交截图预览" width="78" height="78">
+              <button type="button" id="removeEvidence">移除截图</button>
+            </div>
             <div id="uploadMeta" class="upload-meta">支持 PNG / JPG / WebP，系统会自动压缩后上传。</div>
           </div>
 
@@ -630,12 +637,24 @@
         return dataUrl;
       }
 
+      const preview = document.getElementById('evidencePreview');
+      const thumb = preview.querySelector('img');
+      const removeImage = document.getElementById('removeEvidence');
+      removeImage.addEventListener('click', () => {
+        uploadInput.value = '';
+        uploadInput.dispatchEvent(new Event('change'));
+        uploadInput.focus();
+      });
       let imagePending = false;
       let sending = false;
       let imageRevision = 0;
       function updateSubmit() {
         submitBtn.disabled = imagePending || sending;
         submitBtn.textContent = sending ? '提交中…' : imagePending ? '正在处理截图…' : '提交';
+        removeImage.disabled = sending;
+        preview.hidden = !uploadedImageDataUrl;
+        if (preview.hidden) thumb.removeAttribute('src');
+        else thumb.src = uploadedImageDataUrl;
         if (uploadInput) uploadInput.disabled = sending;
       }
       if (uploadInput) {

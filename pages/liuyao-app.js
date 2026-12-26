@@ -803,6 +803,7 @@ function QuestionStep({
     }
   }, /*#__PURE__*/React.createElement("textarea", {
     ref: field,
+    readOnly: reviewing,
     value: question,
     onChange: e => setQuestion(e.target.value),
     placeholder: "\u4F8B\u5982\uFF1A\u8FD9\u5468\u9762\u8BD5\u80FD\u987A\u5229\u901A\u8FC7\u5417\uFF1F",
@@ -1815,7 +1816,7 @@ function App() {
     }
   }, step === 0 && /*#__PURE__*/React.createElement(QuestionStep, {
     question: question,
-    setQuestion: setQuestion,
+    setQuestion: value => {setQuestion(value);setQuestionGate(null);},
     onSubmit: handleQuestionSubmit,
     onQuotaRetry: handleQuotaRetry,
     reviewing: reviewing,

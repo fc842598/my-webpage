@@ -80,3 +80,26 @@
 .wentian-hepan-footer.pair-first .wentian-hepan-primary,.wentian-hepan-footer.pair-first p{display:none}
 .wentian-hepan-footer.pair-first .wentian-hepan-secondary{grid-column:1/-1;background:#983b28;color:white;border:none}
 .pair-slots.empty .pair-slot{cursor:default}
+
+.pair-replace{margin:auto;padding:20px;border:none;border-radius:24px;background:#fffbf4;color:#432a1e;width:min(85vw,340px);box-sizing:border-box;box-shadow:0 20px 60px #24160644}
+.pair-replace::backdrop{background:#251d1966;backdrop-filter:blur(4px)}
+.pair-replace form{display:grid;gap:10px}
+.pair-replace strong{font-size:18px;overflow-wrap:anywhere;padding-bottom:6px}
+.pair-replace button{min-height:48px;font-size:16px;border-radius:14px;background:#faebd4;color:#753119;border:0;padding:10px;overflow-wrap:anywhere}
+.pair-replace button span{font-size:13px;float:left;padding:2px}
+.pair-replace button:nth-of-type(2){color:#245048;background:#e2efe7}
+.pair-replace button:last-child{background:none;color:#765941}
+.office-shelf{display:flex;align-items:start;flex-wrap:wrap;gap:8px}
+.office-shelf:not(:empty){color:#793a22}
+.office-shelf:has(>button){margin-top:12px}
+.office-shelf>button,.office-shelf summary{box-sizing:border-box;font-size:14px;line-height:22px;min-height:44px;border:0;padding:11px 10px;border-radius:13px;color:#8a3823;background:#faebd7;cursor:pointer;text-align:center}
+.office-shelf>button:disabled{background:#e3eee5;color:#23584c}
+.office-shelf details{flex:1;min-width:150px}
+.office-shelf details[open]{flex-basis:100%}
+.office-shelf summary{color:#654225;background:#f7f0e6}
+.office-shelf .office-layout-case-list{margin-top:10px}
+.office-shelf [role=status]:empty{display:none}
+.office-shelf [role=status]{font-size:14px}
+.office-compare{width:100%;text-align:center;font-size:14px;border-collapse:collapse;color:#604b3b}
+.office-compare :is(td,th){padding:6px 2px}
+.office-compare .diff{background:#faecd8;color:#8a3823;font-weight:600}
