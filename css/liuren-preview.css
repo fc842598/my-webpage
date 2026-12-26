@@ -144,7 +144,7 @@ html[lang="en"] .liuren-hand-board.lr-motion .liuren-palace-button {grid-templat
   margin:0!important;display:flex;align-items:center;justify-content:center;gap:13px;
   font-size:14px;letter-spacing:.025em;color:#805838;font-weight:500
 }
-.liuren-panel .is-waiting .liuren-summary::before,.liuren-panel .is-waiting .liuren-summary::after{
+.lr-intent-title::before,.lr-intent-title::after{
   content:"";width:28px;height:1px;background:#d7b881
 }
 .liuren-panel .liuren-start,.liuren-panel .liuren-actions .liuren-ask-xu.primary{
@@ -203,3 +203,41 @@ html[lang=en] .liuren-panel .liuren-process-head>div{display:block}
 html[lang=en] .liuren-panel .liuren-result-card h3{font-size:21px}
 html[lang=en] .liuren-panel .liuren-start,html[lang=en] .liuren-panel .liuren-actions button{letter-spacing:0;font-size:14px}
 @media(prefers-reduced-motion:reduce){.liuren-panel .liuren-start:disabled::before{transition:none}}
+
+.liuren-panel .liuren-now-card{flex-wrap:wrap;gap:5px 6px;padding-bottom:10px}
+.liuren-panel .lr-time-rule{width:100%;font-size:12px;line-height:18px;color:#80583b}
+.liuren-panel .liuren-preview em{font-variant-numeric:tabular-nums;letter-spacing:-.2px}
+.liuren-panel .lr-clock{padding:0 10px}
+.liuren-panel .liuren-result-card.is-waiting{padding:18px 0 1px}
+.lr-intent-title{
+  display:flex;align-items:center;justify-content:center;gap:14px;
+  font:700 23px/1.35 "Songti SC","STSong",serif;letter-spacing:.16em;
+  padding-left:.16em;color:#713318;margin-bottom:4px
+}
+.lr-intent{
+  pointer-events:none;position:absolute;z-index:2;left:53%;top:62%;
+  width:0;height:0;color:#fff4be
+}
+.lr-intent::before,.lr-intent::after,.lr-intent i{
+  content:"";position:absolute;display:block;border-radius:50%;
+}
+.lr-intent::before{
+  inset:-6px;background:#fff9d9;box-shadow:0 0 6px 3px #fff2a8,0 0 19px 10px #ffab38aa,0 0 30px 18px #ff92214d;
+  animation:lr-breathe 3.6s ease-in-out infinite
+}
+.lr-intent::after{inset:-28px;border:1px solid #fff6bc;animation:lr-gather 3.6s ease-in-out infinite}
+.lr-intent i{
+  inset:-1.5px;background:#fff9cb;box-shadow:0 0 5px 1px #ffd671;
+  opacity:0;animation:lr-mote 2.4s ease-in-out 2
+}
+@keyframes lr-mote{
+  0%{transform:translate(var(--dx),var(--dy)) scale(.3);opacity:0}
+  28%,67%{opacity:1}
+  100%{transform:translate(0,0);opacity:0}
+}
+@keyframes lr-breathe{0%,100%{transform:scale(.5);opacity:.62}50%{transform:scale(1);opacity:1}}
+@keyframes lr-gather{0%{transform:scale(1.5);opacity:0}32%{opacity:.78}65%,100%{transform:scale(.24);opacity:0}}
+@media(prefers-reduced-motion:reduce){
+  .lr-intent::before,.lr-intent::after{animation:none;opacity:.7}
+  .lr-intent i{display:none}
+}

@@ -619,6 +619,27 @@
   const poster='liuren-silk-palm.webp?v=5';
   // The time, process, reading, advice, copy data and chat are still supplied
   // by the original screen. Only adjust the surrounding controls here.
+  function hourRange(result){
+    // Use the same local two-hour buckets as getWentianTimeIndex.
+    const h=(result.hourIndex*2+23)%24;
+    return padWentianNumber(h)+':00–'+padWentianNumber((h+1)%24)+':59';
+  }
+
+  function focusLight(board){
+    const light=document.createElement('div');
+    light.className='lr-intent';
+    light.setAttribute('aria-hidden','true');
+    for(let i=0;i<18;i++){
+      const mote=document.createElement('i');
+      const angle=i*2.4, radius=48+(i%5)*15;
+      mote.style.setProperty('--dx',Math.round(radius*Math.cos(angle))+'px');
+      mote.style.setProperty('--dy',Math.round(radius*.77*Math.sin(angle))+'px');
+      mote.style.animationDelay=(i%9)*.14+'s';
+      light.append(mote);
+    }
+    board.append(light);
+  }
+
   function arrange(board,result,animation,settled){
     const panel=board.closest('.liuren-panel');
     const en=isWentianEnglishUi();
@@ -629,17 +650,44 @@
     panel.dataset.phase=animation ? 'counting' : settled>=0 ? 'done' : 'ready';
     const time=find('.liuren-preview strong');
     if(time)time.textContent=formatWentianDateTime(result.date);
+    const lunar=find('.liuren-preview em');
+    if(lunar)lunar.append('  ·  '+hourRange(result));
     const picker=find('.liuren-time-picker');
     if(picker){
       const now=picker.querySelector('[data-action="liuren-use-now"]');
       now.className='lr-clock';
-      now.textContent=en ? 'Refresh' : '更新到现在';
+      now.textContent=en ? 'Use now' : '用当前时间';
+      const note=document.createElement('div');
+      note.className='lr-time-rule';
+      note.setAttribute('role','status');
+      note.textContent=en?'Same day and time period, same result.':'同一天、同一时辰，落宫相同';
+      find('.liuren-now-card').append(note);
+      now.addEventListener('click',()=>{
+        const before=shownResult;
+        // Read the new date after the app's delegated time handler runs.
+        setTimeout(()=>{
+          if(!note.isConnected)return;
+          const same=before.date.toDateString()===shownResult.date.toDateString() && before.hourIndex===shownResult.hourIndex;
+          note.textContent=same
+            ? (en?'Same period. The result stays the same.':'仍在同一天的'+shownResult.hourName+'时，落宫不变')
+            : (en?'Time updated.':'已按当前时间重新取时');
+          clearTimeout(note.timer);
+          note.timer=setTimeout(()=>{note.textContent=en?'Same day and time period, same result.':'同一天、同一时辰，落宫相同';},3200);
+        });
+      });
       picker.replaceWith(now);
     }
     const start=find('[data-liuren-start-text]');
-    if(!animation)start.textContent=settled>=0 ? (en?'Replay':'重看推演') : (en?'Start':'开始起课');
+    if(!animation)start.textContent=settled>=0 ? (en?'Replay':'重看推演') : (en?'Ready to cast':'想好了，开始起课');
     const prompt=find('.is-waiting .liuren-summary');
-    if(prompt)prompt.textContent=en?'Focus on one question. Ask it once.':'心中默念一件事，一事一问';
+    if(prompt){
+      const title=document.createElement('strong');
+      title.className='lr-intent-title';
+      title.textContent=en?'Focus':'定一念';
+      prompt.before(title);
+      prompt.textContent=en?'Take a breath and hold one question in mind.':'静下心，在心里默念一个问题';
+      focusLight(board);
+    }
     find('.liuren-reset-action').textContent=animation ? (en?'Cancel':'取消起课') : (en?'Reset':'重新定念');
     const totals=[result.lunar.month,result.lunar.day,result.hourNumber];
     const summary=find('.liuren-process-head');
