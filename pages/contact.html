@@ -466,6 +466,18 @@
         font-size: 18px;
       }
     }
+    .ticket-mobile{display:none}
+    @media(max-width:760px){
+      .ticket-mobile{display:inline}.ticket-desktop{display:none}
+      .hero .form-shell{order:-1;padding:18px 16px}
+      .wrap{padding-top:14px}
+      .form-shell .kicker,.hero-panel .kicker,.hero-panel h1,.hero-panel .lead{display:none}
+      .hero-panel{min-height:0;padding:16px}
+      .form-shell .panel-head{margin-bottom:12px}
+      .form-shell .panel-head h2{font-size:24px}
+      .contact-form{gap:12px}
+      .contact-form textarea{min-height:115px}
+    }
   </style>
 </head>
 <body>
@@ -502,8 +514,8 @@
       <section class="form-shell" aria-labelledby="ticket-title">
         <div class="panel-head">
           <span class="kicker">Submit Ticket</span>
-          <h2 id="ticket-title">提交</h2>
-          <p>信息将直达邮箱。截图会先上传到后台存储，再通过链接发到通知邮件里。</p>
+          <h2 id="ticket-title">提交<span class="ticket-mobile">问题</span></h2>
+          <p><span class="ticket-mobile">请留下联系方式。截图将以链接随邮件发送。</span><span class="ticket-desktop">信息将直达邮箱。截图会先上传到后台存储，再通过链接发到通知邮件里。</span></p>
         </div>
 
         <form id="contactForm" class="contact-form" novalidate>

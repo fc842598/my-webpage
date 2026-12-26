@@ -13988,8 +13988,10 @@ function renderWentianProfileRows(archives = getWentianArchiveList(), query = we
     const isSearchEmpty = Boolean(String(query || "").trim());
     return `
       <div class="wentian-profile-empty">
+        ${!isSearchEmpty ? '<img width="84" height="84" alt="" src="../images/wentian-prototype-assets/01-feature-ziwei-amber.webp">' : ""}
         <strong>${isEn ? (isSearchEmpty ? "No matching charts" : "No charts yet") : (isSearchEmpty ? "暂无匹配档案" : "暂无档案")}</strong>
-        <p>${isEn ? (isSearchEmpty ? "Try another name." : "Tap + New to create a chart.") : (isSearchEmpty ? "换个姓名再试试" : "点击上方“新建”添加命盘档案")}</p>
+        <p>${isEn ? (isSearchEmpty ? "Try another name." : "Save a chart to use it again.") : (isSearchEmpty ? "换个姓名再试试" : "建好命盘，以后可以直接选用")}</p>
+        ${!isSearchEmpty ? `<button type="button" class="first-chart" data-route="screen-26">${isEn ? "Create chart" : "新建命盘"}</button>` : ""}
       </div>
     `;
   }
@@ -14069,7 +14071,7 @@ function sourceProfileScreen(screen) {
     ${figBox("source-25-menu-pill", 308, 48, 60, 34, "", "border-radius:17px;background:#fffdf8;border:1px solid #eadbc5;box-shadow:0 8px 18px rgba(86,54,37,.08);")}
     ${figText("source-25-menu", isEn ? (wentianProfileBatchMode ? "Done" : "Edit") : (wentianProfileBatchMode ? "完成" : "批量"), 308, 58, 60, 14, "#5f453a", 900, "center")}
     ${figButton("source-25-menu-hit", 304, 44, 68, 42, `data-action="wentian-profile-batch-toggle" aria-label="${isEn ? "Toggle batch management" : "切换批量管理"}"`)}
-    <section class="wentian-profile-stage ${wentianProfileBatchMode ? "is-batch" : ""} ${confirmBar ? "has-confirm" : ""}">
+    <section class="wentian-profile-stage ${archives.length ? "" : "no-records"} ${wentianProfileBatchMode ? "is-batch" : ""} ${confirmBar ? "has-confirm" : ""}">
       <div class="wentian-profile-hero">
         <span class="wentian-profile-top-pill">${isEn ? "Personal Charts" : "个人案例"}</span>
         <div class="wentian-profile-toolbar">
@@ -14142,14 +14144,16 @@ function sourceMembershipScreen() {
       }).join("");
     })()}
 
+    ${campaignActive ? "" : `
     ${figBox("wt33-free", 24, 444, 342, 66, "", "border:1px solid #eadfce;border-radius:14px;background:#fffdf8;")}
     ${figText("wt33-free-title", campaignActive ? (isEn ? "Campaign access" : "活动资格") : (isEn ? "Free plan" : "免费可看"), 44, 462, 124, 13, "#25211d", 900)}
     ${figText("wt33-free-desc", campaignActive ? (isEn ? "Registered accounts receive free access automatically" : "仅限注册账号，登录后自动生效") : (isEn ? `Basic chart reading free · ${freeLimitNum} questions total` : `基础排盘完整免费看 · 共${freeLimitNum}次追问`), 44, 486, 300, 11, "#8d8377", 700)}
 
-    ${figBox("wt33-submit", 42, 536, 306, 48, "", "border-radius:24px;background:linear-gradient(180deg,#b74e39,#983323);box-shadow:0 12px 24px rgba(158,61,43,.18);")}
-    ${figButton("wt33-submit-hit", 42, 536, 306, 48, `data-action="wentian-member-pay" aria-label="${escapeHtml(buttonText)}"`)}
-    ${figText("wt33-submit-text", buttonText, 42, 551, 306, 13, "#fffaf3", 900, "center")}
-    ${figText("wt33-submit-note", campaignActive ? (isEn ? "100 chats/account/day · resets at 00:00 Beijing" : "每账号每天100次对话 · 北京时间零点重置") : (isEn ? "Choose WeChat Pay or Alipay on the next page." : "支持微信支付 / 支付宝，进入下一步选择"), 0, 600, 390, 11, "#9e968d", 700, "center")}
+    `}
+    ${figBox("wt33-submit", 42, campaignActive ? 448 : 536, 306, 48, "", "border-radius:24px;background:linear-gradient(180deg,#b74e39,#983323);box-shadow:0 12px 24px rgba(158,61,43,.18);")}
+    ${figButton("wt33-submit-hit", 42, campaignActive ? 448 : 536, 306, 48, `data-action="wentian-member-pay" aria-label="${escapeHtml(buttonText)}"`)}
+    ${figText("wt33-submit-text", buttonText, 42, campaignActive ? 463 : 551, 306, 13, "#fffaf3", 900, "center")}
+    ${figText("wt33-submit-note", campaignActive ? (isEn ? "Daily limit resets at 00:00 Beijing time" : "追问次数于北京时间零点重置") : (isEn ? "Choose WeChat Pay or Alipay on the next page." : "支持微信支付 / 支付宝，进入下一步选择"), 0, campaignActive ? 512 : 600, 390, 11, "#9e968d", 700, "center")}
   `;
 }
 
@@ -14438,7 +14442,7 @@ function sourceMineScreenV2(screen) {
   const generationLimited = !!getWentianGenerationSafety();
   const hasMemberAccess = member.isMember || member.campaignActive;
   const memberDailyText = generationLimited ? (isEn ? "Paused" : "今日暂停") : formatWentianQuotaTextForUi(member.daily, isEn);
-  const memberDailyLimitText = formatWentianQuotaTextForUi(member.dailyLimit, isEn);
+
   const accountTitle = account.loggedIn ? getWentianCompactAccountTitle(account) : "\u767B\u5F55 / \u6CE8\u518C";
   const statusText = member.campaignActive
     ? (isEn ? "Free access active" : "本月免费权益已生效")
@@ -14452,8 +14456,8 @@ function sourceMineScreenV2(screen) {
       : "账号已登录 · 尚未绑定邮箱");
   const statCards = [
     [generationLimited ? (isEn ? "Generation" : "生成状态") : isEn ? (member.quotaMode === "daily" ? "Today" : "Remaining") : member.quotaLabel, memberDailyText, 16, "screen-33"],
-    [isEn ? (member.quotaMode === "daily" ? "Daily limit" : "Total") : member.limitLabel, memberDailyLimitText, 139, "screen-33"],
-    [isEn ? "Saved charts" : "已建命盘", String(member.chartUsed), 262, "screen-25"]
+
+    [isEn ? "Saved charts" : "已建命盘", String(member.chartUsed), 202, "screen-25"]
   ];
   const listRows = [
     ["\u25A4", isEn ? "Recent Chart" : "最近命盘", "", 400, "screen-27"],
@@ -14481,10 +14485,10 @@ function sourceMineScreenV2(screen) {
     ${figText("source-31-login-badge-text-v2", loginBadgeText, 292, 152, 58, 11, hasMemberAccess ? "#9f3d2e" : "#9b742e", 800, "center", "white-space:nowrap;overflow:hidden;text-overflow:ellipsis;")}
     ${figButton("source-31-login-hit-v2", 16, 126, 358, 96, 'data-route="screen-40" aria-label="登录 / 注册"', "", "z-index:35;")}
     ${statCards.map(([label, count, x, route], index) => `
-      ${figBox(`source-31-stat-v2-${index}`, x, 240, 111, 75, "converted-card", "border-radius:12px;box-shadow:0 5px 14px rgba(74,55,32,.08);")}
-      ${figText(`source-31-stat-label-v2-${index}`, label, x + 14, 253, 80, 12, "#9b742e", 500)}
-      ${figText(`source-31-stat-count-v2-${index}`, count, x + 14, 279, 86, 20, "#b88c33", 800, "left", "line-height:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;")}
-      ${figButton(`source-31-stat-hit-v2-${index}`, x, 240, 111, 75, `data-route="${route}" aria-label="${label}"`, "", "z-index:37;")}
+      ${figBox(`source-31-stat-v2-${index}`, x, 240, 172, 75, "converted-card", "border-radius:12px;box-shadow:0 5px 14px rgba(74,55,32,.08);")}
+      ${figText(`source-31-stat-label-v2-${index}`, label, x + 14, 253, 140, 12, "#9b742e", 500)}
+      ${figText(`source-31-stat-count-v2-${index}`, count, x + 14, 279, 140, 20, "#b88c33", 800, "left", "line-height:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;")}
+      ${figButton(`source-31-stat-hit-v2-${index}`, x, 240, 172, 75, `data-route="${route}" aria-label="${label}"`, "", "z-index:37;")}
     `).join("")}
     ${figBox("source-31-plan-banner-v2", 16, 330, 358, 66, "", "border-radius:22px;background:linear-gradient(135deg,#2e2937 0%,#1b1824 100%);box-shadow:0 12px 24px rgba(36,25,18,.15);")}
     ${figText("source-31-plan-banner-icon-v2", "\u265B", 34, 349, 24, 16, "#f4d59a", 700, "center")}
@@ -14884,7 +14888,8 @@ function getWentianHepanVisibleArchives(archives, selectedIds) {
 
 function getWentianHepanHint(archives, selectedIds, validation) {
   if (selectedIds.length >= 2) return validation.message;
-  if (archives.length < 2) return "至少需要两张档案才能合盘";
+  if (!archives.length) return "先新建一份档案，保存后再添加另一位";
+  if (archives.length === 1) return selectedIds.length ? "再添加一位即可合盘" : "先选下方档案，再添加另一位";
   if (selectedIds.length === 1) return "还差一个盘还没选";
   return "请选择两个盘";
 }
@@ -14898,13 +14903,18 @@ function refreshWentianHepanSelectionView(archives, selectedIds) {
   const validation = getWentianHepanValidation(archives, selectedIds);
   const ready = validation.ok;
   const hint = getWentianHepanHint(archives, selectedIds, validation);
+  const slots=list.parentElement.querySelector(".pair-slots");
+  if(slots)slots.innerHTML=renderPairSlots(archives,selectedIds);
   headCount.textContent = `已选 ${selectedIds.length}/2`;
   headCount.classList.toggle("is-ready", ready);
   headCount.classList.toggle("is-error", !ready && selectedIds.length >= 2);
-  primary.disabled = !ready;
-  hintNode.textContent = hint;
-  hintNode.classList.toggle("is-ready", ready);
-  hintNode.classList.toggle("is-error", !ready && selectedIds.length >= 2);
+  for (const footer of document.querySelectorAll(".wentian-hepan-footer")) {
+    footer.querySelector(".wentian-hepan-primary").disabled = !ready;
+    const message = footer.querySelector("p");
+    message.textContent = hint;
+    message.classList.toggle("is-ready", ready);
+    message.classList.toggle("is-error", !ready && selectedIds.length >= 2);
+  }
   list.querySelectorAll(".wentian-hepan-option").forEach((option) => {
     const selected = selectedIds.includes(option.dataset.archiveId);
     option.classList.toggle("is-selected", selected);
@@ -14961,6 +14971,22 @@ function sourceHepanTypeScreen() {
   `;
 }
 
+function renderPairSlots(archives,ids){
+  const en=isWentianEnglishUi();
+  const available=archives.some(a=>!ids.includes(a.id));
+  const slots=[0,1].map(i=>{
+    const record=archives.find(a=>a.id===ids[i]);
+    const item=record?getWentianArchiveDisplay(record):null;
+    const label=en?("Person "+(i+1)):(i?"第二位":"第一位");
+    const action=item?'data-action="wentian-hepan-pick" data-archive-id="'+escapeHtml(record.id)+'"':available?'data-action="pair-choose"':'data-action="wentian-hepan-new-archive"';
+    const verb=item?(en?"Remove":"取消选择"):available?(en?"Select below":"从下方选择"):(en?"Add profile":"新建档案");
+    return `<button type="button" class="pair-slot ${item?"filled":""}" ${action}>
+      <span class="pair-orb" aria-hidden="true">${item?escapeHtml(item.name.slice(0,1)):"+"}</span>
+      <b>${item?escapeHtml(item.name):label}</b><small>${verb}</small></button>`;
+  });
+  return slots.join('<div class="pair-link" aria-hidden="true">✦</div>');
+}
+
 function sourceHepanSelectScreen() {
   const archives = getWentianArchiveList();
   const selectedIds = getWentianHepanSelectedIds(archives);
@@ -14976,11 +15002,12 @@ function sourceHepanSelectScreen() {
     ${figBox("wt11-handle", 164, 104, 62, 5, "", "border-radius:5px;background:#e2d4bf;")}
     <div class="wentian-hepan-head" data-node-id="wt11-head">
       <div>
-        <strong>档案</strong>
-        <span>点选两人</span>
+        <strong>合盘分析</strong>
+        <span>选择两份命盘</span>
       </div>
       <b class="${ready ? "is-ready" : selectedIds.length >= 2 ? "is-error" : ""}">已选 ${selectedIds.length}/2</b>
     </div>
+    <div class="pair-slots ${archives.length?"":"empty"}">${renderPairSlots(archives,selectedIds)}</div>
     <div class="wentian-hepan-list" data-node-id="wt11-list">
       ${visibleArchives.map((archive, index) => {
         const item = getWentianArchiveDisplay(archive);
@@ -15015,7 +15042,7 @@ function sourceHepanSelectScreen() {
     </div>
     <div class="wentian-hepan-footer" data-node-id="wt11-footer">
       <button class="wentian-hepan-secondary" type="button" data-action="wentian-hepan-new-archive">+ 新建档案</button>
-      <button class="wentian-hepan-primary" type="button" data-action="wentian-hepan-confirm" ${ready ? "" : "disabled"}>确定</button>
+      <button class="wentian-hepan-primary" type="button" data-action="wentian-hepan-confirm" ${ready ? "" : "disabled"}>开始合盘</button>
       <p class="${ready ? "is-ready" : selectedIds.length >= 2 ? "is-error" : ""}">${escapeHtml(hint)}</p>
     </div>
     ${renderWentianHepanTimeEditSheet(archives)}
@@ -15321,18 +15348,35 @@ function renderWentianHepanChartCard(archive, display, label, nodeId, side = "le
   `;
 }
 
+function hepanPairPreview(result) {
+  const positions = [..."巳午未申酉戌亥子丑寅卯辰"];
+  const branches = [result.left, result.right].map(getWentianHepanChartFocusBranch);
+  if (!branches.every(branch => positions.includes(branch))) return "";
+  const cells = [0,1,2,3,7,11,15,14,13,12,8,4];
+  return branches.map(branch => {
+    const focus = positions.indexOf(branch);
+    const squares = cells.map((cell,i) => {
+      const offset = (i - focus + 12) % 12;
+      const opacity = !offset ? 1 : [4,6,8].includes(offset) ? .5 : .13;
+      return `<rect x="${cell % 4 * 10}" y="${Math.floor(cell / 4) * 10}" width="9" height="9" rx="2" opacity="${opacity}"/>`;
+    }).join("");
+    return `<svg class="pair-map" viewBox="0 0 39 39" role="img" aria-label="夫妻宫在${branch}">${squares}<text x="19.5" y="23.5" font-size="11" text-anchor="middle">${branch}</text></svg>`;
+  }).join("");
+}
+
 function renderWentianHepanChartCompare(result) {
+  const preview = hepanPairPreview(result);
   return `
     <section class="wentian-hepan-chart-section" aria-label="双方命盘">
       <div class="wentian-hepan-section-head">
         <span>双方命盘</span>
-        <b>默认收起，点开才看参数</b>
+        <b>${preview ? "夫妻宫 · 三方四正" : "命盘参数"}</b>
       </div>
       <details class="wentian-hepan-chart-details">
         <summary>
           <span class="wentian-hepan-chart-summary-label wentian-hepan-chart-summary-label--closed">打开详情</span>
           <span class="wentian-hepan-chart-summary-label wentian-hepan-chart-summary-label--open">收起详情</span>
-          <em>查看双方命盘参数</em>
+          ${preview ? `<span class="pair-maps">${preview}</span>` : "<em>查看双方命盘参数</em>"}
         </summary>
         <div class="wentian-hepan-chart-detail-body">
           <p class="wentian-hepan-chart-note">展开后默认高亮夫妻宫三方四正</p>
@@ -19130,14 +19174,25 @@ function createOfficeLayoutFallbackReading(outerTrigram, innerTrigram, hex) {
   const innerMeta = getOfficeLayoutTrigramMeta(innerTrigram);
   const hexNo = String(hex?.no || "--");
   const hexName = String(hex?.name || "组合待定");
+  // Describe only what the two inputs establish. Dedicated readings still override these prompts.
+  const order=OFFICE_LAYOUT_TRIGRAMS.map(t=>t.gua);
+  const gap=Math.abs(order.indexOf(outerTrigram)-order.indexOf(innerTrigram));
+  const separation=Math.min(gap,8-gap);
+  const checks=[
+    ["两个方位重合","检查门扇打开时是否碰到座椅，给进出和起身分别留出空间"],
+    ["两个方位相邻","沿进门后的第一段路线走一遍，检查经过桌边时是否需要侧身绕行"],
+    ["两个方位相隔约 90°","检查从门口转向座位的拐角，避免柜体遮挡转弯处的视线"],
+    ["两个方位相隔约 135°","检查去往座位的斜向路线，留意是否穿过其他工位或会客区"],
+    ["两个方位相对","从门口看向座位，检查访客能否直接看到屏幕内容，必要时调整屏幕角度"]
+  ][separation];
   return {
     outerTrigram,
     innerTrigram,
     hexNo,
     hexName,
     summary: `${outerMeta.direction}门向配${innerMeta.direction}老板位，先看入口纳气能否顺畅送到主位。`,
-    conclusion: "这一组布局先看外面怎么进气，再看里面怎么定盘。门向与老板位如果动静配合顺，团队更容易形成稳定的执行节奏。",
-    advice: "先保证大门通畅、老板位背后有靠、主通道不过冲，再检查会客区、工位动线和核心决策位是否互相打架。",
+    conclusion: outerMeta.direction+"门向，老板位在"+innerMeta.direction+"。"+checks[0]+"，对应第"+hexNo+"卦《"+hexName+"》。",
+    advice: checks[1]+"。检查"+innerMeta.direction+"座位后方是否有频繁开合的柜门或通道。结合实际平面图核对，方位图不代表现场距离。",
     longReading: [
       `当前外卦是${outerMeta.label}，代表办公室对外纳气的入口气质；当前内卦是${innerMeta.label}，代表老板位置与决策核心。两者组合后，对应第${hexNo}卦《${hexName}》。`,
       `${outerMeta.meaning}${innerMeta.meaning}如果门口进来的气流、来访动线和老板位的视线关系顺着走，通常更容易形成“信息进得来、决策落得下、执行推得动”的布局。`,
@@ -19307,34 +19362,52 @@ function sourceOfficeLayoutFrame(id, title, content, rightLabel = "", rightRoute
   `;
 }
 
-function sourceOfficeLayoutHomeScreen() {
-  return sourceOfficeLayoutFrame("office50", "办公室布局", `
-    <section class="office-layout-panel hero">
-      <span class="office-layout-kicker">门向外卦 · 老板内卦</span>
-      <h2 class="office-layout-title">先定门向，再看老板位</h2>
-      <p class="office-layout-copy">根据办公室大门朝向和老板位置，快速生成一版布局摘要、调整建议和长文解读。</p>
-      <div class="office-layout-steps">
-        <span class="office-layout-step-chip">1 选外卦</span>
-        <span class="office-layout-step-chip">2 选内卦</span>
-        <span class="office-layout-step-chip">3 查结果</span>
-      </div>
-    </section>
-    <section class="office-layout-panel">
-      <div class="office-layout-row">
-        <label class="office-layout-row-label" for="office-layout-outer-select">办公室大门朝向（外卦）</label>
-        <select id="office-layout-outer-select" class="office-layout-select">${renderOfficeLayoutDirectionOptions(officeLayoutState.outerTrigram)}</select>
-      </div>
-      <div class="office-layout-row">
-        <label class="office-layout-row-label" for="office-layout-inner-select">老板位置（内卦）</label>
-        <select id="office-layout-inner-select" class="office-layout-select">${renderOfficeLayoutDirectionOptions(officeLayoutState.innerTrigram)}</select>
-      </div>
-      <div class="office-layout-buttons">
-        <button type="button" class="office-layout-button primary" data-action="office-layout-query"${canQueryOfficeLayout() ? "" : " disabled"}>查询</button>
-        <button type="button" class="office-layout-button secondary" data-route="screen-51">查看使用说明</button>
-        <button type="button" class="office-layout-button danger" data-action="office-layout-reset">清空本次</button>
-      </div>
-    </section>
-  `, "说明", "screen-51");
+function officePlan() {
+  const {outerTrigram:door, innerTrigram:seat}=officeLayoutState;
+  const direction=g=>g ? getOfficeLayoutTrigramMeta(g).direction : "待选";
+  return `<div class="room-picker">
+    <div class="room-tabs">${["大门朝向","老板位置"].map((title,i)=>`<button type="button" data-step="${i}"><small>${i+1} · ${title}</small><b>${direction(i?seat:door)}</b></button>`).join("")}</div>
+    <p class="room-tip" role="status"></p>
+    <div class="room-map">
+      <svg viewBox="0 0 340 340" aria-hidden="true">
+        <defs>
+          <linearGradient id="oak" x2="0.75" y2="1"><stop stop-color="#fff1c6"/><stop offset="1" stop-color="#c7915e"/></linearGradient>
+          <linearGradient id="glass" x2="0" y2="1"><stop stop-color="#89c8bf"/><stop offset="1" stop-color="#eff7de"/></linearGradient>
+          <pattern id="boards" width="30" height="16" patternUnits="userSpaceOnUse"><path d="M0 0H30M0 0V16M0 8H30M15 8V16" fill="none" stroke="#884626" stroke-opacity=".18"/></pattern>
+        </defs>
+        <ellipse cx="170" cy="184" rx="136" ry="114" fill="#254d48" stroke="#ac935d" stroke-dasharray="1 5"/>
+        <g transform="translate(170 181) scale(1 .76) rotate(12)">
+          <rect x="-89" y="-76" width="178" height="178" fill="#754828"/>
+          <rect x="-89" y="-89" width="178" height="178" fill="url(#oak)"/>
+          <rect x="-89" y="-89" width="178" height="178" fill="url(#boards)"/>
+          <rect x="-51" y="-34" width="102" height="68" rx="4" fill="#39605a" stroke="#ffedbf" stroke-width="3"/>
+          <rect x="-46" y="-29" width="92" height="58" rx="3" fill="none" stroke="#d9b77c"/>
+        </g>
+        <path d="M101 101V59L276 87V129Z" fill="url(#glass)" stroke="#f4dbad" stroke-width="4"/>
+        <path d="M101 101V59L64 191V233Z" fill="#b68e60" stroke="#f4dbad" stroke-width="4"/>
+        <path d="M145 67v41m44-34v41m44-34v41" stroke="#fff3cf" stroke-width="3"/>
+        <path d="M107 68l27 4-17 22-10-2zm44 6 14 2-16 20z" fill="#fff" opacity=".45"/>
+        <path d="M64 233l175 28 37-132" fill="none" stroke="#ffecca" stroke-width="3"/>
+        <g transform="translate(100 213)"><ellipse rx="12" ry="5" fill="#65331955"/><path d="M-9-17H9L6 0H-6Z" fill="#fff1cb"/><path d="M0-15Q-24-21-12-34Q0-33 0-15M0-15Q0-43 15-36Q19-23 0-15" fill="#397b52"/><path d="M0-15Q-13-45 1-49Q12-38 0-15" fill="#77a450"/></g>
+        <path class="room-path" fill="none" stroke="#fff6b7" stroke-width="3" stroke-dasharray="5 5"/>
+        <g class="room-door"><circle r="19" fill="#964227" stroke="#ffdf97" stroke-width="2"/><path d="M-8 10V-10H7V10M-7-9L3-6V12L-7 9Z" stroke="#fff4d3" fill="#c26638" stroke-width="2"/><circle cx="0" cy="2" r="1.5" fill="white"/></g>
+        <g class="room-desk">
+          <ellipse cy="10" rx="33" ry="10" fill="#49220945"/>
+          <rect x="-10" y="-22" width="20" height="22" rx="6" fill="#40291d" stroke="#dca666" stroke-width="2"/>
+          <path d="M-29-6L18-1V16L-29 11Z" fill="#7c4326"/><path d="M18-1L28-16V3L18 16Z" fill="#45291f"/>
+          <path d="M-30-6L-20-21 29-15 18 0Z" fill="#eab877" stroke="#ffe6b1" stroke-width="2"/>
+          <path d="M-9-10L8-8 13-14-4-16Z" fill="#314442"/><path d="M-3-15L-6-27 10-25 13-13Z" fill="#29535a" stroke="#ffefc8" stroke-width="1.5"/>
+        </g>
+      </svg>
+      ${OFFICE_LAYOUT_TRIGRAMS.map(({direction},i)=>`<button type="button" data-dir="${i}" style="--x:${[18,50,82,90,82,50,18,10][i]}%;--y:${[16,8,16,50,84,92,84,50][i]}%">${direction}</button>`).join("")}
+    </div>
+    <button type="button" class="office-layout-button primary" data-action="office-layout-query">查看布局</button>
+    <button type="button" class="room-clear" data-action="office-layout-reset">清空本次</button>
+  </div>`;
+}
+
+function sourceOfficeLayoutHomeScreen(){
+  return sourceOfficeLayoutFrame("office50","办公室布局",officePlan(),"说明","screen-51");
 }
 
 function sourceOfficeLayoutGuideScreen() {
@@ -19342,12 +19415,12 @@ function sourceOfficeLayoutGuideScreen() {
     <section class="office-layout-panel hero">
       <span class="office-layout-kicker">新手先看这里</span>
       <h2 class="office-layout-title">先定大门，再定老板位</h2>
-      <p class="office-layout-copy">你只需要先确定办公室大门朝向和老板位置，手动选好外卦和内卦后再查询。</p>
+      <p class="office-layout-copy">你只需要先确定办公室大门朝向和老板位置，依次点选图中的方位，再点“查看布局”。</p>
     </section>
     <section class="office-layout-guide-grid">
       <article class="office-layout-guide-step"><i>01</i><div><strong>先确定办公室大门朝向和老板位置</strong><p>外卦看大门朝向，内卦看老板位。先把这两个点定住，再谈布局是否顺手。</p></div></article>
       <article class="office-layout-guide-step"><i>02</i><div><strong>可用手机指南针或平面图判断</strong><p>站在办公室中心附近看大门所在方向，或在平面图里标出北向后，判断大门和老板位分别落在哪个方位。</p></div></article>
-      <article class="office-layout-guide-step"><i>03</i><div><strong>选外卦和内卦，再查询</strong><p>系统会给出摘要卡、核心结论、布局建议和长文解读。</p></div></article>
+      <article class="office-layout-guide-step"><i>03</i><div><strong>确认两个方位，再查看布局</strong><p>系统会给出摘要卡、核心结论、布局建议和长文解读。</p></div></article>
     </section>
     <section class="office-layout-panel">
       <h3>不会确定方位？</h3>
@@ -19380,7 +19453,7 @@ function sourceOfficeLayoutResultScreen() {
   const lineHtml = renderOfficeLayoutHexLines(getOfficeLayoutHexLines(reading.outerTrigram, reading.innerTrigram));
   return sourceOfficeLayoutFrame("office52", "办公室布局结果", `
     <section class="office-layout-panel office-layout-summary-card">
-      <span class="office-layout-kicker">办公室布局长文卡</span>
+      <span class="office-layout-kicker">${escapeHtml(getOfficeLayoutTrigramMeta(reading.outerTrigram).direction)}门向 · ${escapeHtml(getOfficeLayoutTrigramMeta(reading.innerTrigram).direction)}老板位</span>
       <h2>第 ${escapeHtml(reading.hexNo)} 卦 · ${escapeHtml(reading.hexName)}</h2>
       <div class="office-layout-hex-hero">
         <div class="office-layout-hex-image-wrap">
@@ -19419,17 +19492,41 @@ function sourceOfficeLayoutResultScreen() {
   `, "", "", { backAttrs: 'data-route="screen-50" aria-label="返回"' });
 }
 
-function initOfficeLayoutHomeScreen() {
-  const outer = document.getElementById("office-layout-outer-select");
-  const inner = document.getElementById("office-layout-inner-select");
-  outer?.addEventListener("change", (event) => {
-    updateOfficeLayoutField("outerTrigram", event.target.value || "");
-    refreshOfficeLayoutView("screen-50");
+function initOfficeLayoutHomeScreen(){
+  const panel=document.querySelector(".room-picker");
+  if(!panel)return;
+  const fields=["outerTrigram","innerTrigram"];
+  let step=officeLayoutState.outerTrigram ? 1 : 0;
+  const at=(i,r)=>[170+Math.sin((i-1)*Math.PI/4)*r,180-Math.cos((i-1)*Math.PI/4)*r*.79];
+  function paint(){
+    const indices=fields.map(field=>OFFICE_LAYOUT_TRIGRAMS.findIndex(t=>t.gua===officeLayoutState[field]));
+    panel.querySelectorAll("[data-step]").forEach((tab,i)=>{
+      tab.setAttribute("aria-pressed",String(i===step));
+      tab.querySelector("b").textContent=OFFICE_LAYOUT_TRIGRAMS[indices[i]]?.direction || "待选";
+    });
+    panel.querySelectorAll("[data-dir]").forEach((btn,i)=>btn.setAttribute("aria-pressed",String(indices[step]===i)));
+    const ready=canQueryOfficeLayout();
+    panel.querySelector(".room-tip").textContent=ready?"点上方选项可修改方位":step?"点选老板座位所在方位":"点选大门朝向";
+    panel.querySelector('[data-action="office-layout-query"]').disabled=!ready;
+    const door=at(indices[0],99),seat=indices[1]<0?[170,180]:at(indices[1],indices[0]===indices[1]?41:64);
+    for(const [cls,pos] of [["door",door],["desk",seat]]){
+      const el=panel.querySelector(".room-"+cls);
+      el.style.transform="translate("+pos[0]+"px,"+pos[1]+"px)";
+      el.style.opacity=cls==="door"&&indices[0]<0?0:1;
+    }
+    panel.querySelector(".room-path").setAttribute("d",ready?"M"+door.join(" ")+" Q170 180 "+seat.join(" "):"");
+  }
+  panel.addEventListener("click",e=>{
+    const btn=e.target.closest("button");
+    if(!btn)return;
+    if(btn.hasAttribute("data-step"))step=Number(btn.dataset.step);
+    else if(btn.hasAttribute("data-dir")){
+      updateOfficeLayoutField(fields[step],OFFICE_LAYOUT_TRIGRAMS[Number(btn.dataset.dir)].gua);
+      if(!canQueryOfficeLayout())step=1-step;
+    }else return;
+    paint();
   });
-  inner?.addEventListener("change", (event) => {
-    updateOfficeLayoutField("innerTrigram", event.target.value || "");
-    refreshOfficeLayoutView("screen-50");
-  });
+  paint();
 }
 
 function submitOfficeLayoutQuery() {
@@ -20976,7 +21073,7 @@ function sourceDashboardHomeScreen() {
       ? [dashboardArchiveDisplay.gender, dashboardArchiveDisplay.datetime].filter(Boolean).join(" · ")
       : "先建立命盘档案";
     const dashboardLoginLabel = dashboardAccount.loggedIn ? "已登录" : "未登录";
-    const dashboardArchiveAction = dashboardArchive ? "换档案" : "查看命盘";
+    const dashboardArchiveAction = dashboardArchive ? "换档案" : "建档案";
     const dashboardArchiveRoute = dashboardArchive ? "screen-25" : "screen-26";
     const dashboardFeatures = [
       ["紫微斗数", "排盘 · AI细读", "01-feature-ziwei-amber.webp", "screen-26"],
@@ -21004,8 +21101,8 @@ function sourceDashboardHomeScreen() {
       ${figText("source-1-hero-primary-text", "开始排盘", 36, 236, 112, 12, "#8f3d30", 900, "center")}
       ${figButton("source-1-hero-primary-hit", 36, 226, 112, 34, 'data-route="screen-26"', "", "z-index:35;")}
       ${figBox("source-1-hero-secondary", 158, 226, 92, 34, "", "border-radius:17px;background:rgba(255,250,243,.16);border:1px solid rgba(255,250,243,.36);")}
-      ${figText("source-1-hero-secondary-text", "去问他", 158, 236, 92, 12, "#fffaf3", 900, "center")}
-      ${figButton("source-1-hero-secondary-hit", 158, 226, 92, 34, 'data-route="screen-5"', "", "z-index:35;")}
+      ${figText("source-1-hero-secondary-text", dashboardArchive ? "去问他" : "排盘后问", 158, 236, 92, 12, "#fffaf3", 900, "center")}
+      ${figButton("source-1-hero-secondary-hit", 158, 226, 92, 34, getWentianArchiveList().length ? 'data-route="screen-5"' : 'data-route="screen-26"', "", "z-index:35;")}
 
       ${figBox("source-1-archive", 18, 294, 354, 70, "", "border-radius:18px;background:#fffdf8;border:1px solid #eadfce;box-shadow:0 8px 20px rgba(70,45,25,.07);")}
       ${figBox("source-1-archive-mark", 36, 313, 32, 32, "", "border-radius:16px;background:#fff0d6;")}
@@ -24404,6 +24501,17 @@ document.addEventListener("click", (event) => {
   }
   if (action === "wentian-hepan-edit-save") {
     saveWentianHepanTimeEdit();
+    return;
+  }
+  if (action === "pair-choose") {
+    const list=document.querySelector(".wentian-hepan-list");
+    const pick=list?.querySelector('.wentian-hepan-option:not(.is-selected) .wentian-hepan-select');
+    if(pick){
+      pick.focus({preventScroll:true});
+      pick.scrollIntoView({block:"nearest"});
+      list.classList.remove("pair-prompt");
+      requestAnimationFrame(()=>list.classList.add("pair-prompt"));
+    }
     return;
   }
   if (action === "wentian-hepan-pick") {

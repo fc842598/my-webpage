@@ -114,3 +114,20 @@ body:has(.ink-screen) { background:var(--paper); }
   .ink-lines { gap:8px; margin-top:10px; }
   .ink-moving { margin-top:12px; }
 }
+
+@media(max-width:760px){
+  body:has(.quiet-question),#root:has(.quiet-question){background:#fff7eb}
+  .quiet-question{min-height:0;overflow-y:auto;background:linear-gradient(180deg,#faecd6,#fff9ee 84%);scroll-padding-bottom:40px}
+  .quiet-question>p{text-align:center}
+  .quiet-question>div:has(textarea){background:#fffdf8!important;border:1px solid #dec5a4}
+  .quiet-question>div:focus-within{border-color:#af5c35;box-shadow:0 0 0 2px #b26a401c!important}
+  .quiet-question>button:last-child{flex-shrink:0}
+}
+.quiet-shell{position:relative;display:grid;place-items:center;margin:0 auto 15px;padding:0;background:none;border:none;color:#854023;flex:none;cursor:pointer}
+.shell-window{display:block;height:clamp(120px,22vh,195px);aspect-ratio:1.3;background:radial-gradient(closest-side,#fff8d6,#efd5ab44 74%,transparent);position:relative}
+.shell-window:before{content:'';position:absolute;inset:8% 17%;border:1px solid #b48b4b75;border-radius:50%;box-shadow:0 0 0 5px #e3bc7d24}
+.shell-window canvas{position:relative}
+.quiet-shell img{position:absolute;top:10%;height:65%;width:auto}
+.shell-caption{font:600 14px/24px 'Noto Serif SC',serif;letter-spacing:.14em}
+@media(max-height:720px){.shell-window{height:112px}.quiet-shell{margin-bottom:4px}.quiet-question>p:first-of-type{font-size:20px!important}}
+@media(max-height:550px){.quiet-shell{display:none}}

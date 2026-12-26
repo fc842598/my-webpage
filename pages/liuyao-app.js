@@ -111,9 +111,7 @@ function formatQuotaDetailText(raw) {
   if (quota.syncPending) return isEn ? 'Checking today’s uses before you submit.' : '正在核对今日次数，完成后即可提交。';
   if (quota.syncError) return isEn ? 'Could not check your uses. Retry below; your question is kept.' : '暂时无法核对次数，请点下方重试，已写的问题会保留。';
   if (quota.testingUnlimited) return formatQuotaTagText(quota);
-  return isEn
-    ? `Used ${quota.used}/${quota.limit} today · ${quota.remaining} left. Resets at 00:00 Beijing time.`
-    : `今日已用 ${quota.used}/${quota.limit} 次 · 剩余 ${quota.remaining} 次。北京时间次日0点重置。`;
+  return isEn ? 'Resets at midnight Beijing time.' : '次数按北京时间零点重置。';
 }
 function mergeQuota(currentRaw, nextRaw) {
   const next = normalizeQuota(nextRaw);
@@ -738,6 +736,23 @@ function TabBar() {
 }
 
 /* ─── Step 0: Question ─── */
+function QuietShell(){
+  const holder=useRef(null), scene=useRef(null);
+  const [flat,setFlat]=useState(false);
+  useEffect(()=>{
+    if(!window.TurtleScene || !holder.current?.clientHeight){setFlat(true);return;}
+    try{scene.current=window.TurtleScene(holder.current);}
+    catch(e){holder.current.replaceChildren();setFlat(true);}
+    return ()=>scene.current?.dispose();
+  },[]);
+  const en=document.documentElement.lang==='en'||new URLSearchParams(location.search).get('lang')==='en';
+  return React.createElement('button',{type:'button',className:'quiet-shell',disabled:flat,
+    onClick:()=>scene.current?.nudge(.48,.86),'aria-label':en?'Touch the shell':'轻触龟甲，不消耗次数'},
+    React.createElement('span',{className:'shell-window',ref:holder}),
+    flat&&React.createElement('img',{src:'../images/wentian-prototype-assets/01-feature-liuyao-amber.webp',alt:''}),
+    React.createElement('span',{className:'shell-caption'},en?'Focus on one question':'定一念 · 一事一卦'));
+}
+
 function QuestionStep({
   question,
   setQuestion,
@@ -751,13 +766,14 @@ function QuestionStep({
   const quotaInfo = normalizeQuota(quota);
   const disabled = reviewing || quotaInfo.syncPending || (!quotaInfo.syncError && (!valid || quotaInfo.remaining <= 0));
   return /*#__PURE__*/React.createElement("div", {
+    className: "quiet-question",
     style: {
       flex: 1,
       display: 'flex',
       flexDirection: 'column',
-      padding: '26px 20px 24px'
+      padding: '18px 20px 24px'
     }
-  }, /*#__PURE__*/React.createElement("p", {
+  }, React.createElement(QuietShell), /*#__PURE__*/React.createElement("p", {
     style: {
       fontSize: 24,
       fontWeight: 700,
@@ -772,7 +788,7 @@ function QuestionStep({
       color: C.text2,
       marginBottom: 18
     }
-  }, "\u4E00\u4E8B\u4E00\u5366\uFF0C\u8D8A\u5177\u4F53\u8D8A\u51C6"), /*#__PURE__*/React.createElement("div", {
+  }, "静下心，写下你最想问的一件事。"), /*#__PURE__*/React.createElement("div", {
     style: {
       background: C.surface,
       borderRadius: 16,
@@ -787,7 +803,7 @@ function QuestionStep({
     value: question,
     onChange: e => setQuestion(e.target.value),
     placeholder: "\u4F8B\u5982\uFF1A\u8FD9\u5468\u9762\u8BD5\u80FD\u987A\u5229\u901A\u8FC7\u5417\uFF1F",
-    autoFocus: true,
+    autoFocus: false,
     rows: 3,
     maxLength: LIUYAO_QUESTION_MAX_LENGTH,
     style: {

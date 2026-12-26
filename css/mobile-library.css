@@ -1,0 +1,20 @@
+.pocket-library{display:none}
+@media(max-width:760px){
+.lib-ready .article-group,.lib-ready .index-overview__desc,.lib-ready .index-overview__stat{display:none!important}
+.lib-ready .index-overview{margin-top:24px}
+.pocket-library{display:block;scroll-margin-top:126px;color:#fff2cf;width:100%;min-width:0}
+.pocket-library h2{font-size:25px;margin:0 0 16px}
+.lib-tools{display:grid;grid-template-columns:minmax(0,1fr) 34%;gap:8px}
+.lib-tools input,.lib-tools select,.pocket-library button{width:100%;min-width:0;background:#201d16;border:1px solid #64553c;color:#ffe4ab;font:inherit;font-size:14px;border-radius:12px;padding:8px;height:46px}
+.lib-tools input{font-size:16px;color:white}.lib-tools input::placeholder{font-size:13px;color:#b2a897}
+.lib-info,.pocket-library nav{display:flex;align-items:center;justify-content:space-between;min-height:46px;color:#d7c8aa;font-size:13px}
+.lib-info button{background:none;border:none;padding:0;color:#84e4c9;width:auto}
+.pocket-library [hidden]{display:none!important}
+.lib-results{border-top:1px solid #544325}
+.lib-results a{display:grid;gap:6px;text-decoration:none;padding:15px 3px;border-bottom:1px solid #493c2b}
+.lib-results small{font-size:12px;color:#85d4bc}
+.lib-results b{font-size:16px;line-height:1.5;color:#fff0d1}
+.pocket-library nav{margin-top:16px;position:static}
+.pocket-library nav button{width:31%}
+.pocket-library nav button:disabled{opacity:.5}
+}

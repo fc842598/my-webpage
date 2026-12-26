@@ -1,0 +1,58 @@
+/* Mobile office planner */
+.room-picker{color:#402e23;text-align:center}
+.room-picker button,.pair-slot,.first-chart{font:inherit;cursor:pointer;touch-action:manipulation}
+.room-tabs{display:flex;gap:10px}
+.room-tabs button{flex:1;display:grid;gap:3px;padding:11px 0;background:#fffdf8;border:1px solid #e6d6bf;border-radius:16px;color:#735a44}
+.room-tabs button[aria-pressed=true]{color:#903a26;background:#ffeed6;border-color:#be7049;box-shadow:inset 0 0 0 1px #bf7049}
+.room-tabs small{font-size:13px}.room-tabs b{font-size:19px}
+.room-tip{margin:15px 0 10px;font-weight:650;font-size:15px}
+.room-map{position:relative;aspect-ratio:1;background:radial-gradient(ellipse at 48% 50%,#2d534c,#0e2a2a 78%);border-radius:21px;box-shadow:inset 0 0 0 1px #82613b,0 9px 20px #3928071a;overflow:hidden}
+.room-map svg{display:block;width:100%;height:100%}
+.room-map button{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);height:46px;width:57px;border:1px solid #d2b98069;border-radius:14px;background:#173633ed;color:#ffedc9;font-size:16px;font-weight:650}
+.room-map button[aria-pressed=true]{color:#4c2a16;background:#ffdfa0;box-shadow:0 0 16px #ffcb6a60}
+.room-door,.room-desk{transition:transform .35s ease-out,opacity .25s;filter:drop-shadow(1px 4px 3px #30190f55)}
+.room-path{animation:flowline 2.2s linear infinite}
+@keyframes flowline{to{stroke-dashoffset:-40}}
+.room-picker .primary{width:100%;margin-top:16px;font-size:17px;font-weight:700}
+.room-clear{height:45px;border:0;background:transparent;color:#895b45}
+[data-node-id="office52-scroll"] .office-layout-hex-hero{margin-top:12px;max-height:158px}
+[data-node-id="office52-scroll"] .office-layout-hex-image-wrap{min-height:0;height:154px}
+[data-node-id="office52-scroll"] .office-layout-hex-image{height:100%;object-fit:contain}
+/* Pair selector */
+.pair-slots{position:absolute;top:187px;left:22px;width:346px;display:grid;grid-template-columns:1fr 36px 1fr;align-items:center}
+.pair-slot{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;height:150px;border:1px solid #e8d1ad;border-radius:20px;color:#6a3822;background:linear-gradient(140deg,#fffdf7,#fbead2)}
+.pair-slot:last-child{color:#28514e;border-color:#b5cec2;background:linear-gradient(140deg,#fbfffb,#d9eae4)}
+.pair-slot b{max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:16px}
+.pair-slot small{font-size:13px}
+.pair-orb{position:relative;display:grid;place-items:center;width:54px;height:54px;margin:6px auto 10px;border-radius:50%;background:radial-gradient(circle at 35% 25%,#fffceb,#e7b066 75%);box-shadow:0 6px 12px #98613738,inset 0 0 0 2px #fff9;font-size:26px}
+.pair-slot:last-child .pair-orb{background:radial-gradient(circle at 35% 25%,#fff,#81b7a6 75%)}
+.pair-orb:after{position:absolute;content:"";inset:-7px;border:1px dashed currentColor;border-radius:50%;opacity:.55}
+.pair-link{font-size:23px;text-align:center;color:#b87a40}
+.pair-slots+.wentian-hepan-list{top:352px;height:327px;padding-bottom:34px}
+.pair-slots.empty{top:243px}
+.pair-slots.empty .pair-slot{height:219px}
+.pair-slots.empty+.wentian-hepan-list{display:none}
+.pair-slot.filled .pair-orb:after{animation:pair-turn 1s ease-out}
+.pair-prompt .wentian-hepan-option:not(.is-selected){animation:pair-prompt 1s ease}
+@keyframes pair-prompt{50%{box-shadow:inset 0 0 0 2px #c88540}}
+@keyframes pair-turn{from{transform:rotate(-90deg) scale(.75)}}
+.wentian-hepan-result-panel .wentian-hepan-chart-card{animation:chart-settle .55s ease-out both}
+.wentian-hepan-result-panel .wentian-hepan-chart-card:nth-of-type(2){animation-delay:.15s}
+@keyframes chart-settle{from{opacity:.35;transform:perspective(750px) rotateX(9deg) translateY(8px)}}
+.wentian-profile-stage.no-records .wentian-profile-hero,[data-node-id="screen-25"]:has(.no-records) [data-node-id^="source-25-menu"]{display:none}
+.wentian-profile-empty .first-chart{margin:20px 0 0;background:#a23d28;color:#fff7e5;padding:12px 36px;border-radius:15px;border:0;font-weight:700}
+.wentian-profile-empty img{object-fit:contain;margin:0 auto 15px}
+.wentian-profile-card{border-radius:18px;box-shadow:0 4px 12px #603e2110}
+[data-node-id^="source-31-list-icon-v2"]{color:#974428!important;background:#fcf0de;border-radius:8px}
+@media(prefers-reduced-motion:reduce){
+ .room-picker *,.pair-orb:after,.pair-prompt .wentian-hepan-option,.wentian-hepan-result-panel .wentian-hepan-chart-card{animation:none!important;transition:none!important}
+}
+
+.pair-maps{display:flex;gap:24px;align-items:center;position:relative}
+.pair-maps:before{content:"";position:absolute;left:50%;width:18px;transform:translateX(-50%);height:1px;background:#caa673}
+.pair-map{width:46px;height:46px;fill:#b14832;--turn:-15deg}
+.pair-map:last-child{fill:#27756c;--turn:15deg}
+@media(prefers-reduced-motion:no-preference){
+ .pair-map{animation:pair-align .65s ease-out both}
+ @keyframes pair-align{from{opacity:.25;transform:rotate(var(--turn)) scale(.82)}}
+}
