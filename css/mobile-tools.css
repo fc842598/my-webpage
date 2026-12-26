@@ -173,3 +173,15 @@
 .office-north button:disabled{opacity:.5}
 .office-north [data-restore]{background:#f3e5d4;color:#754120}
 .office-north small{display:block;margin:8px auto 12px}
+
+.room-picker:is([data-compass=turn],[data-compass=aligned]) .static-rose{display:none}
+.room-picker[data-compass=turn] .room-map button:disabled{opacity:1;cursor:default;-webkit-text-fill-color:currentColor}
+.room-picker[data-compass=turn] :is(.room-door,.room-desk,.room-path,.room-bearing){visibility:hidden}
+.room-picker[data-compass=turn] .room-grip{pointer-events:none}
+.room-picker[data-compass=turn] .office-sensor span{font-size:17px;color:#9b3720;font-weight:700}
+.room-picker[data-compass=aligned] .office-sensor span{color:#12654b;font-size:16px;font-weight:750}
+.room-picker[data-compass=aligned] .room-map{box-shadow:inset 0 0 0 2px #40ad89,0 4px 15px #144c3626}
+.room-picker[data-compass=aligned] .room-map button[data-mark=""]:is([data-dir="1"],[data-dir="3"],[data-dir="5"],[data-dir="7"]){color:#8affd9}
+.room-picker[data-compass=aligned] .room-needle g{display:none}
+.room-picker[data-compass=aligned] .room-needle path{stroke:#73efc8}
+.room-picker[data-compass=aligned] .room-needle{opacity:.65}
