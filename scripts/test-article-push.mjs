@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { validatePairs } from './check-article-push.mjs';
+import { validatePairs, validateCollectionDates } from './check-article-push.mjs';
 import { addToSitemap } from './append-article-collections.mjs';
 import dates from './sitemap-dates.cjs';
 
@@ -25,4 +25,21 @@ assert.equal(dates.withDates(updated, '.', index), updated);
 assert.equal(dates.withDates(updated.replace('2026-10-21', date), '.', index), updated);
 assert.throws(() => dates.withDates(updated, '.', new Map(), true), /Missing verified/);
 assert.equal(dates.withDates(xml, '.', new Map()), xml.replace('<lastmod>2026-10-21</lastmod>', ''));
+const collections = {
+  "sitemap.xml": ["articles/", "articles/en/"],
+  "sitemap-articles.xml": ["articles/"],
+  "sitemap-en.xml": ["articles/en/"],
+  "sitemap-pages.xml": ["feed.xml"],
+};
+const render = (file, stale) => collections[file].map(key =>
+  '<url><loc>https://yuetianai.com/' + key + '</loc><lastmod>' +
+  (key === stale ? '2026-12-23' : date + 'T08:30:00+08:00') + '</lastmod></url>'
+).join('');
+validateCollectionDates(render, date);
+for (const [file, keys] of Object.entries(collections)) {
+  for (const key of keys) {
+    assert.throws(() => validateCollectionDates(f => render(f, f === file ? key : null), date), /expected/);
+  }
+}
+assert.throws(() => validateCollectionDates(() => '<urlset/>', date), /no lastmod/);
 console.log('Cross-batch cap, translation repair, dates and rebuild checks passed.');

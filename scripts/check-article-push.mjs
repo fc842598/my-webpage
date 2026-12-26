@@ -34,9 +34,28 @@ export function validatePairs(added, existing, body, date) {
 
 function sitemapDates(xml) {
   return new Map([...xml.matchAll(/<url>[\s\S]*?<\/url>/g)].map(([node]) => [
-    node.match(/<loc>https:\/\/yuetianai\.com\/(articles\/[^<]+\.html)<\/loc>/)?.[1],
+    node.match(/<loc>https:\/\/yuetianai\.com\/([^<]+)<\/loc>/)?.[1],
     node.match(/<lastmod>([^<]+)<\/lastmod>/)?.[1]
   ]));
+}
+
+// Check the collection URLs even when a publisher forgot to stage a sitemap.
+export function validateCollectionDates(body, date) {
+  const expected = {
+    "sitemap.xml": ["articles/", "articles/en/"],
+    "sitemap-articles.xml": ["articles/"],
+    "sitemap-en.xml": ["articles/en/"],
+    "sitemap-pages.xml": ["feed.xml"],
+  };
+  for (const [map, keys] of Object.entries(expected)) {
+    const dates = sitemapDates(body(map));
+    for (const key of keys) {
+      const stamp = dates.get(key);
+      if (!stamp || !Number.isFinite(Date.parse(stamp)) || shanghaiDate(stamp) !== date) {
+        throw new Error(map + ": expected " + date + " for https://yuetianai.com/" + key + ", got " + (stamp || "no lastmod"));
+      }
+    }
+  }
 }
 
 export function checkPush(base, tip, date = shanghaiDate()) {
@@ -54,13 +73,16 @@ export function checkPush(base, tip, date = shanghaiDate()) {
       return cache.get(f);
     };
     const count = validatePairs(added, previous.length, body, date);
-    if (count) assertReadyPeerResearch({ date });
+    if (count) {
+      assertReadyPeerResearch({ date });
+      validateCollectionDates(body, date);
+    }
   }
   for (const map of ["sitemap.xml", "sitemap-articles.xml", "sitemap-en.xml"]) {
     if (!files.has(map)) continue;
     const old = sitemapDates(git("show", base + ":" + map));
     const next = sitemapDates(git("show", tip + ":" + map));
-    const restamped = [...next].filter(([file, stamp]) => file && !files.has(file) && old.has(file)
+    const restamped = [...next].filter(([file, stamp]) => file && /^articles\/[^<]+\.html$/.test(file) && !files.has(file) && old.has(file)
       && old.get(file) !== stamp && stamp?.slice(0, 10) === date);
     if (restamped.length) throw new Error(map + ": lastmod reset on unchanged pages: " + restamped.length);
   }
