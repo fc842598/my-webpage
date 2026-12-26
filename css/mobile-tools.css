@@ -141,3 +141,27 @@
 .room-picker .office-sensor+.primary{margin-top:3px}
 .room-picker .room-tip{margin:10px 0}
 .room-map .room-needle{pointer-events:none}
+
+.field-reading h4{margin:0 0 10px;font-size:18px;color:#492b1d}
+.field-formation,.field-answers{display:flex;gap:7px}
+.field-formation span{flex:1;text-align:center;padding:8px 0;border-radius:10px;background:#f7ebd9;color:#874521;font-size:13px}
+.field-formation span+span{background:#e7f1ed;color:#28544b}
+.field-reading p,.field-reading blockquote{font-size:15px;line-height:1.7;color:#553c2c;margin:10px 0 0}
+.field-reading summary,.office-prior summary{cursor:pointer;color:#854623;font-size:14px;line-height:44px}
+.field-reading blockquote{border-left:2px solid #bc8f59;padding-left:9px;margin:0 0 6px}
+.field-reading small{color:#806446;font-size:12px}
+.field-check{padding:12px 0 0;border-top:1px solid #ead9c5}
+.field-check>small{color:#286055;letter-spacing:1px;font-weight:650}
+.field-check strong{display:block;font-size:17px;line-height:1.55;margin:7px 0 12px;color:#38261a}
+.field-answers button{flex:1;min-height:44px;background:#fffaf1;border:1px solid #d5bd9b;color:#724226;font:inherit;font-size:15px;border-radius:12px;cursor:pointer}
+.field-answers button[aria-pressed=true]{color:white;background:#22574d;border-color:#22574d}
+.field-feedback{padding:12px;background:#eef5ef;color:#24473e;border-radius:12px;font-size:15px;line-height:1.65;margin-top:10px;scroll-margin-bottom:92px}
+.field-feedback b{display:block;margin-bottom:4px}
+.office-prior>summary{padding:2px 16px;background:#f6ecdc;border-radius:14px;margin:12px 0}
+
+.field-walk{margin-top:8px}
+.field-walk p{margin:0 0 12px}
+[data-node-id="office52-scroll"]:has(.field-reading) .office-layout-hex-image-wrap{height:112px;padding:5px}
+[data-node-id="office52-scroll"]:has(.field-reading) .office-layout-hex-lines-card{padding:6px 10px;gap:6px}
+[data-node-id="office52-scroll"]:has(.field-reading) .office-layout-hex-lines{gap:5px}
+[data-node-id="office52-scroll"]:has(.field-reading) .office-layout-hex-hero{margin-top:6px}

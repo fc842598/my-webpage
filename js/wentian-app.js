@@ -19580,6 +19580,65 @@ function sourceOfficeLayoutGuideScreen() {
   `, "", "", { backAttrs: 'data-route="screen-50" aria-label="返回"' });
 }
 
+// 《天纪》视频同步文稿 p.261 (lines 3865–3873). Three office examples only.
+// Lines 3884–3886 discuss 否 and courtesy. Keep applications outside the excerpts.
+function officeFieldReading(reading){
+  const {outerTrigram:outer,innerTrigram:inner,hexName}=reading;
+  const check=window.OFFICE_FIELD_CHECKS?.[hexName];
+  if(!check||isWentianEnglishUi())return "";
+  const examples={
+    "天地否":"西北门、主位在西南，课中举例为天地否。倪海厦以“天地不交”讲否，又举了下面的人有顾虑、不敢往上说的例子。",
+    "地天泰":"西南门、主位在西北，课中举例为地天泰。倪海厦以“天地相交”讲泰，也提醒一味退让，原本的通达也可能转为闭塞。",
+    "地风升":"课中沿用西南门，将主位换到东南，得到地风升。这里示范的是换主位后如何取卦，没有据此断定公司的业绩会升。"
+  };
+  const door=getOfficeLayoutTrigramMeta(outer).direction;
+  const seat=getOfficeLayoutTrigramMeta(inner).direction;
+  const walkthrough={
+    "天地否":"从接待位走到老板位，途中要经过几个人？如果客户正在旁边，接待人有没有地方能私下说明情况？先找一个能单独说话的位置，再试着传一次消息。",
+    "地天泰":"请接待人把一项改期要求送到主位，再把答复带回接待位。两边都说得清谁通知客户、什么时候通知，这趟交接才算走完。",
+    "地风升":"假设把主位从西北换到东南，先在两个位置各坐几分钟。让同事从接待处来请示一次，比较经过多少工位、是否打断会谈，再决定要不要搬。"
+  };
+  const site=walkthrough[hexName]||`站在门内朝${door}看，确认这是门朝外的方向。再到办公室中心，看看老板座位是否确实在${seat}。请一位同事从入口走到座位旁，自己坐下观察，途中是否有人要让路、来人能否看清屏幕。若有干扰，先调整通道或屏幕，再走一次。`;
+  return `<section class="office-layout-panel field-reading">
+    <h4>${examples[hexName]?"《天纪》办公室例解":"这卦怎么来的"}</h4>
+    <div class="field-formation"><span>门朝${door} · 外卦${outer}</span><span>主位${seat} · 内卦${inner}</span></div>
+    ${examples[hexName]?`<p>${examples[hexName]}</p>`:""}
+    <details><summary>查看取卦原文</summary>
+      <blockquote>“办公室的门的朝向，为外卦。”<br>“老板的主位为内卦”</blockquote>
+      <small>倪海厦《天纪》· 天地否课前的办公室举例</small>
+      <p>主位指老板坐在办公室的哪个方位，与坐下后脸朝哪里分开看。</p>
+    </details>
+    <div class="field-check">
+      <small>办公自查 · 现代举例</small>
+      <strong>${escapeHtml(check[0])}</strong>
+      <div class="field-answers">${["遇到过","没遇到","没留意"].map((label,i)=>`<button type="button" data-action="office-observe" data-answer="${i}" aria-pressed="false">${label}</button>`).join("")}</div>
+      <div class="field-feedback" role="status" hidden></div>
+    </div>
+    <details class="field-walk"><summary>现场怎么检查？</summary><p>${escapeHtml(site)}</p></details>
+    ${officeShelf(true)}
+  </section>`;
+}
+
+function showOfficeObservation(button){
+  const box=button.closest(".field-check");
+  const reading=getOfficeLayoutReading();
+  const check=window.OFFICE_FIELD_CHECKS?.[reading.hexName];
+  if(!box||!check)return;
+  const next=box.querySelector(".field-feedback");
+  const options=[
+    ["可以先试这一步",check[1]],
+    ["先保留现状","最近没有遇到这个问题，就不必为这个卦名搬桌子。若要试换座位，先比较新旧位置的视线和通行情况。"],
+    ["先看一次现场","请一位经常在这里办公的同事回想最近一次类似情况，听听他当时是怎么做的。也可以展开下方的现场检查，自己走一遍。"]
+  ];
+  const [title,body]=options[Number(button.dataset.answer)];
+  for(const node of box.querySelectorAll("button"))node.setAttribute("aria-pressed",String(node===button));
+  const heading=document.createElement("b");
+  heading.textContent=title;
+  next.replaceChildren(heading,document.createTextNode(body));
+  next.hidden=false;
+  next.scrollIntoView({block:"nearest"});
+}
+
 function sourceOfficeLayoutResultScreen() {
   if (!officeLayoutState.outerTrigram || !officeLayoutState.innerTrigram) {
     return sourceOfficeLayoutFrame("office52", "办公室布局结果", `
@@ -19597,6 +19656,7 @@ function sourceOfficeLayoutResultScreen() {
     `, "", "", { backAttrs: 'data-route="screen-50" aria-label="返回"' });
   }
   const reading = getOfficeLayoutReading();
+  const fieldReading=officeFieldReading(reading);
   const imageSrc = getYijingHexagramImageSrc(reading.hexNo);
   const lineHtml = renderOfficeLayoutHexLines(getOfficeLayoutHexLines(reading.outerTrigram, reading.innerTrigram));
   return sourceOfficeLayoutFrame("office52", "办公室布局结果", `
@@ -19616,13 +19676,15 @@ function sourceOfficeLayoutResultScreen() {
         </div>
       </div>
     </section>
+    ${fieldReading}
+    ${fieldReading?'<details class="office-prior"><summary>展开原有解读与布局建议</summary>':""}
     <section class="office-layout-panel office-layout-rich-card">
       <h4>核心结论</h4>
       <p>${escapeHtml(reading.conclusion)}</p>
       <div class="office-layout-preview-meta">
         ${(reading.focusTags || []).map((tag) => `<span class="office-layout-chip">${escapeHtml(tag)}</span>`).join("")}
       </div>
-      ${officeShelf(true)}
+      ${fieldReading?"":officeShelf(true)}
     </section>
     <section class="office-layout-panel office-layout-rich-card">
       <h4>布局建议</h4>
@@ -19632,6 +19694,7 @@ function sourceOfficeLayoutResultScreen() {
       <h4>长文解读</h4>
       ${splitOfficeLayoutParagraphs(reading.longReading).map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`).join("")}
     </section>
+    ${fieldReading?"</details>":""}
     <section class="office-layout-panel">
       <h3>下一步</h3>
       <div class="office-layout-buttons">
@@ -24686,6 +24749,10 @@ document.addEventListener("click", (event) => {
         navigateTo("/profile");
         break;
     }
+    return;
+  }
+  if (earlyAction === "office-observe") {
+    showOfficeObservation(earlyActionTarget);
     return;
   }
   if (earlyAction === "office-trial") {
