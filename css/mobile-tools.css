@@ -165,3 +165,11 @@
 [data-node-id="office52-scroll"]:has(.field-reading) .office-layout-hex-lines-card{padding:6px 10px;gap:6px}
 [data-node-id="office52-scroll"]:has(.field-reading) .office-layout-hex-lines{gap:5px}
 [data-node-id="office52-scroll"]:has(.field-reading) .office-layout-hex-hero{margin-top:6px}
+
+.office-north{color:#73543d;font-size:14px;margin-bottom:8px}
+.office-north summary{line-height:40px;cursor:pointer}
+.office-north p{margin:0 0 10px;text-align:left;line-height:1.65}
+.office-north button{border:0;border-radius:12px;padding:0 12px;min-height:44px;background:#22574d;color:white}
+.office-north button:disabled{opacity:.5}
+.office-north [data-restore]{background:#f3e5d4;color:#754120}
+.office-north small{display:block;margin:8px auto 12px}

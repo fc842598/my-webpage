@@ -19551,6 +19551,13 @@ function officePlan() {
     </div>
     <button type="button" class="office-layout-button primary" data-action="office-layout-query">查看布局</button>
     <div class="room-tools"><button type="button" data-undo>撤销上一步</button><button type="button" data-clear>清空本次</button></div>
+    <details class="office-north">
+      <summary>指南针不准？</summary>
+      <p>平放手机，远离磁吸配件和金属桌面。若仍有固定偏差，请将屏幕上边对准已知的正北，再校正。无法确认北向时，请直接点图选方向。</p>
+      <button type="button" data-north disabled>以当前方向为北</button>
+      <button type="button" data-restore hidden>取消校正</button>
+      <small role="status">仅本页有效，不会改变已选方位。</small>
+    </details>
   </div>`;
 }
 
@@ -19716,49 +19723,120 @@ function bindOfficeCompass(panel,onPick){
   const button=sensor.querySelector("button");
   const needle=panel.querySelector(".room-needle");
   const api=window.DeviceOrientationEvent;
+  const correction=panel.querySelector(".office-north");
+  const north=correction.querySelector("[data-north]");
+  const restore=correction.querySelector("[data-restore]");
+  const note=correction.querySelector("small");
+  const originalNote=note.textContent;
+  correction.addEventListener("toggle",()=>{
+    if(!panel.isConnected)return;
+    const scroll=panel.closest(".office-layout-scroll");
+    if(!scroll)return;
+    if(!correction.open){scroll.scrollTop=0;return;}
+    const scale=scroll.getBoundingClientRect().height/scroll.offsetHeight;
+    if(scale>0)scroll.scrollTop+=Math.max(0,(correction.getBoundingClientRect().bottom-scroll.getBoundingClientRect().bottom)/scale+56);
+  });
   let heading=null, timer, closed=false, listening=false;
+  let source="", lastAt=0, angle=null, pending=null, offset=0, selected=null;
   function reset(message){
     clearTimeout(timer);
-    heading=null;
+    heading=pending=selected=null;
+    north.disabled=true;
     needle.setAttribute("opacity","0");
     text.textContent=message;
     button.textContent="重试指南针";
     button.disabled=false;
   }
+  function display(){
+    const bearing=normalizeCompassHeading(heading+offset);
+    const index=officeDirectionIndex(bearing);
+    const direction=OFFICE_LAYOUT_TRIGRAMS[index].direction;
+    // A small dead band avoids making a choice on a sector boundary.
+    const edge=Math.abs(getCompassDeltaDegrees((index-1)*45,bearing))>=21;
+    const degrees=Math.round(bearing)%360;
+    needle.setAttribute("opacity","1");
+    needle.setAttribute("transform","rotate("+bearing+" 170 170)");
+    const label=(restore.hidden?"手机朝向 ":"已校正 ")+(edge?"交界":direction)+" · "+degrees+"°";
+    if(text.textContent!==label)text.textContent=label;
+    const caption=edge?"请点图选向":"选用"+direction;
+    if(button.textContent!==caption)button.textContent=caption;
+    selected=edge?null:index;
+    button.disabled=edge;
+    north.disabled=false;
+  }
+  north.onclick=()=>{
+    if(heading===null||pending!==null)return;
+    offset=-heading;
+    restore.hidden=false;
+    note.textContent="已对准正北。离开本页后自动恢复。";
+    display();
+  };
+  restore.onclick=()=>{
+    offset=0;
+    restore.hidden=true;
+    note.textContent=originalNote;
+    if(heading!==null&&pending===null)display();
+  };
   function read(event){
     if(closed||document.hidden)return;
-    let value;
-    if(Number.isFinite(event.webkitCompassHeading)){
-      const accuracy=event.webkitCompassAccuracy;
-      if(Number.isFinite(accuracy)&&(accuracy<0||accuracy>45)){
-        reset("请平放手机，校准指南针");
+    const ios=Number.isFinite(event.webkitCompassHeading);
+    if(!ios&&(!(event.absolute||event.type==="deviceorientationabsolute")||!Number.isFinite(event.alpha)))return;
+    const now=performance.now();
+    const kind=ios?"webkit":event.type;
+    // Use a single feed when both absolute events are delivered.
+    if(source&&kind!==source&&now-lastAt<900)return;
+    const screenAngle=window.screen.orientation?.angle??window.orientation??0;
+    const rad=Math.PI/180;
+    const beta=(event.beta??0)*rad, gamma=(event.gamma??0)*rad;
+    if(Math.cos(beta)*Math.cos(gamma)<Math.cos(30*rad)){
+      reset("请平放手机，再测方向");
+      return;
+    }
+    const accuracy=event.webkitCompassAccuracy;
+    if(ios&&Number.isFinite(accuracy)&&(accuracy<0||accuracy>20)){
+      reset("精度低，请远离磁性物品");
+      return;
+    }
+    // Project the screen's top edge normal onto the horizontal plane (Z-X-Y).
+    const theta=screenAngle*rad;
+    const x=Math.sin(theta)*Math.cos(gamma);
+    const y=Math.cos(theta)*Math.cos(beta)+Math.sin(theta)*Math.sin(beta)*Math.sin(gamma);
+    const value=ios?event.webkitCompassHeading:360-event.alpha;
+    const raw=normalizeCompassHeading(value+Math.atan2(x,y)/rad);
+    if(raw===null)return;
+    if(source!==kind||angle!==screenAngle||now-lastAt>1800){
+      heading=pending=null;
+    }
+    const elapsed=now-lastAt;
+    source=kind;
+    angle=screenAngle;
+    lastAt=now;
+    clearTimeout(timer);
+    timer=setTimeout(()=>reset("读数暂停，请轻转手机"),5000);
+    const delta=getCompassDeltaDegrees(heading,raw);
+    if(heading===null)heading=raw;
+    else if(Math.abs(delta)>15){
+      // A single magnetic spike must not move the needle or commit a new selection.
+      if(pending===null||Math.abs(getCompassDeltaDegrees(pending,raw))>12){
+        pending=raw;
+        selected=null;
+        button.disabled=north.disabled=true;
+        button.textContent="请稍停稳";
         return;
       }
-      value=event.webkitCompassHeading;
-    }else if((event.absolute||event.type==="deviceorientationabsolute")&&Number.isFinite(event.alpha)){
-      value=360-event.alpha;
-    }else return;
-    const angle=window.screen.orientation?.angle??window.orientation??0;
-    const raw=normalizeCompassHeading(value+angle);
-    if(raw===null)return;
-    const delta=getCompassDeltaDegrees(heading,raw);
-    heading=heading===null||Math.abs(delta)>12?raw:normalizeCompassHeading(heading+delta*.45);
-    const degrees=Math.round(heading)%360;
-    const direction=OFFICE_LAYOUT_TRIGRAMS[officeDirectionIndex(degrees)].direction;
-    needle.setAttribute("opacity","1");
-    needle.setAttribute("transform","rotate("+heading+" 170 170)");
-    const label="手机朝向  "+direction+" · "+degrees+"°";
-    if(text.textContent!==label)text.textContent=label;
-    if(button.textContent!=="选用"+direction)button.textContent="选用"+direction;
-    button.disabled=false;
-    clearTimeout(timer);
-    timer=setTimeout(()=>reset("读数暂停，请轻转手机"),10000);
+      heading=raw;
+    }else{
+      const weight=1-Math.exp(-Math.max(elapsed,12)/(Math.abs(delta)>5?45:140));
+      heading=normalizeCompassHeading(heading+delta*weight);
+    }
+    pending=null;
+    display();
   }
   async function start(){
     button.disabled=true;
     button.textContent="测向中…";
     try{
-      if(typeof api.requestPermission==="function"&&await api.requestPermission()!=="granted"){
+      if(typeof api.requestPermission==="function"&&await api.requestPermission(true)!=="granted"){
         reset("未授权，可直接点方位");
         return;
       }
@@ -19775,10 +19853,13 @@ function bindOfficeCompass(panel,onPick){
   }
   button.onclick=()=>{
     if(heading===null)start();
-    else onPick(officeDirectionIndex(Math.round(heading)));
+    else if(selected!==null)onPick(selected);
   };
   document.addEventListener("visibilitychange",visibility);
-  if(!api||!window.isSecureContext)button.hidden=true;
+  const rotated=()=>{if(listening)reset("方向已变，请平放手机");};
+  window.screen.orientation?.addEventListener?.("change",rotated);
+  window.addEventListener("orientationchange",rotated);
+  if(!api||!window.isSecureContext)button.hidden=correction.hidden=true;
   else if(typeof api.requestPermission!=="function")start();
   return ()=>{
     closed=true;
@@ -19786,6 +19867,8 @@ function bindOfficeCompass(panel,onPick){
     window.removeEventListener("deviceorientationabsolute",read,true);
     window.removeEventListener("deviceorientation",read,true);
     document.removeEventListener("visibilitychange",visibility);
+    window.screen.orientation?.removeEventListener?.("change",rotated);
+    window.removeEventListener("orientationchange",rotated);
   };
 }
 
