@@ -1,0 +1,11 @@
+# 2026-12-27 紫微文章正式发布队列
+
+当天同行交接：12篇、12独立域名，研究短缺8篇；完整原文分析见当天报告。本站目标为5组中英文文章。
+
+| 顺序 | 状态 | slug | 文章标题 | 类别 |
+|---|---|---|---|---|
+| 01 | 已发布 2026-12-27 09:04 https://yuetianai.com/articles/ziwei-ming-shen-chengjia-juese-xietiao.html / https://yuetianai.com/articles/en/ziwei-ming-shen-chengjia-juese-xietiao.html | ziwei-ming-shen-chengjia-juese-xietiao | 成家后总替人协调，命宫与身宫怎样分开看？ | 看盘方法 |
+| 02 | 待发布 | ziwei-qianyi-mianshi-lengdan-shiyong-fankui | 面试显得冷淡，入职后却好相处：迁移宫怎么看第一印象？ | 十二宫位 |
+| 03 | 待发布 | ziwei-jiaoyou-huodong-chuzi-zhaosheng-quewei | 朋友愿出资办活动，却没人招生：交友宫怎样看合作缺口？ | 财运事业 |
+| 04 | 待发布 | ziwei-fuyou-jiaban-zuocuo-xuqiu | 左辅右弼有人帮忙，团队加班却做错需求，怎么读？ | 辅曜煞曜 |
+| 05 | 待发布 | ziwei-fuqi-konggong-duixiang-pianhao-butong | 夫妻宫空宫借官禄，认识的人不少却总不合意，怎么读？ | 十二宫位 |
