@@ -19355,6 +19355,7 @@ function loadOfficeLayoutCase(caseId, openResult = false) {
   officeLayoutState.saveCase = false;
   setOfficeLayoutStatus(`已载入案例：${entry.title}`, "ok");
   saveOfficeLayoutState();
+  officeEditingSavedCase=!openResult;
   const targetRoute = openResult ? "screen-52" : "screen-50";
   navigate(targetRoute, targetRoute !== state.route);
 }
@@ -19495,11 +19496,60 @@ function sourceOfficeLayoutFrame(id, title, content, rightLabel = "", rightRoute
   `;
 }
 
+let officeEditingSavedCase=false;
 function officePlan() {
   const {outerTrigram:door, innerTrigram:seat}=officeLayoutState;
   const direction=g=>g ? getOfficeLayoutTrigramMeta(g).direction : "待选";
-  return `<div class="room-picker">
-    <div class="room-tabs">${["大门朝向","老板位置"].map((title,i)=>`<button type="button" data-step="${i}"><small>${i+1} · ${title}</small><b>${direction(i?seat:door)}</b></button>`).join("")}</div>
+  const editing=officeEditingSavedCase;
+  officeEditingSavedCase=false;
+  return `<div class="room-picker" data-mode="${editing?"manual":"guided"}" data-stage="0">
+    <section class="office-aim">
+      <div class="aim-steps" aria-hidden="true"><i></i><i></i></div>
+      <h2 class="aim-door">站在大门内</h2><h2 class="aim-chair">走到办公室中心</h2>
+      <p>手机平放，顶端指向<span class="aim-door">门外</span><span class="aim-chair">老板椅</span></p>
+      <svg viewBox="0 0 340 300" aria-hidden="true">
+        <defs>
+          <linearGradient id="aimOak" x2=".8" y2="1"><stop stop-color="#f4cf8f"/><stop offset="1" stop-color="#a36132"/></linearGradient>
+          <linearGradient id="aimGreen" x2=".4" y2="1"><stop stop-color="#497c70"/><stop offset="1" stop-color="#113934"/></linearGradient>
+          <linearGradient id="aimBeam" x2="0" y2="1"><stop stop-color="#f0b558" stop-opacity=".05"/><stop offset="1" stop-color="#eab055" stop-opacity=".55"/></linearGradient>
+          <radialGradient id="aimSun"><stop stop-color="#ffdf86"/><stop offset="1" stop-color="#fff9e9"/></radialGradient>
+        </defs>
+        <g stroke="#d9bd91" opacity=".44" fill="none">
+          <path d="M22 119H318M14 160H326M7 227H333M125 119L35 283M215 119L305 283M67 119L13 173M273 119L327 173"/>
+          <path d="M42 37V119M298 37V119M42 110H298"/>
+        </g>
+        <g class="aim-door">
+          <rect x="105" y="10" width="130" height="110" rx="3" fill="url(#aimGreen)"/>
+          <rect x="114" y="18" width="112" height="102" fill="url(#aimSun)"/>
+          <path d="M116 118V82L157 44 184 70 209 48 225 62V118" fill="#c6d9ba"/>
+          <path d="M116 119V101Q176 70 225 89V119" fill="#8cae91"/>
+          <path d="M115 18L79 5V135L115 119ZM225 18L261 5V135L225 119Z" fill="url(#aimOak)" stroke="#926239" stroke-width="2"/>
+          <path d="M108 25L86 17V121L108 114ZM232 25L254 17V121L232 114Z" fill="none" stroke="#83502a"/>
+          <path d="M89 64v21m162-21v21" stroke="#ffe4ad" stroke-width="4" stroke-linecap="round"/>
+          <path d="M112 119H228" stroke="#9d6c42" stroke-width="5"/>
+        </g>
+        <g class="aim-chair">
+          <ellipse cx="170" cy="122" rx="68" ry="9" fill="#443521" opacity=".11"/>
+          <path d="M170 83V116M139 124L170 115 201 124M151 116H189" fill="none" stroke="#89633a" stroke-width="6"/>
+          <rect x="127" y="8" width="86" height="79" rx="20" fill="url(#aimGreen)" stroke="#98774d" stroke-width="2"/>
+          <path d="M136 36Q170 42 204 36M136 55Q170 61 204 55" fill="none" stroke="#89b2a3"/>
+          <path d="M127 84L119 59H134M213 84L221 59H206" fill="none" stroke="#af7b47" stroke-width="6" stroke-linecap="round"/>
+          <rect x="124" y="72" width="92" height="20" rx="9" fill="url(#aimGreen)" stroke="#bd9655"/>
+          <g fill="#423425"><circle cx="139" cy="125" r="5"/><circle cx="201" cy="125" r="5"/></g>
+        </g>
+        <path d="M122 122H218L182 219H158Z" fill="url(#aimBeam)"/>
+        <path class="aim-arrow" d="M158 158L170 147 182 158M158 178L170 167 182 178" fill="none" stroke="#a75727" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+        <ellipse cx="170" cy="281" rx="56" ry="9" fill="#44230d" opacity=".13"/>
+        <path d="M141 205Q142 200 149 200H191Q198 200 199 205L211 275Q212 287 201 287H139Q128 287 129 275Z" fill="#14282b" stroke="#735940" stroke-width="2"/>
+        <path d="M145 205H195L205 278H135Z" fill="url(#aimGreen)"/>
+        <path d="M162 207H178" stroke="#112027" stroke-width="4" stroke-linecap="round"/>
+        <path d="M170 221L156 256 170 249 184 256Z" fill="#ffdfa2"/>
+        <path d="M170 221V249L184 256Z" fill="#c68841"/>
+      </svg>
+      <div class="aim-status" role="status"></div>
+      <button type="button" class="office-layout-button primary" data-capture>开启测向</button>
+    </section>
+    <div class="room-tabs">${["门向","老板位"].map((title,i)=>`<button type="button" data-step="${i}"><small>${title}</small><b>${direction(i?seat:door)}</b></button>`).join("")}</div>
     <p class="room-tip" role="status"></p>
     <div class="room-map">
       <svg viewBox="0 0 340 340" aria-hidden="true">
@@ -19534,28 +19584,15 @@ function officePlan() {
           <path d="M-6-3H6" stroke="#adcac0" stroke-width="2"/>
           <circle cx="15" cy="-6" r="3" fill="#fff2da"/>
         </g>
-        <g class="room-needle" opacity="0">
-          <path d="M170 60V280M60 170H280" stroke="#082b28" stroke-width="4"/>
-          <path class="cross-lines" d="M170 60V280M60 170H280" stroke="#ffdfa1" stroke-width="1.6"/>
-          <path d="M170 170V60" stroke="#ff8165" stroke-width="2"/>
-          ${["北","东","南","西"].map((label,i)=>`<g transform="rotate(${i*90} 170 170)">
-            <path d="M165 61L170 51 175 61Z" fill="${i?"#ffe3b2":"#ff8066"}"/>
-            <g transform="translate(170 86)"><circle r="15" stroke="${i?"#ffda99":"#ff947e"}" fill="${i?"#214944":"#a43926"}"/>
-            <text class="cross-letter" fill="#fff7dd" text-anchor="middle" font-size="17" font-weight="700" y="6">${label}</text></g>
-          </g>`).join("")}
-        </g>
         <circle cx="170" cy="170" r="5" fill="#163632" stroke="#ffe5b0" stroke-width="2"/>
       </svg>
       <span class="room-grip" data-move="0" aria-hidden="true"></span>
       <span class="room-grip" data-move="1" aria-hidden="true"></span>
       ${OFFICE_LAYOUT_TRIGRAMS.map(({direction},i)=>`<button type="button" data-dir="${i}" style="--x:${[20.8,50,79.2,91.3,79.2,50,20.8,8.7][i]}%;--y:${[20.8,8.7,20.8,50,79.2,91.3,79.2,50][i]}%">${direction}</button>`).join("")}
     </div>
-    <div class="office-sensor">
-      <span role="status">平放手机，开启指南针</span>
-      <button type="button">开启指南针</button>
-    </div>
-    <button type="button" class="office-layout-button primary" data-action="office-layout-query">查看布局</button>
-    <div class="room-tools"><button type="button" data-undo>撤销上一步</button><button type="button" data-clear>清空本次</button></div>
+    <button type="button" class="office-layout-button primary" data-action="office-layout-query" hidden>查看解读</button>
+    <div class="room-tools"><button type="button" data-previous hidden data-route="screen-52">上次解读</button><button type="button" data-undo>撤销</button><button type="button" data-clear>重选</button><button type="button" data-switch>手动选择</button></div>
+    <p class="manual-reason" hidden></p>
     <details class="office-north">
       <summary>指南针不准？</summary>
       <p>平放手机，远离磁吸配件和金属桌面。若仍有固定偏差，请将屏幕上边对准已知的正北，再校正。无法确认北向时，请直接点图选方向。</p>
@@ -19575,16 +19612,15 @@ function sourceOfficeLayoutGuideScreen() {
     <section class="office-layout-panel hero">
       <span class="office-layout-kicker">新手先看这里</span>
       <h2 class="office-layout-title">先定大门，再定老板位</h2>
-      <p class="office-layout-copy">你只需要先确定办公室大门朝向和老板位置，依次点选图中的方位，再点“查看布局”。</p>
+      <p class="office-layout-copy">手机平放，让手机顶端指向目标。不需要先找北。</p>
     </section>
     <section class="office-layout-guide-grid">
-      <article class="office-layout-guide-step"><i>01</i><div><strong>先确定办公室大门朝向和老板位置</strong><p>外卦看大门朝向，内卦看老板位。先把这两个点定住，再谈布局是否顺手。</p></div></article>
-      <article class="office-layout-guide-step"><i>02</i><div><strong>可用手机指南针或平面图判断</strong><p>手机保持北朝上，先看大门向外开往哪一方，再看老板座位在办公室中心的哪个方向。也可按标好北向的平面图手动选。</p></div></article>
-      <article class="office-layout-guide-step"><i>03</i><div><strong>确认两个方位，再查看布局</strong><p>点方位文字或对应扇区，也可以拖动门和桌子，松手后自动对齐。结果页可以试换座位，确认后才会更新。</p></div></article>
+      <article class="office-layout-guide-step"><i>01</i><div><strong>在大门内，指向门外</strong><p>朝着走出大门的方向，点“记下门向”。</p></div></article>
+      <article class="office-layout-guide-step"><i>02</i><div><strong>到办公室中心，指向老板椅</strong><p>点“查看解读”。主位看椅子在哪里，和坐下后面朝哪边无关。</p></div></article>
     </section>
     <section class="office-layout-panel">
-      <h3>不会确定方位？</h3>
-      <p class="office-layout-copy">平放手机，转动到十字上的北、东、南、西分别对上外圈的正北、正东、正南、正西。显示“已对准”后保持手机不动，直接点图上的方位。</p>
+      <h3>手动选择</h3>
+      <p class="office-layout-copy">有平面图时，按上北下南、左西右东，依次点门向和老板位。</p>
       <div class="office-layout-buttons">
         <button type="button" class="office-layout-button primary" data-route="screen-50">返回办公室布局</button>
       </div>
@@ -19599,10 +19635,11 @@ function officeFieldReading(reading){
   const check=window.OFFICE_FIELD_CHECKS?.[hexName];
   if(!check||isWentianEnglishUi())return "";
   const examples={
-    "天地否":"西北门、主位在西南，课中举例为天地否。倪海厦以“天地不交”讲否，又举了下面的人有顾虑、不敢往上说的例子。",
-    "地天泰":"西南门、主位在西北，课中举例为地天泰。倪海厦以“天地相交”讲泰，也提醒一味退让，原本的通达也可能转为闭塞。",
-    "地风升":"课中沿用西南门，将主位换到东南，得到地风升。这里示范的是换主位后如何取卦，没有据此断定公司的业绩会升。"
+    "天地否":"乾在上，坤在下。天往上，地往下，彼此不交。倪海厦讲“否”时，举了下面的人有话不敢说、上面的人听不到实情的例子。",
+    "地天泰":"坤在上，乾在下。倪海厦讲“泰”，重在天地相交、上下相通。他也提醒，处事要柔中带刚。",
+    "地风升":"门同样朝西南，主位在西北是地天泰。若把主位移到东南，内卦就由乾变巽，成了地风升。"
   };
+  const images={乾:"天",坤:"地",震:"雷",巽:"风",坎:"水",离:"火",艮:"山",兑:"泽"};
   const door=getOfficeLayoutTrigramMeta(outer).direction;
   const seat=getOfficeLayoutTrigramMeta(inner).direction;
   const walkthrough={
@@ -19612,21 +19649,17 @@ function officeFieldReading(reading){
   };
   const site=walkthrough[hexName]||`站在门内朝${door}看，确认这是门朝外的方向。再到办公室中心，看看老板座位是否确实在${seat}。请一位同事从入口走到座位旁，自己坐下观察，途中是否有人要让路、来人能否看清屏幕。若有干扰，先调整通道或屏幕，再走一次。`;
   return `<section class="office-layout-panel field-reading">
-    <h4>${examples[hexName]?"《天纪》办公室例解":"这卦怎么来的"}</h4>
-    <div class="field-formation"><span>门朝${door} · 外卦${outer}</span><span>主位${seat} · 内卦${inner}</span></div>
-    ${examples[hexName]?`<p>${examples[hexName]}</p>`:""}
-    <details><summary>查看取卦原文</summary>
-      <blockquote>“办公室的门的朝向，为外卦。”<br>“老板的主位为内卦”</blockquote>
-      <small>倪海厦《天纪》· 天地否课前的办公室举例</small>
-      <p>主位指老板坐在办公室的哪个方位，与坐下后脸朝哪里分开看。</p>
-    </details>
+    <h4>${examples[hexName]?"《天纪》课例":"按《天纪》取卦"}</h4>
+    <p>${examples[hexName]||`门朝${door}，外卦取${outer}（${images[outer]}）。老板坐在${seat}，内卦取${inner}（${images[inner]}）。外卦在上，内卦在下，合为${escapeHtml(hexName)}。`}</p>
+    <blockquote>“办公室的门的朝向，为外卦。”<br>“老板的主位为内卦”<small>倪海厦《天纪》</small></blockquote>
+    <details class="field-extra"><summary>办公自查 · 现代举例</summary>
     <div class="field-check">
-      <small>办公自查 · 现代举例</small>
       <strong>${escapeHtml(check[0])}</strong>
       <div class="field-answers">${["遇到过","没遇到","没留意"].map((label,i)=>`<button type="button" data-action="office-observe" data-answer="${i}" aria-pressed="false">${label}</button>`).join("")}</div>
       <div class="field-feedback" role="status" hidden></div>
     </div>
     <details class="field-walk"><summary>现场怎么检查？</summary><p>${escapeHtml(site)}</p></details>
+    </details>
     ${officeShelf(true)}
   </section>`;
 }
@@ -19689,7 +19722,7 @@ function sourceOfficeLayoutResultScreen() {
       </div>
     </section>
     ${fieldReading}
-    ${fieldReading?'<details class="office-prior"><summary>展开原有解读与布局建议</summary>':""}
+    ${fieldReading?'<details class="office-prior"><summary>更多布局建议</summary>':""}
     <section class="office-layout-panel office-layout-rich-card">
       <h4>核心结论</h4>
       <p>${escapeHtml(reading.conclusion)}</p>
@@ -19707,7 +19740,7 @@ function sourceOfficeLayoutResultScreen() {
       ${splitOfficeLayoutParagraphs(reading.longReading).map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`).join("")}
     </section>
     ${fieldReading?"</details>":""}
-    <section class="office-layout-panel">
+    <section class="office-layout-panel office-next">
       <h3>下一步</h3>
       <div class="office-layout-buttons">
         <button type="button" class="office-layout-button primary" data-route="screen-50">继续调整</button>
@@ -19722,11 +19755,11 @@ function officeDirectionIndex(degrees){
   return (Math.round(normalizeCompassHeading(degrees)/45)+1)%8;
 }
 let stopOfficeCompass=null;
-function bindOfficeCompass(panel){
-  const sensor=panel.querySelector(".office-sensor");
-  const text=sensor.querySelector("span");
-  const button=sensor.querySelector("button");
-  const needle=panel.querySelector(".room-needle");
+function bindOfficeCompass(panel,onPick,onMode){
+  const text=panel.querySelector(".aim-status");
+  const button=panel.querySelector("[data-capture]");
+  const toggle=panel.querySelector("[data-switch]");
+  const reason=panel.querySelector(".manual-reason");
   const api=window.DeviceOrientationEvent;
   const correction=panel.querySelector(".office-north");
   const north=correction.querySelector("[data-north]");
@@ -19743,57 +19776,69 @@ function bindOfficeCompass(panel){
   });
   let heading=null, timer, closed=false, listening=false;
   let source="", lastAt=0, angle=null, pending=null, offset=0;
-  let manual=false, stableSince=null, aligned=false, rawHeading=null, settleTimer;
-  const letters=needle.querySelectorAll(".cross-letter");
-  const prompt=panel.querySelector(".room-tip");
-  function mode(value){
-    if(panel.dataset.compass===value)return;
-    panel.dataset.compass=value;
-    for(const btn of panel.querySelectorAll("[data-dir]"))btn.disabled=value==="turn";
-    prompt.textContent=value==="turn"?"平放手机，让十字四方对齐外圈":prompt.dataset.tip||"";
-  }
+  let manual=panel.dataset.mode==="manual",rawHeading=null,settleTimer;
+  let candidate=null,ready=null,firstAt=0,confirmed=false;
   function clearAlignment(){
     clearTimeout(settleTimer);
-    stableSince=null;
-    aligned=false;
+    button.dataset.steady="false";
+    candidate=ready=null;
+    confirmed=false;
+    button.disabled=true;
   }
   function reset(message){
     clearTimeout(timer);
     clearAlignment();
     heading=rawHeading=pending=null;
     north.disabled=true;
-    needle.setAttribute("opacity","0");
-    mode("idle");
     text.textContent=message;
-    button.textContent="重试指南针";
+    button.textContent="重新测向";
     button.disabled=false;
   }
+  function setManual(value,message=""){
+    manual=value;
+    panel.dataset.mode=value?"manual":"guided";
+    toggle.textContent=value?"手机测向":"手动选择";
+    reason.hidden=!message;
+    reason.textContent=message;
+    reset("");
+    button.textContent="开启测向";
+    onMode();
+  }
   function display(){
-    // The map stays north-up. In screen coordinates north moves opposite to heading.
-    const rotation=getCompassDeltaDegrees(heading+offset,0);
-    const rawError=getCompassDeltaDegrees(rawHeading+offset,0);
+    if(manual||closed||heading===null||pending!==null)return;
+    const bearing=normalizeCompassHeading(heading+offset);
+    const index=officeDirectionIndex(bearing);
+    const raw=normalizeCompassHeading(rawHeading+offset);
     const now=performance.now();
-    const tolerance=6;
-    if(Math.max(Math.abs(rotation),Math.abs(rawError))>tolerance)clearAlignment();
-    else if(stableSince===null){
-      stableSince=now;
-      // Some phones stop emitting events while held still. Require confirmation
-      // by a second in-tolerance reading, then finish the dwell without motion.
-    }else if(now-stableSince>=350)aligned=true;
-    else if(lastAt>stableSince){
-      clearTimeout(settleTimer);
-      settleTimer=setTimeout(display,Math.ceil(350-(now-stableSince))+2);
+    const edge=Math.abs(getCompassDeltaDegrees((index-1)*45,bearing))>21;
+    north.disabled=false;
+    if(edge||officeDirectionIndex(raw)!==index||Math.abs(getCompassDeltaDegrees(bearing,raw))>5){
+      clearAlignment();
+      text.textContent=edge?"方位交界，请核对或手动选择":"请停稳";
+      button.textContent="测向中…";
+      return;
     }
-    const turn=aligned?0:rotation;
-    needle.setAttribute("opacity","1");
-    needle.setAttribute("transform","rotate("+turn+" 170 170)");
-    letters.forEach((letter,i)=>letter.setAttribute("transform","rotate("+(-turn-i*90)+")"));
-    mode(aligned?"aligned":"turn");
-    const amount=Math.round(Math.abs(rotation));
-    const label=aligned?"✓ 已对准 · 保持不动":stableSince!==null||amount<=tolerance?"保持不动，正在对齐":(rotation<0?"↶ 向左转 ":"↷ 向右转 ")+amount+"°";
+    if(candidate!==index){
+      clearAlignment();
+      candidate=index;
+      firstAt=now;
+    }else if(lastAt>firstAt)confirmed=true;
+    if(!confirmed||now-firstAt<280){
+      text.textContent="请停稳";
+      button.textContent="测向中…";
+      if(confirmed){
+        clearTimeout(settleTimer);
+        settleTimer=setTimeout(display,Math.max(1,Math.ceil(282-(now-firstAt))));
+      }
+      return;
+    }
+    ready=index;
+    button.dataset.steady="true";
+    const label=OFFICE_LAYOUT_TRIGRAMS[index].direction+" · "+Math.round(bearing)%360+"°";
     if(text.textContent!==label)text.textContent=label;
-    if(button.textContent!=="手动选向")button.textContent="手动选向";
-    button.disabled=north.disabled=false;
+    button.disabled=false;
+    const action=panel.dataset.stage==="0"?"记下门向":"查看解读";
+    if(button.textContent!==action)button.textContent=action;
   }
   north.onclick=()=>{
     if(heading===null||pending!==null)return;
@@ -19847,7 +19892,7 @@ function bindOfficeCompass(panel){
     angle=screenAngle;
     lastAt=now;
     clearTimeout(timer);
-    timer=setTimeout(()=>reset("读数暂停，请轻转手机"),5000);
+    timer=setTimeout(()=>reset("请轻转手机"),6000);
     const delta=getCompassDeltaDegrees(heading,raw);
     if(heading===null)heading=raw;
     else if(Math.abs(delta)>15){
@@ -19855,7 +19900,6 @@ function bindOfficeCompass(panel){
       if(pending===null||Math.abs(getCompassDeltaDegrees(pending,raw))>12){
         pending=raw;
         clearAlignment();
-        mode("turn");
         text.textContent="请稍停稳";
         north.disabled=true;
         return;
@@ -19869,41 +19913,47 @@ function bindOfficeCompass(panel){
     display();
   }
   async function start(){
-    manual=false;
+    setManual(false);
     text.textContent="请平放手机";
     button.disabled=true;
     button.textContent="测向中…";
     try{
       if(typeof api.requestPermission==="function"&&await api.requestPermission(true)!=="granted"){
-        reset("未授权，可直接点方位");
+        setManual(true,"未授权，请点图选择");
         return;
       }
-      if(closed)return;
+      if(closed||manual)return;
       window.addEventListener("deviceorientationabsolute",read,true);
       window.addEventListener("deviceorientation",read,true);
       listening=true;
       clearTimeout(timer);
-      timer=setTimeout(()=>reset("暂无读数，可直接点方位"),3500);
-    }catch{reset("未获取方向，可直接点方位");}
+      timer=setTimeout(()=>setManual(true,"暂无方向读数，请点图选择"),3500);
+    }catch{setManual(true,"暂时无法测向，请点图选择");}
   }
   function visibility(){
     if(!manual&&listening&&document.hidden)reset("请平放手机测向");
   }
+  toggle.onclick=()=>manual?start():setManual(true);
   button.onclick=()=>{
     if(heading===null){start();return;}
-    manual=true;
-    reset("手动选向 · 上北下南");
-    button.textContent="开启指南针";
+    if(ready===null||manual||performance.now()-lastAt>6000)return;
+    const index=ready;
+    heading=rawHeading=pending=null;
+    north.disabled=true;
+    clearAlignment();
+    text.textContent="请平放手机";
+    button.textContent="测向中…";
+    onPick(index);
   };
   document.addEventListener("visibilitychange",visibility);
   const rotated=()=>{if(!manual&&listening)reset("方向已变，请平放手机");};
   window.screen.orientation?.addEventListener?.("change",rotated);
   window.addEventListener("orientationchange",rotated);
+  setManual(manual);
   if(!api||!window.isSecureContext){
-    button.hidden=correction.hidden=true;
-    text.textContent="手动选向 · 上北下南";
-  }
-  else if(typeof api.requestPermission!=="function")start();
+    setManual(true);
+    toggle.hidden=correction.hidden=true;
+  }else if(!manual&&typeof api.requestPermission!=="function")start();
   return ()=>{
     closed=true;
     clearAlignment();
@@ -19922,9 +19972,17 @@ function initOfficeLayoutHomeScreen(){
   panel.dataset.bound="1";
   const fields=["outerTrigram","innerTrigram"];
   const edits=[];
-  let step=officeLayoutState.outerTrigram ? 1 : 0;
+  let step=0;
   const at=(i,r)=>[170+Math.sin((i-1)*Math.PI/4)*r,170-Math.cos((i-1)*Math.PI/4)*r];
   function paint(preview){
+    const guided=panel.dataset.mode==="guided";
+    const complete=canQueryOfficeLayout();
+    if(guided&&(complete||!officeLayoutState.outerTrigram))step=0;
+    panel.dataset.stage=String(step);
+    panel.querySelector("[data-switch]").textContent=guided?"手动选择":complete?"重新测量":"手机测向";
+    panel.querySelector("[data-previous]").hidden=!complete||!guided;
+    const capture=panel.querySelector("[data-capture]");
+    if(!capture.disabled&&capture.dataset.steady==="true")capture.textContent=step?"查看解读":"记下门向";
     const indices=fields.map(field=>OFFICE_LAYOUT_TRIGRAMS.findIndex(t=>t.gua===officeLayoutState[field]));
     if(preview)indices[preview.field]=preview.index;
     panel.querySelectorAll("[data-step]").forEach((tab,i)=>{
@@ -19938,19 +19996,17 @@ function initOfficeLayoutHomeScreen(){
       btn.setAttribute("aria-label",OFFICE_LAYOUT_TRIGRAMS[i].direction+(tag?" · "+tag:""));
     });
     panel.querySelector("[data-undo]").disabled=!edits.length;
-    panel.querySelector("[data-clear]").disabled=indices.every(i=>i<0);
+    panel.querySelector("[data-clear]").disabled=indices.every(i=>i<0)||(guided&&(complete||edits.length>0));
     const ready=canQueryOfficeLayout();
     const tip=preview?(preview.field?"座位":"门向")+" · "+OFFICE_LAYOUT_TRIGRAMS[preview.index].direction+"，松手确定":
-      ready?"点方位或拖动"+(step?"桌子调整座位":"门调整门向"):step?"从办公室中心看，点选座位方位":"点选大门朝外的方向";
+      ready?"点选可调整"+(step?"老板位":"门向"):step?"再点老板位":"先点门向";
     const prompt=panel.querySelector(".room-tip");
-    prompt.dataset.tip=tip;
-    if(panel.dataset.compass!=="turn"&&prompt.textContent!==tip)prompt.textContent=tip;
+    if(prompt.textContent!==tip)prompt.textContent=tip;
     const bearing=panel.querySelector(".room-bearing");
     bearing.setAttribute("opacity",indices[step]<0?"0":".8");
     bearing.setAttribute("transform","rotate("+((indices[step]-1)*45)+" 170 170)");
     const action=panel.querySelector('[data-action="office-layout-query"]');
-    const label=preview?"松手确定方位":ready?"查看布局 · "+getOfficeLayoutReading().hexName:step?"请选择座位方位":"请选择大门朝向";
-    if(action.textContent!==label)action.textContent=label;
+    action.hidden=!ready;
     action.disabled=!ready;
     const door=at(indices[0],96),seat=at(indices[1],indices[0]===indices[1]?48:60);
     for(const [cls,pos] of [["door",door],["desk",seat]]){
@@ -19966,18 +20022,29 @@ function initOfficeLayoutHomeScreen(){
     }
     panel.querySelector(".room-path").setAttribute("d",indices.every(i=>i>=0)?"M"+door.join(" ")+" L"+seat.join(" "):"");
   }
-  function choose(index){
-    if(panel.dataset.compass==="turn")return;
+  function choose(index,openWhenComplete=false){
+    const complete=canQueryOfficeLayout();
     const gua=OFFICE_LAYOUT_TRIGRAMS[index].gua;
+    if(panel.dataset.mode==="guided"&&step===0){
+      edits.push({step:0,state:{...officeLayoutState}});
+      officeLayoutState={...createOfficeLayoutState(),cases:officeLayoutState.cases,outerTrigram:gua};
+      saveOfficeLayoutState();
+      step=1;
+      return;
+    }
     if(officeLayoutState[fields[step]]!==gua){
       edits.push({step,state:{...officeLayoutState}});
       updateOfficeLayoutField(fields[step],gua);
     }
     if(!canQueryOfficeLayout())step=1-step;
+    else if(openWhenComplete&&(!complete||panel.dataset.mode==="guided"))submitOfficeLayoutQuery();
   }
   const map=panel.querySelector(".room-map");
   let drag=null;
-  stopOfficeCompass=bindOfficeCompass(panel);
+  stopOfficeCompass=bindOfficeCompass(panel,index=>{
+    choose(index,true);
+    if(panel.isConnected)paint();
+  },paint);
   function sector(event){
     const rect=map.getBoundingClientRect();
     const x=(event.clientX-rect.left)/rect.width-.5;
@@ -19988,12 +20055,12 @@ function initOfficeLayoutHomeScreen(){
     if(event.target.closest("button,.room-grip"))return;
     const index=sector(event);
     if(index<0)return;
-    choose(index);
-    paint();
+    choose(index,true);
+    if(panel.isConnected)paint();
   });
   map.addEventListener("pointerdown",e=>{
     const piece=e.target.closest("[data-move]");
-    if(!piece||drag||!e.isPrimary||e.button!==0||panel.dataset.compass==="turn")return;
+    if(!piece||drag||!e.isPrimary||e.button!==0)return;
     const field=Number(piece.dataset.move);
     if(!officeLayoutState[fields[field]])return;
     drag={field,id:e.pointerId,x:e.clientX,y:e.clientY,prev:step,index:-1};
@@ -20025,7 +20092,8 @@ function initOfficeLayoutHomeScreen(){
     if(!btn||drag)return;
     if(btn.hasAttribute("data-step"))step=Number(btn.dataset.step);
     else if(btn.hasAttribute("data-dir")){
-      choose(Number(btn.dataset.dir));
+      choose(Number(btn.dataset.dir),true);
+      if(!panel.isConnected)return;
     }else if(btn.hasAttribute("data-undo") && edits.length){
       const last=edits.pop();
       step=last.step;
