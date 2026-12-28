@@ -260,7 +260,7 @@
         }
 
         if (data.transientMode) {
-          _appendMsg('system', '当前是临时会话模式：你现在可以继续聊，但在补聊天表 SQL 前，这段对话不会正式落库。');
+          _appendMsg('system', '当前为临时对话，离开后可能无法找回。');
         }
 
         if ((!data.messages || data.messages.length === 0) && !quietGreeting) {
@@ -380,7 +380,7 @@
           _setRefreshEnabled(false);
           _setModeBadge(true);
           _setMemorySources(null, null);
-          _setContextPreview('当前聊天数据库还没建好，许大师暂时无法保存会话与命盘记忆。先执行 Supabase SQL，再回来重试。');
+          _setContextPreview('对话暂时无法保存，请稍后重试。');
         }
 
         _appendMsg('system', '发送失败：' + _friendlyErrorMessage(err));
@@ -445,7 +445,7 @@
       : String((errOrData && errOrData.error) || (errOrData && errOrData.message) || '');
 
     if ((errOrData && errOrData.setupRequired) || /Could not find the table|schema cache|chat_sessions|chat_messages|chat_memory_snapshots/i.test(raw)) {
-      return '许大师还没完成数据库初始化，请先在 Supabase SQL Editor 执行聊天表 SQL。';
+      return '暂时无法打开对话，请稍后重试。';
     }
     if (/Failed to fetch/i.test(raw)) {
       return '网络或后端服务异常，请稍后重试。';
@@ -462,11 +462,11 @@
     if (err && err.setupRequired) {
       _setMsgArea(
         '<div class="chat-sys-msg chat-setup">' +
-        '许大师聊天功能还没初始化完成。<br>' +
-        '先到 Supabase SQL Editor 执行聊天表 SQL，再回来点"重试"。' +
+        '暂时无法打开对话。<br>' +
+        '请稍后点“重试”。' +
         '</div>'
       );
-      _setContextPreview('当前缺少聊天表，许大师还没法保存会话记忆。先把数据库初始化好，这个板块才能真正工作。');
+      _setContextPreview('对话记录暂时无法读取。');
       _setModeBadge(false);
       _setMemorySources(null);
       _setBackgroundStatus('', '');

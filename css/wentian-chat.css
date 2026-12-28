@@ -159,3 +159,29 @@
   .xu-topics,.xu-categories { gap:4px; padding-inline:6px; }
   .xu-topics button,.xu-categories button { padding-inline:5px; font-size:13px; }
 }
+
+
+/* Keep the original desktop palette and controls at their native size. */
+@media (min-width:881px) {
+  .phone-wrap.is-desktop-chat { max-width:720px; }
+  .is-desktop-chat .figma-phone { width:100%; }
+  .is-desktop-chat :is([data-node-id="source-4-bg"],[data-node-id="source-4-header"],
+    [data-node-id="source-4-input-bg"],[data-node-id="source-4-disclaimer"]) { width:100% !important; }
+  .is-desktop-chat [data-node-id="source-4-bg"] { height:100% !important; }
+  .is-desktop-chat [data-node-id="source-4-left"] { left:calc(50% - 56px) !important; }
+  .is-desktop-chat [data-node-id="source-4-online-dot"] { left:calc(50% - 17px) !important; }
+  .is-desktop-chat [data-node-id="source-4-online-text"] { left:calc(50% - 7px) !important; }
+  .is-desktop-chat [data-node-id="source-4-record"] { left:auto !important; right:14px; }
+  .is-desktop-chat [data-node-id="source-4-record-hit"] { left:auto !important; right:8px; }
+  .is-desktop-chat .wentian-chat-profile-tag { left:auto; right:54px; width:150px; }
+  .is-desktop-chat :is(.wentian-chat-context-card,.wentian-chat-log) { width:calc(100% - 28px); }
+  .is-desktop-chat .wentian-chat-context-card[role=button] { cursor:pointer; }
+  .is-desktop-chat .wentian-chat-msg { max-width:82%; }
+  .is-desktop-chat .wentian-chat-starters { width:calc(100% - 24px); }
+  .is-desktop-chat .wentian-chat-faq-grid { grid-template-columns:repeat(4,minmax(0,1fr)); }
+  .is-desktop-chat .wentian-chat-faq-grid:has(> :last-child:nth-child(2)) { grid-template-columns:1fr 1fr; }
+  .is-desktop-chat .wentian-chat-scroll-bottom { left:calc(50% - 50px); }
+  .is-desktop-chat .wentian-chat-field { width:calc(100% - 20px); }
+  .is-desktop-chat .wentian-chat-send { left:auto; right:12px; }
+  .is-desktop-chat .wentian-chat-context-sheet { top:auto; bottom:18px; width:calc(100% - 36px); }
+}

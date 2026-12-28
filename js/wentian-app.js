@@ -1813,7 +1813,7 @@ function sourceAiChatScreen(screen) {
     ${figText("source-4-record", "⋯", 354, 31, 22, 22, "#6f665d", 800, "center")}
     ${isContextChat ? "" : figButton("source-4-record-hit", 344, 24, 38, 56, 'data-route="screen-9" aria-label="对话记录"', "", "z-index:72;")}
     ${chatContext ? `
-      <div class="wentian-chat-context-card">
+      <div class="wentian-chat-context-card" ${isHepanChat?'role="button" tabindex="0" data-action="hepan-result-return"':""}>
         <span>${contextLabel}</span>
         <strong>${escapeHtml(contextQuestion)}</strong>
         <em>${escapeHtml(contextTitle)}${contextSummary ? ` · ${escapeHtml(contextSummary)}` : ""}</em>
@@ -7536,6 +7536,7 @@ function getWentianHepanLanding(sourceArchive, targetArchive, sourceInfo, target
   const copy = getWentianHepanLandingCopy(type, targetPalaceName);
   return {
     sourceName: sourceInfo.label,
+    sourceGender: sourceInfo.gender,
     targetName: targetInfo.label,
     sourcePalace: sourcePalaceName,
     targetPalace: targetPalaceName,
@@ -7590,6 +7591,7 @@ function getWentianHepanRelationship(left, right, ageInfos = []) {
   ])];
   return {
     type,
+    primaryLanding: preferred,
     label: preferred?.label || profile.label,
     title: profile.title,
     displayTitle: preferred?.displayTitle || profile.displayTitle || profile.title,
@@ -7678,8 +7680,18 @@ function validateWentianHepanPair(left, right) {
   return { ok: true, code: "ok", message: "可开始合盘", relationship, ageInfos };
 }
 
+// The two spouse-palace landings are directional. The existing primary
+// rule takes the first classified landing, so fix the roles before applying it.
+// Keep the pick order for editing only. Never reorder the stored profiles.
+function getWentianAnalysisPair(archives, ids) {
+  const pair = ids.map(id => archives.find(item => item.id === id)).filter(Boolean);
+  if (pair.length === 2 && normalizeWentianArchiveGender(pair[0]) === "female"
+      && normalizeWentianArchiveGender(pair[1]) === "male") pair.reverse();
+  return pair;
+}
+
 function getWentianHepanValidation(archives = getWentianArchiveList(), ids = getWentianHepanSelectedIds(archives)) {
-  const pair = ids.map((id) => archives.find((archive) => archive.id === id)).filter(Boolean);
+  const pair = getWentianAnalysisPair(archives, ids);
   return validateWentianHepanPair(pair[0], pair[1]);
 }
 
@@ -7877,7 +7889,7 @@ function getWentianHepanPalaceScore(relation) {
 function getWentianHepanResult() {
   const archives = getWentianArchiveList();
   const ids = getWentianHepanSelectedIds(archives);
-  const pair = ids.map((id) => archives.find((archive) => archive.id === id)).filter(Boolean);
+  const pair = getWentianAnalysisPair(archives, ids);
   const [left, right] = pair;
   const validation = validateWentianHepanPair(left, right);
   if (!validation.ok) {
@@ -10489,6 +10501,7 @@ function getWentianRouteFromClickPoint(event) {
   }).filter(Boolean).sort((a, b) => b.z - a.z || b.index - a.index);
   if (hitTargets[0]?.element?.dataset.route) return hitTargets[0].element.dataset.route;
 
+  if (event.target.closest?.(".is-desktop-chat")) return "";
   const phone = event.target.closest?.(".figma-phone") || view?.querySelector?.(".figma-phone");
   if (!phone) return "";
   const phoneRect = phone.getBoundingClientRect();
@@ -10550,7 +10563,7 @@ function handleWentianRoutePointerCapture(event) {
     submitWentianChartForm();
     return;
   }
-  if (event.target.closest?.("[data-action]")) return;
+  if (event.target.closest?.("[data-action], .wentian-profile-card")) return;
   const route = event.target.closest?.("[data-route]")?.dataset.route || getWentianRouteFromClickPoint(event);
   if (!route) return;
   wentianPointerRouteSuppressUntil = Date.now() + 350;
@@ -12191,24 +12204,27 @@ function syncWentianChatFaqLayout() {
     return;
   }
 
-  starters.style.overflow = "";
-  starters.style.maxHeight = isCompact ? `${baseListHeight}px` : openGroup ? "none" : "";
-  starters.style.top = isCompact ? `${basePositions.inputBg - baseListHeight - 14}px` : "";
-  faqTitle.style.top = "";
-  log.style.height = "";
-  if (scrollBottom) scrollBottom.style.top = "";
-
-  const listHeight = isCompact ? baseListHeight : openGroup ? Math.ceil(starters.scrollHeight) : baseListHeight;
-  const faqExtra = !isCompact && openGroup ? Math.max(0, listHeight - baseListHeight + 18) : 0;
-  const totalExtra = faqExtra + inputExtra;
-
-  phone.style.height = `${basePhoneHeight + totalExtra}px`;
-  inputBg.style.top = `${basePositions.inputBg + faqExtra}px`;
-  inputBg.style.height = `${102 + inputExtra}px`;
-  input.style.top = `${basePositions.input + faqExtra}px`;
-  send.style.top = `${basePositions.input + faqExtra + fieldHeight - 40}px`;
-  disclaimer.style.top = `${basePositions.disclaimer + totalExtra}px`;
-  scheduleWentianPhoneFit();
+  const height = Math.max(460, viewportHeight - 48);
+  const inputTop = height - 102 - inputExtra;
+  const logTop = log.offsetTop;
+  const gap = isCompact ? 10 : 32;
+  const available = inputTop - logTop - gap - 24;
+  const listHeight = isCompact ? 42 : Math.max(44, Math.min(openGroup ? 180 : 98, available - 114));
+  const top = inputTop - listHeight - 8;
+  const logHeight = Math.max(50, top - gap - logTop);
+  phone.style.height = height + "px";
+  log.style.height = logHeight + "px";
+  if (scrollBottom) scrollBottom.style.top = (logTop + logHeight - 30) + "px";
+  starters.style.top = top + "px";
+  starters.style.maxHeight = listHeight + "px";
+  starters.style.overflow = "hidden auto";
+  faqTitle.style.top = (top - 23) + "px";
+  inputBg.style.top = inputTop + "px";
+  inputBg.style.height = (102 + inputExtra) + "px";
+  input.style.top = (inputTop + 14) + "px";
+  send.style.top = (inputTop + fieldHeight - 26) + "px";
+  disclaimer.style.top = (height - 30) + "px";
+  if (phone.parentElement?.classList.contains("phone-wrap")) phone.parentElement.style.height = height + "px";
 }
 
 let wentianQuotaRevision = 0;
@@ -15149,6 +15165,31 @@ function getWentianHepanReportSummary(result) {
   };
 }
 
+function renderHepanLocalDetails(result) {
+  const summary = getWentianHepanReportSummary(result);
+  const landings = result.relationLandings || [];
+  const primary = result.relationship.primaryLanding;
+  const en = isWentianEnglishUi();
+  const rows = landings.map(row => {
+    const male = row.sourceGender === "male";
+    const title = row === primary ? (en ? "Primary" : "主格") : (en ? "Reverse" : "对照");
+    const direction = en
+      ? (male ? "His Spouse Palace → Her " : "Her Spouse Palace → His ")
+      : (male ? "男方夫妻宫 → 女方" : "女方夫妻宫 → 男方");
+    const palace = en ? translateWentianText(row.targetPalace, "en") : row.targetPalace;
+    return `<p>${title} · ${direction}${escapeHtml(palace)}</p>`;
+  });
+  const rule = en
+    ? "The first recognized placement determines the primary pattern. His chart is checked first, regardless of selection order."
+    : "先看男方落点，再看女方落点，取首个可归类的落点作为主格。点选先后不影响评分。";
+  return `<div id="hepan-local-details" class="wentian-hepan-advice-card" hidden>
+    <span>${en ? "Spouse Palace placements" : "双方夫妻宫落点"}</span>
+    ${rows.join("")}
+    <p>${rule}</p>
+    ${en ? "" : `<p>${escapeHtml(summary.advantage)}</p><p>${escapeHtml(summary.warning)}</p>`}
+  </div>`;
+}
+
 function renderWentianHepanDimensionRows(result) {
   const total = Math.max(0, Math.min(100, Number(result?.total) || 0));
   const totalBand = total >= 82 ? "上吉" : total >= 74 ? "中上" : total >= 66 ? "中稳" : "待磨";
@@ -15194,8 +15235,9 @@ function renderWentianHepanDimensionRows(result) {
           <strong>本地合参</strong>
           <em>象</em>
         </div>
-        <button type="button" class="wentian-hepan-a-detail">详解</button>
+        <button type="button" class="wentian-hepan-a-detail" data-action="hepan-local-details" aria-expanded="false" aria-controls="hepan-local-details">${isWentianEnglishUi()?"Details":"详解"}</button>
       </div>
+      ${renderHepanLocalDetails(result)}
       <div class="wentian-hepan-a-body">
         <div class="wentian-hepan-a-medal">
           <div class="wentian-hepan-a-medal-ring">
@@ -24537,6 +24579,17 @@ function fitActivePhoneShell() {
   const horizontalAvailable = desktop ? Math.max(320, Math.min(viewportWidth, 430)) : Math.min(viewportWidth, renderedWidth);
   const verticalChromeSpace = desktop ? 48 : 0;
   const verticalAvailable = Math.max(560, viewportHeight - verticalChromeSpace - safeTop - safeBottom);
+  // Only the desktop chat is fluid. Other screens still use design coordinates.
+  const desktopChat = desktop && !!phone.querySelector("#wentian-chat-input");
+  wrap.classList.toggle("is-desktop-chat", desktopChat);
+  if (desktopChat) {
+    wrap.style.setProperty("--wentian-phone-layout-width", Math.min(720,viewportWidth - 48)+"px");
+    phone.style.setProperty("--wentian-phone-scale","1");
+    phone.style.transform = "none";
+    syncWentianChatFaqLayout();
+    wrap.style.height = phone.style.height;
+    return;
+  }
   const rawHeight = parseFloat(phone.style.height) || phone.offsetHeight || WENTIAN_PHONE_HEIGHT;
   const heightBasis = rawHeight <= 900 ? rawHeight : WENTIAN_PHONE_HEIGHT;
   const widthScale = Math.max(0.78, Math.min(1, horizontalAvailable / WENTIAN_PHONE_WIDTH));
@@ -24591,7 +24644,48 @@ function ensureWentianPhoneFitObserver() {
   wentianFitObserver.observe(view, { childList: true });
 }
 
+// Probe this external page only on entry. A failed publish window must not
+// strand the visitor on the server's 404 or redirect a subsequent navigation.
+let yangzhaiEntryRequest;
+async function openYangzhaiPage(url, push) {
+  const controller = new AbortController();
+  yangzhaiEntryRequest = controller;
+  const originPage = location.href;
+  const current = () => yangzhaiEntryRequest === controller && location.href === originPage;
+  let missing = false;
+  for (let attempt = 0; attempt < 2; attempt++) {
+    if (attempt) {
+      await new Promise(resolve => setTimeout(resolve, 650));
+      if (!current()) return;
+      url.searchParams.set("retry", String(Date.now()));
+    }
+    const timer = setTimeout(() => controller.abort(), 2200);
+    try {
+      const response = await fetch(url, {method:"HEAD", cache:"no-store", signal:controller.signal});
+      missing = response.status === 404 || response.status >= 500;
+    } catch {
+      // A server that does not support HEAD can still serve the page.
+      break;
+    } finally {
+      clearTimeout(timer);
+    }
+    if (!current()) return;
+    if (!missing) break;
+  }
+  if (!current()) return;
+  yangzhaiEntryRequest = null;
+  if (missing) {
+    window.alert("阳宅页面暂时无法打开，请稍后重试。");
+    if (!push) navigate("screen-1",false);
+    return;
+  }
+  if (push) location.assign(url.href);
+  else location.replace(url.href);
+}
+
 function navigate(route, push = true, syncHash = true) {
+  yangzhaiEntryRequest?.abort();
+  yangzhaiEntryRequest = null;
   route = resolveRoute(route);
   if (/^screen-?27$/.test(route) && !getWentianDisplayChartState()) {
     route = "screen-26";
@@ -24621,8 +24715,7 @@ function navigate(route, push = true, syncHash = true) {
     if ([42, 43, 44, 45].includes(screen.no) && getWentianLanguageCode() === "zh-Hans") {
       const url = new URL("yangzhai-mobile.html", location.href);
       if (screen.no === 45) url.hash = "startPlacement";
-      if (push) location.assign(url.href);
-      else location.replace(url.href);
+      void openYangzhaiPage(url, push);
       return;
     }
     if (push && route !== state.route) state.stack.push(state.route);
@@ -25012,6 +25105,11 @@ document.addEventListener("pointerup", handleLiuyaoSwipePointerUp);
 document.addEventListener("pointercancel", cancelLiuyaoSwipePointer);
 
 document.addEventListener("keydown", (event) => {
+  if (["Enter", " "].includes(event.key) && event.target.matches?.('[data-action="hepan-result-return"]')) {
+    event.preventDefault();
+    event.target.click();
+    return;
+  }
   if (event.key === "Enter" && !event.isComposing && state.route === "screen-40") {
     if (event.target?.id === "wentian-auth-phone") {
       event.preventDefault();
@@ -25104,6 +25202,13 @@ document.addEventListener("click", (event) => {
     window.setTimeout(syncWentianChatFaqLayout, 0);
     return;
   }
+  if (!earlyActionTarget && !event.target.closest("button, a, input")) {
+    const card = event.target.closest(".wentian-profile-card");
+    if (card && !wentianProfileBatchMode) {
+      pickWentianProfileArchive(card.dataset.archiveId);
+      return;
+    }
+  }
   const earlyAction = earlyActionTarget?.dataset.action;
   if (earlyAction === "wentian-open-liuyao-v2") {
     window.location.href = isWentianEnglishUi()
@@ -25115,7 +25220,34 @@ document.addEventListener("click", (event) => {
     window.location.href = isWentianEnglishUi() ? "../articles/en/" : "../articles/";
     return;
   }
+  if (earlyAction === "hepan-local-details") {
+    const panel = document.getElementById("hepan-local-details");
+    if (!panel) return;
+    panel.hidden = !panel.hidden;
+    earlyActionTarget.setAttribute("aria-expanded", String(!panel.hidden));
+    earlyActionTarget.textContent = isWentianEnglishUi()
+      ? (panel.hidden ? "Details" : "Close") : (panel.hidden ? "详解" : "收起");
+    scheduleWentianHepanResultLayout();
+    earlyActionTarget.scrollIntoView({block:"nearest"});
+    if (!panel.hidden) panel.scrollIntoView({block:"nearest"});
+    return;
+  }
+  if (earlyAction === "hepan-result-return") {
+    if (state.stack.at(-1) === "screen-49") returnToPreviousWentianRoute("screen-49");
+    else if (getWentianXuChatContext()?.type === "hepan") {
+      wentianXuChat.contextSheetOpen = true;
+      navigate("screen-4", false);
+    }
+    return;
+  }
   if (earlyAction === "wentian-return-previous") {
+    if (state.route === "screen-49" && state.stack.at(-1) === "screen-4") {
+      while (["screen-4", "screen-49"].includes(state.stack.at(-1))) state.stack.pop();
+      if (state.stack.at(-1) === "screen-11") state.stack.pop();
+      history.replaceState(history.state, "", "#screen-11");
+      navigate("screen-11", false, false);
+      return;
+    }
     returnToPreviousWentianRoute(earlyActionTarget.dataset.fallbackRoute || "screen-1");
     return;
   }
@@ -25379,6 +25511,13 @@ document.addEventListener("click", (event) => {
     return;
   }
   if (action === "back") {
+    // Changing location.hash here would create a second result history entry
+    // immediately after the chat. Pop the original entry just like browser Back.
+    if (state.route === "screen-4" && state.stack.at(-1) === "screen-49"
+        && getWentianXuChatContext()?.type === "hepan") {
+      returnToPreviousWentianRoute("screen-49");
+      return;
+    }
     if (state.route === "screen-4" && !state.stack.length && view.querySelector(".xu-mobile") &&
         getWentianXuChatContext()?.type === "liuyao" && window.history.length > 1 &&
         document.referrer.split(/[?#]/)[0] === new URL("./liuyao-v2.html", location.href).href) {

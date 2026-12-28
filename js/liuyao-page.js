@@ -423,9 +423,9 @@
     }
     if (!normalizedQuestion) {
       return {
-        tone: 'hint',
+        tone: state.error ? 'error' : 'hint',
         badge: '待审题',
-        text: '提交后起卦',
+        text: state.error || '提交后起卦',
       };
     }
     return {
@@ -442,7 +442,7 @@
     if (!gate?.allowed && normalizeQuota(state.quota).remaining <= 0) return { label: '今日已满', disabled: true, state: 'rejected' };
     if (gate?.allowed) return { label: '已通过', disabled: true, state: 'approved' };
     if (gate && !gate.allowed) return { label: '重新提交', disabled: !normalizedQuestion, state: 'rejected' };
-    return { label: '提交占问', disabled: !normalizedQuestion, state: 'idle' };
+    return { label: '提交占问', disabled: false, state: 'idle' };
   }
 
   function parseGateJson(text) {
@@ -487,7 +487,10 @@
     const hasOutcome = /(能不能|能否|是否|可否|会不会|要不要|该不该|适不适合|可以吗|成不成|有没有|何时|多久|结果|赚钱|盈利|回本|成交|签约|通过|合格|及格|过线|过关|考过|考上|拿证|拿到证|拿到|录取|复合|结婚|分手|离职|跳槽|搬家|买|卖|租|开店|上线|发布|推进|合作|投资|到账|怀孕|好转)/i.test(normalizedQuestion);
     const hasQuestionCue = /[？?]|吗|呢|如何|怎样|怎么样|能|该|是否|可否|会不会|要不要/.test(normalizedQuestion);
 
-    if (compact.length < 8 || !hasSpecificSubject || !hasOutcome || !hasQuestionCue) {
+    // Short questions about a specific interview or exam can be complete.
+    // They still go through remote review and quota checks.
+    const shortPassQuestion = /^(?:我)?(?:这次|本次|这场|这周|明天)(?:的)?(?:面试|考试|笔试)(?:能|会|能否|能不能)(?:顺利)?(?:过|通过|及格)(?:吗|么)?$/.test(compact);
+    if (!shortPassQuestion && (compact.length < 8 || !hasSpecificSubject || !hasOutcome || !hasQuestionCue)) {
       return fail('问题不够具体。', '写清对象、事件和结果。', ['问题不具体']);
     }
     return {
@@ -1069,7 +1072,7 @@
   async function submitQuestion() {
     const question = questionText();
     if (!question) {
-      state.error = '先写一件事。';
+      state.error = '请先输入想问的事。';
       state.statusTone = 'hint';
       render();
       $('#mbpLiuyaoQuestion')?.focus();

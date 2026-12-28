@@ -56,6 +56,8 @@ async function mobileTest(browser) {
   assert.equal(await input('lunar-month').inputValue(), '102');
   assert.equal(await p.evaluate(() => getWentianChartDateParts().leapMonthRule.applied), true);
   await input('lunar-leap').uncheck();
+  // Solar correction now requires an explicit location or estimate.
+  await action('estimate-beijing');
   await action('chart-submit');
   await p.waitForURL('**#screen-27');
   await p.goto(www + app + '#screen-5');
@@ -73,6 +75,7 @@ async function mobileTest(browser) {
     assert.deepEqual(await list(), first);
   }
   await action('archive-new');
+  await action('estimate-beijing');
   await p.locator('[data-wentian-chart-gender="female"]:visible').click();
   await input('name').fill('测试甲');
   await input('year').fill('2023');
@@ -108,6 +111,8 @@ async function desktopTest(browser) {
   const submit = () => p.locator('#mbpBirthForm [type=submit]').click();
   await p.fill('#mbpYear','1991');
   for (const [key,value] of Object.entries({Month:'2',Day:'16',Hour:'21',Minute:'8'})) await p.selectOption('#mbp'+key,value);
+  await p.fill('#mbpCitySearch','深圳');
+  await p.locator('.nf-city-item:visible').first().click();
   await submit();
   await p.locator('#mbpFcShichen').filter({hasText:'戌时'}).waitFor();
   assert.match(await p.locator('#mbpFcTst').innerText(), /20:30/);
