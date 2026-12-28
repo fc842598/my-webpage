@@ -3347,8 +3347,13 @@ body.mbp-ticket-open {
   margin-left: 4px;
 }
 
-.fc-sizhu-row {
-  display: none;
+.fc-sizhu-row .fc-sizhu {
+  margin: 0;
+}
+
+.fc-sizhu-row .fc-sizhu-col {
+  flex-direction: row;
+  font-size: inherit;
 }
 
 .fc-sizhu-col {

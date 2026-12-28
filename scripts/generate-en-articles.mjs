@@ -1,3 +1,4 @@
+import { chartEntry } from "./english-chart-entry.mjs";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { normalizeEnglishZiweiTerms } from "./english-ziwei-terminology.mjs";
@@ -486,12 +487,12 @@ function articlePage(article) {
 
       <aside class="side-panel detail-rail" aria-label="Article navigation">
         <h2>Contents</h2>${itemList}
-        <a href="../../pages/mingbook-onepage.html" class="rail-cta">Open Chart Tool</a>
         <small>Chinese version</small>
         <a href="../${article.zh}">Read Chinese version</a>
       </aside>
     </div>
 
+${chartEntry}
     <div class="container article-bottom-link">
       <span>Use the chart as a clear thinking map, not a fear-based prediction.</span>
       <a href="${article.next}">Next article →</a>

@@ -6,7 +6,6 @@
   <script>
     (() => {
       const params = new URLSearchParams(window.location.search);
-      if (params.get("view") === "desktop") return;
       const ua = navigator.userAgent || "";
       const isTouchMobile = /Android|webOS|iPhone|iPod|BlackBerry|IEMobile|Opera Mini|Mobile/i.test(ua);
       const isIPadLike =
@@ -24,13 +23,18 @@
           }
         } catch (_err) {}
       }
+      const language = ["lang", "language", "wentianLanguage", "locale"]
+        .map(key => mobileParams.get(key)).find(Boolean) || "";
+      const english = /^en(?:[-_]|$)/i.test(language);
+      if (params.get("view") === "desktop" && !english) return;
+      if (english) mobileParams.set("lang", "en");
       const targetUrl = new URL("/pages/wentian-app.html", window.location.origin);
       targetUrl.search = mobileParams.toString();
       targetUrl.hash = entry === "member" ? "screen-33" : entry === "login" ? "screen-40" : "screen-26";
       const target = `${targetUrl.pathname}${targetUrl.search}${targetUrl.hash}`;
       const isNarrowViewport = () =>
         (window.innerWidth || document.documentElement.clientWidth || 0) <= 900;
-      const shouldRedirect = () => isTouchMobile || isIPadLike || isNarrowViewport();
+      const shouldRedirect = () => english || isTouchMobile || isIPadLike || isNarrowViewport();
       if (shouldRedirect()) {
         window.location.replace(target);
         return;
@@ -162,7 +166,7 @@
     ]
   }
   </script>
-  <link rel="stylesheet" href="../css/mingbook-onepage.css?v=20261208-registration">
+  <link rel="stylesheet" href="../css/mingbook-onepage.css?v=20261228-chart-fix2">
   <script src="../js/config.js?v=20260710-api-origin-lock-v1"></script>
   <script defer src="../js/cities.js"></script>
   <script defer src="../js/lunarCalendar.js"></script>
@@ -182,7 +186,7 @@
   <link rel="stylesheet" href="../css/report-pdf.css?v=20261224">
   <script defer src="../js/report-pdf.js?v=20261224"></script>
   <script defer src="../js/guest-archives.js?v=20261228-1"></script>
-  <script defer src="../js/mingbook-onepage.js?v=20261228-flow1"></script>
+  <script defer src="../js/mingbook-onepage.js?v=20261228-chart-fix2"></script>
   <link rel="stylesheet" href="../css/reading-star-guide.css?v=20260909-star-v3">
   <script defer src="../js/reading-star-guide.js?v=20260909-star-v3"></script>
 </head>
@@ -335,9 +339,9 @@
             <div class="nf-row nf-tst-row" id="mbpTstRow">
               <div class="nf-row-head">
                 <span class="nf-label">真太阳时</span>
-                <span id="mbpTstBadge" class="nf-hint">默认估算</span>
+                <span id="mbpTstBadge" class="nf-hint"></span>
               </div>
-              <div id="mbpTstDisplay" class="nf-muted-line">请先输入出生日期，地点可选</div>
+              <div id="mbpTstDisplay" class="nf-muted-line">请填写出生时间</div>
               <div id="mbpShichenPreview" class="nf-muted-line"></div>
             </div>
 
@@ -349,7 +353,14 @@
               </button>
             </div>
           </div>
+            <button type="button" id="mbpShowSample" class="nf-hint" style="display:block;margin:6px auto;background:none;border:0;cursor:pointer;text-decoration:underline">体验示例盘</button>
           </form>
+          <dialog id="mbpSample" aria-labelledby="mbpSampleTitle" style="padding:24px;border:1px solid #d7c1a2;border-radius:18px;background:#fffaf0;color:#513a31">
+            <h2 id="mbpSampleTitle">示例盘 · 十二宫主星</h2>
+            <p>男命　1991-02-16 22:08　深圳　仅供体验，不保存至档案</p>
+            <div id="mbpSamplePalaces" style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:20px 0"></div>
+            <form method="dialog"><button class="nf-submit">返回填写资料</button></form>
+          </dialog>
 
           <section class="mbp-client-input-card" aria-label="客户盘选择">
             <div class="mbp-input-client-picker" id="mbpClientPicker">

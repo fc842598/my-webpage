@@ -52,7 +52,7 @@
   let yijingTimingAiResult = null;
   let yijingTimingAiError = '';
   let yijingTimingAiKey = '';
-  const defaultProfile = { name: '', year: 1991, month: 2, day: 16, hour: 22, minute: 8, gender: 'male', city: '', cityName: '' };
+  const defaultProfile = { name: '', year: '', month: '', day: '', hour: '', minute: '', gender: 'male', city: '', cityName: '' };
   const defaultCityScope = 'china';
   const chinaCityRegions = new Set([
     '北京', '上海', '天津', '重庆',
@@ -2732,19 +2732,22 @@
     };
   }
 
+  function birthInputError() {
+    if (!$('#mbpHour')?.value || !$('#mbpMinute')?.value) return '请填写出生小时和分钟';
+    if (!Number.isFinite(selectedCity?.lon)) return $('#mbpCitySearch').value.trim() ? '请从列表选择出生地' : '';
+    if (typeof window.calcTrueSolarTime !== 'function') return '真太阳时暂不可用，请刷新后重试';
+    return '';
+  }
+
   function updateTrueSolarPreview() {
     const display = $('#mbpTstDisplay');
     const badge = $('#mbpTstBadge');
     const shichen = $('#mbpShichenPreview');
     if (!display) return;
     const date = solarFromForm();
-    if (date.error) {
-      display.textContent = '请先输入出生日期，地点可选';
-      if (shichen) shichen.textContent = '';
-      return;
-    }
-    if (!$('#mbpHour').value || !$('#mbpMinute').value) {
-      display.textContent = '请选择出生时、分';
+    const error = date.error || birthInputError();
+    if (error) {
+      display.textContent = error;
       if (badge) badge.textContent = '';
       if (shichen) shichen.textContent = '';
       return;
@@ -2821,13 +2824,11 @@
 
   function collectProfileFromForm() {
     const date = solarFromForm();
-    if (date.error) return { error: date.error };
+    const error = date.error || birthInputError();
+    if (error) return { error };
     const time = formTime();
-    if (!$('#mbpHour').value || !$('#mbpMinute').value) return { error: '请选择出生时、分' };
     if (hasFutureBirth(date, time)) return { error: '出生时间不能在未来' };
-    applyFirstCitySuggestion({ hideDropdown: true });
-    const cityText = selectedCity ? formatCityLabel(selectedCity) : String($('#mbpCitySearch')?.value || '').trim();
-    if (cityText && !Number.isFinite(selectedCity?.lon)) return { error: '请从列表选择出生地' };
+    const cityText = selectedCity ? formatCityLabel(selectedCity) : '';
     return normalizeProfile({
       ...date,
       ...time,
@@ -3403,7 +3404,7 @@
     editingClientRecordId = '';
     deleteConfirmClientId = '';
     applyClientProfile({ ...defaultProfile, name: '' }, { chartReady: false });
-    clearNewBirthFields();
+    showFormError('');
     $('#mbpBirthForm')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
 
@@ -4503,10 +4504,8 @@
 
     const usedShichen = shichenLabel(norm);
     const cstPart = norm.cstHour !== undefined ? `${pad2(norm.cstHour)}:${pad2(norm.cstMinute)}` : '';
-    $('#mbpFcSolar').textContent = [norm.calModeLabel || norm.dateStr || '', cstPart, `${usedShichen}时`].filter(Boolean).join(' ');
-    $('#mbpFcLunar').textContent = norm.leapMonthRule?.applied
-      ? `${chart.chineseDate || chart.lunarDate || '—'} · ${norm.leapMonthRule.actualLabel}按${norm.leapMonthRule.effectiveLabel}排盘`
-      : (chart.chineseDate || chart.lunarDate || '—');
+    $('#mbpFcSolar').textContent = [norm.localDateStr || norm.dateStr, cstPart].filter(Boolean).join(' ');
+    $('#mbpFcLunar').textContent = chartLunarDate(chart, norm);
     if (norm.tstResult) {
       const dayLabel = norm.tstResult.dayShift < 0 ? '前日 ' : norm.tstResult.dayShift > 0 ? '次日 ' : '';
       $('#mbpFcTst').textContent = `${dayLabel}${pad2(norm.tstResult.trueSolarHour)}:${pad2(norm.tstResult.trueSolarMinute)}${norm.tstResult.isEstimated ? '（北京经度估算）' : `（偏差${norm.tstResult.diffStr}）`}`;
@@ -6819,9 +6818,9 @@
       .join('、');
   }
 
-  function pdfLunarDate(chart,norm) {
+  function chartLunarDate(chart,norm) {
     const leap = norm.leapMonthRule;
-    return leap?.applied ? leap.actualLabel + '（按' + leap.effectiveLabel + '排盘）' : (chart.lunarDate || chart.chineseDate || '—');
+    return leap?.applied ? leap.actualLabel + '（按' + leap.effectiveLabel + '排盘）' : (chart.lunarDate || '—');
   }
 
   function buildPdfBasicCards(bundle, generatedAt) {
@@ -6838,7 +6837,7 @@
       ['性别', gender],
       ['出生资料', time],
       ['出生地点', city],
-      ['农历', pdfLunarDate(chart,norm)],
+      ['农历', chartLunarDate(chart,norm)],
       ['真太阳时', $('#mbpFcTst')?.textContent || '—'],
       ['排盘时辰', $('#mbpFcShichen')?.textContent || `${shichenLabel(norm)}时`],
       ['节气四柱', pdfPillarLine()],
@@ -6866,7 +6865,7 @@
       ['寅', 1, 4], ['丑', 2, 4], ['子', 3, 4], ['亥', 4, 4],
     ];
     const solar = $('#mbpFcSolar')?.textContent || '';
-    const lunar = pdfLunarDate(chart,bundle.norm);
+    const lunar = chartLunarDate(chart,bundle.norm);
     const tst = $('#mbpFcTst')?.textContent || '';
     const mutagenText = mutagens(chart).slice(0, 4).join('、') || '—';
     const cellHtml = cells.map(([branch, column, row]) => {
@@ -7912,7 +7911,24 @@
     } catch (_) {}
   }
 
+  // Render an isolated sample without touching the form, chart state or account.
+  function showSampleChart() {
+    const dialog = $('#mbpSample');
+    const lib = getAstroLib();
+    if (!lib || !dialog) return showFormError('示例暂不可用，请刷新页面');
+    const norm = computeNorm(normalizeProfile({
+      year: 1991, month: 2, day: 16, hour: 22, minute: 8, gender: 'male', city: '广东 深圳',
+    }));
+    const sample = lib.bySolar(norm.dateStr, norm.timeIdx, '男', true);
+    $('#mbpSamplePalaces').innerHTML = sample.palaces.map(palace => {
+      const stars = palace.majorStars.map(star => star.name).join('、') || '无主星';
+      return `<div><strong>${escapeHtml(palace.name)} · ${escapeHtml(palace.earthlyBranch)}</strong><br>${escapeHtml(stars)}</div>`;
+    }).join('');
+    dialog.showModal();
+  }
+
   function bindEvents() {
+    $('#mbpShowSample')?.addEventListener('click', showSampleChart);
     function renderChartFromProfile(profile) {
       if (hasFutureBirth(profile)) return showFormError('出生时间不能在未来');
       showFormError('');
@@ -8185,6 +8201,7 @@
       }
       const results = findCitySuggestionRows(q, cityScope, 12);
       if (!results.length) {
+        updateTrueSolarPreview();
         dropdown.style.display = 'none';
         return;
       }
@@ -8235,7 +8252,6 @@
 
     document.addEventListener('click', (event) => {
       if (!event.target.closest('#mbpCitySearch') && !event.target.closest('#mbpCityDropdown') && !event.target.closest('#mbpClearCity')) {
-        applyFirstCitySuggestion({ hideDropdown: true });
         const dropdown = $('#mbpCityDropdown');
         if (dropdown) dropdown.style.display = 'none';
       }
@@ -8864,15 +8880,7 @@
     syncReportNav();
   }
 
-  function clearNewBirthFields() {
-    for (const field of ['Year','Month','Day','LunarYear','LunarMonth','LunarDay','Hour','Minute']) {
-      $('#mbp'+field).value = '';
-    }
-    updateDatePreview();
-    updateTrueSolarPreview();
-  }
   updateForm();
-  if (!hasProfileParams() && !profileFromSaved()) clearNewBirthFields();
   renderDesktopAuth();
   renderDesktopPayment();
   bindEvents();

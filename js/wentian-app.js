@@ -3786,6 +3786,7 @@ function formatWentianChinaCityPath(city) {
 
 function formatWentianCity(city) {
   if (!city) return "";
+  if (city.estimatedBeijing) return "北京经度估算";
   if (isWentianChinaCity(city)) return `中国-${formatWentianChinaCityPath(city)}`;
   return city.province === city.city ? `中国-${city.city}` : `${city.province}-${city.city}`;
 }
@@ -3794,7 +3795,7 @@ function getWentianTrueSolarPlaceLabel(city) {
   if (!city) return "北京";
   const province = String(city.province || "").trim();
   const cityName = String(city.city || "").trim();
-  if (isWentianChinaCity(city)) return province || cityName || "北京";
+  if (isWentianChinaCity(city)) return cityName || province || "当地";
   return cityName || province || "当地";
 }
 
@@ -4172,6 +4173,7 @@ function updateWentianSelectedCityText(tzOffset) {
 
 function getWentianChartCityInputValue(city = wentianChartCity) {
   if (!city) return "";
+  if (city.estimatedBeijing) return getWentianCompactText("北京经度估算", "Beijing estimate");
   return `${city.province} · ${city.city}`;
 }
 
@@ -4241,7 +4243,7 @@ function applyWentianChartCity(city, options = {}) {
   if (selected) {
     selected.textContent = city
       ? (isWentianEnglishUi()
-        ? `Selected: ${formatWentianCity(city)} · ${formatWentianCityTimeZoneLabelForForm(city)} · ${formatWentianGeoCoord(city.lon, "lon")}`
+        ? `Selected: ${city.estimatedBeijing ? "Beijing estimate" : formatWentianCity(city)} · ${formatWentianCityTimeZoneLabelForForm(city)} · ${formatWentianGeoCoord(city.lon, "lon")}`
         : `已选：${formatWentianCity(city)} · ${formatWentianCityTimeZoneLabelForForm(city)} · ${formatWentianGeoCoord(city.lon, "lon")}`)
       : "";
     selected.style.display = city ? "block" : "none";
@@ -4353,6 +4355,16 @@ function formatWentianTrueSolarDifference(result, isEn = isWentianEnglishUi()) {
   return `比填写时间${minutes < 0 ? "早" : "晚"}${duration}`;
 }
 
+function wentianSolarInputError(city) {
+  if (!Number.isFinite(city?.lon)) {
+    return getWentianCompactText("请从列表选择出生地，或关闭真太阳时", "Select a city or turn off true solar time.");
+  }
+  if (typeof calcTrueSolarTime !== "function") {
+    return getWentianCompactText("真太阳时暂不可用，请刷新后重试", "Reload to use true solar time.");
+  }
+  return "";
+}
+
 function updateWentianChartPreview() {
   const isEn = isWentianEnglishUi();
   const preview = document.getElementById("wentian-chart-preview");
@@ -4370,18 +4382,15 @@ function updateWentianChartPreview() {
       preview.textContent = "";
       preview.dataset.tone = "";
     }
-    const cityText = document.getElementById("wentian-chart-city")?.value.trim() || "";
-    const city = wentianChartCity || findWentianCity(cityText);
+    const city = wentianChartCity;
     const useTrueSolar = !!document.getElementById("wentian-chart-true-solar")?.checked;
-    if (tst && useTrueSolar && !city) {
-      tst.textContent = cityText
-        ? (isEn ? "Select a birthplace from the list." : "请从列表选择出生地")
-        : (isEn ? "No birthplace selected. Using the entered time." : "未选出生地，按填写时间排盘");
-    } else if (tst && !useTrueSolar) {
+    if (tst && !useTrueSolar) {
       tst.textContent = isEn
         ? "Using the entered time (true solar time off)."
         : "按填写时间排盘（未校正真太阳时）";
-    } else if (tst && typeof calcTrueSolarTime === "function") {
+    } else if (tst && wentianSolarInputError(city)) {
+      tst.textContent = wentianSolarInputError(city);
+    } else if (tst) {
       const result = calcTrueSolarTime({
         year: parts.date.getFullYear(),
         month: parts.date.getMonth() + 1,
@@ -4398,10 +4407,12 @@ function updateWentianChartPreview() {
       const trueSolarDate = formatWentianTrueSolarDate(parts.date, result);
       const trueSolarClock = `${padWentianNumber(result.trueSolarHour)}:${padWentianNumber(result.trueSolarMinute)}`;
       const trueSolarDisplay = result.dayShift ? `${trueSolarDate} ${trueSolarClock}` : trueSolarClock;
-      const placeLabel = isEn
-        ? (city ? String(city.city || city.province || "Beijing") : "Beijing")
+      const placeLabel = city.estimatedBeijing ? (isEn ? "Beijing estimate" : "北京估算") : isEn
+        ? String(city.city || city.province || "Local")
         : getWentianTrueSolarPlaceLabel(city);
-      const differenceText = formatWentianTrueSolarDifference(result, isEn);
+      const changesHour = getWentianTimeIndex(parts.hour, parts.minute) !== getWentianTimeIndex(result.trueSolarHour, result.trueSolarMinute);
+      const differenceText = formatWentianTrueSolarDifference(result, isEn)
+        + (changesHour ? (isEn ? " · Hour changed" : " · 跨时辰") : "");
       tst.textContent = isEn
         ? `${placeLabel}: ${trueSolarDisplay}${shichen ? ` (${shichen})` : ""} · ${differenceText}`
         : `${placeLabel}校正后 ${trueSolarDisplay}${shichen ? `（${shichen}时）` : ""} · ${differenceText}`;
@@ -7102,6 +7113,11 @@ function getWentianPdfMutagens(saved) {
   return fromChart.filter(Boolean).join("、") || "未见四化";
 }
 
+function wentianLunarDateLabel(chart, form) {
+  const leap = form?.leapMonthRule;
+  return leap?.applied ? `${leap.actualLabel}（按${leap.effectiveLabel}排盘）` : (chart?.lunarDate || "—");
+}
+
 function buildWentianPdfBasicCards(saved, generatedAt) {
   const chart = saved?.chart || {};
   const form = saved?.form || {};
@@ -7112,7 +7128,8 @@ function buildWentianPdfBasicCards(saved, generatedAt) {
     ["性别", gender],
     ["出生资料", formatWentianPdfBirthText(saved)],
     ["出生地点", form.city || chartData.city || "未填"],
-    ["农历", chart.lunarDate || chart.chineseDate || "未填"],
+    ["真太阳时", formatWentianClassicTrueSolar(chartData)],
+    ["农历", wentianLunarDateLabel(chart, form)],
     ["排盘时辰", getWentianPdfShichen(saved)],
     ["节气四柱", getWentianPdfPillars(saved) || "未排入"],
     ["五行局", chart.fiveElementsClass || chartData.fiveElementsClass || "未排入"],
@@ -11135,8 +11152,8 @@ function setWentianArchiveAsDefault(id) {
 }
 
 function getWentianProfileConfirmLabel(id, archives = getWentianArchiveList()) {
-  const archive = archives.find((item) => item.id === id) || archives[0] || null;
-  if (!archive) return "";
+  const archive = archives.find((item) => item.id === id);
+  if (!archive) return getWentianCompactText("请从列表选择档案", "Select a profile");
   const name = getWentianArchiveDisplay(archive).name;
   return getWentianLanguageCode() === "en" ? `Selected: ${name}` : `已选：${name}`;
 }
@@ -11149,9 +11166,17 @@ function updateWentianProfileSelectionDom(id) {
     const pick = card.querySelector(".wentian-profile-pick");
     if (pick) pick.setAttribute("aria-pressed", selected ? "true" : "false");
     const check = card.querySelector(".wentian-archive-check");
-    if (check) check.textContent = selected ? "✓" : blocked ? "—" : "";
+    if (check) check.textContent = selected ? "✓" : "";
   }
-  const label = getWentianProfileConfirmLabel(id);
+  const visible = getWentianProfileVisibleArchives(getWentianArchiveList(), wentianProfileSearchQuery);
+  const label = getWentianProfileConfirmLabel(id, visible);
+  for (const clear of document.querySelectorAll('[data-action="wentian-profile-clear-search"]')) {
+    clear.hidden = !wentianProfileSearchQuery;
+  }
+  const enabled = visible.some(item => item.id === id);
+  for (const button of document.querySelectorAll('[data-action="wentian-profile-confirm"]')) {
+    button.disabled = !enabled;
+  }
   for (const node of document.querySelectorAll(".wentian-profile-confirm-name")) {
     node.textContent = label;
   }
@@ -11196,7 +11221,11 @@ function revealWentianArchiveSelection(id = wentianArchiveDraftId) {
 function confirmWentianProfileSelection() {
   const archives = getWentianArchiveList();
   const id = wentianArchiveDraftId || getWentianSelectedArchiveId(archives);
-  const archive = archives.find((item) => item.id === id) || archives[0];
+  const archive = getWentianProfileVisibleArchives(archives, wentianProfileSearchQuery).find(item => item.id === id);
+  if (!archive && archives.length) {
+    updateWentianProfileSelectionDom(id);
+    return;
+  }
   if (!archive) {
     setWentianArchiveStatus(
       getWentianCompactText("请先新建至少一个命盘", "Create a chart first"),
@@ -13689,20 +13718,17 @@ function getWentianChartFormData() {
   if (!date || Number.isNaN(date.getTime())) throw new Error("请先选择出生日期和时间");
   if (date.getTime() > Date.now()) throw new Error(getWentianFutureBirthErrorText());
 
-  const wantsSolar = !!document.getElementById("wentian-chart-true-solar")?.checked;
-  const cityInput = (document.getElementById("wentian-chart-city")?.value || "").trim();
-  const cityDetail = wentianChartCity || findWentianCity(cityInput);
-  if (wantsSolar && cityInput && !Number.isFinite(cityDetail?.lon)) {
-    throw new Error(isWentianEnglishUi() ? "Select a birthplace from the list." : "请从列表选择出生地");
-  }
-  const useTrueSolar = wantsSolar && Number.isFinite(cityDetail?.lon);
-  const city = cityDetail ? formatWentianCity(cityDetail) : cityInput;
+  const useTrueSolar = !!document.getElementById("wentian-chart-true-solar")?.checked;
+  const cityDetail = wentianChartCity;
+  const error = useTrueSolar && wentianSolarInputError(cityDetail);
+  if (error) throw new Error(error);
+  const city = cityDetail ? formatWentianCity(cityDetail) : "";
   const cityScope = wentianChartCityScope || (cityDetail && !isWentianChinaCity(cityDetail) ? "global" : "china");
   let calcHour = date.getHours();
   let calcMinute = date.getMinutes();
   let trueSolarResult = null;
 
-  if (useTrueSolar && typeof calcTrueSolarTime === "function") {
+  if (useTrueSolar) {
     trueSolarResult = calcTrueSolarTime({
       year: date.getFullYear(),
       month: date.getMonth() + 1,
@@ -13712,7 +13738,7 @@ function getWentianChartFormData() {
       longitude: cityDetail.lon,
       tzOffset: cityDetail?.tzOffset ?? 8,
       timeZone: cityDetail?.timeZone || (cityDetail && typeof getBirthTimeZoneId === "function" ? getBirthTimeZoneId(cityDetail) : "Asia/Shanghai"),
-      cityName: city || "北京（默认）",
+      cityName: city,
     });
     calcHour = trueSolarResult.trueSolarHour;
     calcMinute = trueSolarResult.trueSolarMinute;
@@ -13988,8 +14014,7 @@ function renderWentianProfileRows(archives = getWentianArchiveList(), query = we
   const isBatchMode = wentianProfileBatchMode;
   const isEn = getWentianLanguageCode() === "en";
   const storedSelectedArchiveId = getWentianSelectedArchiveId(archives);
-  const draftArchiveVisible = visibleArchives.some((archive) => archive.id === wentianArchiveDraftId);
-  const selectedArchiveId = !isBatchMode && draftArchiveVisible ? wentianArchiveDraftId : storedSelectedArchiveId;
+  const selectedArchiveId = !isBatchMode && wentianArchiveDraftId ? wentianArchiveDraftId : storedSelectedArchiveId;
   if (!visibleArchives.length) {
     const isSearchEmpty = Boolean(String(query || "").trim());
     return `
@@ -14052,7 +14077,7 @@ function sourceProfileScreen(screen) {
   const batchSelectedCount = getWentianProfileBatchSelected(archives).length;
   const isEn = getWentianLanguageCode() === "en";
   const confirmArchiveId = wentianArchiveDraftId || getWentianSelectedArchiveId(archives);
-  const confirmArchive = archives.find((archive) => archive.id === confirmArchiveId) || archives[0] || null;
+  const confirmArchive = visibleArchives.find(archive => archive.id === confirmArchiveId);
   const confirmArchiveDisplay = confirmArchive ? getWentianArchiveDisplay(confirmArchive) : null;
   const batchBar = wentianProfileBatchMode ? `
     ${figBox("source-25-batch-bar", 18, metrics.bottomNavY - 66, 354, 54, "", "border-radius:20px;background:#fffdf8;border:1px solid #eadbc5;box-shadow:0 10px 20px rgba(86,54,37,.10);")}
@@ -14063,8 +14088,11 @@ function sourceProfileScreen(screen) {
   ` : "";
   const confirmBar = !wentianProfileBatchMode && archives.length ? `
     <div class="wentian-profile-confirm-bar" style="top:${metrics.bottomNavY - 68}px">
-      <span class="wentian-profile-confirm-name">${isEn ? "Selected: " : "已选："}${renderWentianArchiveDisplayName(confirmArchiveDisplay, "")}</span>
-      <button class="wentian-profile-confirm-button" type="button" data-action="wentian-profile-confirm" aria-label="${escapeHtml(isEn ? "Confirm and open chart" : "确认进入命盘")}">${isEn ? "Open Chart" : "确认进入命盘"}</button>
+      <div style="display:flex;align-items:center;gap:4px;min-width:0">
+        <span class="wentian-profile-confirm-name" style="flex:1">${confirmArchiveDisplay ? (isEn ? "Selected: " : "已选：") + renderWentianArchiveDisplayName(confirmArchiveDisplay, "") : getWentianProfileConfirmLabel(confirmArchiveId, visibleArchives)}</span>
+        <button type="button" class="wentian-chart-help-btn" data-action="wentian-profile-clear-search"${wentianProfileSearchQuery ? "" : " hidden"}>${isEn ? "Clear" : "清空搜索"}</button>
+      </div>
+      <button class="wentian-profile-confirm-button" type="button"${confirmArchive ? "" : " disabled"} data-action="wentian-profile-confirm" aria-label="${escapeHtml(isEn ? "Confirm and open chart" : "确认进入命盘")}">${isEn ? "Open Chart" : "确认进入命盘"}</button>
     </div>
   ` : "";
   const archiveStatus = wentianArchiveStatus.text
@@ -22124,7 +22152,10 @@ function sourceChartFormScreen() {
       </div>
 
       <div class="wentian-chart-row stack">
-        <span class="wentian-chart-label wentian-chart-label-wide">${isEn ? "Birthplace for true solar correction" : "出生地（用于真太阳时）"}</span>
+        <div style="display:flex;align-items:center;justify-content:space-between">
+          <span class="wentian-chart-label">${isEn ? "Birthplace" : "出生地（用于真太阳时）"}</span>
+          <button type="button" class="wentian-chart-help-btn" data-action="wentian-estimate-beijing">${isEn ? "Use Beijing estimate" : "用北京经度估算"}</button>
+        </div>
         <div class="wentian-chart-city-wrap">
           <input id="wentian-chart-city" class="wentian-chart-city-input" placeholder="${isEn ? "Birthplace, e.g. Beijing" : "搜索城市，如：北京、上海、深圳"}" autocomplete="off">
           <button type="button" id="wentian-chart-city-clear" class="wentian-chart-city-clear" data-action="wentian-chart-city-clear" style="display:none">${isEn ? "Clear" : "清除"}</button>
@@ -22153,7 +22184,7 @@ function sourceChartFormScreen() {
         <p>填好出生地区后，系统会自动换算。最终排盘用换算后的真太阳时。</p>
         `}
       </div>
-      <div id="wentian-chart-tst" class="wentian-chart-tst">${isEn ? "Complete birth time first. Birthplace is optional." : "请先补全出生时间，地点可选。"}</div>
+      <div id="wentian-chart-tst" class="wentian-chart-tst">${isEn ? "Enter the birth date and time first." : "请先补全出生时间。"}</div>
     </div>
 
     ${figBox("source-26-submit", 18, submitY, 354, 52, "", "border:1px solid #7b3129;border-radius:12px;background:#9e4738;box-shadow:0 10px 20px rgba(123,49,41,.14);")}
@@ -22855,6 +22886,10 @@ function renderWentianClassicCenter(chart, chartData, form, options = {}, source
   const dateText = formatWentianCenterDateTime(chartData?.localTime || chartData?.birthDate || form.datetime || chart?.solarDate || "");
   const timeIndex = Number(chartData?.timeIndex);
   const timeName = WENTIAN_SHICHEN[Number.isFinite(timeIndex) ? timeIndex : getWentianTimeIndex(new Date(form.datetime || Date.now()).getHours(), new Date(form.datetime || Date.now()).getMinutes())] || "";
+  const place = chartData.cityDetail || form.cityDetail;
+  const estimate = place?.estimatedBeijing || (!place && !form.city && chartData.trueSolarTime);
+  const cityLabel = estimate ? (isEn ? "Beijing est." : "北京估算") : (place?.city || "");
+  const solarPlace = chartData.trueSolarTime && cityLabel ? cityLabel + " " : "";
   const trueSolarText = formatWentianClassicTrueSolar(chartData, dateText);
   const selectedXiao = options.selectedXiaoLian || getWentianSelectedXiaoLianYear(chartData);
   const yijing = getWentianYijingContext(source?.chart ? source : { chart, chartData, form }, selectedXiao);
@@ -22865,11 +22900,11 @@ function renderWentianClassicCenter(chart, chartData, form, options = {}, source
     zodiacEn,
   ].filter(Boolean).join(" · ");
   const timeLabelEn = timeName ? `${translateWentianText(timeName, "en").replace(/\?/g, "")} Hour` : "";
-  const lunarTextEn = translateWentianText(chart?.lunarDate || chart?.chineseDate || "—", "en");
+  const lunarTextEn = translateWentianText(wentianLunarDateLabel(chart, form), "en").replace(/^Lunar\s+/i, "");
   const liunianBaseEn = getYangzhaiEnglishHexName(yijing.results.liunian || {name: selectedXiao?.liunianGuaName});
   const liunianNameEn = selectedXiao?.age ? `Age ${selectedXiao.age} · ${liunianBaseEn}` : liunianBaseEn;
   const trueSolarDisplayEn = (() => {
-    const trueSolarClock = formatWentianCenterClock(chartData.trueSolarTime || chartData.solarTime || "");
+    const trueSolarClock = formatWentianCenterClock(chartData.trueSolarTime || "");
     const localClock = formatWentianCenterClock(chartData.localTime || chartData.birthDate || dateText || "");
     const diffRaw = String(chartData.trueSolarDiff || "").trim().replace(/分钟/g, " min").replace(/鍒嗛挓/g, " min");
     const dayLabel = trueSolarText.match(/^(Prev |Next )/)?.[0] || "";
@@ -22891,7 +22926,7 @@ function renderWentianClassicCenter(chart, chartData, form, options = {}, source
         <div class="fc-center-rows">
           <div class="fc-center-row"><span class="fc-center-lbl">Solar</span><span class="fc-center-val">${escapeHtml([dateText, timeLabelEn].filter(Boolean).join(" "))}</span></div>
           <div class="fc-center-row"><span class="fc-center-lbl">Lunar</span><span class="fc-center-val">${escapeHtml(lunarTextEn)}</span></div>
-          <div class="fc-center-row"><span class="fc-center-lbl">True Solar</span><span class="fc-center-val">${escapeHtml(trueSolarDisplayEn)}</span></div>
+          <div class="fc-center-row"><span class="fc-center-lbl">True Solar</span><span class="fc-center-val">${escapeHtml(solarPlace + trueSolarDisplayEn)}</span></div>
           <div class="fc-center-row"><span class="fc-center-lbl">Chart Hour</span><span class="fc-center-val">${escapeHtml(timeLabelEn || "—")}</span></div>
           <div class="fc-center-row fc-center-sizhu-row"><span class="fc-center-lbl">Pillars</span><div class="fc-sizhu">
             ${columns.map(([stem, branch, color]) => (stem || branch) ? `<div class="fc-sizhu-col" style="color:${color}"><span>${escapeHtml(stem || "?")}</span><span>${escapeHtml(branch || "?")}</span></div>` : "").join("")}
@@ -22915,8 +22950,8 @@ function renderWentianClassicCenter(chart, chartData, form, options = {}, source
       <div class="fc-center-meta"><span class="fc-center-name" data-wentian-i18n-skip="true">${titleName}</span><span>${escapeHtml(metaText || genderLabel)}</span></div>
       <div class="fc-center-rows">
         <div class="fc-center-row"><span class="fc-center-lbl">公历</span><span class="fc-center-val">${escapeHtml([dateText, timeName ? `${timeName}时` : ""].filter(Boolean).join(" "))}</span></div>
-        <div class="fc-center-row"><span class="fc-center-lbl">农历</span><span class="fc-center-val">${escapeHtml(chart?.lunarDate || chart?.chineseDate || "—")}</span></div>
-        <div class="fc-center-row"><span class="fc-center-lbl">真太阳时</span><span class="fc-center-val">${escapeHtml(trueSolarText)}</span></div>
+        <div class="fc-center-row"><span class="fc-center-lbl">农历</span><span class="fc-center-val">${escapeHtml(wentianLunarDateLabel(chart, form))}</span></div>
+        <div class="fc-center-row"><span class="fc-center-lbl">真太阳时</span><span class="fc-center-val">${escapeHtml(solarPlace + trueSolarText.replace("偏差", "").replace("分钟", "分"))}</span></div>
         <div class="fc-center-row"><span class="fc-center-lbl">排盘时辰</span><span class="fc-center-val">${escapeHtml(timeName ? `${timeName}时` : "—")}</span></div>
         <div class="fc-center-row fc-center-sizhu-row"><span class="fc-center-lbl">节气四柱</span><div class="fc-sizhu">
           ${columns.map(([stem, branch, color]) => (stem || branch) ? `<div class="fc-sizhu-col" style="color:${color}"><span>${escapeHtml(stem || "?")}</span><span>${escapeHtml(branch || "?")}</span></div>` : "").join("")}
@@ -25596,6 +25631,14 @@ document.addEventListener("click", (event) => {
     if (id) pickWentianProfileArchive(id);
     return;
   }
+  if (action === "wentian-profile-clear-search") {
+    const input = document.getElementById("wentian-profile-search");
+    if (input) {
+      input.value = "";
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+    }
+    return;
+  }
   if (action === "wentian-profile-confirm") {
     confirmWentianProfileSelection();
     return;
@@ -25797,6 +25840,12 @@ document.addEventListener("click", (event) => {
     setWentianChartCalendarMode(value, { syncFields: true });
     return;
   }
+  if (action === "wentian-estimate-beijing") {
+    const toggle = document.getElementById("wentian-chart-true-solar");
+    if (toggle) toggle.checked = true;
+    applyWentianChartCity({ province: "北京", city: "北京", lon: 116.4, tzOffset: 8, timeZone: "Asia/Shanghai", estimatedBeijing: true });
+    return;
+  }
   if (action === "wentian-chart-tst-help") {
     const help = document.getElementById("wentian-chart-tst-help");
     if (help) help.style.display = help.style.display === "none" ? "block" : "none";
@@ -25879,6 +25928,7 @@ document.addEventListener("input", (event) => {
     }
     const count = document.getElementById("wentian-profile-count");
     if (count) count.textContent = getWentianProfileSummaryText(visibleArchives.length, archives.length, wentianProfileSearchQuery);
+    if (!wentianProfileBatchMode) updateWentianProfileSelectionDom(wentianArchiveDraftId || getWentianSelectedArchiveId(archives));
     return;
   }
   if (event.target.id === "liuyao-question") {

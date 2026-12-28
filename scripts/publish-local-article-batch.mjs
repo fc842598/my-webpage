@@ -1,3 +1,4 @@
+import { chartEntry } from "./english-chart-entry.mjs";
 import sitemapDates from "./sitemap-dates.cjs";
 import { existsSync, mkdirSync, readdirSync, readFileSync, realpathSync, writeFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
@@ -723,9 +724,9 @@ function englishPage(article, time) {
         <h2>Read Next</h2>
         <a class="card-link" href="./">English article index</a>
         <a class="card-link" href="../${article.slug}.html">Original Chinese article</a>
-        <a class="card-link" href="../../pages/mingbook-onepage.html">Open your chart →</a>
       </aside>
     </div>
+${chartEntry}
   </main>
   <footer class="site-footer"><div class="container site-footer__legal"><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">Yue ICP 2026055337-1</a>　<span>© 2026 YuetianAI. All Rights Reserved. Powered By Yuetian Studio</span>　</div></footer>
 </body>
