@@ -32,8 +32,10 @@ async function open(browser, zoom) {
       return route.fulfill({json:{allowed:true,normalizedQuestion:body.question,quota:{limit:3,remaining:3,used:0}}});
     }
     if (file.endsWith('/api/ai/run') && req.method()==='POST' && p.mockReading) {
+      p.reportRequest = req.postDataJSON();
+      const headings = zoom ? ['关系定格','相处重点','下一步建议'] : ['女方夫妻宫','男方夫妻宫','双盘合参解读'];
       return route.fulfill({headers:{'access-control-allow-origin':host},json:{card:{
-        title:'测试合参',sections:['女方夫妻宫','男方夫妻宫','双盘合参解读'].map(title=>({title,content:'测试内容'+title})),
+        title:'测试合参',sections:headings.map(title=>({title,content:'原文'+title+'。'+'长段落测试。'.repeat(34)+'末句保留。'})),
         risk:'测试提示'
       }}});
     }
@@ -107,9 +109,14 @@ async function checkChat(p) {
   const log = p.locator('#wentian-chat-messages');
   await log.waitFor();
   if (p.viewportSize().width>=881) await p.locator('.is-desktop-chat').waitFor();
-  const rect = await log.boundingBox();
+  // Opening a conversation can replace the initial form when the session arrives.
+  await p.locator('#wentian-chat-input').waitFor({state:'visible'});
+  const [rect,input] = await p.evaluate(()=>['wentian-chat-messages','wentian-chat-input'].map(id=>{
+    const {width,height,y} = document.getElementById(id).getBoundingClientRect();
+    return {width,height,y};
+  }));
   assert.ok(rect.width>=Math.min(p.viewportSize().width*.8,600),JSON.stringify(rect));
-  const input = await p.locator('#wentian-chat-input').boundingBox();
+  assert.ok(input.width>0 && input.height>0,JSON.stringify(input));
   assert.ok(input.y+input.height<=p.viewportSize().height+1 && input.y>=rect.y+rect.height-1,JSON.stringify(input));
 }
 async function newPair(p) {
@@ -176,12 +183,40 @@ async function pair(p) {
     assert.ok(await p.evaluate(()=>document.body.scrollWidth<=innerWidth &&
       document.querySelector('.hp-page').offsetWidth >= Math.min(innerWidth*.85,600)));
     assert.equal(await p.locator('.hp-metric').count(),4);
+    assert.match(await p.locator('.hp-summary').innerText(),/男方.*照顾.*女方.*商量/);
+    assert.match(await p.locator('.hp-example').innerText(),/周末/);
     if (order==='甲乙') {
       await p.locator('.hp-ai.is-error').waitFor();
       p.mockReading = true;
       await action(p,'wentian-hepan-ai-retry');
       await p.locator('.hp-ai.is-ready').waitFor();
+      const contract = p.reportRequest.chartData.hepanContext.aiOutputContract;
+      assert.deepEqual(contract.sections.map(s=>s.title),['关系定格','相处重点','下一步建议']);
       assert.equal(await p.locator('.hp-sections article').count(),3);
+      const texts = await p.locator('.hp-sections article p').allTextContents();
+      assert.ok(texts.every(t=>t.startsWith('原文') && t.endsWith('末句保留。')));
+      assert.equal(await p.locator('.hp-reading .hp-panel').evaluate(n=>n.scrollHeight<=n.clientHeight+1),true);
+      assert.doesNotMatch(await p.locator('.hp-report').innerText(),/文档|固定合名|未见可直接/);
+      assert.deepEqual(await p.evaluate(()=>{
+        const card = normalizeWentianHepanAiCard({card:{summary:'只有正文的报告'}});
+        const empty = normalizeWentianHepanAiCard({card:{title:'只有标题'}});
+        const custom = normalizeWentianHepanAiCard({card:{sections:[{title:'其他标题',content:'原文保留'}]}});
+        return [card.sections[0].content,empty,custom.sections[0].content];
+      }),['只有正文的报告',null,'原文保留']);
+      const readings = await p.evaluate(()=>{
+        const make = (male,female)=>{
+          const landings = [{targetPalace:male,sourceGender:'male'},{targetPalace:female,sourceGender:'female'}];
+          return getHepanReading({primaryLanding:landings[0],landings});
+        };
+        const examples = ['命','兄弟','夫妻','子女','财帛','疾厄','迁移','仆役','官禄','田宅','福德','父母']
+          .map(name=>make(name+'宫',name+'宫').advice);
+        return [new Set(examples).size,make('兄弟宫','子女宫').summary,make('仆役宫','田宅宫').advice,
+          hepanScoreNote([['A',70],['B',70],['C',70],['D',70]])];
+      });
+      assert.equal(readings[0],12);
+      assert.match(readings[1],/女方.*照顾.*男方.*商量/);
+      assert.match(readings[2],/邀约/);
+      assert.match(readings[3],/相同/);
       await inspectCharts(p);
       assert.deepEqual(await snapshot(),original);
     }
@@ -200,12 +235,22 @@ async function pair(p) {
     await panel.waitFor();
     assert.match(await panel.innerText(),/男方夫妻宫 → 女方子女宫/);
     assert.match(await panel.innerText(),/女方夫妻宫 → 男方兄弟宫/);
+    assert.match(await panel.innerText(),/沟通节奏（82分）.*分担责任（64分）/);
+    assert.match(await panel.innerText(),/夫妻宫在巳/);
+    assert.match(await panel.innerText(),/夫妻宫在午/);
     assert.equal(await detail.getAttribute('aria-expanded'),'true');
     await detail.click();
     await panel.waitFor({state:'hidden'});
     await p.locator('[data-action=wentian-hepan-ask-xu]').last().click();
     await p.waitForURL(app+4);
     await checkChat(p);
+    const continuation = await p.evaluate(()=>{
+      const ctx = getWentianXuChatContext();
+      return [ctx.suggestedQuestion,ctx.left.datetime,ctx.right.datetime,buildWentianXuOutboundMessage('请举例',ctx)];
+    });
+    assert.match(continuation[0],/替人做主/);
+    assert.deepEqual(continuation.slice(1,3),['1992-01-01 09:00','1990-01-01 09:00']);
+    assert.match(continuation[3],/末句保留。.*测试提示[\s\S]*我的追问：请举例$/);
     if (order==='甲乙' && await p.locator('.is-desktop-chat').count()) {
       await p.locator('.wentian-chat-context-card strong').click();
     } else if (order==='甲乙') {

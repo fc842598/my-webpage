@@ -1090,6 +1090,7 @@ function renderWentianChatContextSheet(chatContext, open = wentianXuChat.context
     const left = chatContext.left || {};
     const right = chatContext.right || {};
     rows.push(["关系", `${chatContext.question || ""}${chatContext.summaryLine ? ` · ${chatContext.summaryLine}` : ""}`]);
+    if (chatContext.readingSummary) rows.push(["相处重点", chatContext.readingSummary]);
     rows.push(["命盘一", `${left.name || "档案一"} · ${left.gender || ""} · ${left.datetime || ""}`]);
     if (left.pillars) rows.push(["四柱一", left.pillars]);
     rows.push(["命盘二", `${right.name || "档案二"} · ${right.gender || ""} · ${right.datetime || ""}`]);
@@ -1551,21 +1552,21 @@ function sourceAiChatScreen(screen) {
   ];
   const hepanFaqGroups = [
     {
-      label: "相处判断",
+      label: "看懂这次合盘",
       items: [
-        ["适不适合", "就这次合盘看，这段关系适不适合长期推进，关键依据是什么？"],
-        ["吸引在哪", "双方最容易互相吸引的点是什么，应该怎么放大？"],
-        ["卡点在哪", "这段关系最容易卡在什么问题上，怎么提前处理？"],
-        ["推进节奏", "如果继续发展，接下来三个月适合怎么推进？"]
+        ["相处重点", chatContext?.suggestedQuestion || "我们最容易在哪件小事上误解对方？"],
+        ["彼此吸引", "两个人分别欣赏对方什么？请结合双方的宫位来讲。"],
+        ["分数怎么看", "哪项分数最值得留意？平时可以从哪些事看出来？"],
+        ["双方差异", "同一件事，两个人会有什么不同的期待？举个例子。"]
       ]
     },
     {
-      label: "冲突化解",
+      label: "遇到分歧时",
       items: [
-        ["沟通方式", "双方沟通最容易误会在哪里，应该怎么说比较顺？"],
-        ["边界问题", "这段关系里最需要提前讲清楚的边界是什么？"],
-        ["现实压力", "现实层面的钱、时间、家人或距离，哪个最要注意？"],
-        ["行动建议", "给我三条具体的相处建议，按优先级排序。"]
+        ["怎么开口", "想让对方知道我的想法又不想引起争执，第一句话怎么说？"],
+        ["留点空间", "哪些事情适合一起决定，哪些可以各自做主？"],
+        ["分工不均", "如果一直是一个人在操心，怎么把分工商量清楚？"],
+        ["和好之后", "同一件事反复吵，和好后可以先约定哪一件小事？"]
       ]
     }
   ];
@@ -2070,7 +2071,7 @@ const WENTIAN_ARCHIVE_TOMBSTONES_KEY = "wentian-app-archive-tombstones-v1";
 const WENTIAN_CHART_PERSON_CLAIMS_KEY = "wentian-app-chart-person-claims-v1";
 const WENTIAN_SELECTED_ARCHIVE_KEY = "wentian-app-selected-archive-id";
 const WENTIAN_HEPAN_SELECTION_KEY = "wentian-app-hepan-selected-ids";
-const WENTIAN_HEPAN_AI_CACHE_KEY = "wentian-app-hepan-ai-judge-v3";
+const WENTIAN_HEPAN_AI_CACHE_KEY = "wentian-app-hepan-ai-judge-v4";
 const WENTIAN_CHART_RECORD_STORAGE_KEY = "wentian-xudashi-chart-record-id";
 const WENTIAN_HEPAN_MIN_AGE = 18;
 const WENTIAN_HEPAN_MAX_AGE_GAP = 15;
@@ -7339,78 +7340,57 @@ const WENTIAN_HEPAN_RELATION_PROFILES = {
     label: "夫妻宫对应",
     title: "夫妻宫合参",
     displayTitle: "夫妻宫对应夫妻宫",
-    note: "双方夫妻宫彼此承接，重点看现实节奏、长期分工和边界。",
     scope: "夫妻宫对应",
     score: 14,
-    dimensions: ["缘分吸引", "沟通节奏", "长期稳定", "共同成长"],
-    adviceHigh: "适合把关系往长期规划推进，重要事项先定共同目标，再分工执行。",
-    adviceLow: "先慢下来观察真实相处节奏，把金钱、边界、沟通频率提前说清。",
+    dimensions: ["相互吸引", "沟通节奏", "长期稳定", "共同成长"],
   },
   parent: {
     label: "父母宫落点",
     title: "父母宫合参",
     displayTitle: "夫妻宫落父母宫",
-    note: "文档有父女合、母子合等照顾型说法，但不能只因落父母宫就硬套固定合名，要结合星曜证据细判。",
     scope: "父母宫对应",
     score: 6,
-    dimensions: ["长幼牵引", "沟通节奏", "边界稳定", "共同成长"],
-    adviceHigh: "这类合盘重在照顾与承接，适合把期待、责任和边界先说清楚。",
-    adviceLow: "先减少控制和投射，避免把亲缘式牵引误当成婚恋推进力。",
+    dimensions: ["照顾方式", "沟通节奏", "相处分寸", "共同成长"],
   },
   sibling: {
     label: "兄弟合",
     title: "兄弟合",
     displayTitle: "兄弟合",
-    note: "夫妻关系像兄弟一样亲合，讲义气、能互帮，也容易平辈较劲。",
     scope: "兄弟宫对应",
     score: 7,
-    dimensions: ["同气默契", "沟通节奏", "边界稳定", "共同成长"],
-    adviceHigh: "这类合盘容易像手足同伴，适合互相扶持，但资源和边界要讲明。",
-    adviceLow: "先把比较心和旧账放下，遇到利益、时间和承诺问题要明说。",
+    dimensions: ["相处默契", "沟通节奏", "相处分寸", "共同成长"],
   },
   friend: {
     label: "朋友合",
     title: "朋友合",
     displayTitle: "朋友合",
-    note: "夫妻关系像朋友同道一样亲合，重在陪伴、信任和边界。",
     scope: "朋友宫对应",
     score: 8,
-    dimensions: ["同道默契", "沟通节奏", "信任稳定", "共同成长"],
-    adviceHigh: "适合长期合作或互相借力，先定目标，再分清角色和收益。",
-    adviceLow: "先观察信用、执行力和利益边界，不要只凭感觉推进。",
+    dimensions: ["共同兴趣", "沟通节奏", "相互信任", "共同成长"],
   },
   child: {
     label: "子女宫落点",
     title: "子女宫合参",
     displayTitle: "夫妻宫落子女宫",
-    note: "文档没有可直接套用的固定合名，这里按夫妻宫落子女宫解读，重点看保护、牵引和责任回应。",
     scope: "子女宫对应",
     score: 4,
-    dimensions: ["照顾牵引", "沟通节奏", "责任稳定", "共同成长"],
-    adviceHigh: "这类合盘照顾感强，适合先把责任感和独立空间分开。",
-    adviceLow: "不要把保护欲当成关系质量，先看对方是否能独立承担。",
+    dimensions: ["相互照顾", "沟通节奏", "分担责任", "共同成长"],
   },
   life: {
     label: "命宫落点",
     title: "命宫落点合参",
     displayTitle: "夫妻宫落命宫",
-    note: "文档没有可直接套用的固定合名，这里按夫妻宫落命宫解读，说明牵引明显，但要用现实相处验证稳定性。",
     scope: "命宫对应",
     score: 10,
-    dimensions: ["命宫牵引", "沟通节奏", "长期稳定", "共同成长"],
-    adviceHigh: "双方牵引力明显，适合先看价值观与长期目标是否同向。",
-    adviceLow: "吸引不等于稳定，先把现实节奏和边界对齐。",
+    dimensions: ["彼此吸引", "沟通节奏", "长期稳定", "共同成长"],
   },
   other: {
     label: "关系落点",
     title: "关系合参",
     displayTitle: "关系合参",
-    note: "当前没有固定专业合名，先按宫位落点、星曜和现实互动继续校准。",
     scope: "宫位对应",
     score: 2,
-    dimensions: ["关系牵引", "沟通节奏", "长期稳定", "共同成长"],
-    adviceHigh: "可以继续观察相处节奏，先把共同目标和边界说清。",
-    adviceLow: "先慢下来，不急着下结论，用现实互动验证盘面提示。",
+    dimensions: ["相互吸引", "沟通节奏", "长期稳定", "共同成长"],
   },
 };
 
@@ -7418,62 +7398,89 @@ function getWentianHepanProfile(type) {
   return WENTIAN_HEPAN_RELATION_PROFILES[type] || WENTIAN_HEPAN_RELATION_PROFILES.other;
 }
 
+// Use the two actual placements for the reading. The scoring categories stay independent.
+const HEPAN_DAILY_READINGS = {
+  夫妻: {
+    focus:"两个人对承诺的理解", meaning:"把说好的事放进日程，比反复确认心意更有用。",
+    scene:"比如约好每周见一次，如果临时加班，谁先说、哪天补上？把这两件事约好，承诺才有着落。",
+    question:"我们说好的事常因临时安排改变，怎样约定双方才都做得到？"
+  },
+  子女: {
+    focus:"照顾对方的方式", meaning:"愿意替对方多想一步，也要给对方留出自己做主的空间。",
+    scene:"下次对方说累了，先问一句“你想让我听你说，还是一起想办法？”等对方回答，再决定要不要帮忙。",
+    question:"我想帮忙，又怕替对方做了决定，怎样问才合适？"
+  },
+  兄弟: {
+    focus:"两个人能否平等商量", meaning:"像搭档一样互相帮忙，遇到分歧时也得让彼此把话说完。",
+    scene:"比如周末各有安排，先各说一件最想做的事，再一起选。留意是不是每次都由同一个人让步。",
+    question:"我们一有分歧就争谁有道理，怎么把话题拉回事情本身？"
+  },
+  交友: {
+    focus:"陪伴和各自的朋友圈", meaning:"一起玩得来，也要看看单独相处时，彼此的需要能不能说出口。",
+    scene:"如果朋友临时约饭，先确认两人原来的安排。谁想改时间，谁就主动提一个双方都方便的新时间。",
+    question:"朋友的邀约和两个人的安排撞在一起，怎么商量更好？"
+  },
+  父母: {
+    focus:"关心和替人做主的分寸", meaning:"出主意是一份好意，最后由谁做决定也要说清楚。",
+    scene:"比如家人对你们的安排有意见，两个人先单独商量好，再各自和家人沟通，别让另一方独自解释。",
+    question:"家人的意见和我们自己的打算不一致，先谈哪一步？"
+  },
+  命: {
+    focus:"能否自在地表达自己", meaning:"容易被对方的个性吸引，也要看看意见不同时，双方能否保留自己的选择。",
+    scene:"下次想说“随便”的时候，试着说出自己更喜欢哪个选项。看看两个人能否带着不同意见一起做决定。",
+    question:"我们的习惯差得比较多，哪些事可以各自决定？"
+  },
+  财帛: {
+    focus:"花钱时各自在意什么", meaning:"一个人看重方便，另一个人可能更看重预算。先说用途，再谈金额。",
+    scene:"一起出门前，先各说一项愿意多花钱的地方，再定总预算。这样更容易看见彼此看重什么。",
+    question:"我们花钱的习惯不同，怎么谈共同开销才不伤感情？"
+  },
+  官禄: {
+    focus:"工作和相处时间怎么安排", meaning:"忙起来能不能提前说一声，往往比每天联系几次更值得留意。",
+    scene:"遇到忙季，可以提前留出一段不被工作打断的时间。如果要改约，主动告诉对方下次什么时候有空。",
+    question:"工作一忙就顾不上对方，怎么约定联系时间？"
+  },
+  田宅: {
+    focus:"日常生活里谁在操心", meaning:"除了看谁动手，也要看谁一直在记着、提醒和收尾。",
+    scene:"挑一件经常一起做的事，比如准备一顿饭。一个人从买菜负责到下厨，另一个人负责收拾，下次再交换。",
+    question:"日常琐事总要一个人提醒，怎样分工更公平？"
+  },
+  福德: {
+    focus:"两个人各自怎样放松", meaning:"一个人想聊聊，另一个人想安静一会儿，两种需要都值得说出来。",
+    scene:"忙完一天想先独处，可以直接说“我休息半小时，晚点来找你聊”。给对方一个明确的时间，比让对方猜更安心。",
+    question:"一个人想安静，一个人想聊聊，怎么安排才都舒服？"
+  },
+  迁移: {
+    focus:"计划改变时怎样配合", meaning:"出门、异地或临时变动时，很容易看出两个人习惯怎样商量。",
+    scene:"下一次一起出行，一人定最想去的地方，一人留好备选。临时变动时，先问彼此最不想错过什么。",
+    question:"临时改变计划时，我们怎样商量才不容易起争执？"
+  },
+  疾厄: {
+    focus:"有压力时需要怎样的陪伴", meaning:"疲惫时有人想倾诉，有人想先休息，可以直接问对方需要什么。",
+    scene:"如果对方今天很累，先问“我陪你坐一会儿，还是帮你把手上的事做完？”让对方选一种舒服的方式。",
+    question:"对方压力大又不想说话时，我怎么关心比较合适？"
+  },
+  未知: {
+    focus:"两个人如何商量", meaning:"还有宫位资料待补全，暂时无法判断双方的落点。",
+    scene:"先核对两份档案的出生时间。日常可以从最近一次改约谈起，各说说当时最希望对方怎么做。",
+    question:"我们最近有一次没谈拢，应该从哪里说起？"
+  },
+};
+
+function hepanDailyReading(landing) {
+  const palace = String(landing?.targetPalace || "").replace(/宫$/, "");
+  const key = ({仆役:"交友",朋友:"交友",事业:"官禄"})[palace] || palace;
+  return HEPAN_DAILY_READINGS[key] || HEPAN_DAILY_READINGS.未知;
+}
+
 function getWentianHepanLandingCopy(type, targetPalaceName) {
-  const palaceName = formatWentianPalaceLabel(targetPalaceName);
-  if (type === "sibling") {
-    return {
-      displayTitle: "兄弟合",
-      note: "夫妻宫对应对方兄弟宫，可按文档里的兄弟合处理：像兄弟/同伴一样亲近，讲义气，也要防止平辈较劲。",
-      evidenceAction: "可按文档里的兄弟合看",
-      documented: true,
-    };
-  }
-  if (type === "friend") {
-    return {
-      displayTitle: "朋友合",
-      note: "夫妻宫对应对方交友/仆役宫，可按朋友合处理：像朋友同道一样相处，重在陪伴、信任和边界。",
-      evidenceAction: "可按文档里的朋友合看",
-      documented: true,
-    };
-  }
-  if (type === "couple") {
-    return {
-      displayTitle: "夫妻宫对应夫妻宫",
-      note: "双方夫妻宫彼此承接，先看伴侣承诺、现实节奏、长期分工和边界。",
-      evidenceAction: "按夫妻宫互相承接合参",
-      documented: false,
-    };
-  }
-  if (type === "parent") {
-    return {
-      displayTitle: `夫妻宫落${palaceName}`,
-      note: "文档有父女合、母子合等照顾型说法，但不能只因落父母宫就硬套固定合名，要结合星曜证据细判。",
-      evidenceAction: `未见可直接套用的固定合名，先按“夫妻宫落${palaceName}”做合参`,
-      documented: false,
-    };
-  }
-  if (type === "child") {
-    return {
-      displayTitle: `夫妻宫落${palaceName}`,
-      note: "文档没有可直接套用的固定合名，先按子女宫的保护、牵引、责任回应来解读。",
-      evidenceAction: `未见可直接套用的固定合名，先按“夫妻宫落${palaceName}”做合参`,
-      documented: false,
-    };
-  }
-  if (type === "life") {
-    return {
-      displayTitle: `夫妻宫落${palaceName}`,
-      note: "文档没有可直接套用的固定合名，先按命宫牵引解读：容易互相看见，但仍要用现实相处验证。",
-      evidenceAction: `未见可直接套用的固定合名，先按“夫妻宫落${palaceName}”做合参`,
-      documented: false,
-    };
-  }
-  return {
-    displayTitle: palaceName === "宫位" ? "关系合参" : `夫妻宫落${palaceName}`,
-    note: "当前没有固定专业合名，先按宫位落点、星曜和现实互动继续校准。",
-    evidenceAction: palaceName === "宫位" ? "按宫位落点合参" : `先按“夫妻宫落${palaceName}”做合参`,
-    documented: false,
-  };
+  const documented = type === "sibling" || type === "friend";
+  const palace = formatWentianPalaceLabel(targetPalaceName);
+  const displayTitle = documented || type === "couple"
+    ? getWentianHepanProfile(type).displayTitle
+    : palace === "宫位" ? "关系合参" : `夫妻宫落${palace}`;
+  const reading = hepanDailyReading({targetPalace:palace});
+  return {displayTitle, documented, note:reading.meaning, evidenceAction:`可留意${reading.focus}`};
 }
 
 function getWentianPalaceName(palace) {
@@ -7595,12 +7602,10 @@ function getWentianHepanRelationship(left, right, ageInfos = []) {
     label: preferred?.label || profile.label,
     title: profile.title,
     displayTitle: preferred?.displayTitle || profile.displayTitle || profile.title,
-    note: preferred?.note || profile.note || "",
+    note: preferred?.note || HEPAN_DAILY_READINGS.未知.meaning,
     scope: profile.scope,
     score: preferred?.score ?? profile.score,
     dimensions: profile.dimensions,
-    adviceHigh: profile.adviceHigh,
-    adviceLow: profile.adviceLow,
     evidence,
     landings,
     starEvidence,
@@ -7666,7 +7671,7 @@ function validateWentianHepanPair(left, right) {
     return { ok: false, code: "future-birth", message: `${futureBirth.label}出生日期在未来，不能合盘` };
   }
   if (leftGender === rightGender) {
-    return { ok: false, code: "same-gender", message: "情侣合盘仅支持一男一女，男男/女女不能合盘" };
+    return { ok: false, code: "same-gender", message: "请各选一份男方和女方档案" };
   }
   const hasMinor = ageInfos.some((item) => Number.isFinite(item.age) && item.age < WENTIAN_HEPAN_MIN_AGE);
   if (hasMinor) {
@@ -7884,7 +7889,7 @@ function getWentianArchivePalaceBranch(archive, key, fallback = "") {
 }
 
 function getWentianHepanPalaceScore(relation) {
-  const label = relation?.evidence?.[0] || "宫位对应资料不足";
+  const label = relation?.primaryLanding?.evidence || "宫位对应资料不足";
   return { score: relation?.score || 0, label };
 }
 
@@ -7921,7 +7926,8 @@ function getWentianHepanResult() {
   const stability = clampWentianScore(61 + year.score * 0.7 + palace.score * 0.55);
   const growth = clampWentianScore(63 + element.score + Math.max(day.score, 0) * 0.35 - Math.min(year.score, 0) * 0.2);
   const total = clampWentianScore((attraction + communication + stability + growth) / 4);
-  const level = total >= 86 ? "上佳合盘" : total >= 76 ? "稳定相合" : total >= 66 ? "可磨合相合" : "需要慢合";
+  const reading = getHepanReading(relationship);
+  const level = total >= 86 ? "默契突出" : total >= 76 ? "相处较顺" : total >= 66 ? "尚需磨合" : "宜慢慢了解";
   return {
     ok: true,
     left,
@@ -7944,9 +7950,8 @@ function getWentianHepanResult() {
       [relationship.dimensions[2], stability, palace.label],
       [relationship.dimensions[3], growth, element.label],
     ],
-    advice: total >= 76
-      ? relationship.adviceHigh
-      : relationship.adviceLow,
+    reading,
+    advice: reading.advice,
   };
 }
 
@@ -7965,7 +7970,7 @@ function makeWentianHepanChartSnapshot(archive, display, age) {
   return {
     name: display.name,
     gender: display.gender,
-    datetime: display.datetime,
+    datetime: hepanBirthTime(display),
     age,
     pillars: display.pillars,
     sizhu: getWentianArchiveSizhu(archive),
@@ -7988,7 +7993,9 @@ function makeWentianHepanXuContext(result = getWentianHepanResult()) {
   return {
     type: "hepan",
     recordId: makeWentianUuid(),
-    title: "合盘结果深批",
+    title: "双人合盘",
+    readingSummary: result.reading.summary,
+    suggestedQuestion: result.reading.question,
     question: `${result.leftDisplay.name} × ${result.rightDisplay.name}`,
     summaryLine: `${result.level} · ${result.total}分 · ${result.relationDisplayTitle || result.relationTitle || result.relationLabel}`,
     relationLabel: result.relationLabel,
@@ -8002,7 +8009,7 @@ function makeWentianHepanXuContext(result = getWentianHepanResult()) {
     left: {
       name: result.leftDisplay.name,
       gender: result.leftDisplay.gender,
-      datetime: result.leftDisplay.datetime,
+      datetime: hepanBirthTime(result.leftDisplay),
       age: leftAge,
       pillars: result.leftDisplay.pillars,
       chart: leftChart,
@@ -8010,7 +8017,7 @@ function makeWentianHepanXuContext(result = getWentianHepanResult()) {
     right: {
       name: result.rightDisplay.name,
       gender: result.rightDisplay.gender,
-      datetime: result.rightDisplay.datetime,
+      datetime: hepanBirthTime(result.rightDisplay),
       age: rightAge,
       pillars: result.rightDisplay.pillars,
       chart: rightChart,
@@ -8144,18 +8151,20 @@ function normalizeWentianHepanAiCard(data) {
   ];
   const card = candidates.map(unwrapWentianHepanAiCard).find(isWentianHepanAiCardLike) || null;
   if (!card || typeof card !== "object") return null;
+  const text = value => typeof value === "string" ? sanitizeWentianHepanDisplayTerms(cleanWentianAiText(value)) : "";
   const sections = (Array.isArray(card.sections) ? card.sections : [])
-    .map((item) => ({
-      title: sanitizeWentianHepanDisplayTerms(trimWentianAiText(item?.title || "判定", 14)),
-      content: sanitizeWentianHepanDisplayTerms(trimWentianAiText(item?.content || item?.body || item?.text || "", 190)),
+    .map(item => ({
+      title: text(item?.title),
+      content: text(typeof item === "string" ? item : item?.content || item?.body || item?.text),
     }))
-    .filter((item) => item.content)
-    .slice(0, 4);
-  const title = sanitizeWentianHepanDisplayTerms(trimWentianAiText(card.title || "", 18));
-  const profileBadge = sanitizeWentianHepanDisplayTerms(trimWentianAiText(card.profileBadge || card.tag || "", 20));
-  const risk = sanitizeWentianHepanDisplayTerms(trimWentianAiText(card.risk || card.warning || "", 90));
-  if (!title && !profileBadge && !sections.length && !risk) return null;
-  return { title, profileBadge, sections, risk };
+    .filter(item => item.content);
+  if (!sections.length) {
+    const body = text(card.summary || card.body || card.content || card.text);
+    if (!body || body.startsWith("{") || body.startsWith("[")) return null;
+    sections.push({title:"",content:body});
+  }
+  return { title:text(card.title), profileBadge:text(card.profileBadge || card.tag),
+    sections, risk:text(card.risk || card.warning) };
 }
 
 function makeWentianHepanAiPayload(result) {
@@ -8164,28 +8173,28 @@ function makeWentianHepanAiPayload(result) {
   const chartData = {
     chartRecordId: context.recordId,
     chatMode: "hepan",
-    source: "手机端合盘结果页",
+    source: "合盘结果页",
     hepanContext: {
-      ...context,
-      pageIntent: "screen-49 自动大模型判定",
+      pageIntent: "解释这两张盘在相处中各自看重什么、哪里容易误会，给出能直接用的一句话。",
       aiPageInstructions: [
-        "必须先定关系主格，再写证据，不得把分数当作主结论。",
-        "输出必须围绕三段报告，且 sections 标题固定为：女方夫妻宫、男方夫妻宫、双盘合参解读。",
-        "女方与男方夫妻宫解读必须分别读取各自夫妻宫的地支、主星、辅曜、四化，以及夫妻宫落到对方哪一宫。",
-        "必须同时参考 A 到 B、B 到 A 的宫位落点、星曜佐证与双方四柱。",
-        `固定合名只允许使用：${WENTIAN_HEPAN_DOC_TERM_NAMES}；若无法对应固定合名，就写“夫妻宫落X宫”。`,
-        "非夫妻格只讲相处边界和互动方式，不输出婚恋推进结论。",
+        "先核对男方、女方夫妻宫各自所在的地支和对方同地支宫位，勿把对照方向当作主方向。",
+        "核对双方主星、辅星、四化和四柱。选有区分度的一两处解释，星曜不全就说明，不补造。",
+        "先用日常中文讲发现，再说哪一处盘面支持它。两人都要写到，别重复列年龄、分数和宫名。",
+        "例子只作假设，不臆测双方经历、意图或未来。不要把分数说成成功率。不要复述页面现有例子、文档或内部规则。",
+        `固定合名只允许使用：${WENTIAN_HEPAN_DOC_TERM_NAMES}。其他情况直接说明落宫。`,
+        "非夫妻格只讲相处、边界和互动，不推断婚恋结果。",
       ],
       aiOutputContract: {
-        title: "关系合参：一句话结论",
-        profileBadge: "关系合参 · 夫妻宫落点",
+        title: "16字内，用一句话写出这两个人最值得注意的差别",
+        profileBadge: "20字内，给出支持判断的盘面依据",
         sections: [
-          { title: "女方夫妻宫", content: "只解读女方夫妻宫信息与落对方宫位。" },
-          { title: "男方夫妻宫", content: "只解读男方夫妻宫信息与落对方宫位。" },
-          { title: "双盘合参解读", content: "综合两张命盘与本次关系落点，给最终盘面解读。" },
+          { title: "关系定格", content: "说明两个方向的落宫有何异同，结合星曜讲清在相处中分别意味着什么。" },
+          { title: "相处重点", content: "举一件可能发生的小事，说清一方的好意为什么会被另一方误解，也点出双方能配合的地方。" },
+          { title: "下一步建议", content: "给一句可以直接说出口的话，以及如何从对方的回应判断下一步。" },
         ],
-        risk: "一句避坑提醒",
+        risk: "用一句话提醒最容易误读的地方，不重复前文。",
       },
+      ...context,
     },
     hepanRules: WENTIAN_HEPAN_AI_RULES,
     hepanDocTerms: WENTIAN_HEPAN_DOC_TERMS,
@@ -8280,16 +8289,21 @@ function initWentianHepanAiJudgement(options = {}) {
 }
 
 function getHepanXuOpeningMessage(context) {
-  if (!context) return "这次我按关系合盘来批，先辨关系类型，再看互动、冲突和长期节奏。";
-  return `这次合盘已接入：${context.question}。我会先读双方命盘，再判关系格局、互动重点、冲突点和长期节奏。`;
+  const main = context?.relationLandings?.find(row => row.type !== "other") || context?.relationLandings?.[0];
+  const topic = hepanDailyReading(main);
+  if (topic === HEPAN_DAILY_READINGS.未知) return "最近哪件事让你摸不准对方的想法？可以说说你们当时是怎么说的。";
+  return `这次合盘提到了${topic.focus}。最近有没有一件事，让你觉得两个人想得不太一样？`;
 }
 
 function openWentianHepanXuChat() {
-  const context = makeWentianHepanXuContext();
+  const result = getWentianHepanResult();
+  const context = makeWentianHepanXuContext(result);
   if (!context) {
     navigate("screen-11");
     return;
   }
+  const card = getWentianHepanAiViewState(result).card;
+  if (card) context.pageReading = card;
   setWentianXuChatContext(context);
   navigate("screen-4");
 }
@@ -11477,8 +11491,10 @@ function buildWentianXuOutboundMessage(message, context) {
       `对象B命盘摘要：${JSON.stringify(context.right?.chart || {})}`,
       `页面合盘：${context.score || ""}分，${context.level || ""}`,
       `维度：${(context.dimensions || []).map(([label, score, note]) => `${label}${score}分：${note}`).join("；")}`,
-      context.advice ? `页面建议：${context.advice}` : "",
-      "回答要求：先判断关系前提是否成立，再按关系类型讲互动点、冲突点、长期节奏和可执行建议。非情侣关系不得输出婚恋、暧昧、结婚或同居判断。",
+      context.readingSummary ? `页面概括：${context.readingSummary}` : "",
+      context.advice ? `页面示例（假设情景，并非双方已发生的事情）：${context.advice}` : "",
+      context.pageReading ? `已显示的解读（仅供对照）：${JSON.stringify(context.pageReading)}` : "",
+      "回答要求：先直接回答用户这次的问题，再用两张盘中相关的一处差异解释，给出一个具体做法或一句可以开口的话。不重复整份报告，不猜测真实经历。非夫妻格只讲相处与边界。",
       "",
       `我的追问：${message}`,
     ].filter(Boolean).join("\n");
@@ -12560,7 +12576,7 @@ function getWentianXuOpeningText(payload = getWentianXuChatPayload()) {
     return "I am here. Ask about your chart.";
   }
   if (document.querySelector(".xu-mobile") && payload.divinationContext) {
-    return ({liuyao:"这卦你还想问什么？", hepan:"关于你们的相处，还想聊什么？", liuren:"这件事你还想了解什么？", yijing:"这组卦你想先看哪一方面？"})[payload.mode];
+    return ({liuyao:"这卦你还想问什么？", hepan:getHepanXuOpeningMessage(payload.divinationContext), liuren:"这件事你还想了解什么？", yijing:"这组卦你想先看哪一方面？"})[payload.mode];
   }
   if (payload.mode === "liuyao") return getLiuyaoXuOpeningMessage(payload.divinationContext);
   if (payload.mode === "hepan") return getHepanXuOpeningMessage(payload.divinationContext);
@@ -14950,7 +14966,7 @@ function blockedHepanPartner(archives, ids, id) {
 function getWentianHepanHint(archives, selectedIds, validation) {
   if (selectedIds.length >= 2) return validation.message;
   const en = isWentianEnglishUi();
-  if (!selectedIds.length) return en ? "Choose one male and one female profile" : "情侣合盘，请选择一男一女";
+  if (!selectedIds.length) return en ? "Choose one male and one female profile" : "请选择一男一女";
   const first = normalizeWentianArchiveGender(archives.find(item => item.id === selectedIds[0]));
   if (!first) return en ? "Complete the first profile" : "请先补全第一份档案的性别";
   if (first === "male") return en ? "Select or add a female profile" : "请选择或新建女方档案";
@@ -15084,7 +15100,7 @@ function renderPairSlots(archives, ids) {
     const item = record && getWentianArchiveDisplay(record);
     const label = i ? (en?"Her":"女方") : (en?"His":"男方");
     const action = item ? "wentian-hepan-pick" : matches.length ? "pair-choose" : "wentian-hepan-new-archive";
-    const verb = item ? (en?"Deselect":"取消选择") : matches.length ? (en?"Select":"选择档案") : (en?"Create":"新建档案");
+    const verb = item ? (en?"Deselect":"取消选择") : matches.length ? (en?"Select":"选档案") : (en?"Create":"新建档案");
     const name = item ? escapeHtml(item.baseName || item.name) : verb;
     return `<button class="hp-slot ${item?"filled":""}" data-gender="${gender}" data-action="${action}"
       ${item?`data-archive-id="${escapeHtml(record.id)}"`:""} aria-label="${label} ${item?name:""} ${verb}">
@@ -15108,7 +15124,7 @@ function sourceHepanSelectScreen() {
           <div class="hp-copy">
             <span>${en?"ZI WEI":"紫微斗数"}</span>
             <h2>${en?"Couple reading":"情侣合盘"}</h2>
-            <p>${archives.length?(en?"Choose two profiles":"选择双方的出生档案"):(en?"Enter two birth times to compare both charts":"填入双方出生时间，查看宫位与相处建议")}</p>
+            <p>${archives.length?(en?"Choose two profiles":"先选双方档案"):(en?"Enter two birth times to compare both charts":"填好两人的出生时间，看看彼此在意什么")}</p>
           </div>
           <div class="hp-slots">${renderPairSlots(archives,selectedIds)}</div>
         </section>
@@ -15160,60 +15176,125 @@ function sourceHepanSelectScreen() {
   </div>`;
 }
 
-function formatWentianHepanReportText(text, fallback = "资料不足，建议结合双方命盘继续细看。") {
-  const clean = String(text || "").replace(/\s+/g, " ").trim();
-  return clean || fallback;
-}
+// Treat the two directions together. A scene is an example, not a claim
+// that something has already happened between the two people.
+const HEPAN_SHARED_SCENES = [
+  {
+    sides:["子女","兄弟"],
+    summary:(a,b)=>`${a}可能习惯用照顾表达关心，${b}更在意一起商量。一方想着“我都替你安排好了”，另一方却可能在想“怎么没先问我？”`,
+    advice:"比如安排周末，先问“我找了两个地方，你想一起挑，还是这次我来定？”既表达了关心，也给对方留了选择。",
+    question:"我想多照顾对方，又怕对方觉得我在替人做主，怎么把握分寸？",
+  },
+  {
+    sides:["交友","田宅"],
+    summary:(a,b)=>`朋友临时约饭，${a}可能觉得只是出去吃一顿，${b}想到的却是“那今晚家里的事谁来做？”容易起分歧的地方，是原先说好的分工突然变了。`,
+    advice:"答应邀约前，先问“我们今晚原来打算一起做什么？我能先把哪件事做了再出门？”把留下来的事也安排好。",
+    question:"朋友临时约我出门，怎样安排才能兼顾两个人的计划？",
+  },
+  {
+    sides:["财帛","命"],
+    summary:(a,b)=>`${a}可能先考虑钱花得值不值，${b}更在意自己的喜好有没有被尊重。一句“买这个太贵了”，有时会被听成“你喜欢的东西没价值”。`,
+    advice:"如果要一起添置东西，先商量愿意花多少，再各说一个最在意的条件。比如一人看耐用，一人看款式，可以在预算里一起挑。",
+    question:"我想谈预算，又不想让对方觉得我在否定这份喜好，怎么开口？",
+  },
+  {
+    sides:["疾厄","父母"],
+    summary:(a,b)=>`${a}累的时候可能只想缓一缓，${b}却想赶紧帮忙解决问题。一个急着出主意，一个还没把话说完，好意就容易听成催促。`,
+    advice:"对方说“今天真累”时，可以先问“想让我听你说说，还是先歇一会儿？”等对方想聊了，再一起想办法。",
+    question:"对方一累就不想说话，我怎么关心才不会变成催促？",
+  },
+  {
+    sides:["迁移","福德"],
+    summary:(a,b)=>`放假时，${a}可能想换个环境，${b}更想按自己的节奏休息。两人都盼着轻松一点，只是一个想多走走，一个想少安排。`,
+    advice:"计划一次短途出行时，各留一段时间。一段去最想去的地方，另一段不排行程，到时再看两个人的兴致。",
+    question:"一个想出门，一个想休息，周末怎样安排更合适？",
+  },
+];
 
-function getWentianHepanRelationReading(result) {
-  const type = result?.relationship?.type || "other";
-  const map = {
-    couple: "双方夫妻宫彼此承接，重点看现实节奏、长期分工和边界。",
-    parent: "文档有父女合、母子合等照顾型说法，但不能只因落父母宫就硬套固定合名，要结合星曜细判。",
-    sibling: "兄弟合表示夫妻关系像兄弟一样亲合，讲义气、能互帮，也容易平辈较劲。",
-    friend: "朋友合表示夫妻关系像朋友同道一样亲合，重在陪伴、信任和边界。",
-    child: "文档没有可直接套用的固定合名，先按夫妻宫落子女宫解读，重点看保护、牵引和责任回应。",
-    life: "文档没有可直接套用的固定合名，先按夫妻宫落命宫解读；牵引明显，但要用现实相处验证稳定性。",
-    other: "当前没有固定专业合名，需要用更多互动和盘面证据继续校准。",
-  };
-  return map[type] || map.other;
-}
-
-function getWentianHepanReportSummary(result) {
-  const strongest = result.dimensions.slice().sort((a, b) => Number(b[1]) - Number(a[1]))[0] || result.dimensions[0];
-  const weakest = result.dimensions.slice().sort((a, b) => Number(a[1]) - Number(b[1]))[0] || result.dimensions[0];
-  const title = result.relationDisplayTitle || result.relationTitle || result.relationLabel || "关系合参";
-  const note = result.relationNote || getWentianHepanRelationReading(result);
+function getHepanReading(relationship) {
+  const main = relationship.primaryLanding;
+  const other = relationship.landings.find(row => row.sourceGender !== main?.sourceGender);
+  const a = hepanDailyReading(main);
+  const b = hepanDailyReading(other);
+  const who = row => row.sourceGender === "male" ? "男方" : "女方";
+  if (!main || a === HEPAN_DAILY_READINGS.未知) {
+    return {summary:a.meaning, advice:a.scene, question:a.question};
+  }
+  if (!other || b === HEPAN_DAILY_READINGS.未知) {
+    return {summary:`从${who(main)}的夫妻宫看，可以留意${a.focus}。另一方的落点资料还不完整。`, advice:a.scene, question:a.question};
+  }
+  if (a === b) {
+    return {summary:`两边的夫妻宫都对应到对方的${main.targetPalace}。${a.meaning}`, advice:a.scene, question:a.question};
+  }
+  const match = HEPAN_SHARED_SCENES.find(({sides}) =>
+    sides.every(key => [a,b].includes(HEPAN_DAILY_READINGS[key])));
+  if (match) {
+    const first = HEPAN_DAILY_READINGS[match.sides[0]] === a;
+    const summary = match.summary(who(first ? main : other), who(first ? other : main));
+    return {summary, advice:match.advice, question:match.question};
+  }
   return {
-    core: `${result.leftDisplay.name} 与 ${result.rightDisplay.name} 本地初判为「${title}」。${note}`,
-    advantage: strongest ? `${strongest[0]}较突出：${strongest[2]}` : "双方有继续观察和磨合的空间。",
-    warning: weakest ? `${weakest[0]}需要留意：${weakest[2]}` : "先把边界、节奏和现实安排说清楚。",
+    summary:`从${who(main)}的夫妻宫看，可以留意${a.focus}。换到${who(other)}这边，重点在${b.focus}。`,
+    advice:a.scene,
+    question:a.question,
   };
+}
+
+function hepanScoreNote(dimensions) {
+  const scores = dimensions.map(([,score])=>score);
+  const high = Math.max(...scores), low = Math.min(...scores);
+  if (high === low) return "四项分数相同，可以从最近一次两人意见不同的事谈起。";
+  const labels = n => dimensions.filter(([,score])=>score===n).map(([name])=>name).join("、");
+  const prompts = [
+    "留意两个人在什么场合最容易放松下来。",
+    "意见不同的时候，先复述一下自己听到的意思，再说自己的想法。",
+    "可以回想最近一次约定，谁提议、谁落实、谁在临时变动时想办法？",
+    "各说一件近期想做的事，再问对方希望得到哪种支持。"
+  ];
+  const prompt = scores.filter(score=>score===low).length===1 ? prompts[scores.indexOf(low)] : "";
+  return `${labels(high)}（${high}分）相对突出，${labels(low)}（${low}分）更值得留意。${prompt}`;
+}
+
+function hepanPalaceFacts(archive) {
+  const palace = findWentianArchivePalace(archive, ["夫妻"]) || archive?.chartData?.spousePalace;
+  if (!palace) return "";
+  const main = formatWentianParamStars(palace.majorStars);
+  const minor = formatWentianParamStars(palace.minorStars);
+  return [
+    getWentianPalaceBranch(palace) && `夫妻宫在${getWentianPalaceBranch(palace)}`,
+    main !== "空宫" ? `主星${main}` : Array.isArray(palace.majorStars) ? "本宫无主星" : "",
+    minor !== "空宫" ? `辅星${minor}` : "",
+  ].filter(Boolean).join("，");
 }
 
 function renderHepanLocalDetails(result) {
-  const summary = getWentianHepanReportSummary(result);
   const landings = result.relationLandings || [];
   const primary = result.relationship.primaryLanding;
   const en = isWentianEnglishUi();
   const rows = landings.map(row => {
     const male = row.sourceGender === "male";
-    const title = row === primary ? (en ? "Primary" : "主格") : (en ? "Reverse" : "对照");
+    const title = row === primary ? (en ? "Primary" : "主看") : (en ? "Reverse" : "对照");
     const direction = en
       ? (male ? "His Spouse Palace → Her " : "Her Spouse Palace → His ")
       : (male ? "男方夫妻宫 → 女方" : "女方夫妻宫 → 男方");
     const palace = en ? translateWentianText(row.targetPalace, "en") : row.targetPalace;
-    return `<p>${title} · ${direction}${escapeHtml(palace)}</p>`;
+    const facts = hepanPalaceFacts(male ? result.left : result.right);
+    return `<article><strong>${title} · ${direction}${escapeHtml(palace)}</strong>
+      ${en ? "" : `<p>${escapeHtml(hepanDailyReading(row).meaning)}</p>
+        ${facts ? `<small>${escapeHtml(facts)}</small>` : ""}`}
+    </article>`;
   });
   const rule = en
-    ? "The first recognized placement determines the primary pattern. His chart is checked first, regardless of selection order."
-    : "先看男方落点，再看女方落点，取首个可归类的落点作为主格。点选先后不影响评分。";
+    ? "Compare the same branch on both charts. The first classified placement is used, checking his chart first. Selection order has no effect."
+    : "在另一张盘上找相同地支，就能看出夫妻宫对应哪个宫。系统先查男方，再查女方，取第一个能归类的落点。先选谁都不影响分数。";
   return `<div id="hepan-local-details" class="hp-details" hidden>
-    <span>${en ? "Spouse Palace placements" : "双方夫妻宫落点"}</span>
+    <span>${en ? "Chart comparison" : "两个方向怎么看"}</span>
     ${rows.join("")}
-    <p>${rule}</p>
-    <p>${en?"Rounded average":"四项平均，四舍五入"} · (${result.dimensions.map(([,score])=>score).join(" + ")}) ÷ 4 ≈ ${result.total}</p>
-    ${en ? "" : `<p>${escapeHtml(summary.advantage)}</p><p>${escapeHtml(summary.warning)}</p>`}
+    <p>${landings.length ? rule : (en ? "Placement data unavailable." : "宫位资料不全，暂时无法比对。")}</p>
+    <span>${en?"How the score works":"分数怎么算"}</span>
+    ${en ? "" : `<p>${escapeHtml(hepanScoreNote(result.dimensions))}</p>`}
+    <small>${en?"Rounded average":"四项取平均，四舍五入"} · (${result.dimensions.map(([,score])=>score).join(" + ")}) ÷ 4 ≈ ${result.total}</small>
+    <small>${en?"This score is not a probability.":"分数用于比较四项表现，不代表感情成功的概率。"}</small>
   </div>`;
 }
 
@@ -15224,133 +15305,37 @@ function renderWentianHepanDimensionRows(result) {
     </div>`).join("");
 }
 
-function getWentianHepanPersonByGender(result, gender) {
-  const entries = [
-    { archive: result.left, display: result.leftDisplay, side: "left" },
-    { archive: result.right, display: result.rightDisplay, side: "right" },
-  ].filter((item) => item.archive);
-  const target = gender === "female" ? "女" : "男";
-  return entries.find((item) => normalizeWentianArchiveGender(item.archive) === gender)
-    || entries.find((item) => String(item.display?.gender || "").includes(target))
-    || entries[gender === "female" ? 0 : 1]
-    || entries[0]
-    || null;
-}
-
-function findWentianHepanLandingForPerson(result, person) {
-  const name = person?.display?.name || getWentianHepanPersonLabel(person?.archive);
-  return (result.relationLandings || []).find((item) => item.sourceName === name)
-    || (result.relationLandings || []).find((item) => String(item.sourceName || "").includes(name))
-    || null;
-}
-
-function describeWentianHepanSpousePalace(result, person, roleLabel) {
-  if (!person?.archive) return `${roleLabel}夫妻宫资料不足，需先补全命盘。`;
-  const archive = person.archive;
-  const display = person.display || getWentianArchiveDisplay(archive);
-  const palace = findWentianArchivePalace(archive, ["夫妻"]) || archive.chartData?.spousePalace;
-  if (!palace) return `${display.name || roleLabel}暂未取到夫妻宫，先按四柱与已知宫位合参。`;
-  const palaceName = formatWentianPalaceLabel(getWentianPalaceName(palace) || "夫妻");
-  const branch = getWentianPalaceBranch(palace);
-  const majorStars = formatWentianParamStars(palace.majorStars, 4);
-  const minorStars = formatWentianParamStars(palace.minorStars, 4);
-  const mutagens = formatWentianParamMutagens(palace);
-  const landing = findWentianHepanLandingForPerson(result, person);
-  const parts = [
-    `${display.name || roleLabel}${palaceName}${branch ? `落${branch}` : ""}，主星为${majorStars}。`,
-    minorStars && minorStars !== "空宫" ? `辅曜见${minorStars}，看相处细节、吸引点与压力来源。` : "辅曜不重，先看主星组合与落宫关系。",
-    mutagens ? `四化见${mutagens}，这是关系里容易反复被触发的主题。` : "",
-    landing ? `${landing.evidence}，所以这段关系不能只看单人择偶标准，还要看对方命盘承接到哪一宫。` : "目前先按夫妻宫本宫信息判断择偶倾向，再结合对方命盘复核。",
-  ].filter(Boolean);
-  return parts.join("");
-}
-
-function describeWentianHepanCombinedChart(result) {
-  const evidence = (result.relationEvidence || []).slice(0, 2).join("；");
-  const dims = (result.dimensions || [])
-    .slice(0, 2)
-    .map(([label, score, note]) => `${label}${score}分，${note}`)
-    .join("；");
-  return [
-    `${result.leftDisplay.name}与${result.rightDisplay.name}本地初判为「${result.relationDisplayTitle || result.relationTitle || result.relationLabel || "关系合参"}」，参考${result.total}分。`,
-    result.relationNote || "",
-    evidence ? `盘面证据：${evidence}。` : "",
-    dims ? `合参重点：${dims}。` : "",
-    result.advice ? `落地建议：${result.advice}` : "",
-  ].filter(Boolean).join("");
-}
-
-function findWentianHepanAiSection(card, keywords) {
-  const sections = Array.isArray(card?.sections) ? card.sections : [];
-  const lowerKeywords = keywords.map((item) => String(item || "").toLowerCase()).filter(Boolean);
-  return sections.find((section) => {
-    const title = String(section?.title || "").toLowerCase();
-    return lowerKeywords.some((keyword) => title.includes(keyword));
-  }) || null;
-}
-
-function buildWentianHepanAiSections(result, card) {
-  const female = getWentianHepanPersonByGender(result, "female");
-  const male = getWentianHepanPersonByGender(result, "male");
-  const femaleName = female?.display?.name || "女方";
-  const maleName = male?.display?.name || "男方";
-  const femaleAi = findWentianHepanAiSection(card, ["女方", "女命", "女性", femaleName]);
-  const maleAi = findWentianHepanAiSection(card, ["男方", "男命", "男性", maleName]);
-  const combinedAi = findWentianHepanAiSection(card, ["双盘", "合参", "命盘", "综合"]);
-  return [
-    {
-      title: "女方夫妻宫",
-      subtitle: `按女方夫妻宫读 · ${femaleName}`,
-      content: femaleAi?.content || describeWentianHepanSpousePalace(result, female, "女方"),
-    },
-    {
-      title: "男方夫妻宫",
-      subtitle: `按男方夫妻宫读 · ${maleName}`,
-      content: maleAi?.content || describeWentianHepanSpousePalace(result, male, "男方"),
-    },
-    {
-      title: "双盘合参解读",
-      subtitle: "综合两张命盘判断",
-      content: combinedAi?.content || describeWentianHepanCombinedChart(result),
-    },
-  ];
-}
-
 function renderWentianHepanAiPanel(result) {
   const en = isWentianEnglishUi();
   const ai = getWentianHepanAiViewState(result);
+  const heading = en ? "Master Xu’s reading" : "许大师解读";
   if (ai.card) {
-    const sections = buildWentianHepanAiSections(result, ai.card);
-    return `
-      <section class="hp-ai is-ready">
-        <h2>${en?"Master Xu’s reading":"许大师解读"}</h2>
-        <strong>${escapeHtml(ai.card.title || result.relationTitle || "关系合盘")}</strong>
-        <em>${escapeHtml(ai.card.profileBadge || `${result.relationDisplayTitle || result.relationTitle || "关系合参"} · 夫妻宫落点`)}</em>
-        <div class="hp-sections">
-          ${sections.map((item) => `
-            <article>
-              <span>${escapeHtml(item.title || "判定")}</span>
-              ${item.subtitle ? `<small>${escapeHtml(item.subtitle)}</small>` : ""}
-              <p>${renderWentianSafeInlineMarkdown(formatWentianHepanReportText(item.content))}</p>
-            </article>
-          `).join("")}
-        </div>
-        ${ai.card.risk ? `<p class="hp-risk"><span>避开误区</span>${renderWentianSafeInlineMarkdown(ai.card.risk)}</p>` : ""}
-      </section>
-    `;
+    // The production prompt and older profiles use different headings. Keep the
+    // actual sections in order, including custom ones, without replacing the text.
+    const { title, profileBadge, sections, risk } = ai.card;
+    return `<section class="hp-ai is-ready">
+      <h2>${heading}</h2>
+      ${title && ![heading, result.relationDisplayTitle, "关系合盘"].includes(title) ? `<strong>${escapeHtml(title)}</strong>` : ""}
+      ${profileBadge && ![title,result.relationDisplayTitle].includes(profileBadge) ? `<em>${escapeHtml(profileBadge)}</em>` : ""}
+      <div class="hp-sections">
+        ${sections.map(item=>`<article>
+          ${item.title ? `<span>${escapeHtml(item.title)}</span>` : ""}
+          <p>${renderWentianSafeInlineMarkdown(item.content)}</p>
+        </article>`).join("")}
+      </div>
+      ${risk ? `<p class="hp-risk"><span>${en?"Watch for":"特别留意"}</span>${renderWentianSafeInlineMarkdown(risk)}</p>` : ""}
+    </section>`;
   }
   if (ai.error) {
-    return `
-      <section class="hp-ai is-error">
-        <h2>${en?"Master Xu’s reading":"许大师解读"}</h2>
-        <p>${en?"Reading unavailable.": "暂未生成解读。"}${/登录|次数|额度|会员/.test(ai.error) ? escapeHtml(ai.error) : ""}</p>
-        <button type="button" class="hp-link" data-action="wentian-hepan-ai-retry">${en?"Retry":"重新解读"}</button>
-      </section>
-    `;
+    const message = /登录|次数|额度|会员/.test(ai.error) ? ai.error : (en?"Reading unavailable.":"详细解读暂时没能生成，双盘对照仍可查看。");
+    return `<section class="hp-ai is-error">
+      <h2>${heading}</h2><p>${escapeHtml(message)}</p>
+      <button type="button" class="hp-link" data-action="wentian-hepan-ai-retry">${en?"Retry":"再试一次"}</button>
+    </section>`;
   }
   return `<section class="hp-ai is-loading">
-    <h2>${en?"Master Xu’s reading":"许大师解读"}</h2>
-    <p>${en?"Reading both charts…":"正在合参双方命盘…"}</p>
+    <h2>${heading}</h2>
+    <p>${en?"Reading both charts…":"正在比对双方的夫妻宫、星曜和四柱…"}</p>
   </section>`;
 }
 
@@ -15415,7 +15400,7 @@ function renderWentianHepanChartCompare(result) {
   const en = isWentianEnglishUi();
   return `<details class="hp-panel hp-charts wentian-hepan-chart-details">
     <summary>
-      <div><h2>${en?"Both charts":"双方命盘"}</h2><small>${en?"Spouse Palace and related palaces":"夫妻宫 · 三方四正"}</small></div>
+      <div><h2>${en?"Both charts":"双方命盘"}</h2><small>${en?"Spouse Palace and related palaces":"对照双方夫妻宫"}</small></div>
       <span class="hp-maps">${preview}</span>
       <span class="hp-link"><span>${en?"View":"查看"}</span><span>${en?"Close":"收起"}</span><i></i></span>
     </summary>
@@ -15437,29 +15422,34 @@ function sourceHepanResultScreen() {
   return `<div class="hp-page hp-report">
     ${hepanHeader(true)}
     <div class="hp-grid">
-      <div class="hp-overview">
-        <section class="hp-hero wentian-hepan-result-hero">
-          <div class="hp-copy">
-            <span>${en?"Local reading":"本地初判"} · ${escapeHtml(result.level)}</span>
-            <h2>${escapeHtml(result.relationDisplayTitle || result.relationTitle)}</h2>
-            <p class="hp-names"><span>${escapeHtml(result.leftDisplay.baseName)}</span> × <span>${escapeHtml(result.rightDisplay.baseName)}</span></p>
-          </div>
-          <div class="hp-score"><b>${result.total}</b>${en?" pts":"分"}</div>
-        </section>
-        <section class="hp-panel hp-scores">
-          <div class="hp-heading">
-            <h2>${en?"Breakdown":"四项合参"}</h2>
-            <button class="hp-link wentian-hepan-a-detail" data-action="hepan-local-details" aria-expanded="false" aria-controls="hepan-local-details">${en?"Details":"详解"}</button>
-          </div>
-          ${renderWentianHepanDimensionRows(result)}
-          ${renderHepanLocalDetails(result)}
-        </section>
+      <div class="hp-reference">
+        <div class="hp-overview">
+          <section class="hp-hero wentian-hepan-result-hero">
+            <div class="hp-copy">
+              <span>${en?"Chart comparison":"双盘对照"} · ${escapeHtml(result.level)}</span>
+              <h2>${escapeHtml(result.relationDisplayTitle || result.relationTitle)}</h2>
+              <p class="hp-names"><span>${escapeHtml(result.leftDisplay.baseName)}</span> × <span>${escapeHtml(result.rightDisplay.baseName)}</span></p>
+            </div>
+            <div class="hp-score"><b>${result.total}</b>${en?" pts":"分"}</div>
+          </section>
+          <section class="hp-panel hp-scores">
+            <div class="hp-heading">
+              <h2>${en?"Breakdown":"四项评分"}</h2>
+              <button class="hp-link wentian-hepan-a-detail" data-action="hepan-local-details" aria-expanded="false" aria-controls="hepan-local-details">${en?"Details":"详解"}</button>
+            </div>
+            ${renderWentianHepanDimensionRows(result)}
+            ${renderHepanLocalDetails(result)}
+          </section>
+        </div>
+        ${renderWentianHepanChartCompare(result)}
       </div>
-      ${renderWentianHepanChartCompare(result)}
       <div class="hp-reading">
         <section class="hp-panel">
-          <h2>${en?"Practical advice":"相处建议"}</h2>
-          <p>${escapeHtml(formatWentianHepanReportText(result.advice))}</p>
+          <h2>${en?"How you relate":"你们的相处方式"}</h2>
+          <p class="hp-summary">${escapeHtml(result.reading.summary)}</p>
+          <div class="hp-example"><strong>${en?"Try this":"试着这样做"}</strong>
+            <p>${escapeHtml(result.advice)}</p>
+          </div>
           <div id="wentian-hepan-ai-panel" aria-live="polite">${renderWentianHepanAiPanel(result)}</div>
         </section>
         <div class="hp-cta">
@@ -25052,7 +25042,11 @@ document.addEventListener("toggle", (event) => {
 }, true);
 
 document.addEventListener("toggle", (event) => {
-  if (!event.target?.matches?.(".hp-charts") || !event.target.open) return;
+  if (!event.target?.matches?.(".hp-charts")) return;
+  if (!event.target.open) {
+    event.target.scrollIntoView({block:"nearest"});
+    return;
+  }
   event.target.scrollIntoView({block:"start"});
   event.target.querySelectorAll(".wentian-native-mingpan").forEach(chart => {
     const branch = chart.querySelector(".fc-ben")?.dataset.palaceBranch;
