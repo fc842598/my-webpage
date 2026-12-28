@@ -2520,7 +2520,7 @@
     if (input) input.value = '';
     $('#mbpCityDropdown').style.display = 'none';
     resetCityDeleteArmed(input);
-    updateTrueSolarPreview();
+    input?.dispatchEvent(new Event('change', { bubbles: true }));
   }
 
   function applyFirstCitySuggestion(options = {}) {
@@ -7963,14 +7963,8 @@
       });
     }
 
-    function invalidateChartFromFormEdit(event) {
+    function invalidateChartFromFormEdit() {
       if (!state.chartReady && !state.chartConfirmedKey && !state.decoded) return;
-      // Do not auto-select a suggestion while a user is typing a new birthplace.
-      if (event.target.id === 'mbpCitySearch') {
-        resetForProfileChange();
-        renderChart();
-        return;
-      }
       const currentProfile = collectProfileFromForm();
       if (!currentProfile.error && state.chartConfirmedKey && profileHistoryKey(currentProfile) === state.chartConfirmedKey) return;
       resetForProfileChange();
@@ -8179,6 +8173,7 @@
     document.querySelectorAll('[data-city-scope]').forEach((btn) => {
       btn.addEventListener('click', () => {
         setCityScope(btn.dataset.cityScope);
+        invalidateChartFromFormEdit();
         $('#mbpCityDropdown').style.display = 'none';
         updateTrueSolarPreview();
       });
@@ -8196,12 +8191,10 @@
       $('#mbpCitySelected').style.display = 'none';
       if (!q) {
         dropdown.style.display = 'none';
-        updateTrueSolarPreview();
         return;
       }
       const results = findCitySuggestionRows(q, cityScope, 12);
       if (!results.length) {
-        updateTrueSolarPreview();
         dropdown.style.display = 'none';
         return;
       }
@@ -8216,7 +8209,6 @@
       }).join('');
       dropdown._mbpResults = results;
       dropdown.style.display = 'block';
-      updateTrueSolarPreview();
     });
 
     $('#mbpCitySearch')?.addEventListener('keydown', (event) => {
@@ -8243,6 +8235,7 @@
       if (!item) return;
       const row = $('#mbpCityDropdown')._mbpResults?.[Number(item.dataset.index)];
       applySelectedCity(cityFromRow(row));
+      invalidateChartFromFormEdit();
       $('#mbpCityDropdown').style.display = 'none';
     });
 
