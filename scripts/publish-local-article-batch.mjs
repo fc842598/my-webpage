@@ -2403,15 +2403,15 @@ ${items.map((article, index) => `          <article class="article-card" data-in
   <meta property="og:url" content="${site}/articles/">
   <meta property="og:image" content="${defaultImage}">
   <link rel="icon" href="../images/wentian-prototype-assets/wentian-brand-logo-ai-gold-v1.webp" type="image/webp">
-  <link rel="stylesheet" href="../css/articles.css?v=20260701-mobile-index-v1">
+  <link rel="stylesheet" href="../css/articles.css?v=20260701-mobile-index-v1" onerror="this.onerror=null;setTimeout(()=>this.href+='&amp;retry='+Date.now(),900)">
   <script type="application/ld+json">
   ${JSON.stringify({ "@context": "https://schema.org", "@type": "CollectionPage", name: "紫微斗数排盘后怎么读", url: `${site}/articles/`, description: "按结构读盘顺序整理的紫微斗数文章，帮助读者从命身主线、三方四正、宫位职能、四化和流年落点逐层读盘。" }, null, 2)}
   </script>
   <script type="application/ld+json">
   ${JSON.stringify({ "@context": "https://schema.org", "@type": "ItemList", name: "紫微斗数结构读盘文章索引", itemListElement: itemList }, null, 2)}
   </script>
-  <link rel="stylesheet" href="../css/mobile-library.css?v=20261226c">
-  <script defer src="../js/mobile-library.js?v=20261226c"></script>
+  <link rel="stylesheet" href="../css/mobile-library.css?v=20261226c" onerror="this.onerror=null;setTimeout(()=>this.href+='&amp;retry='+Date.now(),900)">
+  <script defer src="../js/mobile-library.js?v=20261226c" onerror="this.onerror=null;const retry=()=>{const script=document.createElement('script');script.src=this.src+'&amp;retry='+Date.now();this.after(script)};setTimeout(()=>document.readyState==='loading'?document.addEventListener('DOMContentLoaded',retry,{once:true}):retry(),900)"></script>
 </head>
 <body class="article-index-page">
   <header class="site-header">

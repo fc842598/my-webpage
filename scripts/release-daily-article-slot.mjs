@@ -4,6 +4,8 @@ import path from "node:path";
 import process from "node:process";
 import { assertProductionBatchSize } from "./daily-article-batch-policy.mjs";
 
+import { verifyArticleEntries } from "./check-live-article-entry.mjs";
+
 const ROOT = process.cwd();
 const SITE = "https://yuetianai.com";
 const TOPIC_HUBS = [
@@ -163,7 +165,7 @@ async function verifyOnline(slug, topicHub) {
       const body = await response.text();
       return response.ok && body.includes(slug);
     }));
-    if (checks.every(Boolean)) return;
+    if (checks.every(Boolean)) return verifyArticleEntries();
     await new Promise((resolve) => setTimeout(resolve, 5000));
   }
   fail(`Online verification timed out for ${slug}`);

@@ -52,7 +52,7 @@
   let yijingTimingAiResult = null;
   let yijingTimingAiError = '';
   let yijingTimingAiKey = '';
-  const defaultProfile = { name: '', year: 1991, month: 2, day: 16, hour: 22, minute: 8, gender: 'male', city: '广东 深圳', cityName: '广东 深圳' };
+  const defaultProfile = { name: '', year: 1991, month: 2, day: 16, hour: 22, minute: 8, gender: 'male', city: '', cityName: '' };
   const defaultCityScope = 'china';
   const chinaCityRegions = new Set([
     '北京', '上海', '天津', '重庆',
@@ -1905,6 +1905,19 @@
     };
   }
 
+  function offerDesktopGuestArchives() {
+    window.offerGuestArchives?.('desktop', {
+      active: () => !hasDesktopAccount() && !readDesktopStoredSession(),
+      deleted: readCustomerTombstones,
+      valid: (item, local) => {
+        if (!item.year || !item.month || !item.day || isCustomerRecordTombstoned(item)) return false;
+        const key = profileHistoryKey(recordToProfile(item));
+        return !local.some(record => profileHistoryKey(recordToProfile(record)) === key);
+      },
+      refresh: renderClientList,
+    });
+  }
+
   function readCustomerHistoryRecords() {
     return readJsonList(chartHistoryKey).filter(Boolean);
   }
@@ -2019,7 +2032,7 @@
         datetime,
         city: profile.cityName || profile.city || '',
         cityDetail: city,
-        useTrueSolar: true,
+        useTrueSolar: Number.isFinite(profile.cityLon),
         remoteRaw: profileToRecord(profile, { id, chartRecordId, savedAt, updatedAt }),
       },
       createdAt: savedAt,
@@ -2097,7 +2110,7 @@
     ].filter((record) => !isCustomerRecordTombstoned(record));
     const current = { ...profileToRecord(state.profile), id: 'current', chartRecordId: '', savedAt: new Date().toISOString() };
     const seen = new Set();
-    return [current, ...records]
+    return (state.chartReady ? [current, ...records] : records)
       .map((record) => {
         const profile = recordToProfile(record);
         const key = profileHistoryKey(profile);
@@ -2531,11 +2544,11 @@
     if (input) {
       input.placeholder = cityScope === 'global'
         ? '搜索国家/城市，如：Singapore、Tokyo、London'
-        : '搜索出生地，如：广东廉江、朝阳区、上海';
+        : '选出生地校正，留空按填写时间';
     }
     const note = $('#mbpCityScopeNote');
     if (note) {
-      note.textContent = '填出生证时间，系统按出生地自动校正真太阳时。';
+      note.textContent = '未选出生地时，按填写时间排盘。';
     }
   }
 
@@ -2730,7 +2743,19 @@
       if (shichen) shichen.textContent = '';
       return;
     }
+    if (!$('#mbpHour').value || !$('#mbpMinute').value) {
+      display.textContent = '请选择出生时、分';
+      if (badge) badge.textContent = '';
+      if (shichen) shichen.textContent = '';
+      return;
+    }
     const time = formTime();
+    if (!Number.isFinite(selectedCity?.lon)) {
+      display.textContent = $('#mbpCitySearch').value.trim() ? '请从列表选择出生地' : '未选出生地，按填写时间排盘';
+      if (badge) badge.textContent = '未校正';
+      if (shichen) shichen.textContent = '排盘采用：' + shichenNames[localShichenIndex(time.hour,time.minute)] + '时';
+      return;
+    }
     if (typeof window.calcTrueSolarTime !== 'function') {
       display.textContent = `${date.year}-${pad2(date.month)}-${pad2(date.day)} ${pad2(time.hour)}:${pad2(time.minute)}`;
       return;
@@ -2798,9 +2823,11 @@
     const date = solarFromForm();
     if (date.error) return { error: date.error };
     const time = formTime();
+    if (!$('#mbpHour').value || !$('#mbpMinute').value) return { error: '请选择出生时、分' };
     if (hasFutureBirth(date, time)) return { error: '出生时间不能在未来' };
     applyFirstCitySuggestion({ hideDropdown: true });
     const cityText = selectedCity ? formatCityLabel(selectedCity) : String($('#mbpCitySearch')?.value || '').trim();
+    if (cityText && !Number.isFinite(selectedCity?.lon)) return { error: '请从列表选择出生地' };
     return normalizeProfile({
       ...date,
       ...time,
@@ -2824,7 +2851,7 @@
   }
 
   function computeNorm(profile) {
-    const tstResult = typeof window.calcTrueSolarTime === 'function'
+    const tstResult = Number.isFinite(profile.cityLon) && typeof window.calcTrueSolarTime === 'function'
       ? window.calcTrueSolarTime({
         year: profile.year,
         month: profile.month,
@@ -3376,6 +3403,7 @@
     editingClientRecordId = '';
     deleteConfirmClientId = '';
     applyClientProfile({ ...defaultProfile, name: '' }, { chartReady: false });
+    clearNewBirthFields();
     $('#mbpBirthForm')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
 
@@ -3410,7 +3438,7 @@
     state.chartRecordId = options.chartRecordId || '';
     state.chartReady = shouldRenderChart;
     state.chartConfirmedKey = shouldRenderChart ? profileHistoryKey(state.profile) : '';
-    saveProfile();
+    if (shouldRenderChart) saveProfile();
     updateForm();
     renderChart();
     closeClientMenu();
@@ -7919,8 +7947,14 @@
       });
     }
 
-    function invalidateChartFromFormEdit() {
+    function invalidateChartFromFormEdit(event) {
       if (!state.chartReady && !state.chartConfirmedKey && !state.decoded) return;
+      // Do not auto-select a suggestion while a user is typing a new birthplace.
+      if (event.target.id === 'mbpCitySearch') {
+        resetForProfileChange();
+        renderChart();
+        return;
+      }
       const currentProfile = collectProfileFromForm();
       if (!currentProfile.error && state.chartConfirmedKey && profileHistoryKey(currentProfile) === state.chartConfirmedKey) return;
       resetForProfileChange();
@@ -7933,6 +7967,7 @@
     $('#mbpClientToggle')?.addEventListener('click', (event) => {
       event.stopPropagation();
       toggleClientMenu('#mbpClientMenu', '#mbpClientToggle');
+      offerDesktopGuestArchives();
     });
 
     $('#mbpXuClientToggle')?.addEventListener('click', (event) => {
@@ -8140,6 +8175,7 @@
       const q = input.value.trim().toLowerCase();
       resetCityDeleteArmed(input);
       selectedCity = null;
+      updateTrueSolarPreview();
       $('#mbpClearCity').style.display = q ? '' : 'none';
       $('#mbpCitySelected').style.display = 'none';
       if (!q) {
@@ -8828,31 +8864,21 @@
     syncReportNav();
   }
 
+  function clearNewBirthFields() {
+    for (const field of ['Year','Month','Day','LunarYear','LunarMonth','LunarDay','Hour','Minute']) {
+      $('#mbp'+field).value = '';
+    }
+    updateDatePreview();
+    updateTrueSolarPreview();
+  }
   updateForm();
+  if (!hasProfileParams() && !profileFromSaved()) clearNewBirthFields();
   renderDesktopAuth();
   renderDesktopPayment();
   bindEvents();
-  // 默认命盘：全新访客（无 URL 参数、无已存资料）首屏自动排一个示例盘，
-  // 避免打开页面是一张空盘、必须手动填写出生信息才能看到内容。
-  // 有 URL 参数或用户上次保存的资料时，尊重其选择，不强行覆盖。
-  (function renderDefaultChartOnBoot() {
-    if (hasProfileParams()) return;
-    let saved = null;
-    try {
-      const raw = localStorage.getItem(storageKey);
-      saved = raw ? normalizeProfile(JSON.parse(raw)) : null;
-    } catch (_) {}
-    if (saved && !isLegacyDefaultProfile(saved) && !isLegacyOnlyProfile(saved)) return;
-    state.profile = normalizeProfile({ ...defaultProfile });
-    formCalMode = state.profile.isLunar ? 'lunar' : 'solar';
-    state.chart = null;
-    state.chartKey = '';
-    state.chartReady = true;
-    state.chartConfirmedKey = profileHistoryKey(state.profile);
-    state.chartRecordId = makeLocalId();
-    state.previewChart = state.chartRecordId;
-  })();
+  // Only an explicit submission or an opened record should count as a chart.
   renderChart();
   bootDesktopAuth();
   hydrateCustomerRecordsFromRemote({ rerender: true });
+  offerDesktopGuestArchives();
 }());

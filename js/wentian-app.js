@@ -2439,16 +2439,6 @@ function isWentianInviteCode(value) {
   return /^[A-Z0-9]{6,12}$/.test(normalizeWentianInviteCode(value));
 }
 
-function makeWentianInviteCode(seed = getWentianClientId()) {
-  const text = String(seed || "wentian");
-  let hash = 2166136261;
-  for (let i = 0; i < text.length; i += 1) {
-    hash ^= text.charCodeAt(i);
-    hash = Math.imul(hash, 16777619) >>> 0;
-  }
-  return hash.toString(36).toUpperCase().padStart(8, "0").slice(0, 8);
-}
-
 function makeWentianShortHash(seed) {
   const text = String(seed || "wentian");
   let hash = 2166136261;
@@ -2464,6 +2454,7 @@ function formatWentianInviteCode(code) {
 }
 
 function getWentianInviteLink(code = getWentianInviteCode()) {
+  if (!isWentianInviteCode(code)) return "";
   const url = new URL(getWentianAppUrl());
   if (url.hostname === "www.yuetianai.com") url.hostname = "yuetianai.com";
   url.searchParams.set("invite", normalizeWentianInviteCode(code));
@@ -2472,8 +2463,8 @@ function getWentianInviteLink(code = getWentianInviteCode()) {
 
 function getWentianInviteCode() {
   const user = wentianAuthSession?.user;
-  const saved = normalizeWentianInviteCode(user?.user_metadata?.referral_code);
-  return isWentianInviteCode(saved) ? saved : makeWentianInviteCode(user?.id || getWentianClientId());
+  const code = String(wentianInviteState.summary?.inviteCode || "").trim().toUpperCase();
+  return user?.id && user.id === wentianInviteState.owner && /^[A-Z0-9]{6,12}$/.test(code) ? code : "";
 }
 
 function getWentianPendingInviteCode() {
@@ -2545,8 +2536,9 @@ function getWentianInviteSnapshot() {
     paidReward: 0,
     records: [],
   };
-  const snapshot = { ...fallback, ...(wentianInviteState.summary || {}) };
-  snapshot.inviteLink = getWentianInviteLink(snapshot.inviteCode || fallbackCode);
+  const owned = wentianAuthSession?.user?.id && wentianAuthSession.user.id === wentianInviteState.owner;
+  const snapshot = { ...fallback, ...(owned ? wentianInviteState.summary : {}), inviteCode:fallbackCode };
+  snapshot.inviteLink = getWentianInviteLink(fallbackCode);
   return snapshot;
 }
 
@@ -4050,7 +4042,7 @@ function getWentianChartDefaultGender(form = {}) {
 }
 
 function getWentianChartDefaultTrueSolar(form = {}) {
-  if (form.trueSolarChoiceSet && form.useTrueSolar === false) return false;
+  if (form.trueSolarChoiceSet && form.useTrueSolar === false && !form.solarPendingCity) return false;
   return true;
 }
 
@@ -4381,7 +4373,11 @@ function updateWentianChartPreview() {
     const cityText = document.getElementById("wentian-chart-city")?.value.trim() || "";
     const city = wentianChartCity || findWentianCity(cityText);
     const useTrueSolar = !!document.getElementById("wentian-chart-true-solar")?.checked;
-    if (tst && !useTrueSolar) {
+    if (tst && useTrueSolar && !city) {
+      tst.textContent = cityText
+        ? (isEn ? "Select a birthplace from the list." : "请从列表选择出生地")
+        : (isEn ? "No birthplace selected. Using the entered time." : "未选出生地，按填写时间排盘");
+    } else if (tst && !useTrueSolar) {
       tst.textContent = isEn
         ? "Using the entered time (true solar time off)."
         : "按填写时间排盘（未校正真太阳时）";
@@ -4392,10 +4388,10 @@ function updateWentianChartPreview() {
         day: parts.date.getDate(),
         hour: parts.hour,
         minute: parts.minute,
-        longitude: city?.lon ?? 116.4,
+        longitude: city.lon,
         tzOffset: city?.tzOffset ?? 8,
         timeZone: city?.timeZone || (city && typeof getBirthTimeZoneId === "function" ? getBirthTimeZoneId(city) : "Asia/Shanghai"),
-        cityName: city ? formatWentianCity(city) : "北京（默认）",
+        cityName: formatWentianCity(city),
       });
       const shichen = ["子", "丑", "寅", "卯", "辰", "巳", "午", "未", "申", "酉", "戌", "亥"][getWentianTimeIndex(result.trueSolarHour, result.trueSolarMinute)] || "";
       updateWentianSelectedCityText(result.tzOffset);
@@ -4457,7 +4453,9 @@ function buildWentianChartNormFromSaved(saved, date) {
   const cityDetail = form.cityDetail || findWentianCity(form.city || "");
   const city = cityDetail ? formatWentianCity(cityDetail) : (form.city || "");
   const cityScope = form.cityScope || (cityDetail && !isWentianChinaCity(cityDetail) ? "global" : "china");
-  const useTrueSolar = form.useTrueSolar !== false;
+  // Keep the former Beijing correction only for previously calculated mobile charts.
+  const useTrueSolar = form.useTrueSolar !== false &&
+    (Number.isFinite(cityDetail?.lon) || !!saved?.chartData?.trueSolarTime);
   const autoLeapMonth = form.calMode === "lunar" && form.autoLeapMonth !== false;
   let calcHour = date.getHours();
   let calcMinute = date.getMinutes();
@@ -7690,7 +7688,7 @@ function getWentianHepanSelectedIds(archives = getWentianArchiveList()) {
   const archiveIds = archives.map((archive) => archive.id);
   const selected = [];
   for (const id of wentianHepanSelectedIds) {
-    if (archiveIds.includes(id) && !selected.includes(id)) selected.push(id);
+    if (archiveIds.includes(id) && !selected.includes(id) && !blockedHepanPartner(archives, selected, id)) selected.push(id);
     if (selected.length >= 2) break;
   }
   wentianHepanSelectedIds = selected;
@@ -7709,12 +7707,13 @@ function chooseHepanReplacement(archives,ids,id) {
   if(document.querySelector(".pair-replace"))return;
   const en=isWentianEnglishUi();
   const name=key=>escapeHtml(getWentianArchiveDisplay(archives.find(item=>item.id===key)).name);
+  const blocked=i=>blockedHepanPartner(archives,[ids[1-i]],id);
   const dialog=document.createElement("dialog");
   dialog.className="pair-replace";
   dialog.setAttribute("aria-labelledby","pair-question");
   dialog.innerHTML=`<form method="dialog">
     <strong id="pair-question">${en?"Who should "+name(id)+" replace?":"用「"+name(id)+"」替换谁？"}</strong>
-    ${ids.map((key,i)=>`<button value="${i}"><span>${en?"Person "+(i+1):i?"第二位":"第一位"}</span>${name(key)}</button>`).join("")}
+    ${ids.map((key,i)=>`<button value="${i}" ${blocked(i)?"disabled":""}><span>${en?"Person "+(i+1):i?"第二位":"第一位"}</span>${name(key)}</button>`).join("")}
     <button value="cancel" autofocus>${en?"Cancel":"取消"}</button>
   </form>`;
   dialog.addEventListener("click",event=>event.stopPropagation());
@@ -7725,6 +7724,7 @@ function chooseHepanReplacement(archives,ids,id) {
     const selected=getWentianHepanSelectedIds(current);
     if(ids.some((key,i)=>selected[i]!==key)||!current.some(a=>a.id===id))return;
     const next=selected.slice();
+    if (blockedHepanPartner(current,[selected[1-Number(dialog.returnValue)]],id)) return;
     next[Number(dialog.returnValue)]=id;
     saveWentianHepanSelectedIds(next);
     if(!refreshWentianHepanSelectionView(current,next))navigate("screen-11",false);
@@ -7738,6 +7738,7 @@ function toggleWentianHepanArchive(id) {
   if (!archives.some((archive) => archive.id === id)) return;
   let ids = getWentianHepanSelectedIds(archives);
   if (ids.includes(id)) ids = ids.filter((item) => item !== id);
+  else if(blockedHepanPartner(archives,ids,id))return;
   else if(ids.length>=2)return chooseHepanReplacement(archives,ids,id);
   else ids = [...ids,id];
   saveWentianHepanSelectedIds(ids);
@@ -10251,7 +10252,7 @@ function finalizeWentianLanguageText(root = view, code = getWentianLanguageCode(
   const hepanHead = root.querySelector('[data-node-id="wt11-head"]');
   if (hepanHead) {
     setWentianFinalText(hepanHead, "strong", "Charts");
-    setWentianFinalText(hepanHead, "span", "Pick Two People");
+    setWentianFinalText(hepanHead, "span", "Couple · Male + Female");
   }
   setWentianFinalText(root, ".wentian-hepan-secondary", "+ New Chart");
   const hepanHint = root.querySelector(".wentian-hepan-footer p");
@@ -10363,45 +10364,6 @@ function finalizeWentianLanguageText(root = view, code = getWentianLanguageCode(
   setWentianFinalText(root, '[data-node-id="yz45-step-title-3"]', "Redo Fast");
   setWentianFinalText(root, '[data-node-id="yz45-step-desc-3"]', "Clear, auto-place, then read again.");
 
-  const officeGuide = root.querySelector('[data-node-id="office51-scroll"]');
-  if (officeGuide) {
-    setWentianFinalText(officeGuide, ".office-layout-panel.hero .office-layout-kicker", "Start Here");
-    setWentianFinalText(officeGuide, ".office-layout-panel.hero .office-layout-title", "North, seat, then door");
-    setWentianFinalText(officeGuide, ".office-layout-panel.hero .office-layout-copy", "Stand near the office center and hold your phone flat.");
-    setWentianFinalTextAt(officeGuide, ".office-layout-guide-step strong", 0, "Align the compass");
-    setWentianFinalTextAt(officeGuide, ".office-layout-guide-step p", 0, "Turn until all four directions match, then confirm and hold still.");
-    setWentianFinalTextAt(officeGuide, ".office-layout-guide-step strong", 1, "Choose the boss seat");
-    setWentianFinalTextAt(officeGuide, ".office-layout-guide-step p", 1, "Tap the position of the chair as seen from the office center.");
-    setWentianFinalTextAt(officeGuide, ".office-layout-guide-step strong", 2, "Choose the door");
-    setWentianFinalTextAt(officeGuide, ".office-layout-guide-step p", 2, "Tap the door position. For an angled door, use its outward heading.");
-    setWentianFinalText(officeGuide, ".office-layout-panel:last-child h3", "Not Sure About Direction?");
-    setWentianFinalText(officeGuide, ".office-layout-panel:last-child .office-layout-copy", "First find north on the floor plan, then locate the door side and the boss seat palace. If unsure, verify with a compass before choosing.");
-    setWentianFinalText(officeGuide, ".office-layout-panel:last-child .office-layout-button", "Back to Office Layout");
-  }
-
-  const officeHome = root.querySelector('[data-node-id="office50-scroll"]');
-  if (officeHome) {
-    setWentianFinalText(root, '[data-node-id="office50-title"]', "Office Layout");
-    setWentianFinalText(root, '[data-node-id="office50-right"]', "Help");
-    setWentianFinalText(officeHome, ".office-layout-panel.hero .office-layout-kicker", "Door Outer · Boss Inner");
-    setWentianFinalText(officeHome, ".office-layout-panel.hero .office-layout-title", "Door Direction + Boss Seat");
-    setWentianFinalText(officeHome, ".office-layout-panel.hero .office-layout-copy", "Choose the office door direction and boss seat to generate a layout summary and advice.");
-    setWentianFinalTextAt(officeHome, ".office-layout-step-chip", 0, "1 Outer");
-    setWentianFinalTextAt(officeHome, ".office-layout-step-chip", 1, "2 Inner");
-    setWentianFinalTextAt(officeHome, ".office-layout-step-chip", 2, "3 Result");
-    setWentianFinalTextAt(officeHome, ".office-layout-row-label", 0, "Office door direction (outer)");
-    setWentianFinalTextAt(officeHome, ".office-layout-row-label", 1, "Boss seat position (inner)");
-    setWentianFinalTextAt(officeHome, ".office-layout-button", 0, "Query");
-    setWentianFinalTextAt(officeHome, ".office-layout-button", 1, "View Guide");
-    setWentianFinalTextAt(officeHome, ".office-layout-button", 2, "Clear");
-    const officeOptions = ["Please choose", "NW · Qian", "N · Kan", "NE · Gen", "E · Zhen", "SE · Xun", "S · Li", "SW · Kun", "W · Dui"];
-    officeHome.querySelectorAll(".office-layout-select").forEach((select) => {
-      Array.from(select.options || []).forEach((option, index) => {
-        if (officeOptions[index]) option.textContent = officeOptions[index];
-      });
-    });
-  }
-
   const officeResult = root.querySelector('[data-node-id="office52-scroll"]');
   if (officeResult && !officeResult.querySelector(".office-layout-summary-card")) {
     setWentianFinalText(root, '[data-node-id="office52-title"]', "Layout Result");
@@ -10419,7 +10381,7 @@ function finalizeWentianLanguageText(root = view, code = getWentianLanguageCode(
     const doorLabel = officeDirections[reading.outerTrigram] || "Selected direction";
     const bossLabel = officeDirections[reading.innerTrigram] || "Selected position";
     const summaryCard = officeResult.querySelector(".office-layout-summary-card");
-    setWentianFinalText(summaryCard, ".office-layout-kicker", "Office Layout Reading");
+    setWentianFinalText(summaryCard, ".office-layout-kicker", officeEnglishTitle(reading));
     setWentianFinalText(summaryCard, "h2", `Hexagram ${reading.hexNo} · ${englishHexName}`);
     const hexImage = summaryCard?.querySelector(".office-layout-hex-image");
     if (hexImage) hexImage.setAttribute("alt", `Hexagram ${reading.hexNo}: ${englishHexName}`);
@@ -10776,6 +10738,9 @@ function setWentianAuthSession(session) {
   wentianMemberState.loaded = false;
   wentianOrderState.loaded = false;
   wentianInviteState.loaded = false;
+  if (previousUserId !== nextUserId) {
+    Object.assign(wentianInviteState, { owner:"", loading:false, summary:null, error:"", status:"" });
+  }
   if (previousUserId !== nextUserId || appliedGuestChartTransfer) {
     wentianArchiveRemoteLoaded = false;
     wentianArchiveRemoteLoadedScope = "";
@@ -11184,7 +11149,7 @@ function updateWentianProfileSelectionDom(id) {
     const pick = card.querySelector(".wentian-profile-pick");
     if (pick) pick.setAttribute("aria-pressed", selected ? "true" : "false");
     const check = card.querySelector(".wentian-archive-check");
-    if (check) check.textContent = selected ? "✓" : "";
+    if (check) check.textContent = selected ? "✓" : blocked ? "—" : "";
   }
   const label = getWentianProfileConfirmLabel(id);
   for (const node of document.querySelectorAll(".wentian-profile-confirm-name")) {
@@ -11741,24 +11706,31 @@ async function hydrateWentianInvite(options = {}) {
     wentianInviteState.loaded = true;
     wentianInviteState.loading = false;
     wentianInviteState.error = "";
+    wentianInviteState.owner = "";
     wentianInviteState.summary = getWentianInviteSnapshot();
     refreshIfChanged();
     return wentianInviteState.summary;
   }
   wentianInviteState.loading = true;
   wentianInviteState.error = "";
+  const owner = session.user.id;
   wentianInviteReadyPromise = wentianFetchJson("/api/referrals/summary")
     .then((data) => {
+      if (owner !== wentianAuthSession?.user?.id) return getWentianInviteSnapshot();
+      wentianInviteState.owner = owner;
       wentianInviteState.loaded = true;
       wentianInviteState.summary = data;
       return data;
     })
     .catch((error) => {
+      if (owner !== wentianAuthSession?.user?.id) return getWentianInviteSnapshot();
       wentianInviteState.loaded = true;
+      wentianInviteState.summary = null;
       wentianInviteState.error = error.message || "邀请记录读取失败";
       return getWentianInviteSnapshot();
     })
     .finally(() => {
+      if (owner !== wentianAuthSession?.user?.id) return;
       wentianInviteState.loading = false;
       refreshIfChanged();
     });
@@ -11896,8 +11868,7 @@ async function shareWentianInvite() {
 
 function wentianInviteRule(isEn, invite = getWentianInviteSnapshot()) {
   const active = wentianMemberState.campaign?.active ?? invite.campaignActive;
-  if (active == null) return isEn ? "See your account for current benefits." : "当前权益以账号页面为准。";
-  if (active) return isEn ? "Promotion: 100 chats a day each. No extra credits." : "推广月双方每天各可对话100次，邀请不叠加。";
+  if (active !== false) return isEn ? "Promotion: 100 chats per account daily, no stacking." : "推广月每账号每天100次，邀请不叠加。";
   const daily = Number(invite.registerReward || 10);
   const days = Number(invite.registerRewardDays || 3);
   return isEn ? "Both get " + daily + " chats per day for " + days + " days after sign-up."
@@ -13718,9 +13689,13 @@ function getWentianChartFormData() {
   if (!date || Number.isNaN(date.getTime())) throw new Error("请先选择出生日期和时间");
   if (date.getTime() > Date.now()) throw new Error(getWentianFutureBirthErrorText());
 
-  const useTrueSolar = !!document.getElementById("wentian-chart-true-solar")?.checked;
+  const wantsSolar = !!document.getElementById("wentian-chart-true-solar")?.checked;
   const cityInput = (document.getElementById("wentian-chart-city")?.value || "").trim();
   const cityDetail = wentianChartCity || findWentianCity(cityInput);
+  if (wantsSolar && cityInput && !Number.isFinite(cityDetail?.lon)) {
+    throw new Error(isWentianEnglishUi() ? "Select a birthplace from the list." : "请从列表选择出生地");
+  }
+  const useTrueSolar = wantsSolar && Number.isFinite(cityDetail?.lon);
   const city = cityDetail ? formatWentianCity(cityDetail) : cityInput;
   const cityScope = wentianChartCityScope || (cityDetail && !isWentianChinaCity(cityDetail) ? "global" : "china");
   let calcHour = date.getHours();
@@ -13734,7 +13709,7 @@ function getWentianChartFormData() {
       day: date.getDate(),
       hour: calcHour,
       minute: calcMinute,
-      longitude: cityDetail?.lon ?? 116.4,
+      longitude: cityDetail.lon,
       tzOffset: cityDetail?.tzOffset ?? 8,
       timeZone: cityDetail?.timeZone || (cityDetail && typeof getBirthTimeZoneId === "function" ? getBirthTimeZoneId(cityDetail) : "Asia/Shanghai"),
       cityName: city || "北京（默认）",
@@ -13795,6 +13770,7 @@ async function submitWentianChartForm() {
       autoLeapMonth: norm.autoLeapMonth,
       leapMonthRule: norm.leapMonthRule,
       datetime: datetimeValue,
+      solarPendingCity: !norm.cityDetail && !!document.getElementById("wentian-chart-true-solar")?.checked,
       useTrueSolar: norm.useTrueSolar,
       trueSolarChoiceSet: true,
     };
@@ -14491,7 +14467,9 @@ function sourceMineScreenV2(screen) {
     [isEn ? "Saved charts" : "已建命盘", String(member.chartUsed), 202, "screen-25"]
   ];
   const listRows = [
-    ["\u25A4", isEn ? "Recent Chart" : "最近命盘", "", 400, "screen-27"],
+    getWentianDisplayChartState()
+      ? ["\u25A4", isEn ? "Recent Chart" : "最近命盘", "", 400, "screen-27"]
+      : ["\u25A4", isEn ? "New Chart" : "新建命盘", "", 400, "screen-26"],
     ["\u25A6", "\u8BA2\u5355\u8BB0\u5F55", "", 449, "screen-48"],
     ["\u2667", "\u9080\u8BF7\u597D\u53CB", "", 498, "screen-22"],
     ["\u6587", "\u8BED\u8A00\u8BBE\u7F6E", languageLabel, 547, "screen-37"],
@@ -14917,12 +14895,20 @@ function getWentianHepanVisibleArchives(archives, selectedIds) {
   return archives.filter(Boolean);
 }
 
+function blockedHepanPartner(archives, ids, id) {
+  if (ids.length !== 1 || ids.includes(id)) return false;
+  const gender = key => normalizeWentianArchiveGender(archives.find(item => item.id === key));
+  return !gender(id) || gender(ids[0]) === gender(id);
+}
+
 function getWentianHepanHint(archives, selectedIds, validation) {
   if (selectedIds.length >= 2) return validation.message;
-  if (!archives.length) return "先新建一份档案，保存后再添加另一位";
-  if (archives.length === 1) return selectedIds.length ? "再添加一位即可合盘" : "先选下方档案，再添加另一位";
-  if (selectedIds.length === 1) return "再选一位即可合盘";
-  return "请选择两个盘";
+  const en = isWentianEnglishUi();
+  if (!selectedIds.length) return en ? "Choose one male and one female profile" : "情侣合盘，请选择一男一女";
+  const first = normalizeWentianArchiveGender(archives.find(item => item.id === selectedIds[0]));
+  if (!first) return en ? "Complete the first profile" : "请先补全第一份档案的性别";
+  if (first === "male") return en ? "Select or add a female profile" : "请选择或新建女方档案";
+  return en ? "Select or add a male profile" : "请选择或新建男方档案";
 }
 
 function refreshWentianHepanSelectionView(archives, selectedIds) {
@@ -14950,7 +14936,11 @@ function refreshWentianHepanSelectionView(archives, selectedIds) {
     const selected = selectedIds.includes(option.dataset.archiveId);
     option.classList.toggle("is-selected", selected);
     const select = option.querySelector(".wentian-hepan-select");
-    if (select) select.setAttribute("aria-pressed", selected ? "true" : "false");
+    const blocked = blockedHepanPartner(archives,selectedIds,option.dataset.archiveId);
+    if (select) {
+      select.setAttribute("aria-pressed", selected ? "true" : "false");
+      select.disabled = blocked;
+    }
     const check = option.querySelector(".wentian-hepan-check");
     if (check) check.textContent = selected ? "✓" : "";
   });
@@ -15053,7 +15043,7 @@ function sourceHepanSelectScreen() {
     <div class="wentian-hepan-head" data-node-id="wt11-head">
       <div>
         <strong>合盘分析</strong>
-        <span>选择两份命盘</span>
+        <span>情侣合盘 · 一男一女</span>
       </div>
       <b class="${ready ? "is-ready" : selectedIds.length >= 2 ? "is-error" : ""}">已选 ${selectedIds.length}/2</b>
     </div>
@@ -15066,14 +15056,14 @@ function sourceHepanSelectScreen() {
         const confirmingDelete = wentianArchiveDeleteConfirmId === archive.id;
         return `
           <div class="wentian-hepan-option ${selected ? "is-selected" : ""}" data-archive-id="${escapeHtml(archive.id)}">
-            <button class="wentian-hepan-select" type="button" data-action="wentian-hepan-pick" data-archive-id="${escapeHtml(archive.id)}" aria-pressed="${selected ? "true" : "false"}" aria-label="选择${escapeHtml(item.name)}">
+            <button class="wentian-hepan-select" ${blockedHepanPartner(archives,selectedIds,archive.id)?"disabled":""} type="button" data-action="wentian-hepan-pick" data-archive-id="${escapeHtml(archive.id)}" aria-pressed="${selected ? "true" : "false"}" aria-label="选择${escapeHtml(item.name)}">
               <span class="wentian-hepan-avatar" data-wentian-i18n-skip="true">${escapeHtml(item.name.slice(0, 1))}</span>
               <span class="wentian-hepan-copy">
                 <strong>${renderWentianArchiveNameWithAgeBadge(item)}</strong>
                 <em>${escapeHtml(item.gender)} · ${escapeHtml(item.tag)}</em>
                 <small>${escapeHtml(item.datetime)}</small>
               </span>
-              <span class="wentian-hepan-check" aria-hidden="true">${selected ? "✓" : ""}</span>
+              <span class="wentian-hepan-check" aria-hidden="true">${selected ? "✓" : blockedHepanPartner(archives,selectedIds,archive.id) ? "—" : ""}</span>
             </button>
             <div class="wentian-hepan-tools" role="group" aria-label="${escapeHtml(item.name)}档案操作">
               <button class="wentian-hepan-edit-time" type="button" data-action="wentian-hepan-edit-time" data-archive-id="${escapeHtml(archive.id)}" aria-label="编辑${escapeHtml(item.name)}命盘时间">改时间</button>
@@ -19103,6 +19093,190 @@ const OFFICE_LAYOUT_TRIGRAMS = [
   { gua: "坤", direction: "西南", label: "西南 · 坤卦", meaning: "偏承载、团队配合与后勤支持。" },
   { gua: "兑", direction: "正西", label: "正西 · 兑卦", meaning: "偏表达、洽谈、客户感受与输出。" },
 ];
+const OFFICE_EN = Object.freeze({
+  "正北":"N", "正南":"S", "正东":"E", "正西":"W",
+  "北": "N",
+  "西": "W",
+  "南": "S",
+  "东": "E",
+  "西北": "NW",
+  "东北": "NE",
+  "东南": "SE",
+  "西南": "SW",
+  "门": "D",
+  "座": "S",
+  "待选": "—",
+  "指南针": "Compass",
+  "老板位": "Seat",
+  "大门": "Door",
+  "开启指南针": "Start compass",
+  "确认方向": "Confirm north",
+  "先对准指南针": "Align north",
+  "平放手机，让北字朝上": "Hold flat, with N at the top.",
+  "重试指南针": "Retry compass",
+  "指南针已对准": "North aligned",
+  "保持手机不动": "Hold still",
+  "正在确认方向": "Checking direction…",
+  "↶ 向左转动手机": "↶ Turn left",
+  "↷ 向右转动手机": "↷ Turn right",
+  "已设北向参考，离开本页后自动恢复。": "North calibrated for this page.",
+  "请平放手机，再测方向": "Hold flat and try again.",
+  "精度低，请远离磁性物品": "Move away from magnets.",
+  "请轻转手机": "Turn the phone slightly.",
+  "请稍停稳": "Hold still",
+  "正在定位…": "Locating…",
+  "未授权，可手动定位": "Access denied. Set north manually.",
+  "暂无读数，可手动定位": "No reading. Set north manually.",
+  "未获取方向，可手动定位": "Compass unavailable. Set manually.",
+  "请平放手机测向": "Hold flat to check direction.",
+  "方向已变，请平放手机": "Orientation changed. Hold flat.",
+  "请将手机顶端朝北，手动定位": "Point the top of your phone north.",
+  "核对布局": "Check layout",
+  "点选老板位": "Pick the seat",
+  "点选大门朝向": "Pick door facing",
+  "点下方方位可修改": "Tap a direction below to edit.",
+  "从办公室中心看，老板椅在哪边？": "From the center, where is the chair?",
+  "站在门内往外看，大门朝哪边？": "Looking out, which way does the door face?",
+  "确认解读": "Confirm layout",
+  "上次解读": "Last reading",
+  "上一步": "Back",
+  "重新定位": "Restart",
+  "已知北向，手动定位": "Set north manually",
+  "指南针不准？": "Compass off?",
+  "平放手机，远离磁吸配件和金属桌面。若仍有固定偏差，请将屏幕上边对准已知的正北，再校正。也可按标有北向的平面图手动定位。": "Hold flat away from metal or magnets. Point the top edge north and calibrate, or use a floor plan with north marked.",
+  "以当前方向为北": "Set this direction as north",
+  "取消校正": "Reset calibration",
+  "仅本页有效，不会改变已选方位。": "This applies only here. Your selections stay the same.",
+  "办公室布局": "Office layout",
+  "说明": "Guide",
+  "使用说明": "Guide",
+  "定北、选老板位、选大门": "North, seat, then door",
+  "站在办公室中心附近，平放手机。": "Stand near the center and hold the phone flat.",
+  "对准指南针": "Align north",
+  "按提示转动手机，四个方向对齐后点“确认方向”。保持手机不动。": "Turn until all four directions line up. Confirm north and hold still.",
+  "选老板位": "Select the seat",
+  "从办公室中心看，点老板椅所在的方位。看椅子的位置，不看人朝哪儿坐。": "From the center, tap the location of the manager’s chair, regardless of which way it faces.",
+  "选大门": "Select the door",
+  "选大门朝外的方向。核对图上的门和座位，点“确认解读”。": "Select the direction the door faces outward. Check both marks and confirm.",
+  "手动定位": "Manual setup",
+  "已知北向时，将手机顶端朝北，点“已知北向，手动定位”。": "Point your phone north and tap Set north manually.",
+  "返回办公室布局": "Back to layout",
+  "办公室布局结果": "Office reading",
+  "还没开始查询": "No layout yet",
+  "定好方向，先点老板位，再点大门。": "Align north, select the seat, then the door.",
+  "去办公室布局": "Start layout",
+  "先看说明": "Read guide",
+  "试换座位 ↗": "Try a seat ↗",
+  "六爻卦象": "Six lines",
+  "下一步": "Next",
+  "继续调整": "Adjust",
+  "查看使用说明": "View guide",
+  "保存到本机": "Save on device",
+  "✓ 已存到本机": "✓ Saved on device",
+  "载入": "Edit",
+  "看结果": "Open",
+  "删除": "Delete",
+  "当前方案": "Current layout",
+  "试换座位": "Try a seat",
+  "原位": "Current",
+  "上北": "N ↑",
+  "取消": "Cancel",
+  "应用新座位": "Apply seat",
+  "门向": "Door",
+  "座位": "Seat",
+  "卦象": "Hexagram",
+  "对照": "Compare",
+  "当前": "Current",
+  "已存": "Saved",
+  "试换": "Trial",
+  "问徐大师": "Ask Master Xu",
+  "徐大师": "Master Xu",
+  "返回解读": "Back",
+  "追问徐大师": "Ask Master Xu",
+  "想问什么？": "Ask about this layout",
+  "发送": "Send",
+  "想问现在的布局，还是换个座位会怎样？": "Ask about this layout or a different seat.",
+  "正在解读…": "Reading…",
+  "请返回重新确认布局。": "Please confirm your layout again.",
+  "暂时没收到回答，请重试。": "No reply yet. Please retry.",
+  "本机最多保存 6 个方案，请先删除一个。": "Six layouts saved. Delete one first.",
+  "未能保存，请检查浏览器存储权限。": "Check browser storage and try again.",
+  "删除失败，请重试。": "Could not delete. Please retry."
+});
+const OFFICE_EN_READINGS = [
+  "Set a clear direction. When a decision is made, agree on who will follow up and when.",
+  "Make sure someone can take responsibility for each task as it leaves the desk.",
+  "Beginnings can be difficult. Make reception easy to spot from the entrance.",
+  "Newcomers need guidance. Can a new colleague quickly find someone to ask?",
+  "Waiting is easier with preparation. Give visitors a waiting area clear of the doorway.",
+  "Disagreements need room for a private conversation. Choose a quiet place to talk.",
+  "Clear leadership helps a team act together. Agree on who makes the final call.",
+  "Keep frequent collaborators within easy reach of each other.",
+  "Start small. Improve the route people take most often.",
+  "Set boundaries. Visitors should see where to go without seeing confidential papers.",
+  "Heaven and earth meet. Listen to concerns from the team, then make a clear decision.",
+  "Heaven and earth move apart. Invite candid feedback and listen before responding.",
+  "Shared aims need shared space. Is there a place for the whole group to talk?",
+  "Give the most useful space to the people who use it most often.",
+  "If the main desk crowds a walkway, make room for people to pass.",
+  "Plan for busy times. Can waiting visitors and people passing through stay out of each other's way?",
+  "Watch how people naturally move before deciding where to put furniture.",
+  "If clutter keeps returning, check whether storage is close enough.",
+  "Stay accessible. Can the manager easily reach the team to hear what is happening?",
+  "Stand at the entrance. Who would a first-time visitor notice first?",
+  "Find the main obstruction on the way from the door to the desk.",
+  "Appearance should help people find their way. Keep signs visible.",
+  "Protect the essentials. Remove unused cabinets from the main path.",
+  "If a trial position is awkward, walk the route to the original desk again.",
+  "Check directly. Sit at the desk and listen as the door opens and closes.",
+  "Keep current files close and put archived documents in separate storage.",
+  "Can someone outside the room overhear a private conversation?",
+  "If one area serves too many purposes, separate the two busiest activities first.",
+  "Walk the entire route and note each place where you need to detour.",
+  "Check whether daylight causes glare on the monitor.",
+  "Can the manager notice a colleague waiting for advice?",
+  "Check the light and noise at different times of day.",
+  "For focused work, find a position away from entrance traffic.",
+  "Leave room behind the desk to stand up and let others pass.",
+  "Can project updates reach the manager promptly?",
+  "Check whether someone standing at the door can read the screen.",
+  "Give reception, meetings and focused work their own space.",
+  "For different viewpoints, try a table where both sides can sit as equals.",
+  "If the desk is hard to reach, try a more direct route.",
+  "See whether the door or a pulled-out chair blocks the aisle.",
+  "Remove spare chairs and see if movement becomes easier.",
+  "Place shared equipment where it saves the most walking.",
+  "When an issue reaches the manager, agree on who will respond and when.",
+  "Make sure someone can greet an unexpected visitor.",
+  "When a group arrives, can people still pass through reception?",
+  "Growth comes in steps. With a southwest door, moving the desk from northwest to southeast changes hexagram 11 to 46.",
+  "Pull out the chair and check whether there is still space to pass.",
+  "Can people reach the printer or water cooler without passing the main desk each time?",
+  "Test a new seat for a day before moving heavy furniture.",
+  "Check how the desk, meeting area and walkway fit together.",
+  "Whose work is interrupted when the door opens?",
+  "Make it clear where visitors should stop and wait.",
+  "Try changing the direction of the chair before moving the whole desk.",
+  "Check the sequence from arrival to reception to the main desk.",
+  "Observe the entrance at the busiest time of day.",
+  "New visitors need a clear place to wait and someone to greet them.",
+  "Check whether instructions reach the person doing the work without changing along the way.",
+  "Can both people hear each other without disturbing nearby colleagues?",
+  "Decide who gathers updates and passes them to the manager.",
+  "Mark a clear boundary between the visitor area and workstations.",
+  "Assign someone to follow up on promises made to visitors.",
+  "Check small movements. Open the door, slide the chair out and turn around.",
+  "After settling on a layout, try it again when the office is busy.",
+  "Before deciding, sit down and have a colleague walk from the door to the desk."
+];
+function officeText(value) {
+  return isWentianEnglishUi() ? OFFICE_EN[value] || value : value;
+}
+function officeEnglishTitle(item) {
+  const direction = gua => officeText(getOfficeLayoutTrigramMeta(gua).direction);
+  return "Door " + direction(item.outerTrigram) + " · Seat " + direction(item.innerTrigram);
+}
+
 let officeLayoutState = loadOfficeLayoutState();
 
 function getOfficeLayoutExternalMap() {
@@ -19156,6 +19330,7 @@ function normalizeOfficeLayoutCases(list) {
 function createOfficeLayoutState() {
   return {
     version: OFFICE_LAYOUT_STATE_VERSION,
+    conversationId: makeWentianUuid(),
     outerTrigram: "",
     innerTrigram: "",
     saveCase: false,
@@ -19173,6 +19348,7 @@ function loadOfficeLayoutState() {
     if (!parsed || typeof parsed !== "object") return createOfficeLayoutState();
     return {
       version: OFFICE_LAYOUT_STATE_VERSION,
+      conversationId: isWentianUuid(parsed.conversationId) ? parsed.conversationId : isWentianUuid(parsed.activeCaseId) ? parsed.activeCaseId : makeWentianUuid(),
       outerTrigram: normalizeOfficeLayoutTrigram(parsed.outerTrigram),
       innerTrigram: normalizeOfficeLayoutTrigram(parsed.innerTrigram),
       saveCase: false,
@@ -19196,6 +19372,7 @@ function saveOfficeLayoutState() {
       saveCase: officeLayoutState.saveCase,
       cases: normalizeOfficeLayoutCases(officeLayoutState.cases),
       activeCaseId: officeLayoutState.activeCaseId,
+      conversationId: officeLayoutState.conversationId,
       statusText: officeLayoutState.statusText,
       statusTone: officeLayoutState.statusTone,
     }));
@@ -19313,6 +19490,9 @@ function formatOfficeLayoutCaseDate(value) {
 }
 
 function updateOfficeLayoutField(field, value) {
+  if (officeLayoutState[field] === normalizeOfficeLayoutTrigram(value)) return;
+  officeLayoutState.activeCaseId = "";
+  officeLayoutState.conversationId = makeWentianUuid();
   officeLayoutState[field] = normalizeOfficeLayoutTrigram(value);
   saveOfficeLayoutState();
 }
@@ -19333,7 +19513,7 @@ function saveCurrentOfficeCase() {
   if(officeLayoutState.cases.length>=OFFICE_LAYOUT_MAX_CASES)return null;
   const previous=officeLayoutState;
   const entry = {
-    id: makeWentianUuid(),
+    id: previous.conversationId,
     title: buildOfficeLayoutCaseTitle(),
     outerTrigram: officeLayoutState.outerTrigram,
     innerTrigram: officeLayoutState.innerTrigram,
@@ -19353,6 +19533,7 @@ function loadOfficeLayoutCase(caseId, openResult = false) {
   officeLayoutState.outerTrigram = entry.outerTrigram;
   officeLayoutState.innerTrigram = entry.innerTrigram;
   officeLayoutState.activeCaseId = entry.id;
+  officeLayoutState.conversationId = entry.id;
   officeLayoutState.saveCase = false;
   setOfficeLayoutStatus(`已载入案例：${entry.title}`, "ok");
   saveOfficeLayoutState();
@@ -19390,7 +19571,7 @@ function renderOfficeLayoutDirectionOptions(selected = "") {
 
 function matchingOfficeCase(){
   const {outerTrigram,innerTrigram,cases}=officeLayoutState;
-  return cases.find(c=>c.outerTrigram===outerTrigram&&c.innerTrigram===innerTrigram);
+  return cases.find(c=>c.id===officeLayoutState.conversationId&&c.outerTrigram===outerTrigram&&c.innerTrigram===innerTrigram);
 }
 
 document.addEventListener("toggle",event=>{
@@ -19407,8 +19588,8 @@ function officeShelf(result=false,expanded=false){
   const saved=matchingOfficeCase();
   const count=officeLayoutState.cases.length;
   return `<div class="office-shelf">
-    ${result?`<button type="button" data-action="office-save" ${saved?"disabled":""}>${saved?"✓ 已存到本机":"保存到本机"}</button>`:""}
-    ${count?`<details ${expanded?"open":""}><summary>本机方案 · ${count}${result?"　查看对照":""}</summary>${renderOfficeLayoutCaseList(result)}</details>`:""}
+    ${result?`<button type="button" data-action="office-save" ${saved?"disabled":""}>${officeText(saved?"✓ 已存到本机":"保存到本机")}</button>`:""}
+    ${count?`<details ${expanded?"open":""}><summary>${isWentianEnglishUi()?"Saved":"本机方案"} · ${count}${result?(isWentianEnglishUi()?" · Compare":"　查看对照"):""}</summary>${renderOfficeLayoutCaseList(result)}</details>`:""}
     <span role="status"></span>
   </div>`;
 }
@@ -19419,13 +19600,13 @@ function trialOfficeSeat(){
   const dialog=document.createElement("dialog");
   dialog.className="office-trial";
   dialog.setAttribute("aria-labelledby","office-trial-title");
-  dialog.innerHTML=`<h3 id="office-trial-title">试换座位</h3>
-    <p>大门朝${getOfficeLayoutTrigramMeta(outerTrigram).direction}，只调整老板位</p>
+  dialog.innerHTML=`<h3 id="office-trial-title">${officeText("试换座位")}</h3>
+    <p>${isWentianEnglishUi()?"Door stays facing "+officeText(getOfficeLayoutTrigramMeta(outerTrigram).direction):`大门朝${getOfficeLayoutTrigramMeta(outerTrigram).direction}，只调整老板位`}</p>
     <div class="trial-grid">${OFFICE_LAYOUT_TRIGRAMS.map(({direction,gua},i)=>
-      `<button type="button" data-trial="${i}" style="grid-area:${["1/1","1/2","1/3","2/3","3/3","3/2","3/1","2/1"][i]}">${direction}${gua===innerTrigram?"<small>原位</small>":""}</button>`).join("")}
-      <span>上北</span></div>
+      `<button type="button" data-trial="${i}" style="grid-area:${["1/1","1/2","1/3","2/3","3/3","3/2","3/1","2/1"][i]}">${officeText(direction)}${gua===innerTrigram?`<small>${officeText("原位")}</small>`:""}</button>`).join("")}
+      <span>${officeText("上北")}</span></div>
     <div class="trial-view" aria-live="polite"></div>
-    <div class="trial-actions"><button type="button" value="cancel">取消</button><button type="button" value="apply">应用新座位</button></div>`;
+    <div class="trial-actions"><button type="button" value="cancel">${officeText("取消")}</button><button type="button" value="apply">${officeText("应用新座位")}</button></div>`;
   let seat=innerTrigram;
   function render(){
     for(const button of dialog.querySelectorAll("[data-trial]")){
@@ -19460,7 +19641,12 @@ function officeComparison(item,label="已存"){
   const rows=[["门向",getOfficeLayoutTrigramMeta(current.outerTrigram).direction,getOfficeLayoutTrigramMeta(other.outerTrigram).direction],
     ["座位",getOfficeLayoutTrigramMeta(current.innerTrigram).direction,getOfficeLayoutTrigramMeta(other.innerTrigram).direction],
     ["卦象",current.hexName,other.hexName]];
-  return `<table class="office-compare"><thead><tr><th>对照</th><th>当前</th><th>${label}</th></tr></thead><tbody>${rows.map(([key,a,b])=>`<tr class="${a===b?"":"diff"}"><th>${key}</th><td>${escapeHtml(a)}</td><td>${escapeHtml(b)}</td></tr>`).join("")}</tbody></table>`;
+  if(isWentianEnglishUi()){
+    rows[2]=["Hexagram","#"+current.hexNo,"#"+other.hexNo];
+    label=officeText(label);
+    for(const row of rows)for(let i=0;i<row.length;i++)row[i]=officeText(row[i]);
+  }
+  return `<table class="office-compare"><thead><tr><th>${officeText("对照")}</th><th>${officeText("当前")}</th><th>${label}</th></tr></thead><tbody>${rows.map(([key,a,b])=>`<tr class="${a===b?"":"diff"}"><th>${key}</th><td>${escapeHtml(a)}</td><td>${escapeHtml(b)}</td></tr>`).join("")}</tbody></table>`;
 }
 
 function renderOfficeLayoutCaseList(result=false) {
@@ -19469,13 +19655,13 @@ function renderOfficeLayoutCaseList(result=false) {
     <div class="office-layout-case-list">
       ${officeLayoutState.cases.map((item) => `
         <article class="office-layout-case">
-          <div class="office-layout-case-title">${escapeHtml(item.title)}</div>
+          <div class="office-layout-case-title">${escapeHtml(isWentianEnglishUi()?officeEnglishTitle(item):item.title)}</div>
           <div class="office-layout-case-meta">${escapeHtml(formatOfficeLayoutCaseDate(item.createdAt) || "本地保存")}</div>
-          ${result?(matchingOfficeCase()===item?"<small>当前方案</small>":officeComparison(item)):""}
+          ${result?(matchingOfficeCase()===item?`<small>${officeText("当前方案")}</small>`:officeComparison(item)):""}
           <div class="office-layout-case-actions">
-            <button type="button" class="office-layout-case-action" data-action="office-layout-load-case" data-case-id="${item.id}">载入</button>
-            <button type="button" class="office-layout-case-action" data-action="office-layout-view-case" data-case-id="${item.id}">看结果</button>
-            <button type="button" class="office-layout-case-action" data-action="office-layout-delete-case" data-case-id="${item.id}">删除</button>
+            <button type="button" class="office-layout-case-action" data-action="office-layout-load-case" data-case-id="${item.id}">${officeText("载入")}</button>
+            <button type="button" class="office-layout-case-action" data-action="office-layout-view-case" data-case-id="${item.id}">${officeText("看结果")}</button>
+            <button type="button" class="office-layout-case-action" data-action="office-layout-delete-case" data-case-id="${item.id}">${officeText("删除")}</button>
           </div>
         </article>
       `).join("")}
@@ -19489,7 +19675,7 @@ function sourceOfficeLayoutFrame(id, title, content, rightLabel = "", rightRoute
     ${figBox(`${id}-bg`, 0, 0, 390, 844, "", "background:linear-gradient(180deg,#fffdf8 0%,#f8f1e5 52%,#fffaf2 100%);")}
     ${figBox(`${id}-top`, 0, 0, 390, 92, "", "background:#fffaf1;")}
     ${figLine(`${id}-line`, 0, 91, 390, "#eadbc6")}
-    ${wentianSimpleHeader(id, title, rightLabel, { backAttrs })}
+    ${wentianSimpleHeader(id, officeText(title), officeText(rightLabel), { backAttrs })}
     ${rightRoute ? figButton(`${id}-right-hit`, 314, 32, 64, 44, `data-route="${rightRoute}"`) : ""}
     <section class="office-layout-scroll" data-node-id="${id}-scroll">
       ${content}
@@ -19504,9 +19690,9 @@ function officePlan() {
   const editing=officeEditingSavedCase;
   officeEditingSavedCase=false;
   return `<div class="room-picker" data-mode="${editing?"confirm":"north"}" data-stage="0">
-    <div class="office-progress">${["指南针","老板位","大门"].map((label,i)=>`<span><i>${i+1}</i>${label}</span>`).join("")}</div>
-    <h2 class="room-tip">先对准指南针</h2>
-    <div class="aim-status" role="status">平放手机，让北字朝上</div>
+    <div class="office-progress">${["指南针","老板位","大门"].map((label,i)=>`<span><i>${i+1}</i>${officeText(label)}</span>`).join("")}</div>
+    <h2 class="room-tip">${officeText("先对准指南针")}</h2>
+    <div class="aim-status" role="status">${officeText("平放手机，让北字朝上")}</div>
     <div class="room-map">
       <svg viewBox="0 0 340 340" aria-hidden="true">
         <defs>
@@ -19543,7 +19729,7 @@ function officePlan() {
         <g class="office-dial">
           <path d="M170 54V286M54 170H286" stroke="#ffdd99" stroke-width="1.6"/>
           <path d="M170 170V54" stroke="#ff8165" stroke-width="2.4"/>
-          ${["北","东","南","西"].map((label,i)=>`<g transform="rotate(${i*90} 170 170)">
+          ${["北","东","南","西"].map(officeText).map((label,i)=>`<g transform="rotate(${i*90} 170 170)">
             <path d="M164 61L170 49 176 61Z" fill="${i?"#ffe3b2":"#ff8066"}"/>
             <g transform="translate(170 86)"><circle r="17" stroke="${i?"#ffda99":"#ff947e"}" fill="${i?"#214944":"#a43926"}"/>
             <text class="cross-letter" fill="#fff7dd" text-anchor="middle" font-size="18" font-weight="700" transform="rotate(${-i*90})" y="6">${label}</text></g>
@@ -19553,47 +19739,47 @@ function officePlan() {
       </svg>
       <span class="room-grip" data-move="0" aria-hidden="true"></span>
       <span class="room-grip" data-move="1" aria-hidden="true"></span>
-      ${OFFICE_LAYOUT_TRIGRAMS.map(({direction},i)=>`<button type="button" data-dir="${i}" style="--x:${[20.8,50,79.2,91.3,79.2,50,20.8,8.7][i]}%;--y:${[20.8,8.7,20.8,50,79.2,91.3,79.2,50][i]}%">${direction}</button>`).join("")}
+      ${OFFICE_LAYOUT_TRIGRAMS.map(({direction},i)=>`<button type="button" data-dir="${i}" style="--x:${[20.8,50,79.2,91.3,79.2,50,20.8,8.7][i]}%;--y:${[20.8,8.7,20.8,50,79.2,91.3,79.2,50][i]}%">${officeText(direction)}</button>`).join("")}
     </div>
-    <button type="button" class="office-layout-button primary" data-capture>开启指南针</button>
-    <div class="room-tabs">${[1,0].map(i=>`<button type="button" data-step="${i}"><small>${i?"老板位":"大门"}</small><b>${direction(i?seat:door)}</b></button>`).join("")}</div>
-    <button type="button" class="office-layout-button primary" data-office-confirm hidden>确认解读</button>
+    <button type="button" class="office-layout-button primary" data-capture>${officeText("开启指南针")}</button>
+    <div class="room-tabs">${[1,0].map(i=>`<button type="button" data-step="${i}"><small>${officeText(i?"老板位":"大门")}</small><b>${officeText(direction(i?seat:door))}</b></button>`).join("")}</div>
+    <button type="button" class="office-layout-button primary" data-office-confirm hidden>${officeText("确认解读")}</button>
     <div class="room-tools">
-      <button type="button" data-previous hidden data-route="screen-52">上次解读</button>
-      <button type="button" data-undo hidden>上一步</button>
-      <button type="button" data-clear hidden>重新定位</button>
-      <button type="button" data-switch>已知北向，手动定位</button>
+      <button type="button" data-previous hidden data-route="screen-52">${officeText("上次解读")}</button>
+      <button type="button" data-undo hidden>${officeText("上一步")}</button>
+      <button type="button" data-clear hidden>${officeText("重新定位")}</button>
+      <button type="button" data-switch>${officeText("已知北向，手动定位")}</button>
     </div>
     <details class="office-north">
-      <summary>指南针不准？</summary>
-      <p>平放手机，远离磁吸配件和金属桌面。若仍有固定偏差，请将屏幕上边对准已知的正北，再校正。也可按标有北向的平面图手动定位。</p>
-      <button type="button" data-north disabled>以当前方向为北</button>
-      <button type="button" data-restore hidden>取消校正</button>
-      <small role="status">仅本页有效，不会改变已选方位。</small>
+      <summary>${officeText("指南针不准？")}</summary>
+      <p>${officeText("平放手机，远离磁吸配件和金属桌面。若仍有固定偏差，请将屏幕上边对准已知的正北，再校正。也可按标有北向的平面图手动定位。")}</p>
+      <button type="button" data-north disabled>${officeText("以当前方向为北")}</button>
+      <button type="button" data-restore hidden>${officeText("取消校正")}</button>
+      <small role="status">${officeText("仅本页有效，不会改变已选方位。")}</small>
     </details>
   </div>`;
 }
 
 function sourceOfficeLayoutHomeScreen(){
-  return sourceOfficeLayoutFrame("office50","办公室布局",officePlan()+officeShelf(),"说明","screen-51");
+  return sourceOfficeLayoutFrame("office50",officeText("办公室布局"),officePlan()+officeShelf(),officeText("说明"),"screen-51");
 }
 
 function sourceOfficeLayoutGuideScreen() {
-  return sourceOfficeLayoutFrame("office51", "使用说明", `
+  return sourceOfficeLayoutFrame("office51", officeText("使用说明"), `
     <section class="office-layout-panel hero">
-      <h2 class="office-layout-title">定北、选老板位、选大门</h2>
-      <p class="office-layout-copy">站在办公室中心附近，平放手机。</p>
+      <h2 class="office-layout-title">${officeText("定北、选老板位、选大门")}</h2>
+      <p class="office-layout-copy">${officeText("站在办公室中心附近，平放手机。")}</p>
     </section>
     <section class="office-layout-guide-grid">
-      <article class="office-layout-guide-step"><i>01</i><div><strong>对准指南针</strong><p>按提示转动手机，四个方向对齐后点“确认方向”。保持手机不动。</p></div></article>
-      <article class="office-layout-guide-step"><i>02</i><div><strong>选老板位</strong><p>从办公室中心看，点老板椅所在的方位。看椅子的位置，不看人朝哪儿坐。</p></div></article>
-      <article class="office-layout-guide-step"><i>03</i><div><strong>选大门</strong><p>选大门朝外的方向。核对图上的门和座位，点“确认解读”。</p></div></article>
+      <article class="office-layout-guide-step"><i>01</i><div><strong>${officeText("对准指南针")}</strong><p>${officeText("按提示转动手机，四个方向对齐后点“确认方向”。保持手机不动。")}</p></div></article>
+      <article class="office-layout-guide-step"><i>02</i><div><strong>${officeText("选老板位")}</strong><p>${officeText("从办公室中心看，点老板椅所在的方位。看椅子的位置，不看人朝哪儿坐。")}</p></div></article>
+      <article class="office-layout-guide-step"><i>03</i><div><strong>${officeText("选大门")}</strong><p>${officeText("选大门朝外的方向。核对图上的门和座位，点“确认解读”。")}</p></div></article>
     </section>
     <section class="office-layout-panel">
-      <h3>手动定位</h3>
-      <p class="office-layout-copy">已知北向时，将手机顶端朝北，点“已知北向，手动定位”。</p>
+      <h3>${officeText("手动定位")}</h3>
+      <p class="office-layout-copy">${officeText("已知北向时，将手机顶端朝北，点“已知北向，手动定位”。")}</p>
       <div class="office-layout-buttons">
-        <button type="button" class="office-layout-button primary" data-route="screen-50">返回办公室布局</button>
+        <button type="button" class="office-layout-button primary" data-route="screen-50">${officeText("返回办公室布局")}</button>
       </div>
     </section>
   `, "", "", { backAttrs: 'data-route="screen-50" aria-label="返回"' });
@@ -19667,27 +19853,48 @@ const OFFICE_SHORT_READINGS=[
   "未济，差在最后一步。试坐之后，再请同事从门口走到桌前核对。",
 ];
 
-const officeConversations=new WeakMap();
+const officeConversations = new Map();
+function officeChatKey(item, lang) {
+  return getWentianScopedStorageKey(["office-chat-v1",item.conversationId || item.id,item.outerTrigram,item.innerTrigram,lang].join(":"));
+}
+function readOfficeChat(key) {
+  try {
+    const record = JSON.parse(localStorage.getItem(key));
+    if (isWentianUuid(record?.id) && Array.isArray(record.messages)) {
+      return { id:record.id, transient:record.transient, messages:record.messages.slice(-24)
+        .filter(row=>["answer","mine"].includes(row?.kind) && typeof row.text==="string") };
+    }
+  } catch {}
+  return {id:makeWentianUuid(), messages:[]};
+}
+function clearOfficeChats(item) {
+  for (const lang of ["zh","en"]) {
+    const key = officeChatKey(item,lang);
+    officeConversations.delete(key);
+    try { localStorage.removeItem(key); } catch {}
+  }
+}
 function askOfficeMaster(button){
   if(!canQueryOfficeLayout()||document.querySelector(".office-chat"))return;
   const {outerTrigram,innerTrigram,hexName,hexNo}=getOfficeLayoutReading();
   const door=getOfficeLayoutTrigramMeta(outerTrigram).direction;
   const seat=getOfficeLayoutTrigramMeta(innerTrigram).direction;
   const officeLayout={outerTrigram,innerTrigram,hexName,hexNo:Number(hexNo),door,seat};
-  let chat=officeConversations.get(button);
-  if(!chat||chat.hexName!==hexName){
-    chat={id:makeWentianUuid(),hexName,messages:[],draft:"",busy:false};
-    officeConversations.set(button,chat);
-  }
+  const en=isWentianEnglishUi();
+  const lang=en?"en":"zh";
+  const key=officeChatKey(officeLayoutState,lang);
+  const chat=officeConversations.get(key) || {...readOfficeChat(key),draft:"",busy:false};
+  officeConversations.set(key,chat);
+  saveOfficeLayoutState();
   const dialog=document.createElement("dialog");
   dialog.className="office-chat";
   dialog.setAttribute("aria-labelledby","office-chat-title");
-  dialog.innerHTML=`<header><strong id="office-chat-title">徐大师</strong>
-    <button type="button" data-close>返回解读</button></header>
-    <div class="office-context">老板位${seat} · 门向${door} · ${escapeHtml(hexName)}</div>
+  dialog.innerHTML=`<header><strong id="office-chat-title">${officeText("徐大师")}</strong>
+    <button type="button" data-close>${officeText("返回解读")}</button></header>
+    <div class="office-context">${en?officeEnglishTitle(officeLayout)+" · #"+Number(hexNo):`老板位${seat} · 门向${door} · ${escapeHtml(hexName)}`}</div>
     <div role="log" aria-live="polite"></div>
-    <form><input type="text" aria-label="追问徐大师" maxlength="500" placeholder="想问什么？" enterkeyhint="send" autocomplete="off">
-      <button type="submit">发送</button></form>`;
+    <form><input type="text" aria-label="${officeText('追问徐大师')}" maxlength="500" placeholder="${officeText('想问什么？')}" enterkeyhint="send" autocomplete="off">
+      <button type="submit">${officeText("发送")}</button></form>`;
   const log=dialog.querySelector('[role="log"]');
   const form=dialog.querySelector("form");
   const input=form.querySelector("input");
@@ -19703,9 +19910,9 @@ function askOfficeMaster(button){
     input.value=chat.draft;
     input.readOnly=chat.busy;
     log.replaceChildren();
-    if(!chat.messages.length&&!chat.error)bubble("想问现在的布局，还是换个座位会怎样？","guide");
+    if(!chat.messages.length&&!chat.error)bubble(officeText("想问现在的布局，还是换个座位会怎样？"),"guide");
     for(const row of chat.messages)bubble(row.text,row.kind);
-    if(chat.busy)bubble("正在解读…","guide");
+    if(chat.busy)bubble(officeText("正在解读…"),"guide");
     if(chat.error)bubble(chat.error,"problem");
     log.scrollTop=log.scrollHeight;
     send.disabled=chat.busy||!input.value.trim();
@@ -19727,16 +19934,21 @@ function askOfficeMaster(button){
     try{
       const data=await wentianPostJson("/api/ai/chat/send",{
         chatMode:"office",chartRecordId:chat.id,officeLayout,message,
-        responseLanguage:"zh",transientState:chat.transient||null
+        responseLanguage:lang,transientState:chat.transient||null
       },90000,0);
       if(!data.reply?.trim())throw new Error("empty");
       chat.transient=data.transientState||null;
       chat.messages.push({kind:"answer",text:data.reply});
+      if(officeConversations.get(key)===chat){
+        try{
+          localStorage.setItem(key,JSON.stringify({id:chat.id, messages:chat.messages.slice(-24), transient:chat.transient}));
+        }catch{chat.error=en?"Storage full. This reply is only available here.":"本机存储不足，本次回答仅在当前页面保留。";}
+      }
       if(data.quota)setWentianQuota(data.quota);
     }catch(err){
       chat.messages.pop();
       chat.draft=message;
-      chat.error=err.code==="INVALID_OFFICE_LAYOUT"?"请返回重新确认布局。":"暂时没收到回答，请重试。";
+      chat.error=err.code==="INVALID_OFFICE_LAYOUT"?officeText("请返回重新确认布局。"):officeText("暂时没收到回答，请重试。");
     }finally{
       chat.busy=false;
       chat.draw?.();
@@ -19770,18 +19982,23 @@ function askOfficeMaster(button){
   draw();
 }
 
+function officeCheck(reading) {
+  if (!isWentianEnglishUi()) return window.OFFICE_FIELD_CHECKS?.[reading.hexName];
+  return ["Does foot traffic interrupt work at the desk?", "Keep the route clear and check the sightline from the seat."];
+}
+
 function officeFieldReading(reading){
   const {outerTrigram,innerTrigram,hexName,hexNo}=reading;
-  if(isWentianEnglishUi())return "";
-  const check=window.OFFICE_FIELD_CHECKS?.[hexName];
+  const en=isWentianEnglishUi();
+  const check=officeCheck(reading);
   return `<section class="office-layout-panel field-reading">
-    <h4>外卦${outerTrigram} · 内卦${innerTrigram}</h4>
-    <p>${escapeHtml(OFFICE_SHORT_READINGS[Number(hexNo)-1]||reading.conclusion)}</p>
-    <button type="button" class="office-layout-button primary" data-action="office-ask">问徐大师</button>
-    ${check?`<details class="field-extra"><summary>现场自查</summary>
+    <h4>${en?getYangzhaiEnglishHexName({name:hexName,no:hexNo}):`外卦${outerTrigram} · 内卦${innerTrigram}`}</h4>
+    <p>${escapeHtml((en?OFFICE_EN_READINGS:OFFICE_SHORT_READINGS)[Number(hexNo)-1]||reading.conclusion)}</p>
+    <button type="button" class="office-layout-button primary" data-action="office-ask">${officeText("问徐大师")}</button>
+    ${check?`<details class="field-extra"><summary>${en?"On-site check":"现场自查"}</summary>
     <div class="field-check">
       <strong>${escapeHtml(check[0])}</strong>
-      <div class="field-answers">${["遇到过","没遇到","没留意"].map((label,i)=>`<button type="button" data-action="office-observe" data-answer="${i}" aria-pressed="false">${label}</button>`).join("")}</div>
+      <div class="field-answers">${(en?["Yes","No","Unsure"]:["遇到过","没遇到","没留意"]).map((label,i)=>`<button type="button" data-action="office-observe" data-answer="${i}" aria-pressed="false">${label}</button>`).join("")}</div>
       <div class="field-feedback" role="status" hidden></div>
     </div>
     </details>`:""}
@@ -19792,10 +20009,13 @@ function officeFieldReading(reading){
 function showOfficeObservation(button){
   const box=button.closest(".field-check");
   const reading=getOfficeLayoutReading();
-  const check=window.OFFICE_FIELD_CHECKS?.[reading.hexName];
+  const check=officeCheck(reading);
   if(!box||!check)return;
   const next=box.querySelector(".field-feedback");
-  const options=[
+  const options=isWentianEnglishUi()?[
+    ["Try this",check[1]],["Keep your layout","Compare sightlines and access before moving the desk."],
+    ["Check on site","Walk from the door to the chair and watch for obstructions."]
+  ]:[
     ["可以先试这一步",check[1]],
     ["先保留现状","最近没有遇到这个问题，就不必为这个卦名搬桌子。若要试换座位，先比较新旧位置的视线和通行情况。"],
     ["先看一次现场","从门口走到老板位，留意有没有这个情况。"]
@@ -19811,16 +20031,16 @@ function showOfficeObservation(button){
 
 function sourceOfficeLayoutResultScreen() {
   if (!officeLayoutState.outerTrigram || !officeLayoutState.innerTrigram) {
-    return sourceOfficeLayoutFrame("office52", "办公室布局结果", `
+    return sourceOfficeLayoutFrame("office52", officeText("办公室布局结果"), `
       <section class="office-layout-panel hero">
-        <span class="office-layout-kicker">还没开始查询</span>
-        <h2 class="office-layout-title">先对准指南针</h2>
-        <p class="office-layout-copy">定好方向，先点老板位，再点大门。</p>
+        <span class="office-layout-kicker">${officeText("还没开始查询")}</span>
+        <h2 class="office-layout-title">${officeText("先对准指南针")}</h2>
+        <p class="office-layout-copy">${officeText("定好方向，先点老板位，再点大门。")}</p>
       </section>
       <section class="office-layout-panel">
         <div class="office-layout-buttons">
-          <button type="button" class="office-layout-button primary" data-route="screen-50">去办公室布局</button>
-          <button type="button" class="office-layout-button ghost" data-route="screen-51">先看说明</button>
+          <button type="button" class="office-layout-button primary" data-route="screen-50">${officeText("去办公室布局")}</button>
+          <button type="button" class="office-layout-button ghost" data-route="screen-51">${officeText("先看说明")}</button>
         </div>
       </section>
     `, "", "", { backAttrs: 'data-route="screen-50" aria-label="返回"' });
@@ -19829,11 +20049,11 @@ function sourceOfficeLayoutResultScreen() {
   const fieldReading=officeFieldReading(reading);
   const imageSrc = getYijingHexagramImageSrc(reading.hexNo);
   const lineHtml = renderOfficeLayoutHexLines(getOfficeLayoutHexLines(reading.outerTrigram, reading.innerTrigram));
-  return sourceOfficeLayoutFrame("office52", "办公室布局结果", `
+  return sourceOfficeLayoutFrame("office52", officeText("办公室布局结果"), `
     <section class="office-layout-panel office-layout-summary-card">
-      <span class="office-layout-kicker">${escapeHtml(getOfficeLayoutTrigramMeta(reading.outerTrigram).direction)}门向 · ${escapeHtml(getOfficeLayoutTrigramMeta(reading.innerTrigram).direction)}老板位</span>
-      <h2>第 ${escapeHtml(reading.hexNo)} 卦 · ${escapeHtml(reading.hexName)}</h2>
-      <button class="trial-launch" type="button" data-action="office-trial">试换座位 ↗</button>
+      <span class="office-layout-kicker">${isWentianEnglishUi()?officeEnglishTitle(reading):`${escapeHtml(getOfficeLayoutTrigramMeta(reading.outerTrigram).direction)}门向 · ${escapeHtml(getOfficeLayoutTrigramMeta(reading.innerTrigram).direction)}老板位`}</span>
+      <h2>${isWentianEnglishUi()?"Hexagram "+Number(reading.hexNo):`第 ${escapeHtml(reading.hexNo)} 卦 · ${escapeHtml(reading.hexName)}`}</h2>
+      <button class="trial-launch" type="button" data-action="office-trial">${officeText("试换座位 ↗")}</button>
       <div class="office-layout-hex-hero">
         <div class="office-layout-hex-image-wrap">
           ${imageSrc
@@ -19841,7 +20061,7 @@ function sourceOfficeLayoutResultScreen() {
             : `<div class="office-layout-hex-image office-layout-hex-image-empty">${escapeHtml(reading.hexName)}</div>`}
         </div>
         <div class="office-layout-hex-lines-card" aria-label="${escapeHtml(`第 ${reading.hexNo} 卦六爻`)}">
-          <span>六爻卦象</span>
+          <span>${officeText("六爻卦象")}</span>
           <div class="office-layout-hex-lines">${lineHtml || '<i class="is-gap"></i><i class="is-gap"></i><i class="is-gap"></i><i class="is-gap"></i><i class="is-gap"></i><i class="is-gap"></i>'}</div>
         </div>
       </div>
@@ -19866,10 +20086,10 @@ function sourceOfficeLayoutResultScreen() {
     </section>
     `}
     <section class="office-layout-panel office-next">
-      <h3>下一步</h3>
+      <h3>${officeText("下一步")}</h3>
       <div class="office-layout-buttons">
-        <button type="button" class="office-layout-button primary" data-route="screen-50">继续调整</button>
-        <button type="button" class="office-layout-button ghost" data-route="screen-51">查看使用说明</button>
+        <button type="button" class="office-layout-button primary" data-route="screen-50">${officeText("继续调整")}</button>
+        <button type="button" class="office-layout-button ghost" data-route="screen-51">${officeText("查看使用说明")}</button>
       </div>
     </section>
   `, "", "", { backAttrs: 'data-route="screen-50" aria-label="返回"' });
@@ -19909,7 +20129,7 @@ function bindOfficeCompass(panel,onLock){
     ready=false;
     firstAt=null;
     panel.classList.remove("north-ready");
-    if(panel.dataset.mode==="north")panel.querySelector(".room-tip").textContent="先对准指南针";
+    if(panel.dataset.mode==="north")panel.querySelector(".room-tip").textContent=officeText("先对准指南针");
     button.disabled=true;
   }
   function reset(message){
@@ -19919,7 +20139,7 @@ function bindOfficeCompass(panel,onLock){
     north.disabled=true;
     dial.style.opacity=".45";
     text.textContent=message;
-    button.textContent="重试指南针";
+    button.textContent=officeText("重试指南针");
     button.disabled=false;
   }
   function display(){
@@ -19939,20 +20159,20 @@ function bindOfficeCompass(panel,onLock){
     dial.setAttribute("transform","rotate("+turn+" 170 170)");
     letters.forEach((el,i)=>el.setAttribute("transform","rotate("+(-turn-i*90)+")"));
     const title=panel.querySelector(".room-tip");
-    if(ready!==panel.classList.contains("north-ready"))title.textContent=ready?"指南针已对准":"先对准指南针";
+    if(ready!==panel.classList.contains("north-ready"))title.textContent=ready?officeText("指南针已对准"):officeText("先对准指南针");
     panel.classList.toggle("north-ready",ready);
-    const label=ready?"保持手机不动":firstAt!==null||Math.abs(rotation)<=6?"正在确认方向":rotation<0?"↶ 向左转动手机":"↷ 向右转动手机";
+    const label=ready?officeText("保持手机不动"):firstAt!==null||Math.abs(rotation)<=6?officeText("正在确认方向"):rotation<0?officeText("↶ 向左转动手机"):officeText("↷ 向右转动手机");
     if(text.textContent!==label)text.textContent=label;
     button.disabled=!ready;
     north.disabled=false;
-    if(button.textContent!=="确认方向")button.textContent="确认方向";
+    if(button.textContent!==officeText("确认方向"))button.textContent=officeText("确认方向");
   }
   north.onclick=()=>{
     if(heading===null||pending!==null)return;
     clearAlignment();
     offset=-heading;
     restore.hidden=false;
-    note.textContent="已设北向参考，离开本页后自动恢复。";
+    note.textContent=officeText("已设北向参考，离开本页后自动恢复。");
     display();
   };
   restore.onclick=()=>{
@@ -19974,12 +20194,12 @@ function bindOfficeCompass(panel,onLock){
     const rad=Math.PI/180;
     const beta=(event.beta??0)*rad, gamma=(event.gamma??0)*rad;
     if(Math.cos(beta)*Math.cos(gamma)<Math.cos(30*rad)){
-      reset("请平放手机，再测方向");
+      reset(officeText("请平放手机，再测方向"));
       return;
     }
     const accuracy=event.webkitCompassAccuracy;
     if(ios&&Number.isFinite(accuracy)&&(accuracy<0||accuracy>20)){
-      reset("精度低，请远离磁性物品");
+      reset(officeText("精度低，请远离磁性物品"));
       return;
     }
     // Project the screen's top edge normal onto the horizontal plane (Z-X-Y).
@@ -19999,7 +20219,7 @@ function bindOfficeCompass(panel,onLock){
     angle=screenAngle;
     lastAt=now;
     clearTimeout(timer);
-    timer=setTimeout(()=>reset("请轻转手机"),10000);
+    timer=setTimeout(()=>reset(officeText("请轻转手机")),10000);
     const delta=getCompassDeltaDegrees(heading,raw);
     if(heading===null)heading=raw;
     else if(Math.abs(delta)>15){
@@ -20007,8 +20227,8 @@ function bindOfficeCompass(panel,onLock){
       if(pending===null||Math.abs(getCompassDeltaDegrees(pending,raw))>12){
         pending=raw;
         clearAlignment();
-        text.textContent="请稍停稳";
-        button.textContent="确认方向";
+        text.textContent=officeText("请稍停稳");
+        button.textContent=officeText("确认方向");
         north.disabled=true;
         return;
       }
@@ -20022,23 +20242,23 @@ function bindOfficeCompass(panel,onLock){
   }
   async function start(){
     if(manual||closed)return;
-    reset("平放手机，让北字朝上");
+    reset(officeText("平放手机，让北字朝上"));
     button.disabled=true;
-    button.textContent="正在定位…";
+    button.textContent=officeText("正在定位…");
     try{
       if(typeof api.requestPermission==="function"&&await api.requestPermission(true)!=="granted"){
-        if(!closed&&!manual)reset("未授权，可手动定位");
+        if(!closed&&!manual)reset(officeText("未授权，可手动定位"));
         return;
       }
       if(closed||manual)return;
       window.addEventListener("deviceorientationabsolute",read,true);
       window.addEventListener("deviceorientation",read,true);
       listening=true;
-      timer=setTimeout(()=>reset("暂无读数，可手动定位"),4000);
-    }catch{if(!closed&&!manual)reset("未获取方向，可手动定位");}
+      timer=setTimeout(()=>reset(officeText("暂无读数，可手动定位")),4000);
+    }catch{if(!closed&&!manual)reset(officeText("未获取方向，可手动定位"));}
   }
   function visibility(){
-    if(!manual&&listening&&document.hidden)reset("请平放手机测向");
+    if(!manual&&listening&&document.hidden)reset(officeText("请平放手机测向"));
   }
   function lock(){
     manual=true;
@@ -20053,13 +20273,13 @@ function bindOfficeCompass(panel,onLock){
     if(ready&&!manual&&performance.now()-lastAt<10000)lock();
   };
   document.addEventListener("visibilitychange",visibility);
-  const rotated=()=>{if(!manual&&listening)reset("方向已变，请平放手机");};
+  const rotated=()=>{if(!manual&&listening)reset(officeText("方向已变，请平放手机"));};
   window.screen.orientation?.addEventListener?.("change",rotated);
   window.addEventListener("orientationchange",rotated);
   if(!manual){
     if(!api||!window.isSecureContext){
       button.hidden=correction.hidden=true;
-      text.textContent="请将手机顶端朝北，手动定位";
+      text.textContent=officeText("请将手机顶端朝北，手动定位");
     }else if(typeof api.requestPermission!=="function")start();
   }
   return ()=>{
@@ -20104,19 +20324,19 @@ function initOfficeLayoutHomeScreen(){
       const i=Number(tab.dataset.step);
       tab.disabled=locating||(i===0&&!draft.innerTrigram);
       tab.setAttribute("aria-pressed",String(!confirming&&i===step));
-      tab.querySelector("b").textContent=OFFICE_LAYOUT_TRIGRAMS[indices[i]]?.direction || "待选";
+      tab.querySelector("b").textContent=officeText(OFFICE_LAYOUT_TRIGRAMS[indices[i]]?.direction) || officeText("待选");
     });
     panel.querySelectorAll("[data-dir]").forEach((btn,i)=>{
       btn.disabled=locating;
       btn.setAttribute("aria-pressed",String(confirming?indices.includes(i):indices[step]===i));
-      const tag = [indices[0]===i?"门":"",indices[1]===i?"座":""].filter(Boolean).join("·");
+      const tag = [indices[0]===i?officeText("门"):"",indices[1]===i?officeText("座"):""].filter(Boolean).join("·");
       btn.dataset.mark=tag;
-      btn.setAttribute("aria-label",OFFICE_LAYOUT_TRIGRAMS[i].direction+(tag?" · "+tag:""));
+      btn.setAttribute("aria-label",officeText(OFFICE_LAYOUT_TRIGRAMS[i].direction)+(tag?" · "+tag:""));
     });
     const ready=!!(draft.outerTrigram&&draft.innerTrigram);
-    const tip=locating?"先对准指南针":preview?(preview.field?"老板位":"大门")+" · "+OFFICE_LAYOUT_TRIGRAMS[preview.index].direction:
-      confirming?"核对布局":step?"点选老板位":"点选大门朝向";
-    if(!locating)panel.querySelector(".aim-status").textContent=confirming?"点下方方位可修改":step?"从办公室中心看，老板椅在哪边？":"站在门内往外看，大门朝哪边？";
+    const tip=locating?officeText("先对准指南针"):preview?(preview.field?officeText("老板位"):officeText("大门"))+" · "+officeText(OFFICE_LAYOUT_TRIGRAMS[preview.index].direction):
+      confirming?officeText("核对布局"):step?officeText("点选老板位"):officeText("点选大门朝向");
+    if(!locating)panel.querySelector(".aim-status").textContent=confirming?officeText("点下方方位可修改"):step?officeText("从办公室中心看，老板椅在哪边？"):officeText("站在门内往外看，大门朝哪边？");
     const prompt=panel.querySelector(".room-tip");
     if(prompt.textContent!==tip)prompt.textContent=tip;
     const bearing=panel.querySelector(".room-bearing");
@@ -20146,6 +20366,7 @@ function initOfficeLayoutHomeScreen(){
       edits.push({step,state:{...draft}});
       draft[fields[step]]=gua;
       draft.activeCaseId="";
+      draft.conversationId=makeWentianUuid();
     }
     if(draft.innerTrigram&&draft.outerTrigram){
       panel.dataset.mode="confirm";
@@ -21110,44 +21331,6 @@ function renderWentianPolishedScreen(screen) {
   if (no === 30) return sourcePaymentScreen();
   if (no === 33) return sourceMembershipScreen();
   if (no === 49) return sourceHepanResultScreen();
-  if (no === 8) {
-    const paragraphs = [
-      ["核心结论", "你的命盘不是单一路线，而是“先观察、后出手”的结构。真正适合你的节奏，是先把信息摸透，再用稳定执行换结果。"],
-      ["性格优势", "思考细密，能抓到别人忽略的线索。遇到复杂问题时，反而比简单重复的任务更能发挥。"],
-      ["隐性风险", "容易在关键节点想太多，迟迟不愿下注。越重要的事情，越需要把判断拆成小步骤去验证。"],
-      ["事业建议", "适合做需要判断、整合、表达的工作。近期不要频繁换方向，先把一个可见成果做厚。"],
-      ["感情建议", "关系里要少用试探，多说真实需求。你适合稳定、讲信用、能一起规划生活的人。"],
-      ["财运建议", "财运来自长期积累，不宜追短线。先守现金流，再考虑扩张。"],
-      ["行动方案", "未来三个月，把精力放在一个主目标上，每周复盘一次，删掉消耗型关系和低回报事项。"]
-    ];
-    const screenHeight = 1490;
-    const firstCardY = 344;
-    const cardStep = 132;
-    const cardHeight = 112;
-    const inputY = firstCardY + paragraphs.length * cardStep + 32;
-    return `
-      ${figBox("wt8-bg", 0, 0, 390, screenHeight, "", "background:#fbf7ef;")}
-      ${wentianSimpleHeader("wt8", "AI长文解读")}
-      ${figBox("wt8-master", 24, 100, 342, 92, "", "border-radius:16px;background:#fff;box-shadow:0 8px 20px rgba(70,45,25,.08);")}
-      ${figImage("wt8-avatar", "../images/wentian-prototype-assets/xu-dashi.webp", 42, 116, 58, 58, "border-radius:29px;object-fit:cover;object-position:center 18%;")}
-      ${figText("wt8-name", "许大师", 116, 122, 120, 17, "#25211d", 800)}
-      ${figText("wt8-desc", "已结合紫微命盘、八字与当前档案生成", 116, 150, 210, 13, "#8d857b", 500)}
-      ${figBox("wt8-question", 42, 222, 306, 88, "", "border-radius:14px;background:#c69a34;box-shadow:0 8px 18px rgba(148,101,25,.16);")}
-      ${figText("wt8-question-text", "请根据我的八字，深度拆解我的核心性格特质、事业机会和近期行动重点。", 62, 246, 266, 14, "#fff", 700, "left", "line-height:1.55;")}
-      ${paragraphs.map(([title, desc], index) => {
-        const y = firstCardY + index * cardStep;
-        return `
-          ${figBox(`wt8-card-${index}`, 24, y, 342, cardHeight, "", "border-radius:14px;background:#fff;box-shadow:0 6px 18px rgba(70,45,25,.07);")}
-          ${figText(`wt8-title-${index}`, title, 44, y + 17, 290, 15, "#25211d", 800)}
-          ${figText(`wt8-desc-${index}`, desc, 44, y + 47, 290, 13, "#625b53", 500, "left", "line-height:1.55;")}
-        `;
-      }).join("")}
-      ${figBox("wt8-input", 24, inputY, 342, 44, "", "border-radius:22px;background:#fff;border:1px solid #eadfce;")}
-      ${figText("wt8-input-text", "继续追问", 48, inputY + 14, 160, 13, "#a09890")}
-      ${figText("wt8-input-plus", "+", 318, inputY + 7, 28, 24, "#c49a34", 800, "center")}
-      ${figButton("wt8-input-hit", 24, inputY, 342, 44, 'data-route="screen-6"')}
-    `;
-  }
   if (no === 9) {
     return sourceWentianChatHistoryScreen();
   }
@@ -21323,7 +21506,7 @@ function renderWentianPolishedScreen(screen) {
 
       ${figBox("wt22-code-clean", 16, 216, 358, 160, "", "border-radius:20px;background:#fff;box-shadow:0 10px 24px rgba(70,45,25,.08);")}
       ${figText("wt22-code-title-clean", "我的邀请码", 34, 240, 100, 13, "#8f867b", 800)}
-      ${figText("wt22-code-num-clean", formatWentianInviteCode(code), 34, 272, 314, 24, "#25211d", 900, "center")}
+      ${figText("wt22-code-num-clean", code ? formatWentianInviteCode(code) : "—", 34, 272, 314, 24, "#25211d", 900, "center")}
       ${figBox("wt22-copy-code-clean", 34, 318, 98, 38, "", "border-radius:19px;background:#d0a03a;")}
       ${figButton("wt22-copy-code-hit-clean", 34, 318, 98, 38, 'data-action="wentian-invite-copy-code"')}
       ${figText("wt22-copy-code-text-clean", "复制码", 34, 330, 98, 12, "#fff", 900, "center")}
@@ -21479,7 +21662,7 @@ function renderWentianPolishedScreen(screen) {
 
       ${figBox("wt24-reward", 24, 556, 342, 288, "", "border-radius:14px;background:#fff;box-shadow:0 8px 20px rgba(70,45,25,.08);")}
       ${figText("wt24-reward-title", "邀请奖励", 44, 580, 120, 16, "#25211d", 800)}
-      ${(showBonus ? [["好友注册", `双方连发 ${rewardDays} 天`, "立即生效"], ["每日到账", `每天各得 ${rewardDaily} 次许大师对话`, "双方同享"], ["奖励说明", "邀请人和注册人都按天发放，次日自动刷新", "自动刷新"]] : (isEn ? [["Sign up", "Use your invite code", "Both"], ["Access", "Check current benefits", "Account"], ["Quota", "No extra campaign credits", "Daily"]] : [["好友注册", "填写邀请码，绑定邀请关系", "双方"], ["会员权益", "推广月登录后免费查看完整结果", "免费"], ["对话次数", "推广月每账号每天100次，不叠加", "零点刷新"]])).map(([title, desc, tag], index) => {
+      ${(showBonus ? [["好友注册", `双方连发 ${rewardDays} 天`, "立即生效"], ["每日到账", `每天各得 ${rewardDaily} 次许大师对话`, "双方同享"], ["奖励说明", "邀请人和注册人都按天发放，次日自动刷新", "自动刷新"]] : (isEn ? [["Sign up", "Use your invite code", "Both"], ["Access", "Check current benefits", "Account"], ["Quota", "100 daily, no extra credits", "Daily"]] : [["好友注册", "填写邀请码，绑定邀请关系", "双方"], ["会员权益", "推广月登录后免费查看完整结果", "免费"], ["对话次数", "推广月每账号每天100次，不叠加", "零点刷新"]])).map(([title, desc, tag], index) => {
         const y = 620 + index * 66;
         return `
           ${figBox(`wt24-reward-dot-${index}`, 44, y + 8, 9, 9, "", "border-radius:5px;background:#d0a03a;")}
@@ -21774,10 +21957,11 @@ function sourceDashboardHomeScreen() {
       ? [dashboardArchiveDisplay.gender, dashboardArchiveDisplay.datetime].filter(Boolean).join(" · ")
       : "先建立命盘档案";
     const dashboardLoginLabel = dashboardAccount.loggedIn ? "已登录" : "未登录";
-    const dashboardArchiveAction = dashboardArchive ? "换档案" : "建档案";
-    const dashboardArchiveRoute = dashboardArchive ? "screen-25" : "screen-26";
+    const en = isWentianEnglishUi();
+    const dashboardArchiveAction = dashboardArchive ? (en?"Switch":"切换档案") : (en?"Files":"看档案");
+    const dashboardArchiveRoute = "screen-25";
     const dashboardFeatures = [
-      ["紫微斗数", "排盘 · AI细读", "01-feature-ziwei-amber.webp", "screen-26"],
+      ["紫微斗数", "排盘 · AI细读", "01-feature-ziwei-amber.webp", dashboardArchive ? "screen-27" : "screen-26"],
       ["合盘分析", "双方命盘合参", "01-feature-hepan-amber.webp", "screen-11"],
       ["六爻占卜", "铜钱起卦", "01-feature-liuyao-amber.webp", "liuyao-v2"],
       ["阳宅地脉", "方位九宫", "01-feature-yangzhai-amber.webp", "screen-42"],
@@ -21796,14 +21980,14 @@ function sourceDashboardHomeScreen() {
       ${figBox("source-1-hero-shine", 218, 84, 170, 170, "", "border-radius:85px;background:rgba(255,232,178,.16);")}
       ${figImage("source-1-hero-master", "../images/wentian-prototype-assets/xu-dashi.webp", 254, 110, 98, 116, "border-radius:18px;object-fit:cover;object-position:center 18%;box-shadow:0 10px 24px rgba(0,0,0,.18);")}
       ${figText("source-1-hero-kicker", "许大师已在线", 36, 118, 118, 12, "#f6d783", 900)}
-      ${figText("source-1-hero-title", "先排盘，后解读", 36, 144, 190, 25, "#fffaf3", 900, "left", "white-space:nowrap;")}
-      ${figText("source-1-hero-copy", "输入年月日时 建立档案", 36, 176, 212, 12, "rgba(255,250,243,.86)", 700, "left", "white-space:nowrap;")}
+      ${figText("source-1-hero-title", dashboardArchive ? (en?"Your chart":"我的命盘") : "先排盘，后解读", 36, 144, 190, 25, "#fffaf3", 900, "left", "white-space:nowrap;")}
+      ${figText("source-1-hero-copy", dashboardArchive ? (en?"Ask about this chart":"按当前档案继续追问") : (en?"Create a chart to ask Master Xu":"填写出生时间，排盘后可追问"), 36, 176, 212, 12, "rgba(255,250,243,.86)", 700, "left", "white-space:nowrap;")}
       ${figBox("source-1-hero-primary", 36, 226, 112, 34, "", "border-radius:17px;background:#fffaf3;")}
-      ${figText("source-1-hero-primary-text", "开始排盘", 36, 236, 112, 12, "#8f3d30", 900, "center")}
-      ${figButton("source-1-hero-primary-hit", 36, 226, 112, 34, 'data-route="screen-26"', "", "z-index:35;")}
+      ${figText("source-1-hero-primary-text", dashboardArchive ? (en?"Continue":"继续解读") : "开始排盘", 36, 236, 112, 12, "#8f3d30", 900, "center")}
+      ${figButton("source-1-hero-primary-hit", 36, 226, 112, 34, dashboardArchive ? 'data-route="screen-4"' : 'data-route="screen-26"', "", "z-index:35;")}
       ${figBox("source-1-hero-secondary", 158, 226, 92, 34, "", "border-radius:17px;background:rgba(255,250,243,.16);border:1px solid rgba(255,250,243,.36);")}
-      ${figText("source-1-hero-secondary-text", dashboardArchive ? "去问他" : "排盘后问", 158, 236, 92, 12, "#fffaf3", 900, "center")}
-      ${figButton("source-1-hero-secondary-hit", 158, 226, 92, 34, getWentianArchiveList().length ? 'data-route="screen-5"' : 'data-route="screen-26"', "", "z-index:35;")}
+      ${figText("source-1-hero-secondary-text", dashboardArchive ? (en?"New chart":"新建命盘") : (en?"Ask Xu":"问许大师"), 158, 236, 92, 12, "#fffaf3", 900, "center")}
+      ${figButton("source-1-hero-secondary-hit", 158, 226, 92, 34, dashboardArchive ? 'data-route="screen-26"' : 'data-route="screen-4"', "", "z-index:35;")}
 
       ${figBox("source-1-archive", 18, 294, 354, 70, "", "border-radius:18px;background:#fffdf8;border:1px solid #eadfce;box-shadow:0 8px 20px rgba(70,45,25,.07);")}
       ${figBox("source-1-archive-mark", 36, 313, 32, 32, "", "border-radius:16px;background:#fff0d6;")}
@@ -21984,7 +22168,7 @@ function getWentianDisplayChartState() {
   const repairedSaved = saved?.chartData
     ? normalizeWentianArchive(archiveFromChartState(saved))
     : null;
-  if (repairedSaved && isWentianArchiveOpenable(repairedSaved)) {
+  if (repairedSaved && !isWentianSeedArchive(repairedSaved) && !isWentianArchiveTombstoned(repairedSaved) && isWentianArchiveOpenable(repairedSaved)) {
     return {
       ...saved,
       archiveId: repairedSaved.id,
@@ -22580,7 +22764,7 @@ function formatWentianCenterClock(value = "") {
 }
 
 function formatWentianClassicTrueSolar(chartData = {}, fallbackTime = "") {
-  const trueSolarClock = formatWentianCenterClock(chartData.trueSolarTime || chartData.solarTime || "");
+  const trueSolarClock = formatWentianCenterClock(chartData.trueSolarTime || "");
   const localClock = formatWentianCenterClock(chartData.localTime || chartData.birthDate || fallbackTime || "");
   const diff = chartData.trueSolarDiff ? `（偏差${chartData.trueSolarDiff}）` : "";
   const solarDay = String(chartData.trueSolarTime || "").slice(0, 10);
@@ -22588,7 +22772,7 @@ function formatWentianClassicTrueSolar(chartData = {}, fallbackTime = "") {
   const shifted = solarDay && localDay && solarDay !== localDay;
   const label = shifted ? (solarDay < localDay ? (isWentianEnglishUi() ? "Prev " : "前日 ") : (isWentianEnglishUi() ? "Next " : "次日 ")) : "";
   if (trueSolarClock) return `${label}${trueSolarClock}${diff}`;
-  return localClock ? `${localClock}（未校正）` : "—";
+  return localClock ? `${localClock}${isWentianEnglishUi()?" (local)":"（未校正）"}` : "—";
 }
 
 function renderWentianClassicGuaRow(label, value) {
@@ -23586,6 +23770,8 @@ function resolveRoute(route) {
   if (clean === "23" || clean === "screen-23") return "screen-22";
   if (clean === "28" || clean === "screen-28" || clean === "coupons") return "screen-31";
   const resolved = routeAliases[clean] || clean || "screen-1";
+  if (/^(?:screen-?)?8$/.test(resolved)) return "screen-4";
+  if (/^(?:screen-?)?24$/.test(resolved) && !hasWentianArchiveAccount()) return "screen-22";
   return /^screen-?(13|14|15|16)$/.test(resolved) ? "screen-1" : resolved;
 }
 
@@ -24372,6 +24558,10 @@ function ensureWentianPhoneFitObserver() {
 
 function navigate(route, push = true, syncHash = true) {
   route = resolveRoute(route);
+  if (/^screen-?27$/.test(route) && !getWentianDisplayChartState()) {
+    route = "screen-26";
+    if (/^#screen-?27$/.test(location.hash)) history.replaceState(history.state, "", "#screen-26");
+  }
   if (route === "screen-40" && ["screen-26", "screen-27"].includes(state.route)
       && !getWentianExternalReturnUrl(getWentianAuthReturnState())) {
     setWentianAuthReturnState({ source: "chart_reading", after: "chart", returnRoute: state.route });
@@ -24443,6 +24633,15 @@ function navigate(route, push = true, syncHash = true) {
     if (screen.no === 27) window.setTimeout(initWentianClassicChartScreen, 0);
     if (screen.no === 46) window.setTimeout(initLiurenScreen, 0);
     if (screen.no === 50) window.setTimeout(initOfficeLayoutHomeScreen, 0);
+    if ([3, 5, 10, 11, 25].includes(screen.no) && !hasWentianArchiveAccount()) {
+      window.offerGuestArchives?.("mobile", {
+        active: () => state.route === route && !hasWentianArchiveAccount(),
+        deleted: readWentianArchiveTombstones,
+        valid: item => !!item.chartData && !isWentianSeedArchive(item) &&
+          isWentianArchiveOpenable(item) && !isWentianArchiveTombstoned(item),
+        refresh: () => navigate(route, false),
+      });
+    }
     if (screen.no === 49) window.setTimeout(initWentianHepanAiJudgement, 0);
     if (screen.no === 37) window.setTimeout(initWentianLanguageDialog, 0);
     const currentHashRoute = normalizeRoute(location.hash.slice(1));
@@ -25099,16 +25298,17 @@ document.addEventListener("click", (event) => {
     const status=shelf.querySelector("[role=status]");
     if(earlyAction==="office-save"){
       if(officeLayoutState.cases.length>=OFFICE_LAYOUT_MAX_CASES){
-        status.textContent="本机最多保存 6 个方案，请先删除一个。";
+        status.textContent=officeText("本机最多保存 6 个方案，请先删除一个。");
         return;
       }
       const entry=saveCurrentOfficeCase();
-      if(!entry){status.textContent="未能保存，请检查浏览器存储权限。";return;}
+      if(!entry){status.textContent=officeText("未能保存，请检查浏览器存储权限。");return;}
     }else{
       const id=earlyActionTarget.dataset.caseId;
       const item=officeLayoutState.cases.find(c=>c.id===id);
-      if(!item||!window.confirm("删除本机方案「"+item.title+"」？"))return;
-      if(!deleteOfficeLayoutCase(id)){status.textContent="删除失败，请重试。";return;}
+      if(!item||!window.confirm(isWentianEnglishUi()?"Delete "+officeEnglishTitle(item)+" and its local chat?":"删除本机方案「"+item.title+"」和对应追问？"))return;
+      if(!deleteOfficeLayoutCase(id)){status.textContent=officeText("删除失败，请重试。");return;}
+      clearOfficeChats(item);
     }
     shelf.outerHTML=officeShelf(state.route==="screen-52",!!shelf.querySelector("details[open]"));
     return;
@@ -25304,6 +25504,14 @@ document.addEventListener("click", (event) => {
   if (action?.startsWith("wentian-about-")) {
     handleWentianAboutAction(action);
     return;
+  }
+  if (["wentian-invite-copy-code","wentian-invite-copy-link","wentian-invite-share"].includes(action)) {
+    if (!requireWentianInviteAccount()) return;
+    if (!getWentianInviteCode()) {
+      if (!wentianInviteState.loading) hydrateWentianInvite({force:true,rerender:true});
+      setWentianInviteStatus(isWentianEnglishUi() ? "Syncing code. Try again shortly." : "邀请码同步中，请稍后重试。");
+      return;
+    }
   }
   if (action === "wentian-invite-copy-code") {
     if (!requireWentianInviteAccount()) return;

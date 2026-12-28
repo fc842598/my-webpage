@@ -248,7 +248,12 @@ function syncLiuyaoAcquisitionAttribution() {
   if (!token || !context) return;
   postJson('/api/analytics/attribution', context, 6000).catch(() => {});
 }
-async function refreshRemoteQuota(currentQuota) {
+async function loadInitialQuota() {
+  // Only retry a read. A question submission can consume a use.
+  try { return await refreshRemoteQuota(null, 5500); }
+  catch (_) { return refreshRemoteQuota(null, 8500); }
+}
+async function refreshRemoteQuota(currentQuota, timeout = 10000) {
   const clientId = getClientId();
   const data = await postJson('/api/ai/liuyao-question', {
     action: 'quota',
@@ -257,7 +262,7 @@ async function refreshRemoteQuota(currentQuota) {
       type: 'liuyao_quota',
       clientId
     }
-  }, 15000);
+  }, timeout);
   if (data?.ok === false || !data?.quota) throw new Error('Quota temporarily unavailable');
   return data?.quota ? mergeQuota(currentQuota, data.quota) : normalizeQuota(currentQuota);
 }
@@ -736,15 +741,40 @@ function TabBar() {
 }
 
 /* ─── Step 0: Question ─── */
+// The question and all six casts work even while the optional renderer loads.
+function useShellScene(holder, scene, setFlat, previous) {
+  const latest = useRef(previous);
+  latest.current = previous;
+  useEffect(() => {
+    const element = holder.current;
+    function start() {
+      if (scene.current || !element?.clientHeight || !window.THREE || !window.TurtleScene) return;
+      try {
+        scene.current = window.TurtleScene(element);
+        if (latest.current?.coins) scene.current.showResult(latest.current.coins);
+        setFlat(false);
+      } catch (_) {
+        scene.current?.dispose();
+        scene.current = null;
+        element.replaceChildren();
+        setFlat(true);
+      }
+    }
+    window.addEventListener('liuyao-three-ready', start);
+    start();
+    if (!scene.current) setFlat(true);
+    return () => {
+      window.removeEventListener('liuyao-three-ready', start);
+      scene.current?.dispose();
+      scene.current = null;
+    };
+  }, []);
+}
+
 function QuietShell(){
   const holder=useRef(null), scene=useRef(null);
   const [flat,setFlat]=useState(false);
-  useEffect(()=>{
-    if(!window.TurtleScene || !holder.current?.clientHeight){setFlat(true);return;}
-    try{scene.current=window.TurtleScene(holder.current);}
-    catch(e){holder.current.replaceChildren();setFlat(true);}
-    return ()=>scene.current?.dispose();
-  },[]);
+  useShellScene(holder,scene,setFlat);
   const en=document.documentElement.lang==='en'||new URLSearchParams(location.search).get('lang')==='en';
   return React.createElement('button',{type:'button',className:'quiet-shell',disabled:flat,
     onClick:()=>scene.current?.nudge(.48,.86),'aria-label':en?'Touch the shell':'轻触龟甲，不消耗次数'},
@@ -925,16 +955,7 @@ function ShakeScene({ onlinePhase, coins, results, onTrigger, onTossComplete, sh
   const [waiting,setWaiting] = useState(false);
   const reduced = matchMedia('(prefers-reduced-motion:reduce)').matches;
 
-  useEffect(() => {
-    try {
-      scene.current = window.TurtleScene(mount.current);
-      if (done) scene.current.showResult(results[5].coins);
-    } catch (_) {
-      mount.current.replaceChildren();
-      setFlat(true);
-    }
-    return () => scene.current?.dispose();
-  }, []);
+  useShellScene(mount,scene,setFlat,results[count-1]);
 
   const trigger = useCallback(() => {
     if (busy || done || locked.current || document.hidden) return;
@@ -1639,7 +1660,7 @@ function App() {
   }, []);
   useEffect(() => {
     let alive = true;
-    refreshRemoteQuota(null).then(nextQuota => {
+    loadInitialQuota().then(nextQuota => {
       if (!alive) return;
       setQuota({ ...nextQuota, syncPending: false, syncError: false });
       saveStoredQuota(nextQuota);
