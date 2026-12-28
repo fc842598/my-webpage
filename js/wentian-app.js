@@ -10554,6 +10554,7 @@ function shouldSuppressWentianRouteClick(event) {
 }
 
 function handleWentianRoutePointerCapture(event) {
+  if(event.target.closest?.(".office-chat, .office-trial"))return;
   if (event.pointerType === "mouse" && event.button !== 0) return;
   if (event.target.closest?.("input, textarea, select, [contenteditable='true']")) return;
   if (event.target.closest?.('.wentian-floating-profile-confirm [data-action="wentian-profile-confirm"]')) {
@@ -19502,7 +19503,7 @@ function officePlan() {
   const direction=g=>g ? getOfficeLayoutTrigramMeta(g).direction : "待选";
   const editing=officeEditingSavedCase;
   officeEditingSavedCase=false;
-  return `<div class="room-picker" data-mode="${editing?"edit":"north"}" data-stage="0">
+  return `<div class="room-picker" data-mode="${editing?"confirm":"north"}" data-stage="0">
     <div class="office-progress">${["指南针","老板位","大门"].map((label,i)=>`<span><i>${i+1}</i>${label}</span>`).join("")}</div>
     <h2 class="room-tip">先对准指南针</h2>
     <div class="aim-status" role="status">平放手机，让北字朝上</div>
@@ -19556,7 +19557,7 @@ function officePlan() {
     </div>
     <button type="button" class="office-layout-button primary" data-capture>开启指南针</button>
     <div class="room-tabs">${[1,0].map(i=>`<button type="button" data-step="${i}"><small>${i?"老板位":"大门"}</small><b>${direction(i?seat:door)}</b></button>`).join("")}</div>
-    <button type="button" class="office-layout-button primary" data-action="office-layout-query" hidden>查看解读</button>
+    <button type="button" class="office-layout-button primary" data-office-confirm hidden>确认解读</button>
     <div class="room-tools">
       <button type="button" data-previous hidden data-route="screen-52">上次解读</button>
       <button type="button" data-undo hidden>上一步</button>
@@ -19586,7 +19587,7 @@ function sourceOfficeLayoutGuideScreen() {
     <section class="office-layout-guide-grid">
       <article class="office-layout-guide-step"><i>01</i><div><strong>对准指南针</strong><p>按提示转动手机，四个方向对齐后点“确认方向”。保持手机不动。</p></div></article>
       <article class="office-layout-guide-step"><i>02</i><div><strong>选老板位</strong><p>从办公室中心看，点老板椅所在的方位。看椅子的位置，不看人朝哪儿坐。</p></div></article>
-      <article class="office-layout-guide-step"><i>03</i><div><strong>选大门</strong><p>点大门所在方位，即可查看解读。取卦按门向为外卦，若门斜开，请选门朝外的方向。</p></div></article>
+      <article class="office-layout-guide-step"><i>03</i><div><strong>选大门</strong><p>选大门朝外的方向。核对图上的门和座位，点“确认解读”。</p></div></article>
     </section>
     <section class="office-layout-panel">
       <h3>手动定位</h3>
@@ -19598,38 +19599,192 @@ function sourceOfficeLayoutGuideScreen() {
   `, "", "", { backAttrs: 'data-route="screen-50" aria-label="返回"' });
 }
 
-// 《天纪》视频同步文稿 p.261 (lines 3865–3873). Three office examples only.
-// Lines 3884–3886 discuss 否 and courtesy. Keep applications outside the excerpts.
+// Short applications, in King Wen order. The lecture gives office examples for 11, 12 and 46.
+const OFFICE_SHORT_READINGS=[
+  "天行健，贵在不息。定下的事，谁来跟进，何时回报，要交代清楚。",
+  "地势坤，重在承接。老板交代下去，先看有没有人接得住。",
+  "屯，难在起头。新客进门，先让他看得见接待的人。",
+  "蒙，贵在有人指点。新人遇到不懂的事，知道去哪里问吗？",
+  "需，等得有准备。客人候谈的地方，别挡着进出的路。",
+  "讼，争在各执一词。有分歧的事，留个能坐下单谈的地方。",
+  "师，众人听令，贵在号令一致。同一件事，谁拍板要说清。",
+  "比，贵在亲近。常要商量的人，彼此找得方便吗？",
+  "小畜，积少成多。先理顺每天最常走的一条路。",
+  "履，行事有分寸。来客能到接待处，机密文件却不该一进门就看见。",
+  "天地相交，上下相通。老板肯听意见，也要有决断，柔中要带刚。",
+  "天地不交，下情难上达。要解这个否，先从礼做起，让人敢说真话。",
+  "同人，贵在同心。几个人商量同一件事，要有能围坐的地方。",
+  "大有，贵在善用。共用的好位置，先留给最常用它的人。",
+  "谦，取有余补不足。主位若占了通道，先给来往的人让路。",
+  "豫，先有准备，临事才从容。客人一多，等候和通行能分开吗？",
+  "随，顺势而行。先看大家平常怎么走，再定桌椅怎么摆。",
+  "蛊，积久成弊。总被杂物堵住的地方，先看收纳设得对不对。",
+  "临，重在走近。老板从座位出来，能方便地到一线了解情况吗？",
+  "观，先看清再定。到门口站一站，看客人第一眼能找到谁。",
+  "噬嗑，有阻才要咬开。进门到主位，先找出最碍事的那一处。",
+  "贲，文饰要有用。门口的装饰再好，也别遮住指引。",
+  "剥，先护根基。收掉闲置的桌柜，把通道留出来。",
+  "复，回到正轨。试过新位置不方便，就对照原位再走一次。",
+  "无妄，照实看。先坐到主位上，听听开关门到底有多响。",
+  "大畜，重在积蓄。常用资料放手边，存档资料另放一处。",
+  "颐，慎言语。谈人事、谈报酬，门外听得见吗？",
+  "大过，栋梁负重。接待、开会、办公挤在一处，先分开最忙的两项。",
+  "重坎，险在一关接一关。沿路走一遍，看看哪几处需要绕行。",
+  "重离，贵在明。坐到主位看屏幕，留意窗光有没有反射刺眼。",
+  "咸，重在感应。同事有事来请示，老板坐着能及时察觉吗？",
+  "恒，贵在长久。选座位，要看一整天的光线和声响。",
+  "遁，知进退。需要专心时，主位能避开门口的人流吗？",
+  "大壮，有力也要守分寸。主桌再大，也得留够起身和通行的地方。",
+  "晋，明出地上。工作进展，负责的人能及时报到主位吗？",
+  "明夷，明藏地下。站在门口，看得到主位屏幕上的内容吗？",
+  "家人，各安其位。接待、办公、会谈，各有地方，互不打扰。",
+  "睽，异中求同。意见不同的两方，找张能平等对坐的桌子再谈。",
+  "蹇，前路受阻。走到主位要反复绕行，先看能否换一条路。",
+  "解，先消除阻碍。门扇、椅背、过道，哪处打架就先挪哪处。",
+  "损，减有余。撤掉不常用的椅子，看看过道是否宽松些。",
+  "益，把好处给到用得着的人。共用设备放哪儿，能让大家少走几步？",
+  "夬，贵在决断。事情报到主位，谁答复、何时答复，要定下来。",
+  "姤，不期而遇。临时来客进门，有人能先接一下吗？",
+  "萃，人聚在一起。人多时，接待处还能留出一条通路吗？",
+  "地中生木，升在积小成大。大门仍在西南，老板位从西北移到东南，泰就变成升。",
+  "困，空间受限。先看椅子拉开以后，后面还能不能过人。",
+  "井，供众人取用。取水、打印，是否每次都要经过主位？",
+  "革，变要得时。要换位置，先选一天试坐，再动大件家具。",
+  "鼎，重在稳当。主桌、会客位和通道，三处能否各得其所？",
+  "震，动而有备。开门声一响，最容易打断谁的工作？",
+  "艮，止得其所。来客走到哪里该停下，入口处要看得明白。",
+  "渐，循序而进。先试一个座向，再决定整张桌子要不要移。",
+  "归妹，讲先后次序。来客先见接待，再到主位，路线顺不顺？",
+  "丰，盛时看承载。挑一天最忙的时候，看入口会不会堵。",
+  "旅，客在异地。第一次来的人，有没有地方等、有人接应？",
+  "重巽，申明号令。老板交代的事，传到经手人那里有没有走样？",
+  "重兑，贵在交流。坐下来谈话，双方听得清，旁人又不受扰吗？",
+  "涣，散了要聚。各处传来的消息，最后由谁汇总给老板？",
+  "节，贵在有度。会客区与办公区之间，有没有清楚的界线？",
+  "中孚，信在言行相符。答应来客的事，谁负责回话？",
+  "小过，小事宜细察。开门、拉椅、转身各试一次，看看哪里碰着。",
+  "既济，事成还要防乱。布局定好，再趁人多时走一遍。",
+  "未济，差在最后一步。试坐之后，再请同事从门口走到桌前核对。",
+];
+
+const officeConversations=new WeakMap();
+function askOfficeMaster(button){
+  if(!canQueryOfficeLayout()||document.querySelector(".office-chat"))return;
+  const {outerTrigram,innerTrigram,hexName,hexNo}=getOfficeLayoutReading();
+  const door=getOfficeLayoutTrigramMeta(outerTrigram).direction;
+  const seat=getOfficeLayoutTrigramMeta(innerTrigram).direction;
+  const officeLayout={outerTrigram,innerTrigram,hexName,hexNo:Number(hexNo),door,seat};
+  let chat=officeConversations.get(button);
+  if(!chat||chat.hexName!==hexName){
+    chat={id:makeWentianUuid(),hexName,messages:[],draft:"",busy:false};
+    officeConversations.set(button,chat);
+  }
+  const dialog=document.createElement("dialog");
+  dialog.className="office-chat";
+  dialog.setAttribute("aria-labelledby","office-chat-title");
+  dialog.innerHTML=`<header><strong id="office-chat-title">徐大师</strong>
+    <button type="button" data-close>返回解读</button></header>
+    <div class="office-context">老板位${seat} · 门向${door} · ${escapeHtml(hexName)}</div>
+    <div role="log" aria-live="polite"></div>
+    <form><input type="text" aria-label="追问徐大师" maxlength="500" placeholder="想问什么？" enterkeyhint="send" autocomplete="off">
+      <button type="submit">发送</button></form>`;
+  const log=dialog.querySelector('[role="log"]');
+  const form=dialog.querySelector("form");
+  const input=form.querySelector("input");
+  const send=form.querySelector("button");
+  input.value=chat.draft;
+  function draw(){
+    function bubble(text,kind){
+      const p=document.createElement("p");
+      p.className=kind;
+      p.textContent=text;
+      log.append(p);
+    }
+    input.value=chat.draft;
+    input.readOnly=chat.busy;
+    log.replaceChildren();
+    if(!chat.messages.length&&!chat.error)bubble("想问现在的布局，还是换个座位会怎样？","guide");
+    for(const row of chat.messages)bubble(row.text,row.kind);
+    if(chat.busy)bubble("正在解读…","guide");
+    if(chat.error)bubble(chat.error,"problem");
+    log.scrollTop=log.scrollHeight;
+    send.disabled=chat.busy||!input.value.trim();
+  }
+  chat.draw=draw;
+  input.oninput=()=>{
+    chat.draft=input.value;
+    send.disabled=chat.busy||!input.value.trim();
+  };
+  form.onsubmit=async event=>{
+    event.preventDefault();
+    const message=chat.draft.trim();
+    if(!message||chat.busy)return;
+    chat.busy=true;
+    chat.error="";
+    input.value=chat.draft="";
+    chat.messages.push({kind:"mine",text:message});
+    draw();
+    try{
+      const data=await wentianPostJson("/api/ai/chat/send",{
+        chatMode:"office",chartRecordId:chat.id,officeLayout,message,
+        responseLanguage:"zh",transientState:chat.transient||null
+      },90000,0);
+      if(!data.reply?.trim())throw new Error("empty");
+      chat.transient=data.transientState||null;
+      chat.messages.push({kind:"answer",text:data.reply});
+      if(data.quota)setWentianQuota(data.quota);
+    }catch(err){
+      chat.messages.pop();
+      chat.draft=message;
+      chat.error=err.code==="INVALID_OFFICE_LAYOUT"?"请返回重新确认布局。":"暂时没收到回答，请重试。";
+    }finally{
+      chat.busy=false;
+      chat.draw?.();
+    }
+  };
+  const viewport=window.visualViewport;
+  const fitKeyboard=()=>{
+    if(!viewport)return;
+    const bottom=Math.max(0,window.innerHeight-viewport.height-viewport.offsetTop);
+    dialog.style.marginBottom=bottom+"px";
+    dialog.style.maxHeight=Math.max(0,viewport.height-8)+"px";
+    log.scrollTop=log.scrollHeight;
+  };
+  viewport?.addEventListener("resize",fitKeyboard);
+  viewport?.addEventListener("scroll",fitKeyboard);
+  const close=()=>dialog.close();
+  const closeOnLeave=()=>{if(!button.isConnected||state.route!=="screen-52")close();};
+  dialog.querySelector("[data-close]").onclick=close;
+  dialog.onclose=()=>{
+    window.removeEventListener("hashchange",closeOnLeave);
+    viewport?.removeEventListener("resize",fitKeyboard);
+    viewport?.removeEventListener("scroll",fitKeyboard);
+    if(chat.draw===draw)chat.draw=null;
+    dialog.remove();
+  };
+  dialog.onclick=e=>e.stopPropagation();
+  window.addEventListener("hashchange",closeOnLeave);
+  document.body.append(dialog);
+  dialog.showModal();
+  fitKeyboard();
+  draw();
+}
+
 function officeFieldReading(reading){
-  const {outerTrigram:outer,innerTrigram:inner,hexName}=reading;
+  const {outerTrigram,innerTrigram,hexName,hexNo}=reading;
+  if(isWentianEnglishUi())return "";
   const check=window.OFFICE_FIELD_CHECKS?.[hexName];
-  if(!check||isWentianEnglishUi())return "";
-  const examples={
-    "天地否":"乾在上，坤在下。天往上，地往下，彼此不交。倪海厦讲“否”时，举了下面的人有话不敢说、上面的人听不到实情的例子。",
-    "地天泰":"坤在上，乾在下。倪海厦讲“泰”，重在天地相交、上下相通。他也提醒，处事要柔中带刚。",
-    "地风升":"门同样朝西南，主位在西北是地天泰。若把主位移到东南，内卦就由乾变巽，成了地风升。"
-  };
-  const images={乾:"天",坤:"地",震:"雷",巽:"风",坎:"水",离:"火",艮:"山",兑:"泽"};
-  const door=getOfficeLayoutTrigramMeta(outer).direction;
-  const seat=getOfficeLayoutTrigramMeta(inner).direction;
-  const walkthrough={
-    "天地否":"从接待位走到老板位，途中要经过几个人？如果客户正在旁边，接待人有没有地方能私下说明情况？先找一个能单独说话的位置，再试着传一次消息。",
-    "地天泰":"请接待人把一项改期要求送到主位，再把答复带回接待位。两边都说得清谁通知客户、什么时候通知，这趟交接才算走完。",
-    "地风升":"假设把主位从西北换到东南，先在两个位置各坐几分钟。让同事从接待处来请示一次，比较经过多少工位、是否打断会谈，再决定要不要搬。"
-  };
-  const site=walkthrough[hexName]||`站在门内朝${door}看，确认这是门朝外的方向。再到办公室中心，看看老板座位是否确实在${seat}。请一位同事从入口走到座位旁，自己坐下观察，途中是否有人要让路、来人能否看清屏幕。若有干扰，先调整通道或屏幕，再走一次。`;
   return `<section class="office-layout-panel field-reading">
-    <h4>${examples[hexName]?"《天纪》课例":"按《天纪》取卦"}</h4>
-    <p>${examples[hexName]||`门朝${door}，外卦取${outer}（${images[outer]}）。老板坐在${seat}，内卦取${inner}（${images[inner]}）。外卦在上，内卦在下，合为${escapeHtml(hexName)}。`}</p>
-    <blockquote>“办公室的门的朝向，为外卦。”<br>“老板的主位为内卦”<small>倪海厦《天纪》</small></blockquote>
-    <details class="field-extra"><summary>办公自查 · 现代举例</summary>
+    <h4>外卦${outerTrigram} · 内卦${innerTrigram}</h4>
+    <p>${escapeHtml(OFFICE_SHORT_READINGS[Number(hexNo)-1]||reading.conclusion)}</p>
+    <button type="button" class="office-layout-button primary" data-action="office-ask">问徐大师</button>
+    ${check?`<details class="field-extra"><summary>现场自查</summary>
     <div class="field-check">
       <strong>${escapeHtml(check[0])}</strong>
       <div class="field-answers">${["遇到过","没遇到","没留意"].map((label,i)=>`<button type="button" data-action="office-observe" data-answer="${i}" aria-pressed="false">${label}</button>`).join("")}</div>
       <div class="field-feedback" role="status" hidden></div>
     </div>
-    <details class="field-walk"><summary>现场怎么检查？</summary><p>${escapeHtml(site)}</p></details>
-    </details>
+    </details>`:""}
     ${officeShelf(true)}
   </section>`;
 }
@@ -19643,7 +19798,7 @@ function showOfficeObservation(button){
   const options=[
     ["可以先试这一步",check[1]],
     ["先保留现状","最近没有遇到这个问题，就不必为这个卦名搬桌子。若要试换座位，先比较新旧位置的视线和通行情况。"],
-    ["先看一次现场","请一位经常在这里办公的同事回想最近一次类似情况，听听他当时是怎么做的。也可以展开下方的现场检查，自己走一遍。"]
+    ["先看一次现场","从门口走到老板位，留意有没有这个情况。"]
   ];
   const [title,body]=options[Number(button.dataset.answer)];
   for(const node of box.querySelectorAll("button"))node.setAttribute("aria-pressed",String(node===button));
@@ -19692,14 +19847,14 @@ function sourceOfficeLayoutResultScreen() {
       </div>
     </section>
     ${fieldReading}
-    ${fieldReading?'<details class="office-prior"><summary>更多布局建议</summary>':""}
+    ${fieldReading?"":`
     <section class="office-layout-panel office-layout-rich-card">
       <h4>核心结论</h4>
       <p>${escapeHtml(reading.conclusion)}</p>
       <div class="office-layout-preview-meta">
         ${(reading.focusTags || []).map((tag) => `<span class="office-layout-chip">${escapeHtml(tag)}</span>`).join("")}
       </div>
-      ${fieldReading?"":officeShelf(true)}
+      ${officeShelf(true)}
     </section>
     <section class="office-layout-panel office-layout-rich-card">
       <h4>布局建议</h4>
@@ -19709,7 +19864,7 @@ function sourceOfficeLayoutResultScreen() {
       <h4>长文解读</h4>
       ${splitOfficeLayoutParagraphs(reading.longReading).map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`).join("")}
     </section>
-    ${fieldReading?"</details>":""}
+    `}
     <section class="office-layout-panel office-next">
       <h3>下一步</h3>
       <div class="office-layout-buttons">
@@ -19926,13 +20081,13 @@ function initOfficeLayoutHomeScreen(){
   const fields=["outerTrigram","innerTrigram"];
   const edits=[];
   let step=1;
-  // Keep the previous reading intact until both new positions have been chosen.
-  let draft=panel.dataset.mode==="edit"?{...officeLayoutState}:createOfficeLayoutState();
+  // A selection stays local until the user confirms the two markers.
+  let draft=panel.dataset.mode==="confirm"?{...officeLayoutState}:createOfficeLayoutState();
   const at=(i,r)=>[170+Math.sin((i-1)*Math.PI/4)*r,170-Math.cos((i-1)*Math.PI/4)*r];
   function paint(preview){
     const locating=panel.dataset.mode==="north";
-    const editing=panel.dataset.mode==="edit";
-    const stage=locating?0:step===1?1:2;
+    const confirming=panel.dataset.mode==="confirm";
+    const stage=locating?0:confirming?3:step===1?1:2;
     panel.dataset.stage=String(stage);
     panel.querySelectorAll(".office-progress span").forEach((item,i)=>{
       item.classList.toggle("done",i<stage);
@@ -19942,32 +20097,32 @@ function initOfficeLayoutHomeScreen(){
     panel.querySelector("[data-previous]").hidden=!locating||!canQueryOfficeLayout();
     panel.querySelector("[data-switch]").hidden=!locating;
     panel.querySelector("[data-clear]").hidden=locating;
-    panel.querySelector("[data-undo]").hidden=locating||(!editing&&step===1)||(editing&&!edits.length);
+    panel.querySelector("[data-undo]").hidden=locating||!edits.length;
     const indices=fields.map(field=>OFFICE_LAYOUT_TRIGRAMS.findIndex(t=>t.gua===draft[field]));
     if(preview)indices[preview.field]=preview.index;
     panel.querySelectorAll("[data-step]").forEach(tab=>{
       const i=Number(tab.dataset.step);
-      tab.disabled=locating||(!editing&&i===0&&!draft.innerTrigram);
-      tab.setAttribute("aria-pressed",String(i===step));
+      tab.disabled=locating||(i===0&&!draft.innerTrigram);
+      tab.setAttribute("aria-pressed",String(!confirming&&i===step));
       tab.querySelector("b").textContent=OFFICE_LAYOUT_TRIGRAMS[indices[i]]?.direction || "待选";
     });
     panel.querySelectorAll("[data-dir]").forEach((btn,i)=>{
       btn.disabled=locating;
-      btn.setAttribute("aria-pressed",String(indices[step]===i));
+      btn.setAttribute("aria-pressed",String(confirming?indices.includes(i):indices[step]===i));
       const tag = [indices[0]===i?"门":"",indices[1]===i?"座":""].filter(Boolean).join("·");
       btn.dataset.mark=tag;
       btn.setAttribute("aria-label",OFFICE_LAYOUT_TRIGRAMS[i].direction+(tag?" · "+tag:""));
     });
     const ready=!!(draft.outerTrigram&&draft.innerTrigram);
     const tip=locating?"先对准指南针":preview?(preview.field?"老板位":"大门")+" · "+OFFICE_LAYOUT_TRIGRAMS[preview.index].direction:
-      step?"点选老板位":"点选大门位置";
-    if(!locating)panel.querySelector(".aim-status").textContent=step?"从办公室中心看，老板椅在哪边？":"从办公室中心看，大门在哪边？";
+      confirming?"核对布局":step?"点选老板位":"点选大门朝向";
+    if(!locating)panel.querySelector(".aim-status").textContent=confirming?"点下方方位可修改":step?"从办公室中心看，老板椅在哪边？":"站在门内往外看，大门朝哪边？";
     const prompt=panel.querySelector(".room-tip");
     if(prompt.textContent!==tip)prompt.textContent=tip;
     const bearing=panel.querySelector(".room-bearing");
-    bearing.setAttribute("opacity",indices[step]<0?"0":".8");
+    bearing.setAttribute("opacity",(confirming&&!preview)||indices[step]<0?"0":".8");
     bearing.setAttribute("transform","rotate("+((indices[step]-1)*45)+" 170 170)");
-    const action=panel.querySelector('[data-action="office-layout-query"]');
+    const action=panel.querySelector("[data-office-confirm]");
     action.hidden=!ready;
     action.disabled=!ready;
     const door=at(indices[0],96),seat=at(indices[1],indices[0]===indices[1]?48:60);
@@ -19984,26 +20139,18 @@ function initOfficeLayoutHomeScreen(){
     }
     panel.querySelector(".room-path").setAttribute("d",indices.every(i=>i>=0)?"M"+door.join(" ")+" L"+seat.join(" "):"");
   }
-  function choose(index,openWhenComplete=false){
+  function choose(index){
     if(panel.dataset.mode==="north")return;
     const gua=OFFICE_LAYOUT_TRIGRAMS[index].gua;
     if(draft[fields[step]]!==gua){
       edits.push({step,state:{...draft}});
       draft[fields[step]]=gua;
+      draft.activeCaseId="";
     }
-    if(panel.dataset.mode==="edit"){
-      updateOfficeLayoutField(fields[step],gua);
-      return;
-    }
-    if(step===1){step=0;return;}
-    if(!draft.innerTrigram)return;
-    officeLayoutState={...draft,cases:officeLayoutState.cases};
-    if(openWhenComplete)submitOfficeLayoutQuery();
-    else{
-      saveOfficeLayoutState();
-      panel.dataset.mode="edit";
-      edits.length=0;
-    }
+    if(draft.innerTrigram&&draft.outerTrigram){
+      panel.dataset.mode="confirm";
+      step=0;
+    }else if(draft.innerTrigram)step=0;
   }
   const map=panel.querySelector(".room-map");
   let drag=null;
@@ -20024,7 +20171,7 @@ function initOfficeLayoutHomeScreen(){
     if(panel.dataset.mode==="north"||event.target.closest("button,.room-grip"))return;
     const index=sector(event);
     if(index<0)return;
-    choose(index,true);
+    choose(index);
     if(panel.isConnected)paint();
   });
   map.addEventListener("pointerdown",e=>{
@@ -20051,30 +20198,30 @@ function initOfficeLayoutHomeScreen(){
     const {prev,index}=drag;
     drag=null;
     map.querySelector(".room-grip.moving")?.classList.remove("moving");
-    if(e.type!=="pointerup")step=prev;
-    else if(index>=0)choose(index);
+    if(e.type==="pointerup"&&index>=0)choose(index);
+    else step=prev;
     paint();
   }
   for(const type of ["pointerup","pointercancel","lostpointercapture"])map.addEventListener(type,finish);
   panel.addEventListener("click",e=>{
     const btn=e.target.closest("button");
     if(!btn||drag)return;
-    if(btn.hasAttribute("data-step"))step=Number(btn.dataset.step);
-    else if(btn.hasAttribute("data-dir")){
-      choose(Number(btn.dataset.dir),true);
-      if(!panel.isConnected)return;
+    if(btn.hasAttribute("data-office-confirm")){
+      if(!draft.outerTrigram||!draft.innerTrigram)return;
+      officeLayoutState={...draft,cases:officeLayoutState.cases};
+      submitOfficeLayoutQuery();
+      return;
+    }else if(btn.hasAttribute("data-step")){
+      step=Number(btn.dataset.step);
+      panel.dataset.mode="edit";
+    }else if(btn.hasAttribute("data-dir")){
+      choose(Number(btn.dataset.dir));
     }else if(btn.hasAttribute("data-undo")){
-      if(panel.dataset.mode==="edit"&&edits.length){
-        const last=edits.pop();
-        step=last.step;
-        draft=last.state;
-        officeLayoutState={...draft,cases:officeLayoutState.cases};
-        saveOfficeLayoutState();
-      }else{
-        step=1;
-        draft=createOfficeLayoutState();
-        edits.length=0;
-      }
+      const last=edits.pop();
+      if(!last)return;
+      step=last.step;
+      draft=last.state;
+      panel.dataset.mode=draft.innerTrigram&&draft.outerTrigram?"confirm":"place";
     }else if(btn.hasAttribute("data-clear")){
       navigate("screen-50",false);
       return;
@@ -24928,8 +25075,8 @@ document.addEventListener("click", (event) => {
     trialOfficeSeat();
     return;
   }
-  if (earlyAction === "office-layout-query") {
-    submitOfficeLayoutQuery();
+  if (earlyAction === "office-ask") {
+    askOfficeMaster(earlyActionTarget);
     return;
   }
   if (earlyAction === "office-layout-reset") {
@@ -25831,6 +25978,9 @@ async function bootWentianApp() {
 
 window.addEventListener("hashchange", () => {
   const nextRoute = routeFromLocation();
+  // navigate already rendered these screens before setting the hash. A second
+  // render would discard the locally edited layout or detach an open question.
+  if(nextRoute===state.route&&["screen-50","screen-52"].includes(nextRoute))return;
   syncWentianStackWithRoute(nextRoute);
   navigate(nextRoute, false, false);
 });
