@@ -6,6 +6,7 @@
 |---|---|---|---|---|
 | 01 | 已发布 2026-12-28 09:06 https://yuetianai.com/articles/ziwei-changqu-dabian-cailiao-zhengming.html / https://yuetianai.com/articles/en/ziwei-changqu-dabian-cailiao-zhengming.html | ziwei-changqu-dabian-cailiao-zhengming | 答辩讲得顺，提交材料却说不清：文昌文曲怎么分？ | 辅煞曜 |
 | 02 | 已发布 2026-12-28 09:08 https://yuetianai.com/articles/ziwei-xiongdi-yuezhong-yueyu-kedong-xianjin.html / https://yuetianai.com/articles/en/ziwei-xiongdi-yuezhong-yueyu-kedong-xianjin.html | ziwei-xiongdi-yuezhong-yueyu-kedong-xianjin | 月中账上有钱，月底却不能动：兄弟宫与财帛宫怎么看？ | 宫位组合 |
-| 03 | 待发布 | ziwei-riyue-fanbei-shuangxian-dingyi | 只有太阴落陷，算日月反背吗？先核两颗星和判格口径 | 格局 |
-| 04 | 待发布 | ziwei-shuanglu-jia-ming-konggong-linggong | 命宫空宫也能双禄夹命吗？先把三格位置找准 | 格局 |
+| 03 | 已发布 2026-12-28 09:10 https://yuetianai.com/articles/ziwei-riyue-fanbei-shuangxian-dingyi.html / https://yuetianai.com/articles/en/ziwei-riyue-fanbei-shuangxian-dingyi.html | ziwei-riyue-fanbei-shuangxian-dingyi | 只有太阴落陷，算日月反背吗？先核两颗星和判格口径 | 特定命例 |
+| 04 | 待发布 | ziwei-shuanglu-jia-ming-konggong-linggong | 命宫空宫也能双禄夹命吗？先把三格位置找准 | 特定命例 |
 | 05 | 待发布 | ziwei-huoling-huodong-gaiqi-jiezou | 活动临时改期，火星铃星怎样提示处理节奏？ | 辅煞曜 |
+
