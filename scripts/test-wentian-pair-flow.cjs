@@ -31,6 +31,12 @@ async function open(browser, zoom) {
       if (body.question) p.calls.push(body.question);
       return route.fulfill({json:{allowed:true,normalizedQuestion:body.question,quota:{limit:3,remaining:3,used:0}}});
     }
+    if (file.endsWith('/api/ai/run') && req.method()==='POST' && p.mockReading) {
+      return route.fulfill({headers:{'access-control-allow-origin':host},json:{card:{
+        title:'测试合参',sections:['女方夫妻宫','男方夫妻宫','双盘合参解读'].map(title=>({title,content:'测试内容'+title})),
+        risk:'测试提示'
+      }}});
+    }
     if (file.startsWith('/api/') || !['yuetianai.com','www.yuetianai.com'].includes(url.hostname)) {
       return route.fulfill({json:{},headers:{'access-control-allow-origin':host}});
     }
@@ -49,11 +55,19 @@ async function open(browser, zoom) {
 }
 const go = (p,url)=>p.goto(url,{waitUntil:'domcontentloaded',timeout:30000});
 const action = (p,name)=>p.locator('[data-action="'+name+'"]:visible').first().click();
-async function birth(p, appForm, female) {
+async function birth(p, appForm, female, fromPair=false) {
   const id = name => appForm?'#wentian-chart-'+name.toLowerCase():'#mbp'+name;
   if (appForm) {
-    await go(p,app+26);
-    await p.locator('[data-wentian-chart-gender="'+(female?'female':'male')+'"]').click();
+    const gender = female?'female':'male';
+    if (fromPair) {
+      await p.locator('.hp-slot[data-gender='+gender+']').click();
+      await p.waitForURL(app+26);
+      await p.locator('[data-wentian-chart-gender='+gender+'].active').waitFor();
+      assert.equal(await p.inputValue(id('Name')),'');
+    } else {
+      await go(p,app+26);
+      await p.locator('[data-wentian-chart-gender='+gender+']').click();
+    }
     const solar = p.locator('#wentian-chart-true-solar');
     if (await solar.isChecked()) await solar.evaluate(node=>node.click());
   }
@@ -64,7 +78,7 @@ async function birth(p, appForm, female) {
   }
   if (appForm) {
     await action(p,'wentian-chart-submit');
-    await p.waitForURL(app+27);
+    await p.waitForURL(app+(fromPair?11:27));
   } else await p.click('#mbpBirthForm [type=submit]');
 }
 async function profile(p) {
@@ -98,15 +112,79 @@ async function checkChat(p) {
   const input = await p.locator('#wentian-chat-input').boundingBox();
   assert.ok(input.y+input.height<=p.viewportSize().height+1 && input.y>=rect.y+rect.height-1,JSON.stringify(input));
 }
+async function newPair(p) {
+  await go(p,app+11);
+  await p.locator('.hp-empty').waitFor();
+  await birth(p,true,true,true);
+  await p.locator('.hp-slot[data-gender=female].filled').waitFor();
+  await birth(p,true,false,true);
+  await p.locator('.wentian-hepan-primary:enabled').waitFor();
+  await p.reload();
+  await p.locator('.hp-slot[data-gender=male].filled').waitFor();
+  assert.equal(await p.locator('.hp-slot.filled').count(),2);
+  assert.equal(await p.locator('.wentian-hepan-option').count(),2);
+  await p.locator('.hp-top [data-route=screen-1]').click();
+  await p.waitForURL(app+1);
+}
+async function inspectCharts(p) {
+  const charts = p.locator('.hp-charts');
+  await charts.locator(':scope > summary').click();
+  await p.locator('.hp-charts[open]').waitFor();
+  const cards = charts.locator('.wentian-hepan-chart-card');
+  assert.equal(await cards.count(),2);
+  for (const card of await cards.all()) {
+    assert.equal(await card.locator('.fc-cell').count(),12);
+    assert.ok(await card.evaluate(node=>{
+      const bottom = node.getBoundingClientRect().bottom;
+      return [...node.querySelectorAll('.fc-cell')].every(cell=>cell.getBoundingClientRect().bottom<=bottom+1);
+    }), 'last palace row should be fully visible');
+    assert.match(await card.locator('header').innerText(),/09:00/);
+  }
+  const first = cards.first();
+  const other = await cards.last().locator('summary').innerText();
+  await first.locator('summary').click();
+  const year = first.locator('[data-action=wentian-hepan-xiaolian-pick]').nth(22);
+  const key = await year.getAttribute('data-xiaolian-age-key');
+  await year.click();
+  await p.locator('.hp-charts[open]').waitFor();
+  assert.equal(await p.evaluate(()=>wentianHepanXiaoLianAge.left),key);
+  assert.equal(await cards.last().locator('summary').innerText(),other);
+  await charts.locator(':scope > summary').click();
+}
 async function pair(p) {
   await go(p,app+11);
   const pick = who=>p.locator('.wentian-hepan-select').filter({hasText:'测试'+who}).click();
+  await p.locator('.hp-library').waitFor();
+  const snapshot = ()=>p.evaluate(()=>getWentianArchiveList().map(a=>[a.id,a.form,a.isDefault]));
+  const original = await snapshot();
+  await p.locator('.hp-menu summary').first().click();
+  await action(p,'wentian-hepan-edit-time');
+  await p.locator('button[data-action=wentian-hepan-edit-cancel]').click();
+  await p.locator('.hp-menu summary').first().click();
+  await action(p,'wentian-archive-delete');
+  await action(p,'wentian-archive-delete-cancel');
+  assert.deepEqual(await snapshot(),original);
   let baseline;
   for(const order of ['甲乙','甲甲','乙乙']) {
     for(const who of order) await pick(who);
+    for (const [gender,who] of [['male','甲'],['female','乙']]) {
+      assert.match(await p.locator('.hp-slot[data-gender='+gender+']').innerText(),new RegExp('测试'+who));
+    }
     await p.locator('.wentian-hepan-primary:visible').last().click();
     await p.waitForURL(app+49);
     await p.locator('.wentian-hepan-result-hero').filter({hasText:/夫妻宫落子女宫[\s\S]*70分/}).waitFor();
+    assert.ok(await p.evaluate(()=>document.body.scrollWidth<=innerWidth &&
+      document.querySelector('.hp-page').offsetWidth >= Math.min(innerWidth*.85,600)));
+    assert.equal(await p.locator('.hp-metric').count(),4);
+    if (order==='甲乙') {
+      await p.locator('.hp-ai.is-error').waitFor();
+      p.mockReading = true;
+      await action(p,'wentian-hepan-ai-retry');
+      await p.locator('.hp-ai.is-ready').waitFor();
+      assert.equal(await p.locator('.hp-sections article').count(),3);
+      await inspectCharts(p);
+      assert.deepEqual(await snapshot(),original);
+    }
     const summary = await p.evaluate(()=>{
       const result = getWentianHepanResult(), ctx = makeWentianHepanXuContext(result);
       return [result.total,result.relationDisplayTitle,result.dimensions,result.relationLandings,
@@ -192,6 +270,8 @@ async function routeRetry(p) {
 (async()=>{
   const browser = await chromium.launch({channel:process.env.TEST_CHANNEL || undefined,args:['--no-proxy-server']});
   try {
+    const empty = await open(browser,0);
+    try { await newPair(empty); } finally { await empty.context().close(); }
     for (const zoom of [1,.75,1.5,0]) {
       const p = await open(browser,zoom);
       try {

@@ -3698,13 +3698,13 @@ function cancelWentianProfileBatchDelete() {
   navigatePreservingScroll("screen-25", false);
 }
 
-function startWentianArchiveCreate(returnRoute = "") {
+function startWentianArchiveCreate(returnRoute = "", gender = "") {
   resetWentianProfileBatchState();
   wentianArchiveDeleteConfirmId = "";
   setWentianArchiveEditId("");
   setWentianArchiveEditReturnRoute(returnRoute);
   // A new person must not inherit the currently selected person's identity.
-  saveWentianChartFormDraft({});
+  saveWentianChartFormDraft(gender ? {gender} : {});
   navigate("screen-26");
 }
 
@@ -7737,12 +7737,14 @@ function chooseHepanReplacement(archives,ids,id) {
   const en=isWentianEnglishUi();
   const name=key=>escapeHtml(getWentianArchiveDisplay(archives.find(item=>item.id===key)).name);
   const blocked=i=>blockedHepanPartner(archives,[ids[1-i]],id);
+  const role = key => normalizeWentianArchiveGender(archives.find(item=>item.id===key))==="male"
+    ? (en?"His":"男方") : (en?"Her":"女方");
   const dialog=document.createElement("dialog");
   dialog.className="pair-replace";
   dialog.setAttribute("aria-labelledby","pair-question");
   dialog.innerHTML=`<form method="dialog">
     <strong id="pair-question">${en?"Who should "+name(id)+" replace?":"用「"+name(id)+"」替换谁？"}</strong>
-    ${ids.map((key,i)=>`<button value="${i}" ${blocked(i)?"disabled":""}><span>${en?"Person "+(i+1):i?"第二位":"第一位"}</span>${name(key)}</button>`).join("")}
+    ${ids.map((key,i)=>`<button value="${i}" ${blocked(i)?"disabled":""}><span>${role(key)}</span>${name(key)}</button>`).join("")}
     <button value="cancel" autofocus>${en?"Cancel":"取消"}</button>
   </form>`;
   dialog.addEventListener("click",event=>event.stopPropagation());
@@ -13845,7 +13847,7 @@ async function submitWentianChartForm() {
     if (!editingArchive && editReturnRoute === "screen-11") {
       const hepanArchives = getWentianArchiveList();
       const selectedIds = getWentianHepanSelectedIds(hepanArchives);
-      if (!selectedIds.includes(archiveId) && selectedIds.length < 2) {
+      if (!selectedIds.includes(archiveId) && selectedIds.length < 2 && !blockedHepanPartner(hepanArchives,selectedIds,archiveId)) {
         saveWentianHepanSelectedIds([...selectedIds, archiveId]);
       }
     }
@@ -14964,9 +14966,9 @@ function refreshWentianHepanSelectionView(archives, selectedIds) {
   const validation = getWentianHepanValidation(archives, selectedIds);
   const ready = validation.ok;
   const hint = getWentianHepanHint(archives, selectedIds, validation);
-  const slots=list.parentElement.querySelector(".pair-slots");
+  const slots=document.querySelector(".hp-slots");
   if(slots)slots.innerHTML=renderPairSlots(archives,selectedIds);
-  headCount.textContent = `已选 ${selectedIds.length}/2`;
+  headCount.textContent = `${isWentianEnglishUi()?"Selected":"已选"} ${selectedIds.length}/2`;
   headCount.classList.toggle("is-ready", ready);
   headCount.classList.toggle("is-error", !ready && selectedIds.length >= 2);
   for (const footer of document.querySelectorAll(".wentian-hepan-footer")) {
@@ -14982,11 +14984,12 @@ function refreshWentianHepanSelectionView(archives, selectedIds) {
     const select = option.querySelector(".wentian-hepan-select");
     const blocked = blockedHepanPartner(archives,selectedIds,option.dataset.archiveId);
     if (select) {
+      delete select.dataset.prompt;
       select.setAttribute("aria-pressed", selected ? "true" : "false");
       select.disabled = blocked;
     }
     const check = option.querySelector(".wentian-hepan-check");
-    if (check) check.textContent = selected ? "✓" : "";
+    if (check) check.textContent = selected ? "✓" : blocked ? "—" : "";
   });
   return true;
 }
@@ -15051,87 +15054,110 @@ document.addEventListener("input",event=>{
   list.scrollTop=0;
 });
 
-function renderPairSlots(archives,ids){
-  const en=isWentianEnglishUi();
-  if(!archives.length)return `
-    <div class="pair-slot"><span class="pair-orb" aria-hidden="true">①</span><b>${en?"First person":"第一位"}</b><small>${en?"Create a profile":"先建档案"}</small></div>
-    <div class="pair-link" aria-hidden="true">✦</div>
-    <div class="pair-slot"><span class="pair-orb" aria-hidden="true">②</span><b>${en?"Second person":"第二位"}</b><small>${en?"Add next":"保存后添加"}</small></div>`;
-  const available=archives.some(a=>!ids.includes(a.id));
-  const slots=[0,1].map(i=>{
-    const record=archives.find(a=>a.id===ids[i]);
-    const item=record?getWentianArchiveDisplay(record):null;
-    const label=en?("Person "+(i+1)):(i?"第二位":"第一位");
-    const action=item?'data-action="wentian-hepan-pick" data-archive-id="'+escapeHtml(record.id)+'"':available?'data-action="pair-choose"':'data-action="wentian-hepan-new-archive"';
-    const verb=item?(en?"Remove":"取消选择"):available?(en?"Select below":"从下方选择"):(en?"Add profile":"新建档案");
-    return `<button type="button" class="pair-slot ${item?"filled":""}" ${action}>
-      <span class="pair-orb" aria-hidden="true">${item?escapeHtml(item.name.slice(0,1)):"+"}</span>
-      <b>${item?escapeHtml(item.name):label}</b><small>${verb}</small></button>`;
-  });
-  return slots.join('<div class="pair-link" aria-hidden="true">✦</div>');
+function hepanHeader(result = false) {
+  const en = isWentianEnglishUi();
+  const links = [
+    [1, en?"Home":"首页", "M3 10 12 3l9 7v10h-6v-7H9v7H3Z"],
+    [25, en?"Profiles":"档案", "M3 6a2 2 0 012-2h5l2 3h7a2 2 0 012 2v10H3ZM3 10h18"],
+    [3, en?"AI":"阅天AI", "M12 2q0 10 10 10-10 0-10 10 0-10-10-10Q12 12 12 2Z"],
+    [31, en?"Me":"我的", "M16 7a4 4 0 11-8 0 4 4 0 018 0M4 21a8 8 0 0116 0"]
+  ];
+  return `<header class="hp-top">
+    <button class="hp-back" data-action="wentian-return-previous" data-fallback-route="${result?"screen-11":"screen-1"}" aria-label="${en?"Back":"返回"}">
+      <svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8"/></svg>${en?"Back":"返回"}
+    </button>
+    <h1>${result?(en?"Compatibility report":"合盘结果"):(en?"Compatibility":"合盘分析")}</h1>
+    <nav>${links.map(([no,label,d])=>`<button data-route="screen-${no}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>${label}</button>`).join("")}</nav>
+  </header>`;
+}
+
+function hepanBirthTime(item) {
+  // The shared archive label drops a trailing :00, including minutes on the hour.
+  return (item.datetime || "").replace(/( \d{2})$/, "$1:00");
+}
+
+function renderPairSlots(archives, ids) {
+  const en = isWentianEnglishUi();
+  return ["male","female"].map((gender,i)=>{
+    const matches = archives.filter(a=>normalizeWentianArchiveGender(a)===gender);
+    const record = matches.find(a=>ids.includes(a.id));
+    const item = record && getWentianArchiveDisplay(record);
+    const label = i ? (en?"Her":"女方") : (en?"His":"男方");
+    const action = item ? "wentian-hepan-pick" : matches.length ? "pair-choose" : "wentian-hepan-new-archive";
+    const verb = item ? (en?"Deselect":"取消选择") : matches.length ? (en?"Select":"选择档案") : (en?"Create":"新建档案");
+    const name = item ? escapeHtml(item.baseName || item.name) : verb;
+    return `<button class="hp-slot ${item?"filled":""}" data-gender="${gender}" data-action="${action}"
+      ${item?`data-archive-id="${escapeHtml(record.id)}"`:""} aria-label="${label} ${item?name:""} ${verb}">
+      <small>${label}</small><strong>${name}</strong><span aria-hidden="true">${item?"×":"+"}</span>
+    </button>`;
+  }).join("");
 }
 
 function sourceHepanSelectScreen() {
+  const en = isWentianEnglishUi();
   const archives = getWentianArchiveList();
   const selectedIds = getWentianHepanSelectedIds(archives);
   const visibleArchives = getWentianHepanVisibleArchives(archives, selectedIds);
   const validation = getWentianHepanValidation(archives, selectedIds);
-  const ready = validation.ok;
   const hint = getWentianHepanHint(archives, selectedIds, validation);
-  return `
-    ${figBox("wt11-bg", 0, 0, 390, 844, "", "background:linear-gradient(180deg,#fff8ec 0%,#f4e5d2 42%,#fffdf9 100%);")}
-    ${figBox("wt11-top-glow", 0, 0, 390, 138, "", "background:radial-gradient(circle at 50% 6%,rgba(212,171,88,.22),rgba(212,171,88,0) 46%),linear-gradient(180deg,#fff4df 0%,rgba(255,244,223,0) 100%);")}
-    ${wentianBackPill("wt11", 18, 42)}
-    ${figBox("wt11-sheet", 0, 90, 390, 754, "", "border-radius:28px 28px 0 0;background:#fffdfb;box-shadow:0 -12px 30px rgba(75,48,24,.14);")}
-    ${figBox("wt11-handle", 164, 104, 62, 5, "", "border-radius:5px;background:#e2d4bf;")}
-    <div class="wentian-hepan-head" data-node-id="wt11-head">
-      <div>
-        <strong>合盘分析</strong>
-        <span>情侣合盘 · 一男一女</span>
-      </div>
-      <b class="${ready ? "is-ready" : selectedIds.length >= 2 ? "is-error" : ""}">已选 ${selectedIds.length}/2</b>
-    </div>
-    <div class="pair-slots ${archives.length?"":"empty"}">${renderPairSlots(archives,selectedIds)}</div>
-    <div class="wentian-hepan-list" data-node-id="wt11-list">
-      ${visibleArchives.length>4 ? `<div class="pair-search"><input type="search" aria-label="搜索档案" placeholder="${isWentianEnglishUi()?"Name or birth year":"搜索姓名或出生年份"}"><span role="status" hidden>${isWentianEnglishUi()?"No matches":"未找到档案"}</span></div>` : ""}
-      ${visibleArchives.map((archive, index) => {
-        const item = getWentianArchiveDisplay(archive);
-        const selected = selectedIds.includes(archive.id);
-        const confirmingDelete = wentianArchiveDeleteConfirmId === archive.id;
-        return `
-          <div class="wentian-hepan-option ${selected ? "is-selected" : ""}" data-archive-id="${escapeHtml(archive.id)}">
-            <button class="wentian-hepan-select" ${blockedHepanPartner(archives,selectedIds,archive.id)?"disabled":""} type="button" data-action="wentian-hepan-pick" data-archive-id="${escapeHtml(archive.id)}" aria-pressed="${selected ? "true" : "false"}" aria-label="选择${escapeHtml(item.name)}">
-              <span class="wentian-hepan-avatar" data-wentian-i18n-skip="true">${escapeHtml(item.name.slice(0, 1))}</span>
-              <span class="wentian-hepan-copy">
-                <strong>${renderWentianArchiveNameWithAgeBadge(item)}</strong>
-                <em>${escapeHtml(item.gender)} · ${escapeHtml(item.tag)}</em>
-                <small>${escapeHtml(item.datetime)}</small>
-              </span>
-              <span class="wentian-hepan-check" aria-hidden="true">${selected ? "✓" : blockedHepanPartner(archives,selectedIds,archive.id) ? "—" : ""}</span>
-            </button>
-            <div class="wentian-hepan-tools" role="group" aria-label="${escapeHtml(item.name)}档案操作">
-              <button class="wentian-hepan-edit-time" type="button" data-action="wentian-hepan-edit-time" data-archive-id="${escapeHtml(archive.id)}" aria-label="编辑${escapeHtml(item.name)}命盘时间">改时间</button>
-              <span class="wentian-hepan-actions">
-                ${confirmingDelete ? `
-                  <button class="wentian-hepan-action danger is-confirming" type="button" data-action="wentian-archive-delete" data-archive-id="${escapeHtml(archive.id)}" aria-label="确认删除${escapeHtml(item.name)}">确认删除</button>
-                  <button class="wentian-hepan-action cancel" type="button" data-action="wentian-archive-delete-cancel" data-archive-id="${escapeHtml(archive.id)}" aria-label="取消删除${escapeHtml(item.name)}">取消</button>
-                ` : `
-                  <button class="wentian-hepan-action" type="button" data-action="wentian-archive-edit" data-archive-id="${escapeHtml(archive.id)}" aria-label="编辑${escapeHtml(item.name)}">编辑</button>
-                  <button class="wentian-hepan-action danger" type="button" data-action="wentian-archive-delete" data-archive-id="${escapeHtml(archive.id)}" aria-label="删除${escapeHtml(item.name)}">删除</button>
-                `}
-              </span>
-            </div>
+  return `<div class="hp-page hp-select ${archives.length?"":"hp-empty"}">
+    ${hepanHeader()}
+    <div class="hp-grid">
+      <div class="hp-intro">
+        <section class="hp-hero">
+          <div class="hp-copy">
+            <span>${en?"ZI WEI":"紫微斗数"}</span>
+            <h2>${en?"Couple reading":"情侣合盘"}</h2>
+            <p>${archives.length?(en?"Choose two profiles":"选择双方的出生档案"):(en?"Enter two birth times to compare both charts":"填入双方出生时间，查看宫位与相处建议")}</p>
           </div>
-        `;
-      }).join("")}
-    </div>
-    <div class="wentian-hepan-footer ${archives.length?"":"pair-first"}" data-node-id="wt11-footer">
-      <button class="wentian-hepan-secondary" type="button" data-action="wentian-hepan-new-archive">${archives.length?"+ 新建档案":"为第一位建档"}</button>
-      <button class="wentian-hepan-primary" type="button" data-action="wentian-hepan-confirm" ${ready ? "" : "disabled"}>开始合盘</button>
-      <p class="${ready ? "is-ready" : selectedIds.length >= 2 ? "is-error" : ""}">${escapeHtml(hint)}</p>
+          <div class="hp-slots">${renderPairSlots(archives,selectedIds)}</div>
+        </section>
+        ${archives.length ? `<div class="wentian-hepan-footer hp-cta">
+          <p role="status" class="${validation.ok?"is-ready":""}">${escapeHtml(hint)}</p>
+          <button class="hp-main wentian-hepan-primary" data-action="wentian-hepan-confirm" ${validation.ok?"":"disabled"}>${en?"Compare charts":"开始合盘"}</button>
+        </div>` : ""}
+      </div>
+      ${archives.length ? `<section class="hp-panel hp-library">
+        <div data-node-id="wt11-head" class="hp-heading">
+          <h2>${en?"Profiles":"我的档案"}</h2><b aria-live="polite">${en?"Selected":"已选"} ${selectedIds.length}/2</b>
+          <button class="hp-link" data-action="wentian-hepan-new-archive">＋ ${en?"New":"新建档案"}</button>
+        </div>
+        <div class="wentian-hepan-list">
+          ${visibleArchives.length>4 ? `<div class="pair-search"><input type="search" aria-label="搜索档案" placeholder="${en?"Name or birth year":"搜索姓名或出生年份"}"><span role="status" hidden>${en?"No matches":"未找到档案"}</span></div>` : ""}
+          ${visibleArchives.map(archive=>{
+            const item = getWentianArchiveDisplay(archive);
+            const selected = selectedIds.includes(archive.id);
+            const confirming = wentianArchiveDeleteConfirmId === archive.id;
+            const blocked = blockedHepanPartner(archives,selectedIds,archive.id);
+            const gender = normalizeWentianArchiveGender(archive);
+            const id = escapeHtml(archive.id);
+            const name = escapeHtml(item.baseName || item.name);
+            return `<div class="wentian-hepan-option ${selected?"is-selected":""}" data-archive-id="${id}" data-gender="${gender}">
+              <button class="wentian-hepan-select" data-action="wentian-hepan-pick" data-archive-id="${id}" aria-pressed="${selected}" ${blocked?"disabled":""}>
+                <span class="hp-avatar" aria-hidden="true">${escapeHtml(Array.from(item.baseName || item.name)[0])}</span>
+                <span class="wentian-hepan-copy">
+                  <strong>${name}</strong><em>${escapeHtml([item.gender,item.ageText,item.tag].filter(Boolean).join(" · "))}</em>
+                  <small>${escapeHtml(hepanBirthTime(item))}</small>
+                </span>
+                <span class="wentian-hepan-check" aria-hidden="true">${selected?"✓":blocked?"—":""}</span>
+              </button>
+              <details class="hp-menu" ${confirming?"open":""}>
+                <summary aria-label="${name} 档案操作">•••</summary>
+                <div>
+                ${confirming ? `<button data-action="wentian-archive-delete-cancel" data-archive-id="${id}">取消</button>
+                  <button class="danger" data-action="wentian-archive-delete" data-archive-id="${id}">确认删除</button>` :
+                  `<button data-action="wentian-archive-edit" data-archive-id="${id}">编辑</button>
+                  <button data-action="wentian-hepan-edit-time" data-archive-id="${id}">改时间</button>
+                  <button class="danger" data-action="wentian-archive-delete" data-archive-id="${id}">删除</button>`}
+                </div>
+              </details>
+            </div>`;
+          }).join("")}
+        </div>
+      </section>` : ""}
     </div>
     ${renderWentianHepanTimeEditSheet(archives)}
-  `;
+  </div>`;
 }
 
 function formatWentianHepanReportText(text, fallback = "资料不足，建议结合双方命盘继续细看。") {
@@ -15182,86 +15208,20 @@ function renderHepanLocalDetails(result) {
   const rule = en
     ? "The first recognized placement determines the primary pattern. His chart is checked first, regardless of selection order."
     : "先看男方落点，再看女方落点，取首个可归类的落点作为主格。点选先后不影响评分。";
-  return `<div id="hepan-local-details" class="wentian-hepan-advice-card" hidden>
+  return `<div id="hepan-local-details" class="hp-details" hidden>
     <span>${en ? "Spouse Palace placements" : "双方夫妻宫落点"}</span>
     ${rows.join("")}
     <p>${rule}</p>
+    <p>${en?"Rounded average":"四项平均，四舍五入"} · (${result.dimensions.map(([,score])=>score).join(" + ")}) ÷ 4 ≈ ${result.total}</p>
     ${en ? "" : `<p>${escapeHtml(summary.advantage)}</p><p>${escapeHtml(summary.warning)}</p>`}
   </div>`;
 }
 
 function renderWentianHepanDimensionRows(result) {
-  const total = Math.max(0, Math.min(100, Number(result?.total) || 0));
-  const totalBand = total >= 82 ? "上吉" : total >= 74 ? "中上" : total >= 66 ? "中稳" : "待磨";
-  const toneMap = [
-    { match: /命宫|缘分|牵引/, short: "牵引", icon: "∞" },
-    { match: /沟通|节奏/, short: "节奏", icon: "≈" },
-    { match: /稳定|长期/, short: "稳定", icon: "⬢" },
-    { match: /成长|共同/, short: "共长", icon: "✦" },
-  ];
-  const badgeForScore = (score) => {
-    const numeric = Number(score) || 0;
-    if (numeric >= 80) return "优";
-    if (numeric >= 75) return "良优";
-    if (numeric >= 68) return "良";
-    return "可";
-  };
-  const items = result.dimensions.map(([label, score]) => {
-    const numeric = Math.max(0, Math.min(100, Number(score) || 0));
-    const preset = toneMap.find((item) => item.match.test(String(label || ""))) || { short: label, icon: "◇" };
-    return `
-      <article class="wentian-hepan-a-row" style="--hepan-score:${numeric}%">
-        <span class="wentian-hepan-a-icon" aria-hidden="true">${escapeHtml(preset.icon)}</span>
-        <strong>${escapeHtml(preset.short)}</strong>
-        <div class="wentian-hepan-a-rail" aria-hidden="true">
-          <i></i>
-          <span></span>
-          <span></span>
-          <span></span>
-          <b></b>
-        </div>
-        <span class="wentian-hepan-a-score">
-          <em>${escapeHtml(numeric)}</em>
-          <small>${badgeForScore(numeric)}</small>
-        </span>
-      </article>
-    `;
-  }).join("");
-  return `
-    <div class="wentian-hepan-a-shell">
-      <div class="wentian-hepan-a-head">
-        <div class="wentian-hepan-a-title">
-          <span class="wentian-hepan-a-flower" aria-hidden="true">✿</span>
-          <strong>本地合参</strong>
-          <em>象</em>
-        </div>
-        <button type="button" class="wentian-hepan-a-detail" data-action="hepan-local-details" aria-expanded="false" aria-controls="hepan-local-details">${isWentianEnglishUi()?"Details":"详解"}</button>
-      </div>
-      ${renderHepanLocalDetails(result)}
-      <div class="wentian-hepan-a-body">
-        <div class="wentian-hepan-a-medal">
-          <div class="wentian-hepan-a-medal-ring">
-            <div class="wentian-hepan-a-medal-core">
-              <b>${escapeHtml(total)}</b>
-              <span>综合</span>
-            </div>
-          </div>
-          <p>${totalBand}</p>
-        </div>
-        <div class="wentian-hepan-a-list">
-          ${items}
-        </div>
-      </div>
-    </div>
-  `;
-}
-
-function renderWentianHepanEvidence(result) {
-  const evidence = (result.relationEvidence || []).slice(0, 3);
-  if (!evidence.length) {
-    return `<li>已按双方四柱、日主五行与关键宫位做基础合参。</li>`;
-  }
-  return evidence.map((item) => `<li>${escapeHtml(item)}</li>`).join("");
+  return result.dimensions.map(([label,score])=>`
+    <div class="hp-metric"><span>${escapeHtml(label)}</span>
+      <div aria-hidden="true"><i style="width:${Number(score)}%"></i></div><b>${score}</b>
+    </div>`).join("");
 }
 
 function getWentianHepanPersonByGender(result, gender) {
@@ -15357,18 +15317,16 @@ function buildWentianHepanAiSections(result, card) {
 }
 
 function renderWentianHepanAiPanel(result) {
+  const en = isWentianEnglishUi();
   const ai = getWentianHepanAiViewState(result);
   if (ai.card) {
     const sections = buildWentianHepanAiSections(result, ai.card);
     return `
-      <section class="wentian-hepan-ai-card is-ready">
-        <header>
-          <span>大模型判定</span>
-          <b>已接入</b>
-        </header>
+      <section class="hp-ai is-ready">
+        <h2>${en?"Master Xu’s reading":"许大师解读"}</h2>
         <strong>${escapeHtml(ai.card.title || result.relationTitle || "关系合盘")}</strong>
         <em>${escapeHtml(ai.card.profileBadge || `${result.relationDisplayTitle || result.relationTitle || "关系合参"} · 夫妻宫落点`)}</em>
-        <div class="wentian-hepan-ai-sections">
+        <div class="hp-sections">
           ${sections.map((item) => `
             <article>
               <span>${escapeHtml(item.title || "判定")}</span>
@@ -15377,46 +15335,23 @@ function renderWentianHepanAiPanel(result) {
             </article>
           `).join("")}
         </div>
-        ${ai.card.risk ? `<p class="wentian-hepan-ai-risk"><span>避开误区</span>${renderWentianSafeInlineMarkdown(ai.card.risk)}</p>` : ""}
+        ${ai.card.risk ? `<p class="hp-risk"><span>避开误区</span>${renderWentianSafeInlineMarkdown(ai.card.risk)}</p>` : ""}
       </section>
     `;
   }
   if (ai.error) {
     return `
-      <section class="wentian-hepan-ai-card is-error">
-        <header>
-          <span>大模型判定</span>
-          <b>规则兜底</b>
-        </header>
-        <strong>暂未接通大模型</strong>
-        <p>当前先按本地宫位落点、星曜佐证和四柱合参展示。${escapeHtml(ai.error)}</p>
-        <button type="button" data-action="wentian-hepan-ai-retry">重新判定</button>
+      <section class="hp-ai is-error">
+        <h2>${en?"Master Xu’s reading":"许大师解读"}</h2>
+        <p>${en?"Reading unavailable.": "暂未生成解读。"}${/登录|次数|额度|会员/.test(ai.error) ? escapeHtml(ai.error) : ""}</p>
+        <button type="button" class="hp-link" data-action="wentian-hepan-ai-retry">${en?"Retry":"重新解读"}</button>
       </section>
     `;
   }
-  return `
-    <section class="wentian-hepan-ai-card is-loading">
-      <header>
-        <span>大模型判定</span>
-        <b>复核中</b>
-      </header>
-      <strong>正在读取双盘</strong>
-      <p>先看夫妻宫落点，再看星曜佐证与四柱合参，完成后会替换为最终判定。</p>
-      <div class="wentian-hepan-ai-loading"><i></i><i></i><i></i></div>
-    </section>
-  `;
-}
-
-function renderWentianHepanXuEntry(result) {
-  const names = [result?.leftDisplay?.name, result?.rightDisplay?.name].filter(Boolean).join(" × ") || "双方命盘";
-  return `
-    <section class="wentian-hepan-xu-card">
-      <span>下一步</span>
-      <strong>进入合盘许大师</strong>
-      <p>带上${escapeHtml(names)}的完整命盘、夫妻宫依据和本页合盘结论继续追问。</p>
-      <button type="button" data-action="wentian-hepan-ask-xu">进入合盘许大师</button>
-    </section>
-  `;
+  return `<section class="hp-ai is-loading">
+    <h2>${en?"Master Xu’s reading":"许大师解读"}</h2>
+    <p>${en?"Reading both charts…":"正在合参双方命盘…"}</p>
+  </section>`;
 }
 
 const WENTIAN_HEPAN_RESULT_SCREEN_HEIGHT = 2840;
@@ -15450,9 +15385,9 @@ function renderWentianHepanChartCard(archive, display, label, nodeId, side = "le
       <header>
         <div>
           <span>${escapeHtml(label)}</span>
-          <strong>${renderWentianArchiveNameWithAgeBadge(item, "命主")}</strong>
+          <strong>${escapeHtml(item.name || "命主")}</strong>
         </div>
-        <em>${escapeHtml([item.gender, item.datetime].filter(Boolean).join(" · ") || "命盘资料")}</em>
+        <em>${escapeHtml(hepanBirthTime(item) || "命盘资料")}</em>
       </header>
       ${chartHtml || `<div class="wentian-hepan-chart-empty">此档案暂缺完整命盘，先按四柱与宫位摘要合参：${escapeHtml(item.pillars || "资料不足")}</div>`}
     </article>
@@ -15477,103 +15412,63 @@ function hepanPairPreview(result) {
 
 function renderWentianHepanChartCompare(result) {
   const preview = hepanPairPreview(result);
-  return `
-    <section class="wentian-hepan-chart-section" aria-label="双方命盘">
-      <div class="wentian-hepan-section-head">
-        <span>双方命盘</span>
-        <b>${preview ? "夫妻宫 · 三方四正" : "命盘参数"}</b>
-      </div>
-      <details class="wentian-hepan-chart-details">
-        <summary>
-          <span class="wentian-hepan-chart-summary-label wentian-hepan-chart-summary-label--closed">打开详情</span>
-          <span class="wentian-hepan-chart-summary-label wentian-hepan-chart-summary-label--open">收起详情</span>
-          ${preview ? `<span class="pair-maps">${preview}</span>` : "<em>查看双方命盘参数</em>"}
-        </summary>
-        <div class="wentian-hepan-chart-detail-body">
-          <p class="wentian-hepan-chart-note">展开后默认高亮夫妻宫三方四正</p>
-          ${renderWentianHepanChartCard(result.left, result.leftDisplay, "对象一命盘", "hepan-left-native-chart", "left")}
-          ${renderWentianHepanChartCard(result.right, result.rightDisplay, "对象二命盘", "hepan-right-native-chart", "right")}
-        </div>
-      </details>
-    </section>
-  `;
-}
-
-function sourceHepanInvalidScreenEn() {
-  return `
-    ${figBox("wt49-bg", 0, 0, 390, 844, "", "background:linear-gradient(180deg,#fffdf8 0%,#fbf7ef 58%,#f3eadc 100%);")}
-    ${wentianSimpleHeader("wt49", "Match Result", "", { backAttrs: 'data-action="wentian-return-previous" data-fallback-route="screen-11" aria-label="Back"' })}
-    ${figBox("wt49-invalid-card", 24, 132, 342, 298, "", "border:1px solid #eadfce;border-radius:22px;background:#fff;box-shadow:0 12px 28px rgba(70,45,25,.1);")}
-    ${figBox("wt49-invalid-icon", 142, 170, 106, 106, "", "border-radius:53px;background:#fff1dc;border:1px solid #e2c27a;")}
-    ${figText("wt49-invalid-icon-text", "No", 142, 203, 106, 34, "#a94437", 900, "center", "font-size:34px;line-height:1;")}
-    ${figText("wt49-invalid-title", "Cannot Match", 0, 300, 390, 22, "#25211d", 900, "center", "white-space:nowrap;")}
-    ${figText("wt49-invalid-copy", "Choose two different charts.", 45, 338, 300, 14, "#756d63", 800, "center", "white-space:nowrap;")}
-    ${figText("wt49-invalid-rule", "Rule: 1M + 1F, both 18+, age gap <= 15y.", 39, 378, 312, 10, "#9a8f82", 700, "center", "white-space:nowrap;letter-spacing:-0.02em;")}
-    ${figBox("wt49-repick", 42, 470, 136, 44, "", "border:1px solid #d6b463;border-radius:10px;background:#fff;")}
-    ${figButton("wt49-repick-hit", 42, 470, 136, 44, 'data-route="screen-11"')}
-    ${figText("wt49-repick-text", "Pick Again", 42, 482, 136, 13, "#9b742e", 800, "center", "white-space:nowrap;")}
-    ${figBox("wt49-new", 212, 470, 136, 44, "", "border-radius:10px;background:#b74e39;")}
-    ${figButton("wt49-new-hit", 212, 470, 136, 44, 'data-route="screen-26"')}
-    ${figText("wt49-new-text", "New Chart", 212, 482, 136, 13, "#fffaf3", 900, "center", "white-space:nowrap;")}
-  `;
+  const en = isWentianEnglishUi();
+  return `<details class="hp-panel hp-charts wentian-hepan-chart-details">
+    <summary>
+      <div><h2>${en?"Both charts":"双方命盘"}</h2><small>${en?"Spouse Palace and related palaces":"夫妻宫 · 三方四正"}</small></div>
+      <span class="hp-maps">${preview}</span>
+      <span class="hp-link"><span>${en?"View":"查看"}</span><span>${en?"Close":"收起"}</span><i></i></span>
+    </summary>
+    <div class="hp-pair">
+      ${renderWentianHepanChartCard(result.left, result.leftDisplay, "男方命盘", "hepan-left-native-chart", "left")}
+      ${renderWentianHepanChartCard(result.right, result.rightDisplay, "女方命盘", "hepan-right-native-chart", "right")}
+    </div>
+  </details>`;
 }
 
 function sourceHepanResultScreen() {
   const result = getWentianHepanResult();
-  if (!result.ok) return isWentianEnglishUi() ? sourceHepanInvalidScreenEn() : sourceHepanInvalidScreen(result);
-  return `
-    ${figBox("wt49-bg", 0, 0, 390, WENTIAN_HEPAN_RESULT_SCREEN_HEIGHT, "", "background:linear-gradient(180deg,#fffdf8 0%,#fbf7ef 58%,#f3eadc 100%);")}
-    ${wentianSimpleHeader("wt49", "合盘结果", "", { backAttrs: 'data-action="wentian-return-previous" data-fallback-route="screen-11" aria-label="back"' })}
-    <section class="wentian-hepan-result-panel">
-      <div class="wentian-hepan-result-hero">
-        <span>关系主格 · 本地初判</span>
-        <strong>${escapeHtml(result.relationDisplayTitle || result.relationTitle || "关系合参")}</strong>
-        <p>${renderWentianArchiveDisplayName(result.leftDisplay)} × ${renderWentianArchiveDisplayName(result.rightDisplay)} · 参考 ${escapeHtml(result.total)}分</p>
+  const en = isWentianEnglishUi();
+  if (!result.ok) return `<div class="hp-page">${hepanHeader(true)}
+    <section class="hp-panel hp-missing">
+      <h2>${escapeHtml(result.message || "请先选择双方档案")}</h2>
+      <button class="hp-main" data-route="screen-11">${en?"Select profiles":"选择双方档案"}</button>
+    </section></div>`;
+  return `<div class="hp-page hp-report">
+    ${hepanHeader(true)}
+    <div class="hp-grid">
+      <div class="hp-overview">
+        <section class="hp-hero wentian-hepan-result-hero">
+          <div class="hp-copy">
+            <span>${en?"Local reading":"本地初判"} · ${escapeHtml(result.level)}</span>
+            <h2>${escapeHtml(result.relationDisplayTitle || result.relationTitle)}</h2>
+            <p class="hp-names"><span>${escapeHtml(result.leftDisplay.baseName)}</span> × <span>${escapeHtml(result.rightDisplay.baseName)}</span></p>
+          </div>
+          <div class="hp-score"><b>${result.total}</b>${en?" pts":"分"}</div>
+        </section>
+        <section class="hp-panel hp-scores">
+          <div class="hp-heading">
+            <h2>${en?"Breakdown":"四项合参"}</h2>
+            <button class="hp-link wentian-hepan-a-detail" data-action="hepan-local-details" aria-expanded="false" aria-controls="hepan-local-details">${en?"Details":"详解"}</button>
+          </div>
+          ${renderWentianHepanDimensionRows(result)}
+          ${renderHepanLocalDetails(result)}
+        </section>
       </div>
-
       ${renderWentianHepanChartCompare(result)}
-
-      <div id="wentian-hepan-ai-panel">
-        ${renderWentianHepanAiPanel(result)}
+      <div class="hp-reading">
+        <section class="hp-panel">
+          <h2>${en?"Practical advice":"相处建议"}</h2>
+          <p>${escapeHtml(formatWentianHepanReportText(result.advice))}</p>
+          <div id="wentian-hepan-ai-panel" aria-live="polite">${renderWentianHepanAiPanel(result)}</div>
+        </section>
+        <div class="hp-cta">
+          <button class="hp-link" data-action="wentian-return-previous" data-fallback-route="screen-11">${en?"Reselect":"重新选择"}</button>
+          <button class="hp-main" data-action="wentian-hepan-ask-xu">${en?"Ask Master Xu":"追问许大师"}</button>
+        </div>
       </div>
-
-      <div class="wentian-hepan-result-card wentian-hepan-metrics-card">
-        ${renderWentianHepanDimensionRows(result)}
-      </div>
-
-      <div class="wentian-hepan-advice-card">
-        <span>行动建议</span>
-        <p>${escapeHtml(formatWentianHepanReportText(result.advice))}</p>
-      </div>
-
-      ${renderWentianHepanXuEntry(result)}
-
-      <div class="wentian-hepan-result-actions">
-        <button type="button" data-route="screen-11">重新选择</button>
-        <button type="button" class="primary" data-action="wentian-hepan-ask-xu">进入合盘许大师</button>
-      </div>
-    </section>
-  `;
-}
-
-function sourceHepanInvalidScreen(result) {
-  const message = result?.message || "请选择两张不同档案";
-  return `
-    ${figBox("wt49-bg", 0, 0, 390, 844, "", "background:linear-gradient(180deg,#fffdf8 0%,#fbf7ef 58%,#f3eadc 100%);")}
-    ${wentianSimpleHeader("wt49", "合盘结果", "", { backAttrs: 'data-action="wentian-return-previous" data-fallback-route="screen-11" aria-label="back"' })}
-    ${figBox("wt49-invalid-card", 24, 132, 342, 318, "", "border:1px solid #eadfce;border-radius:22px;background:#fff;box-shadow:0 12px 28px rgba(70,45,25,.1);")}
-    ${figBox("wt49-invalid-icon", 142, 174, 106, 106, "", "border-radius:53px;background:#fff1dc;border:1px solid #e2c27a;")}
-    ${figText("wt49-invalid-icon-text", "合", 142, 204, 106, 38, "#a94437", 900, "center", "font-size:38px;")}
-    ${figText("wt49-invalid-title", "暂不能合盘", 0, 304, 390, 24, "#25211d", 900, "center")}
-    ${figText("wt49-invalid-copy", escapeHtml(message), 56, 346, 278, 15, "#756d63", 800, "center", "line-height:1.6;")}
-    ${figText("wt49-invalid-rule", "规则：仅支持一男一女，未满18岁不合盘，年龄差超过15岁不合盘。", 56, 394, 278, 12, "#9a8f82", 700, "center", "line-height:1.55;")}
-    ${figBox("wt49-repick", 42, 506, 136, 44, "", "border:1px solid #d6b463;border-radius:10px;background:#fff;")}
-    ${figButton("wt49-repick-hit", 42, 506, 136, 44, 'data-route="screen-11"')}
-    ${figText("wt49-repick-text", "重新选择", 42, 518, 136, 13, "#9b742e", 800, "center")}
-    ${figBox("wt49-new", 212, 506, 136, 44, "", "border-radius:10px;background:#b74e39;")}
-    ${figButton("wt49-new-hit", 212, 506, 136, 44, 'data-route="screen-26"')}
-    ${figText("wt49-new-text", "新建档案", 212, 518, 136, 13, "#fffaf3", 900, "center")}
-  `;
+    </div>
+  </div>`;
 }
 
 function wentianCoin(id, x, y, active = true) {
@@ -23705,6 +23600,8 @@ function sourceZiweiMingpanScreen(saved = getWentianDisplayChartState()) {
 
 function renderConvertedScreen(no) {
   const screen = convertedByNo.get(no) || convertedByNo.get(1);
+  if (screen.no === 11) return sourceHepanSelectScreen();
+  if (screen.no === 49) return sourceHepanResultScreen();
   if (screen.no === 4 && isWentianMobileKeyboardViewport() && !canStartWentianXuChat()) return sourceWentianChatEmptyScreen(true);
   if ((screen.no === 3 && !getWentianSavedChart()) || ([4, 6, 7].includes(screen.no) && !canStartWentianXuChat())) {
     return sourceWentianChatEmptyScreen();
@@ -24561,6 +24458,7 @@ function scheduleWentianShortPageLayout(screenNo) {
 }
 
 function fitActivePhoneShell() {
+  if (view.querySelector(".hp-page")) { clearWentianFloatingBottomNav(); return; }
   const chat = view.querySelector(".xu-mobile");
   if (chat) return fitMobileXuChat(chat);
   const wrap = view.querySelector(".phone-wrap");
@@ -25154,8 +25052,12 @@ document.addEventListener("toggle", (event) => {
 }, true);
 
 document.addEventListener("toggle", (event) => {
-  if (!event.target?.matches?.(".wentian-hepan-chart-details")) return;
-  scheduleWentianHepanResultLayout();
+  if (!event.target?.matches?.(".hp-charts") || !event.target.open) return;
+  event.target.scrollIntoView({block:"start"});
+  event.target.querySelectorAll(".wentian-native-mingpan").forEach(chart => {
+    const branch = chart.querySelector(".fc-ben")?.dataset.palaceBranch;
+    if (branch) renderWentianClassicSanfangLines(branch, chart);
+  });
 }, true);
 
 document.addEventListener("click", (event) => {
@@ -25617,20 +25519,24 @@ document.addEventListener("click", (event) => {
     return;
   }
   if (action === "pair-choose") {
-    const list=document.querySelector(".wentian-hepan-list");
-    const search=list?.querySelector(".pair-search input");
-    if(search){
-      search.value="";
+    const gender = event.target.closest("[data-gender]").dataset.gender;
+    const list = document.querySelector(".wentian-hepan-list");
+    const search = list?.querySelector(".pair-search input");
+    if (search) {
+      search.value = "";
       search.dispatchEvent(new Event("input",{bubbles:true}));
-      search.focus();
+    }
+    const matches = list?.querySelectorAll(`[data-gender="${gender}"] .wentian-hepan-select:enabled`);
+    if (matches?.length === 1) {
+      toggleWentianHepanArchive(matches[0].dataset.archiveId);
       return;
     }
-    const pick=list?.querySelector('.wentian-hepan-option:not(.is-selected) .wentian-hepan-select');
-    if(pick){
+    const pick = matches?.[0];
+    if (pick) {
+      pick.dataset.prompt = "true";
+      pick.addEventListener("blur",()=>delete pick.dataset.prompt,{once:true});
       pick.focus({preventScroll:true});
-      pick.scrollIntoView({block:"nearest"});
-      list.classList.remove("pair-prompt");
-      requestAnimationFrame(()=>list.classList.add("pair-prompt"));
+      pick.scrollIntoView({block:"center"});
     }
     return;
   }
@@ -25644,7 +25550,7 @@ document.addEventListener("click", (event) => {
     return;
   }
   if (action === "wentian-hepan-new-archive") {
-    startWentianArchiveCreate("screen-11");
+    startWentianArchiveCreate("screen-11", event.target.closest(".hp-slot")?.dataset.gender);
     return;
   }
   if (action === "wentian-hepan-ask-xu") {
@@ -25895,7 +25801,16 @@ document.addEventListener("click", (event) => {
     const selected = resolveWentianSelectedXiaoLianYear(getWentianHepanChartDataForXiaoLian(archive), nextKey);
     wentianHepanXiaoLianAge[side] = nextKey;
     armWentianXiaoLianBadge(selected, `hepan-${side}`);
-    navigatePreservingScroll("screen-49", false);
+    const card = target.closest(".wentian-hepan-chart-card");
+    if (card && archive) {
+      const parent = card.parentElement;
+      const nodeId = `hepan-${side}-native-chart`;
+      card.outerHTML = renderWentianHepanChartCard(archive, result[side + "Display"],
+        side === "left" ? "男方命盘" : "女方命盘", nodeId, side);
+      const chart = parent.querySelector(`[data-node-id="${nodeId}"]`);
+      if (chart) renderWentianClassicSanfangLines(getWentianHepanChartFocusBranch(archive), chart);
+      applyWentianLanguageText(parent, getWentianLanguageCode(), {force:true});
+    }
     scheduleWentianHepanXiaoLianFocus(side);
     return;
   }
