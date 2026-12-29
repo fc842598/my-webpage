@@ -2071,7 +2071,7 @@ const WENTIAN_ARCHIVE_TOMBSTONES_KEY = "wentian-app-archive-tombstones-v1";
 const WENTIAN_CHART_PERSON_CLAIMS_KEY = "wentian-app-chart-person-claims-v1";
 const WENTIAN_SELECTED_ARCHIVE_KEY = "wentian-app-selected-archive-id";
 const WENTIAN_HEPAN_SELECTION_KEY = "wentian-app-hepan-selected-ids";
-const WENTIAN_HEPAN_AI_CACHE_KEY = "wentian-app-hepan-ai-judge-v5";
+const WENTIAN_HEPAN_AI_CACHE_KEY = "wentian-app-hepan-ai-judge-v6";
 const WENTIAN_CHART_RECORD_STORAGE_KEY = "wentian-xudashi-chart-record-id";
 const WENTIAN_HEPAN_MIN_AGE = 18;
 const WENTIAN_HEPAN_MAX_AGE_GAP = 15;
@@ -7350,12 +7350,14 @@ function hepanAgeGap(first, second) {
     text: older ? older+"比"+younger+"大"+amount : "两人同年同月同日出生"};
 }
 
-function hepanAgeLead(gap, ageInfos) {
+function hepanAgeLead(gap, ageInfos, ageSpecific) {
   if (!gap?.large) return "";
-  const [male,female] = ageInfos.map(person=>person.age);
+  const male = ageInfos.find(p=>p.gender==="male").age;
+  const female = ageInfos.find(p=>p.gender==="female").age;
+  if (ageSpecific) return `男方现在${male}岁，女方${female}岁。想想三年后，哪件事你愿意等，哪件事你希望现在就开始？`;
   const young = Math.min(male,female);
   // Ask about actual commitments, without assuming a job or family status.
-  if (young < 26) return "先聊聊未来两三年。一个人也许还想多试几条路，另一个人可能已经有了固定安排。谁想试、谁想稳，得听两个人自己说。";
+  if (young < 26) return "先聊聊未来两三年。谁还想多试几条路，谁有放不下的安排？";
   if (young < 40) return "先对一下两人的时间表。同样说“以后再说”，一个人想的是明年，另一个人可能打算等三五年。";
   return "先看看两人各自能支配的时间。未来几年，工作、休息和照顾家人的安排里，哪一件最难挪动？";
 }
@@ -7964,10 +7966,10 @@ function getWentianHepanResult() {
   const stability = clampWentianScore(61 + year.score * 0.7 + palace.score * 0.55);
   const growth = clampWentianScore(63 + element.score + Math.max(day.score, 0) * 0.35 - Math.min(year.score, 0) * 0.2);
   const total = clampWentianScore((attraction + communication + stability + growth) / 4);
-  const reading = getHepanReading(relationship);
   const ageGap = validation.ageGap;
-  const ageLead = hepanAgeLead(ageGap, validation.ageInfos);
-  if (ageGap.large) {
+  const reading = getHepanReading(relationship, ageGap);
+  const ageLead = hepanAgeLead(ageGap, validation.ageInfos, reading.ageSpecific);
+  if (ageGap.large && !reading.ageSpecific) {
     const youngerAge = Math.min(...validation.ageInfos.map(person=>person.age));
     reading.advice = youngerAge < 26
       ? "各自说一件想试的事和一件不想放弃的事。比如一方有外地机会，先谈能试多久、什么时候一起重新评估。"
@@ -15215,37 +15217,62 @@ function sourceHepanSelectScreen() {
 const HEPAN_SHARED_SCENES = [
   {
     sides:["子女","兄弟"],
+    ageScene:(a,b)=>[
+      `${a}想多照应一点时，${b}可能更想一起拿主意。年龄差距大时，一句“我走过这条路”，有时听起来就像“你得听我的”。`,
+      "先问“你想听听我的经验，还是想让我陪你把几个选择过一遍？”看看对方说起哪个选择时最有自己的想法。",
+      "我们年龄相差比较大，怎样分享经验才不会让对方觉得我在替人做主？",
+    ],
     summary:(a,b)=>`${a}可能习惯用照顾表达关心，${b}更在意一起商量。一方想着“我都替你安排好了”，另一方却可能在想“怎么没先问我？”`,
     advice:"比如安排周末，先问“我找了两个地方，你想一起挑，还是这次我来定？”既表达了关心，也给对方留了选择。",
     question:"我想多照顾对方，又怕对方觉得我在替人做主，怎么把握分寸？",
   },
   {
     sides:["交友","田宅"],
-    summary:(a,b)=>`朋友临时约饭，${a}可能觉得只是出去吃一顿，${b}想到的却是“那今晚家里的事谁来做？”容易起分歧的地方，是原先说好的分工突然变了。`,
-    advice:"答应邀约前，先问“我们今晚原来打算一起做什么？我能先把哪件事做了再出门？”把留下来的事也安排好。",
+    ageScene:(a,b)=>[
+      `假如要换城市，${a}可以想想到了新地方有谁能互相照应，${b}可以算算住在哪里、安顿下来要多久。两件事都谈过，才知道难处在哪。`,
+      "各自说一句“如果要去，我最舍不得的是……”再问问对方，哪件事有了着落，就愿意先试一阵？",
+      "要是我们对换城市有分歧，怎么兼顾熟悉的人和安稳的生活？",
+    ],
+    summary:(a,b)=>`朋友临时约饭，${a}可能觉得多几个人更热闹，${b}却已经为原来的约定留好了时间。容易被忽略的是改约给对方添了多少麻烦。`,
+    advice:"答应邀约前，先问“你想一起去，还是照原计划？我可以另外约他们。”给对方留个真能选的余地。",
     question:"朋友临时约我出门，怎样安排才能兼顾两个人的计划？",
   },
   {
     sides:["财帛","命"],
+    ageScene:(a,b)=>[
+      `${a}想把钱花得稳妥，${b}也要能自己拿主意。多一点阅历，并不代表更懂对方现在最需要什么。`,
+      "遇到一笔共同开销，先各自说能承担多少，再各提一个不愿意省的地方。出钱多的一方也先听完。",
+      "我们在人生不同阶段，要一起花钱，怎么谈才公平？",
+    ],
     summary:(a,b)=>`${a}可能先考虑钱花得值不值，${b}更在意自己的喜好有没有被尊重。一句“买这个太贵了”，有时会被听成“你喜欢的东西没价值”。`,
     advice:"如果要一起添置东西，先商量愿意花多少，再各说一个最在意的条件。比如一人看耐用，一人看款式，可以在预算里一起挑。",
     question:"我想谈预算，又不想让对方觉得我在否定这份喜好，怎么开口？",
   },
   {
     sides:["疾厄","父母"],
+    ageScene:(a,b)=>[
+      `${a}忙累了，${b}可能想凭经验指条路。两个人遇到的环境不同，过去管用的办法，今天未必合适。`,
+      "先问“你现在最费力的是哪一步？”等对方说完，再问要不要一起想办法。",
+      "怎样判断对方现在需要经验、帮忙，还是只想有人听？",
+    ],
     summary:(a,b)=>`${a}累的时候可能只想缓一缓，${b}却想赶紧帮忙解决问题。一个急着出主意，一个还没把话说完，好意就容易听成催促。`,
     advice:"对方说“今天真累”时，可以先问“想让我听你说说，还是先歇一会儿？”等对方想聊了，再一起想办法。",
     question:"对方一累就不想说话，我怎么关心才不会变成催促？",
   },
   {
     sides:["迁移","福德"],
+    ageScene:(a,b)=>[
+      `${a}想换个环境，${b}也许只想安静休息。别凭年龄猜谁爱动、谁该迁就，先看看各自能空出多少时间。`,
+      "各自说说最想怎么过一个下午。可以一起走一段，之后各做一件自己喜欢的事。",
+      "我们能抽出的时间和休息习惯不同，怎样安排才都舒服？",
+    ],
     summary:(a,b)=>`放假时，${a}可能想换个环境，${b}更想按自己的节奏休息。两人都盼着轻松一点，只是一个想多走走，一个想少安排。`,
     advice:"计划一次短途出行时，各留一段时间。一段去最想去的地方，另一段不排行程，到时再看两个人的兴致。",
     question:"一个想出门，一个想休息，周末怎样安排更合适？",
   },
 ];
 
-function getHepanReading(relationship) {
+function getHepanReading(relationship, ageGap) {
   const main = relationship.primaryLanding;
   const other = relationship.landings.find(row => row.sourceGender !== main?.sourceGender);
   const a = hepanDailyReading(main);
@@ -15264,7 +15291,12 @@ function getHepanReading(relationship) {
     sides.every(key => [a,b].includes(HEPAN_DAILY_READINGS[key])));
   if (match) {
     const first = HEPAN_DAILY_READINGS[match.sides[0]] === a;
-    const summary = match.summary(who(first ? main : other), who(first ? other : main));
+    const x = who(first ? main : other), y = who(first ? other : main);
+    if (ageGap?.large && match.ageScene) {
+      const [summary,advice,question] = match.ageScene(x,y);
+      return {summary,advice,question,ageSpecific:true};
+    }
+    const summary = match.summary(x,y);
     return {summary, advice:match.advice, question:match.question};
   }
   return {

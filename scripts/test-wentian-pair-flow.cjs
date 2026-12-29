@@ -207,6 +207,16 @@ async function pair(p) {
           .map(b=>{const gap=hepanAgeGap(a,b);return [gap.text,gap.large]});
       }),[['男方比女方大12岁6个月18天',true],['女方比男方大11岁7个月20天',true],['两人同年同月同日出生',false],
         ['男方比女方大9岁11个月30天',false],['男方比女方大10岁',true]]);
+      const variants = await p.evaluate(()=>{
+        const landings=[{sourceGender:'male',targetPalace:'仆役宫'},{sourceGender:'female',targetPalace:'田宅宫'}];
+        const pair={primaryLanding:landings[0],landings};
+        const older=getHepanReading(pair,{large:true});
+        return [getHepanReading(pair,{large:false}).summary,older.summary,
+          getHepanReading({primaryLanding:landings[1],landings:[...landings].reverse()},{large:true}).summary];
+      });
+      assert.match(variants[0],/约饭/);
+      assert.match(variants[1],/换城市.*男方.*女方/);
+      assert.equal(variants[1],variants[2]);
       const contract = hepanContext.aiOutputContract;
       assert.deepEqual(contract.sections.map(s=>s.title),['关系定格','相处重点','下一步建议']);
       assert.equal(await p.locator('.hp-sections article').count(),3);
