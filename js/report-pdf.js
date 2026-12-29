@@ -251,7 +251,7 @@
     return {pages,links};
   }
 
-  async function download({prefix,build,filename,load,curve,prepare}) {
+  async function download({prefix,build,filename,load,curve,prepare,sheetHeight=H}) {
     if (busy) return;
     busy=true;
     let ui,canvas;
@@ -263,28 +263,32 @@
       await ui.set(12,'编排目录与正文','Laying out pages');
       const factory=await ui.library(load);
       canvas=document.createElement('canvas');
-      canvas.width=1428;canvas.height=2021;
+      const tall=sheetHeight!==H;
+      canvas.width=tall?1190:1428;canvas.height=tall?sheetHeight*2:2021;
       const ctx=canvas.getContext('2d',{alpha:false});
       if (!ctx) throw new Error('Canvas unavailable');
-      ctx.scale(canvas.width/W,canvas.height/H);
+      ctx.scale(canvas.width/W,canvas.height/sheetHeight);
       const {pages,links}=prepare ? await prepare(ctx) : layout(ctx,data,scores);
       let pdf;
       for(let i=0;i<pages.length;i++){
         await ui.set(Math.round(18+76*i/pages.length),`生成第 ${i+1} / ${pages.length} 页`,`Page ${i+1} of ${pages.length}`);
-        ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);
+        ctx.fillStyle='#fff';ctx.fillRect(0,0,W,sheetHeight);
         pages[i].forEach(draw=>draw());
         if(!pdf){
           // A canvas source bypasses html2pdf's visible DOM cloning overlay entirely.
-          pdf=await factory().set({margin:0,jsPDF:{unit:'pt',format:'a4'},image:{type:'jpeg',quality:.94}})
+          pdf=await factory().set({margin:0,jsPDF:{unit:'pt',format:tall?[W,sheetHeight]:'a4'},image:{type:'jpeg',quality:.94}})
             .from(canvas,'canvas').toPdf().get('pdf');
           for(let n=pdf.getNumberOfPages();n>1;n--) pdf.deletePage(n);
         } else {
           pdf.addPage();
-          pdf.addImage(canvas.toDataURL('image/jpeg',.94),'JPEG',0,0,595.28,841.89);
+          pdf.addImage(canvas.toDataURL('image/jpeg',.94),'JPEG',0,0,tall?W:595.28,tall?sheetHeight:841.89);
         }
       }
+      for(const {x,y,num,w=249,h=30,from=1} of links) {
+        pdf.setPage(from);
+        pdf.link(x,y,w,h,{pageNumber:num});
+      }
       pdf.setPage(1);
-      for(const {x,y,num,w=249,h=30} of links) pdf.link(x,y,w,h,{pageNumber:num});
       pdf.setProperties({title:filename.replace(/\.pdf$/i,''),author:'Yuetian AI'});
       await ui.set(98,'准备下载','Preparing download');
       await pdf.save(filename,{returnPromise:true});

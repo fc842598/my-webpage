@@ -8291,11 +8291,21 @@ function updatePairWait() {
   node.querySelector("time").textContent=String(Math.floor(elapsed/60)).padStart(2,"0")+":"+String(elapsed%60).padStart(2,"0");
   const progress=node.querySelector(".hp-wait-text");
   const label=count===2 ? (en?"Preparing report":"正在整理完整报告")
-    :count ? (en?"4 of 8 chapters ready":"已完成 4 章，正在生成其余章节")
-    :ai.accepted ? (en?"Writing all 8 chapters":"正在撰写八章合盘报告")
+    :count ? (en?"4 of 8 chapters ready":"已完成 4 章，继续撰写中")
+    :ai.accepted ? (en?"Writing all 8 chapters":"正在生成合盘报告")
     :(en?"Checking your charts":"正在核对双方命盘");
   if(progress.textContent!==label) progress.textContent=label;
   node.querySelectorAll("[data-part]").forEach(step=>step.classList.toggle("done",ai.completed.has(step.dataset.part)));
+  const topics=en?["What draws you together?","How do you make decisions?","What helps you feel secure?","How can trust grow again?","How do you share responsibility?"]
+    :["你们被彼此的哪一点吸引？","做决定时，两人各自看重什么？","怎样的关心让对方安心？","有了分歧，怎样重建信任？","谈到钱，彼此的顾虑在哪里？","共同生活，责任如何分担？"];
+  const hint=node.querySelector(".hp-topic");
+  const topic=elapsed>=60 ? (en?"Still writing. Please stay here.":"仍在生成中，请保留此页面")
+    : topics[Math.floor(elapsed/4)%topics.length];
+  if(hint.textContent!==topic){
+    hint.textContent=topic;
+    if(!matchMedia("(prefers-reduced-motion: reduce)").matches)
+      hint.animate?.([{opacity:.25,transform:"translateY(6px)"},{opacity:1,transform:"translateY(0)"}],{duration:480});
+  }
   pairWaitTimer=setTimeout(updatePairWait,1000);
 }
 
@@ -15343,10 +15353,9 @@ function renderWentianHepanAiPanel(result) {
   }
   return `<section class="hp-ai is-loading hp-wait" aria-busy="true">
     <div class="hp-orbit" aria-hidden="true"><i></i><i></i><i></i></div>
-    <strong>${en?"Preparing your reading":"正在生成合盘报告"}</strong>
-    <div class="hp-wait-text" role="status">${en?"Reading your charts":"正在核对双方命盘"}</div>
-    <div class="hp-track" aria-hidden="true"></div>
-    <div class="hp-parts"><span data-part="connection">${en?"Connection":"吸引与相处"}</span><span data-part="future">${en?"Long term":"磨合与长久"}</span></div>
+    <strong class="hp-wait-text" role="status">${en?"Checking your charts":"正在核对双方命盘"}</strong>
+    <div class="hp-topic"></div>
+    <div class="hp-parts">${["connection","future"].map((part,i)=>'<span data-part="'+part+'"><b aria-hidden="true"><i></i><i></i><i></i><i></i></b>'+(en?["Connection","Long term"]:["吸引与相处","磨合与长久"])[i]+'</span>').join("")}</div>
     <small>${en?"Elapsed":"已用时"} <time>00:00</time></small>
   </section>`;
 }
@@ -15365,7 +15374,7 @@ async function downloadPairReading(button) {
     const pair=makeWentianHepanXuContext(result);
     await window.YuetianReportPdf.download({
       load:loadWentianHtml2Pdf,filename:name+"-双人合盘完整报告.pdf",
-      prepare:ctx=>window.YuetianPairBook.layout(ctx,pair,card,en)
+      sheetHeight:1130,prepare:ctx=>window.YuetianPairBook.layout(ctx,pair,card,en)
     });
     status.textContent=en?"Download started":"已开始下载完整报告";
   } catch (err) {

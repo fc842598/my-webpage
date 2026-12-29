@@ -195,6 +195,8 @@ async function pair(p) {
       p.mockReading = true;
       await action(p,'wentian-hepan-ai-retry');
       await p.locator('.hp-wait').waitFor();
+      assert.equal(await p.locator('.hp-parts i').count(),8);
+      assert.equal(await p.locator('.hp-wait-text').count(),1);
       assert.equal(await p.locator('.hp-save').isVisible(),false);
       await p.locator('.hp-ai.is-ready').waitFor();
       const {leftChart,rightChart,hepanContext} = p.reportRequest.chartData;
@@ -242,6 +244,7 @@ async function pair(p) {
         const [file]=await Promise.all([p.waitForEvent('download',{timeout:30000}),action(p,'hepan-download')]);
         assert.match(file.suggestedFilename(),/双人合盘完整报告\.pdf$/);
         const bytes=fs.readFileSync(await file.path());
+        assert.match(bytes.toString('latin1'),/\/MediaBox\s*\[\s*0\.?\s+0\.?\s+595\.?\s+1130\.?\s*\]/);
         assert.equal(bytes.subarray(0,5).toString(),'%PDF-');
         assert.ok((bytes.toString('latin1').match(/\/Type \/Page\b/g)||[]).length>=10);
         await p.locator('.yt-report-progress').waitFor({state:'detached'});

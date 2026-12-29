@@ -363,17 +363,33 @@ body:has(.hp-page), .app-shell:has(.hp-page), .app-main:has(.hp-page), #view:has
 .hp-orbit i:nth-child(2) {inset:-4%;animation-duration:8s;animation-direction:reverse}
 .hp-orbit i:nth-child(3) {inset:16%;border-style:dashed;opacity:.57;animation-duration:15s}
 .hp-orbit i::before {position:absolute;content:"";height:5px;width:5px;top:50%;left:-3px;border-radius:50%;background:#fff0bd;box-shadow:0 0 8px 3px #feb449}
-.hp-wait strong {font:600 clamp(22px,4vw,30px)/1.5 var(--serif);letter-spacing:.08em}
-.hp-wait .hp-wait-text {margin:8px 0;color:#f3d6b1;font-size:15px}
-.hp-wait .hp-track {position:relative;overflow:hidden;height:3px;background:#ffefbf29;border-radius:4px;width:min(76%,300px);margin:12px auto 10px}
-.hp-track::before {content:"";display:block;height:100%;background:linear-gradient(90deg,transparent,#ffcf7a,#fff2be,transparent);animation:hp-glide 2.3s ease-in-out infinite}
-.hp-parts {display:flex;justify-content:space-between;width:min(76%,300px);color:#e9bd9d;font-size:13px}
-.hp-parts span::before {content:"";display:inline-block;vertical-align:2px;margin-right:6px;width:6px;height:6px;border-radius:50%;background:#f2c68e;animation:hp-fade 1s ease-in-out infinite alternate}
+.hp-orbit::before {animation-duration:6s;filter:brightness(1.18)}
+.hp-orbit i:first-child,.hp-orbit i:nth-child(2) {
+  border:none;inset:3%;background:conic-gradient(transparent 58%,#ffbb5950 82%,#fff2bd 99%,transparent);
+  mask:radial-gradient(closest-side,transparent 94%,#000 96%,#000 99%,transparent);
+  animation-duration:1.65s
+}
+.hp-orbit i:nth-child(2){inset:-6%;animation-duration:2.7s;opacity:.82}
+.hp-orbit i:nth-child(3){inset:10%;border-style:solid;animation-duration:3s;opacity:1}
+.hp-orbit i:nth-child(3)::before{width:9px;height:9px;box-shadow:0 0 13px 5px #feb449}
+.hp-wait strong {font:600 clamp(20px,4.8vw,28px)/1.5 var(--serif);letter-spacing:.04em}
+.hp-topic {min-height:24px;margin:8px 0 18px;color:#f9dcb8;font-size:clamp(14px,3.9vw,17px)}
+.hp-parts {display:flex;gap:16px;width:min(88%,380px);color:#f7ddc0;font-size:14px}
+.hp-parts span {flex:1}
+.hp-parts b {display:flex;gap:4px;margin-bottom:10px}
+.hp-parts i {position:relative;overflow:hidden;flex:1;height:8px;border-radius:8px;background:#fad9a635}
+.hp-parts i::after {content:"";position:absolute;inset:0;background:linear-gradient(95deg,#eca344,#fff4bb);animation:hp-pulse 1.5s ease-in-out infinite}
+.hp-parts i:nth-child(2)::after {animation-delay:-1.25s}
+.hp-parts i:nth-child(3)::after {animation-delay:-1s}
+.hp-parts i:nth-child(4)::after {animation-delay:-.75s}
 .hp-parts .done {color:#ffebae}
-.hp-parts .done::before {content:"✓";vertical-align:initial;height:auto;width:auto;background:transparent;animation:none}
-.hp-ai.hp-wait small {margin-top:16px;color:#e8c4a0;font-size:12px;font-variant-numeric:tabular-nums}
+.hp-parts .done i::after{animation:none}
+.hp-parts .done::after {content:" ✓"}
+.hp-ai.hp-wait small {margin-top:14px;color:#f0cfad;font-size:14px;font-variant-numeric:tabular-nums}
+.hp-wait time {color:#fff4ce;font-size:17px;margin-left:4px}
 @keyframes hp-turn {to{transform:rotate(1turn)}}
-@keyframes hp-glide {from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+@keyframes hp-pulse {0%,100%{opacity:.12}40%{opacity:1}}
+@media(max-height:520px){.hp-orbit{width:106px;margin-bottom:16px}.hp-wait{min-height:0;padding-block:20px}.hp-topic{margin:3px 0 8px}}
 @media(max-width:850px){
   .hp-page.hp-report>.hp-cta {gap:9px;padding-inline:max(10px,calc(50vw - 330px))}
   .hp-report>.hp-cta .hp-link {padding-inline:4px;font-size:14px;white-space:nowrap}
@@ -397,7 +413,8 @@ body:has(.hp-page), .app-shell:has(.hp-page), .app-main:has(.hp-page), #view:has
   .hp-report>.hp-cta .hp-main,.hp-report>.hp-cta .hp-save {font-size:13px}
 }
 @media(prefers-reduced-motion:reduce){
-  .hp-orbit::before,.hp-orbit::after,.hp-orbit i,.hp-parts span::before,.hp-track::before {animation:none}
+  .hp-orbit::before,.hp-orbit::after,.hp-orbit i,.hp-orbit i:first-child,.hp-orbit i:nth-child(2),.hp-orbit i:nth-child(3),.hp-parts i::after {animation:none}
+  .hp-parts span:not(.done) i::after{opacity:.32}
 }
 @media print {
   .hp-report :is(.hp-cta,.hp-top,.hp-index,.hp-index-back,.hp-charts,.hp-link) {display:none!important}
