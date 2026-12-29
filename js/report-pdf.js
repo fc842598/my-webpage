@@ -251,14 +251,14 @@
     return {pages,links};
   }
 
-  async function download({prefix,build,filename,load,curve}) {
+  async function download({prefix,build,filename,load,curve,prepare}) {
     if (busy) return;
     busy=true;
     let ui,canvas;
     try {
       ui=progress();
       await ui.set(4,'整理命盘资料','Preparing chart');
-      const data=readReport(build(),prefix);
+      const data=prepare ? null : readReport(build(),prefix);
       const scores=curve?.();
       await ui.set(12,'编排目录与正文','Laying out pages');
       const factory=await ui.library(load);
@@ -267,7 +267,7 @@
       const ctx=canvas.getContext('2d',{alpha:false});
       if (!ctx) throw new Error('Canvas unavailable');
       ctx.scale(canvas.width/W,canvas.height/H);
-      const {pages,links}=layout(ctx,data,scores);
+      const {pages,links}=prepare ? await prepare(ctx) : layout(ctx,data,scores);
       let pdf;
       for(let i=0;i<pages.length;i++){
         await ui.set(Math.round(18+76*i/pages.length),`生成第 ${i+1} / ${pages.length} 页`,`Page ${i+1} of ${pages.length}`);
@@ -284,7 +284,7 @@
         }
       }
       pdf.setPage(1);
-      for(const {x,y,num} of links) pdf.link(x,y,249,30,{pageNumber:num});
+      for(const {x,y,num,w=249,h=30} of links) pdf.link(x,y,w,h,{pageNumber:num});
       pdf.setProperties({title:filename.replace(/\.pdf$/i,''),author:'Yuetian AI'});
       await ui.set(98,'准备下载','Preparing download');
       await pdf.save(filename,{returnPromise:true});

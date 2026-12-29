@@ -2071,7 +2071,7 @@ const WENTIAN_ARCHIVE_TOMBSTONES_KEY = "wentian-app-archive-tombstones-v1";
 const WENTIAN_CHART_PERSON_CLAIMS_KEY = "wentian-app-chart-person-claims-v1";
 const WENTIAN_SELECTED_ARCHIVE_KEY = "wentian-app-selected-archive-id";
 const WENTIAN_HEPAN_SELECTION_KEY = "wentian-app-hepan-selected-ids";
-const WENTIAN_HEPAN_AI_CACHE_KEY = "wentian-app-hepan-ai-judge-v7";
+const WENTIAN_HEPAN_AI_CACHE_KEY = "wentian-app-hepan-ai-judge-v8";
 const WENTIAN_CHART_RECORD_STORAGE_KEY = "wentian-xudashi-chart-record-id";
 const WENTIAN_HEPAN_MIN_AGE = 18;
 const WENTIAN_HEPAN_MAX_AGE_GAP = 15;
@@ -7848,6 +7848,32 @@ function saveWentianHepanTimeEdit() {
   navigate("screen-11", false);
 }
 
+const HEPAN_STAGES = ["综合","了解中","交往中","谈婚论嫁","已婚"];
+const HEPAN_CHAPTERS = ["你们合在哪里","彼此吸引的原因","性格与决定","亲近与安全感","分歧与修复","金钱与生活","家庭与责任","长久相处的条件"];
+let currentPairStage = null;
+
+function pairStageKey(pair) {
+  return getWentianScopedStorageKey("hp-stage-"+makeWentianShortHash(JSON.stringify(
+    pair.map(p=>[p.id,p.form?.datetime,p.updatedAt]))));
+}
+
+function readPairStage(pair) {
+  if (pair.length!==2) return 0;
+  const key=pairStageKey(pair);
+  if (currentPairStage?.key===key) return currentPairStage.index;
+  try {
+    const index=Number(sessionStorage.getItem(key));
+    if (HEPAN_STAGES[index]) return index;
+  } catch {}
+  return 0;
+}
+
+function stageChoices(pair) {
+  const index=readPairStage(pair);
+  const choices=isWentianEnglishUi()?["General","Early","Dating","Engaged","Married"]:HEPAN_STAGES;
+  return choices.map((label,n)=>`<button type="button" data-action="hepan-stage" data-stage="${n}" aria-pressed="${index===n}">${label}</button>`).join("");
+}
+
 function confirmWentianHepanSelection() {
   const archives = getWentianArchiveList();
   const ids = getWentianHepanSelectedIds(archives);
@@ -7929,6 +7955,7 @@ function getWentianHepanResult() {
   const growth = clampWentianScore(63 + element.score + Math.max(day.score, 0) * 0.35 - Math.min(year.score, 0) * 0.2);
   const total = clampWentianScore((attraction + communication + stability + growth) / 4);
   const ageGap = validation.ageGap;
+  const relationshipStage=HEPAN_STAGES[readPairStage(pair)];
   const level = total >= 86 ? "默契突出" : total >= 76 ? "相处较顺" : total >= 66 ? "尚需磨合" : "宜慢慢了解";
   return {
     ok: true,
@@ -7952,7 +7979,7 @@ function getWentianHepanResult() {
       [relationship.dimensions[2], stability, palace.label],
       [relationship.dimensions[3], growth, element.label],
     ],
-    ageGap,
+    ageGap, relationshipStage,
   };
 }
 
@@ -7998,6 +8025,7 @@ function makeWentianHepanXuContext(result = getWentianHepanResult()) {
     recordId: makeWentianUuid(),
     title: "双人合盘",
     ageGap: result.ageGap,
+    relationshipStage:result.relationshipStage,
     starEvidence: result.relationship.starEvidence,
     suggestedQuestion: "结合两人的命宫和福德宫，我们的性格中哪一点最容易被对方误解？",
     question: `${result.leftDisplay.name} × ${result.rightDisplay.name}`,
@@ -8048,6 +8076,7 @@ function getWentianHepanAiKey(result) {
       datetime: result.right?.form?.datetime,
       updatedAt: result.right?.updatedAt,
     },
+    stage:result.relationshipStage,
     relation: result.relationLabel,
     relationDisplay: result.relationDisplayTitle,
     evidence: result.relationEvidence,
@@ -8061,7 +8090,7 @@ function loadWentianHepanAiCache(key) {
   try {
     const raw = sessionStorage.getItem(WENTIAN_HEPAN_AI_CACHE_KEY);
     const parsed = raw ? JSON.parse(raw) : null;
-    if (parsed?.key === key && parsed.card) return normalizeWentianHepanAiCard({ card: parsed.card });
+    if (parsed?.key === key && parsed.card?.sections?.length===HEPAN_CHAPTERS.length) return normalizeWentianHepanAiCard({ card: parsed.card });
   } catch (_err) {}
   return null;
 }
@@ -8158,6 +8187,7 @@ function normalizeWentianHepanAiCard(data) {
   const sections = (Array.isArray(card.sections) ? card.sections : [])
     .map(item => ({
       title: text(item?.title),
+      insight: text(item?.insight),
       content: text(typeof item === "string" ? item : item?.content || item?.body || item?.text),
     }))
     .filter(item => item.content);
@@ -8179,10 +8209,8 @@ function makeWentianHepanAiPayload(result) {
     chatMode: "hepan",
     source: "合盘结果页",
     hepanContext: {
-      pageIntent: "依双方的命宫、福德、迁移和夫妻宫写一份连续的双人性格对照报告。先讲出生日期差，再讲性格异同。不写话术和行动清单。",
-      aiOutputContract: {
-        sections: ["两个人的底色","做决定的方式","情绪与安全感","表达与误解","彼此的期待","互补与分歧"].map(title=>({title})),
-      },
+      pageIntent: "结合关系阶段和两张命盘，先讲年龄、契合与主要分歧，再写双方性格、吸引、需求、现实取舍与长期条件。全文约3000字。",
+      aiOutputContract: {sections:HEPAN_CHAPTERS.map(title=>({title}))},
       ...context,
     },
     hepanRules: WENTIAN_HEPAN_AI_RULES,
@@ -8202,7 +8230,7 @@ function makeWentianHepanAiPayload(result) {
     level: result.level,
     dimensions: result.dimensions,
   };
-  return { moduleKey: "hepan_overall", chartData, extraParams: { source: "wentian-screen-49" } };
+  return { moduleKey: "hepan_overall", chartData, extraParams: { source: "wentian-screen-49", hepanProgress:true } };
 }
 
 function getWentianHepanAiViewState(result) {
@@ -8219,19 +8247,77 @@ function refreshWentianHepanAiPanel() {
   const result = getWentianHepanResult();
   if (!result.ok) return;
   panel.innerHTML = renderWentianHepanAiPanel(result);
+  const save=document.querySelector(".hp-save");
+  if (save) save.hidden=!getWentianHepanAiViewState(result).card;
+  updatePairWait();
   applyWentianLanguageText(panel, getWentianLanguageCode(), { force: true });
   stabilizeWentianLanguageText(panel);
   compactWentianHepanResultLayout();
   scheduleWentianPhoneFit();
 }
 
+async function readPairProgress(response, onProgress) {
+  const reader=response.body.getReader();
+  const decoder=new TextDecoder();
+  let line="", data=null;
+  function accept(text) {
+    if (!text.trim()) return;
+    const event=JSON.parse(text);
+    if (event.progress) onProgress(event.progress);
+    if (event.result) data=event.result;
+    if (event.error) data={error:event.error};
+  }
+  while (true) {
+    const chunk=await reader.read();
+    if (chunk.done) break;
+    const lines=(line+decoder.decode(chunk.value,{stream:true})).split("\n");
+    line=lines.pop();
+    lines.forEach(accept);
+  }
+  accept(line+decoder.decode());
+  if (!data) throw new Error("报告传输中断");
+  return data;
+}
+
+let pairWaitTimer=0;
+function updatePairWait() {
+  clearTimeout(pairWaitTimer);
+  const node=document.querySelector(".hp-wait");
+  const ai=wentianHepanAiState;
+  if(!node||!ai.loading) return;
+  const en=isWentianEnglishUi();
+  const count=ai.completed.size;
+  const elapsed=Math.floor((Date.now()-ai.started)/1000);
+  node.querySelector("time").textContent=String(Math.floor(elapsed/60)).padStart(2,"0")+":"+String(elapsed%60).padStart(2,"0");
+  const progress=node.querySelector(".hp-wait-text");
+  const label=count===2 ? (en?"Preparing report":"正在整理完整报告")
+    :count ? (en?"4 of 8 chapters ready":"已完成 4 章，正在生成其余章节")
+    :ai.accepted ? (en?"Writing all 8 chapters":"正在撰写八章合盘报告")
+    :(en?"Checking your charts":"正在核对双方命盘");
+  if(progress.textContent!==label) progress.textContent=label;
+  node.querySelectorAll("[data-part]").forEach(step=>step.classList.toggle("done",ai.completed.has(step.dataset.part)));
+  pairWaitTimer=setTimeout(updatePairWait,1000);
+}
+
 async function requestWentianHepanAiJudgement(result, key) {
   const payload = makeWentianHepanAiPayload(result);
   if (!payload) throw new Error("合盘资料不足");
-  const data = await wentianPostJson("/api/ai/run", payload, 90000, 0);
+  const owner=wentianHepanAiState;
+  let data;
+  try {
+    data=await wentianPostJsonOnce("/api/ai/run",payload,220000,step=>{
+      if(owner!==wentianHepanAiState) return;
+      owner.accepted=true;
+      if(["connection","future"].includes(step)) owner.completed.add(step);
+      updatePairWait();
+    });
+  } catch(error) {
+    error.userMessage=getWentianFriendlyError(error);
+    throw error;
+  }
   const card = normalizeWentianHepanAiCard(data);
-  if (!card) throw new Error("大模型结果解析失败");
-  if (wentianHepanAiState.key === key) {
+  if (card?.sections.length!==HEPAN_CHAPTERS.length) throw new Error("合盘报告不完整");
+  if (wentianHepanAiState===owner) {
     wentianHepanAiState = { key, loading: false, card, error: "", promise: null };
     saveWentianHepanAiCache(key, card);
     refreshWentianHepanAiPanel();
@@ -8260,10 +8346,11 @@ function initWentianHepanAiJudgement(options = {}) {
     refreshWentianHepanAiPanel();
     return;
   }
-  wentianHepanAiState = { key, loading: true, card: null, error: "", promise: null };
+  const pending={key,loading:true,card:null,error:"",promise:null,started:Date.now(),completed:new Set()};
+  wentianHepanAiState=pending;
   refreshWentianHepanAiPanel();
   const promise = requestWentianHepanAiJudgement(result, key).catch((error) => {
-    if (wentianHepanAiState.key !== key) return;
+    if (wentianHepanAiState!==pending) return;
     wentianHepanAiState = {
       key,
       loading: false,
@@ -11613,7 +11700,7 @@ function getWentianEmptyReplyText() {
   return "这轮回复没有生成完整内容，问题已保留，请再点一次发送。";
 }
 
-async function wentianPostJsonOnce(path, payload, timeoutMs) {
+async function wentianPostJsonOnce(path, payload, timeoutMs, onProgress) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(new DOMException("request timeout", "TimeoutError")), timeoutMs);
   try {
@@ -11627,9 +11714,9 @@ async function wentianPostJsonOnce(path, payload, timeoutMs) {
       signal: controller.signal,
     });
     const contentType = String(response.headers.get("content-type") || "");
-    const data = contentType.includes("application/json")
-      ? await response.json()
-      : { error: await response.text() };
+    const data = contentType.includes("application/x-ndjson") && onProgress
+      ? await readPairProgress(response,onProgress)
+      : contentType.includes("application/json") ? await response.json() : { error: await response.text() };
     if (!response.ok || data.error) {
       const error = new Error(data.error || `许大师服务异常 ${response.status}`);
       error.status = response.status;
@@ -14954,6 +15041,11 @@ function refreshWentianHepanSelectionView(archives, selectedIds) {
   const hint = getWentianHepanHint(archives, selectedIds, validation);
   const slots=document.querySelector(".hp-slots");
   if(slots)slots.innerHTML=renderPairSlots(archives,selectedIds);
+  const stage=document.querySelector(".hp-stage");
+  if (stage) {
+    stage.hidden=!ready;
+    if(ready) stage.querySelector("div").innerHTML=stageChoices(getWentianAnalysisPair(archives,selectedIds));
+  }
   headCount.textContent = `${isWentianEnglishUi()?"Selected":"已选"} ${selectedIds.length}/2`;
   headCount.classList.toggle("is-ready", ready);
   headCount.classList.toggle("is-error", !ready && selectedIds.length >= 2);
@@ -15098,6 +15190,10 @@ function sourceHepanSelectScreen() {
           </div>
           <div class="hp-slots">${renderPairSlots(archives,selectedIds)}</div>
         </section>
+        <section class="hp-stage" ${validation.ok?"":"hidden"}>
+          <strong>${en?"Relationship stage":"你们的关系"}</strong><small>${en?"Optional":"选填"}</small>
+          <div role="group" aria-label="${en?"Relationship stage":"关系阶段"}">${stageChoices(getWentianAnalysisPair(archives,selectedIds))}</div>
+        </section>
         ${archives.length ? `<div class="wentian-hepan-footer hp-cta">
           <p role="status" class="${validation.ok?"is-ready":""}">${escapeHtml(hint)}</p>
           <button class="hp-main wentian-hepan-primary" data-action="wentian-hepan-confirm" ${validation.ok?"":"disabled"}>${en?"Compare charts":"开始合盘"}</button>
@@ -15214,25 +15310,28 @@ function renderWentianHepanDimensionRows(result) {
 function renderWentianHepanAiPanel(result) {
   const en = isWentianEnglishUi();
   const ai = getWentianHepanAiViewState(result);
-  const heading = en ? "Personality comparison" : "性格对照";
+  const heading = en ? "Relationship report" : "双人合盘报告";
   if (ai.card) {
     // The production prompt and older profiles use different headings. Keep the
     // actual sections in order, including custom ones, without replacing the text.
     const { title, profileBadge, sections, risk } = ai.card;
-    const longRead=sections.reduce((n,item)=>n+item.content.length,0)>1450;
-    return `<section class="hp-ai is-ready${longRead?" hp-long":""}">
+    return `<section class="hp-ai is-ready">
       <div class="hp-kicker">${en?"MASTER XU":"许大师解读"}</div>
       <h2>${escapeHtml(title || heading)}</h2>
-      ${profileBadge && ![title,result.relationDisplayTitle].includes(profileBadge) ? `<em>${escapeHtml(profileBadge)}</em>` : ""}
+      ${profileBadge ? `<em>${escapeHtml(profileBadge)}</em>`:""}
+      <details class="hp-index" id="hp-index" tabindex="-1"><summary>${en?"Contents":"报告目录"}<small>${en?"8 chapters":"八章"}</small></summary>
+        <div>${sections.map((s,i)=>`<button type="button" data-action="hepan-chapter" data-chapter="hp-ch-${i}">${String(i+1).padStart(2,"0")}　${escapeHtml(s.title)}</button>`).join("")}</div>
+      </details>
       <div class="hp-sections">
-        ${sections.map((item,i)=>`<article>
-          <h3><b aria-hidden="true">${String(i+1).padStart(2,"0")}</b>${escapeHtml(item.title || heading)}</h3>
+        ${sections.map((item,i)=>`<article id="hp-ch-${i}" tabindex="-1">
+          <h3><b aria-hidden="true">${String(i+1).padStart(2,"0")}</b>${escapeHtml(item.title || heading)}${window.YuetianPairBook.emblem(i)}</h3>
+          ${item.insight?`<blockquote>${escapeHtml(item.insight)}</blockquote>`:""}
           ${item.content.split(/\n+/).filter(Boolean).map(line=>`<p>${renderWentianSafeInlineMarkdown(line)}</p>`).join("")}
+          ${i>0?`<button class="hp-index-back" type="button" data-action="hepan-chapter" data-chapter="hp-index">${en?"Contents":"回目录"} ↑</button>`:""}
         </article>`).join("")}
       </div>
       ${risk ? `<p class="hp-risk"><span>${en?"Watch for":"特别留意"}</span>${renderWentianSafeInlineMarkdown(risk)}</p>` : ""}
       <div class="hp-colophon" aria-hidden="true">阅天</div>
-      <button type="button" class="hp-link hp-print" data-action="hepan-print">${en?"Print / Save PDF":"打印 / 存为 PDF"}</button>
     </section>`;
   }
   if (ai.error) {
@@ -15242,10 +15341,40 @@ function renderWentianHepanAiPanel(result) {
       <button type="button" class="hp-link" data-action="wentian-hepan-ai-retry">${en?"Retry":"再试一次"}</button>
     </section>`;
   }
-  return `<section class="hp-ai is-loading">
-    <h2>${heading}</h2>
-    <p>${en?"Reading both charts…":"正在核对双方命盘，撰写性格报告…"}</p>
+  return `<section class="hp-ai is-loading hp-wait" aria-busy="true">
+    <div class="hp-orbit" aria-hidden="true"><i></i><i></i><i></i></div>
+    <strong>${en?"Preparing your reading":"正在生成合盘报告"}</strong>
+    <div class="hp-wait-text" role="status">${en?"Reading your charts":"正在核对双方命盘"}</div>
+    <div class="hp-track" aria-hidden="true"></div>
+    <div class="hp-parts"><span data-part="connection">${en?"Connection":"吸引与相处"}</span><span data-part="future">${en?"Long term":"磨合与长久"}</span></div>
+    <small>${en?"Elapsed":"已用时"} <time>00:00</time></small>
   </section>`;
+}
+
+async function downloadPairReading(button) {
+  const result=getWentianHepanResult();
+  if(!result.ok || window.YuetianReportPdf.busy) return;
+  const card=getWentianHepanAiViewState(result).card;
+  if (!card?.sections.length) return;
+  const name=[result.leftDisplay.baseName,result.rightDisplay.baseName].map(n=>safeWentianPdfFileName(n).slice(0,24)).join("与");
+  const status=document.querySelector(".hp-download-status");
+  const en=isWentianEnglishUi();
+  button.disabled=true;
+  status.textContent="";
+  try {
+    const pair=makeWentianHepanXuContext(result);
+    await window.YuetianReportPdf.download({
+      load:loadWentianHtml2Pdf,filename:name+"-双人合盘完整报告.pdf",
+      prepare:ctx=>window.YuetianPairBook.layout(ctx,pair,card,en)
+    });
+    status.textContent=en?"Download started":"已开始下载完整报告";
+  } catch (err) {
+    wentianHtml2PdfPromise=null;
+    if(err.name!=="AbortError") status.textContent=en?"Could not download. Please retry.":"下载失败，请重试。报告已保留。";
+  } finally {
+    button.disabled=false;
+    setTimeout(()=>{status.textContent="";},4000);
+  }
 }
 
 const WENTIAN_HEPAN_RESULT_SCREEN_HEIGHT = 2840;
@@ -15352,8 +15481,8 @@ function sourceHepanResultScreen() {
       <header class="hp-hero hp-cover">
         <div class="hp-copy">
           <span>${en?"YUETIAN  /  ZI WEI":"阅天 AI　／　紫微斗数"}</span>
-          <h2>${en?"Personality Report":"双人性格合盘"}</h2>
-          <p class="hp-names">${escapeHtml(result.leftDisplay.baseName)}　×　${escapeHtml(result.rightDisplay.baseName)}</p>
+          <h2>${en?"Relationship Report":"双人合盘报告"}</h2>
+          <p class="hp-names">${escapeHtml(result.leftDisplay.baseName)}　×　${escapeHtml(result.rightDisplay.baseName)}${!en && result.relationshipStage!=="综合"?"　·　"+result.relationshipStage:""}</p>
         </div>
       </header>
       <div class="hp-reading">
@@ -15381,6 +15510,8 @@ function sourceHepanResultScreen() {
     </div>
     <div class="hp-cta">
           <button class="hp-link" data-action="wentian-return-previous" data-fallback-route="screen-11">${en?"Reselect":"重新选择"}</button>
+          <button class="hp-save" type="button" data-action="hepan-download" ${getWentianHepanAiViewState(result).card?"":"hidden"}>${en?"Download PDF":"下载完整报告"}</button>
+          <span class="hp-download-status" role="status"></span>
           <button class="hp-main" data-action="wentian-hepan-ask-xu">${en?"Ask Master Xu":"追问许大师"}</button>
     </div>
   </div>`;
@@ -25041,8 +25172,25 @@ document.addEventListener("click", (event) => {
     window.location.href = isWentianEnglishUi() ? "../articles/en/" : "../articles/";
     return;
   }
-  if (earlyAction === "hepan-print") {
-    if (state.route === "screen-49" && document.querySelector(".hp-report .hp-ai.is-ready")) window.print();
+  if (earlyAction==="hepan-stage") {
+    const archives=getWentianArchiveList();
+    const pair=getWentianAnalysisPair(archives,getWentianHepanSelectedIds(archives));
+    const index=Number(earlyActionTarget.dataset.stage);
+    if (pair.length!==2 || !HEPAN_STAGES[index]) return;
+    const key=pairStageKey(pair);
+    currentPairStage={key,index};
+    try { sessionStorage.setItem(key,String(index)); } catch {}
+    document.querySelectorAll(".hp-stage button").forEach(el=>el.setAttribute("aria-pressed",String(el===earlyActionTarget)));
+    return;
+  }
+  if (earlyAction==="hepan-chapter") {
+    const chapter=document.getElementById(earlyActionTarget.dataset.chapter);
+    chapter?.focus({preventScroll:true});
+    chapter?.scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"});
+    return;
+  }
+  if (earlyAction==="hepan-download") {
+    downloadPairReading(earlyActionTarget);
     return;
   }
   if (earlyAction === "hepan-local-details") {

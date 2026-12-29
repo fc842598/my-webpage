@@ -33,11 +33,10 @@ async function open(browser, zoom) {
     }
     if (file.endsWith('/api/ai/run') && req.method()==='POST' && p.mockReading) {
       p.reportRequest = req.postDataJSON();
-      const headings = zoom ? ["两个人的底色","做决定的方式","情绪与安全感","表达与误解","彼此的期待","互补与分歧"] : ['女方夫妻宫','男方夫妻宫','双盘合参解读'];
-      return route.fulfill({headers:{'access-control-allow-origin':host},json:{card:{
-        title:'测试合参',sections:headings.map(title=>({title,content:'原文'+title+'。'+'长段落测试。'.repeat(34)+'末句保留。'})),
-        risk:'测试提示'
-      }}});
+      const headings = ["你们合在哪里","彼此吸引的原因","性格与决定","亲近与安全感","分歧与修复","金钱与生活","家庭与责任","长久相处的条件"];
+      const result={card:{title:'测试合参',sections:headings.map(title=>({title,insight:'要点'+title,content:'原文'+title+'。'+'长段落测试。'.repeat(73)+'末句保留。'})),risk:'测试提示'}};
+      await new Promise(resolve=>setTimeout(resolve,550));
+      return route.fulfill({headers:{'access-control-allow-origin':host},contentType:'application/x-ndjson',body:[{progress:'accepted'},{progress:'future'},{progress:'connection'},{result}].map(v=>JSON.stringify(v)).join('\n')});
     }
     if (file.startsWith('/api/') || !['yuetianai.com','www.yuetianai.com'].includes(url.hostname)) {
       return route.fulfill({json:{},headers:{'access-control-allow-origin':host}});
@@ -177,6 +176,8 @@ async function pair(p) {
     for (const [gender,who] of [['male','甲'],['female','乙']]) {
       assert.match(await p.locator('.hp-slot[data-gender='+gender+']').innerText(),new RegExp('测试'+who));
     }
+    if(order==='甲乙')await p.locator('.hp-stage [data-stage="2"]').click();
+    assert.equal(await p.locator('.hp-stage button[aria-pressed=true]').innerText(),'交往中');
     await p.locator('.wentian-hepan-primary:visible').last().click();
     await p.waitForURL(app+49);
     await p.locator('.wentian-hepan-result-hero').filter({hasText:/夫妻宫落子女宫[\s\S]*70分/}).waitFor();
@@ -193,6 +194,8 @@ async function pair(p) {
       await p.locator('.hp-ai.is-error').waitFor();
       p.mockReading = true;
       await action(p,'wentian-hepan-ai-retry');
+      await p.locator('.hp-wait').waitFor();
+      assert.equal(await p.locator('.hp-save').isVisible(),false);
       await p.locator('.hp-ai.is-ready').waitFor();
       const {leftChart,rightChart,hepanContext} = p.reportRequest.chartData;
       assert.deepEqual(leftChart.spousePalace.majorStars,[]);
@@ -211,16 +214,38 @@ async function pair(p) {
       }),[['男方比女方大12岁6个月18天',true],['女方比男方大11岁7个月20天',true],['两人同年同月同日出生',false],
         ['男方比女方大9岁11个月30天',false],['男方比女方大10岁',true]]);
       const contract=hepanContext.aiOutputContract;
-      assert.deepEqual(contract.sections.map(s=>s.title),["两个人的底色","做决定的方式","情绪与安全感","表达与误解","彼此的期待","互补与分歧"]);
-      assert.equal(await p.locator('.hp-sections article').count(),p.viewportSize().width===390 ? 3 : 6);
+      assert.deepEqual(contract.sections.map(s=>s.title),["你们合在哪里","彼此吸引的原因","性格与决定","亲近与安全感","分歧与修复","金钱与生活","家庭与责任","长久相处的条件"]);
+      assert.equal(hepanContext.relationshipStage,'交往中');
+      assert.equal(p.reportRequest.extraParams.hepanProgress,true);
+      assert.deepEqual(await p.evaluate(async()=>{
+        const chunks=['{"progress":"accepted"}','{"progress":"future"}','{"result":{"message":"双盘已核对"}}'];
+        const feed=new TextEncoder().encode(chunks.join('\n'));
+        const steps=[];
+        const response=new Response(new ReadableStream({start(c){
+          for(let n=0;n<feed.length;n+=2) c.enqueue(feed.slice(n,n+2));
+          c.close();
+        }}));
+        const read=await readPairProgress(response,s=>steps.push(s));
+        const r=getWentianHepanResult();
+        return [steps,read.message,getWentianHepanAiKey(r)!==getWentianHepanAiKey({...r,relationshipStage:'已婚'})];
+      }),[['accepted','future'],'双盘已核对',true]);
+      assert.equal(await p.locator('.hp-sections article').count(),8);
+      assert.equal(await p.locator('.hp-sections blockquote').count(),8);
       assert.ok(await p.locator('.hp-reading').evaluate(n=>n.getBoundingClientRect().y < document.querySelector('.hp-reference').getBoundingClientRect().y));
-      await p.evaluate(()=>{ window.print=()=>{window.printCalled=true;} });
-      await action(p,'hepan-print');
-      assert.equal(await p.evaluate(()=>window.printCalled),true);
-      await p.emulateMedia({media:'print'});
-      assert.equal(await p.locator('.hp-print').isVisible(),false);
-      assert.equal(await p.locator('.hp-report .hp-cta').isVisible(),false);
-      await p.emulateMedia({media:'screen'});
+      assert.equal(await p.locator('.hp-save').isVisible(),true);
+      assert.equal(await p.locator('[data-action=hepan-print]').count(),0);
+      await p.locator('.hp-index summary').click();
+      await p.locator('.hp-index button').last().click();
+      assert.ok(await p.locator('#hp-ch-7').evaluate(n=>n===document.activeElement));
+      await p.waitForTimeout(700);
+      if ([390,1024].includes(p.viewportSize().width)) {
+        const [file]=await Promise.all([p.waitForEvent('download',{timeout:30000}),action(p,'hepan-download')]);
+        assert.match(file.suggestedFilename(),/双人合盘完整报告\.pdf$/);
+        const bytes=fs.readFileSync(await file.path());
+        assert.equal(bytes.subarray(0,5).toString(),'%PDF-');
+        assert.ok((bytes.toString('latin1').match(/\/Type \/Page\b/g)||[]).length>=10);
+        await p.locator('.yt-report-progress').waitFor({state:'detached'});
+      }
       const texts = await p.locator('.hp-sections article p').allTextContents();
       assert.ok(texts.every(t=>t.startsWith('原文') && t.endsWith('末句保留。')));
       assert.equal(await p.locator('.hp-reading .hp-panel').evaluate(n=>n.scrollHeight<=n.clientHeight+1),true);
@@ -267,7 +292,7 @@ async function pair(p) {
     assert.deepEqual(continuation.slice(1,3),['1992-01-01 09:00','1990-01-01 09:00']);
     assert.equal(continuation[3],'请举例');
     assert.equal(continuation[4].risk,'测试提示');
-    assert.match(continuation[4].sections[2].content,/末句保留。$/);
+    assert.match(continuation[4].sections[7].content,/末句保留。$/);
     assert.equal(continuation[5],'女方比男方大2岁');
     if (order==='甲乙' && await p.locator('.is-desktop-chat').count()) {
       await p.locator('.wentian-chat-context-card strong').click();
