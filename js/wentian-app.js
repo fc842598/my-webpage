@@ -1090,7 +1090,7 @@ function renderWentianChatContextSheet(chatContext, open = wentianXuChat.context
     const left = chatContext.left || {};
     const right = chatContext.right || {};
     rows.push(["关系", `${chatContext.question || ""}${chatContext.summaryLine ? ` · ${chatContext.summaryLine}` : ""}`]);
-    if (chatContext.readingSummary) rows.push(["相处重点", chatContext.readingSummary]);
+    if (chatContext.readingSummary) rows.push(["性格对照", chatContext.readingSummary]);
     rows.push(["命盘一", `${left.name || "档案一"} · ${left.gender || ""} · ${left.datetime || ""}`]);
     if (left.pillars) rows.push(["四柱一", left.pillars]);
     rows.push(["命盘二", `${right.name || "档案二"} · ${right.gender || ""} · ${right.datetime || ""}`]);
@@ -1554,7 +1554,7 @@ function sourceAiChatScreen(screen) {
     {
       label: "看懂这次合盘",
       items: [
-        ["相处重点", chatContext?.suggestedQuestion || "我们最容易在哪件小事上误解对方？"],
+        ["性格差异", chatContext?.suggestedQuestion || "我们最容易在哪件小事上误解对方？"],
         ["彼此吸引", "两个人分别欣赏对方什么？请结合双方的宫位来讲。"],
         ["分数怎么看", "哪项分数最值得留意？平时可以从哪些事看出来？"],
         ["双方差异", "同一件事，两个人会有什么不同的期待？举个例子。"]
@@ -2071,7 +2071,7 @@ const WENTIAN_ARCHIVE_TOMBSTONES_KEY = "wentian-app-archive-tombstones-v1";
 const WENTIAN_CHART_PERSON_CLAIMS_KEY = "wentian-app-chart-person-claims-v1";
 const WENTIAN_SELECTED_ARCHIVE_KEY = "wentian-app-selected-archive-id";
 const WENTIAN_HEPAN_SELECTION_KEY = "wentian-app-hepan-selected-ids";
-const WENTIAN_HEPAN_AI_CACHE_KEY = "wentian-app-hepan-ai-judge-v6";
+const WENTIAN_HEPAN_AI_CACHE_KEY = "wentian-app-hepan-ai-judge-v7";
 const WENTIAN_CHART_RECORD_STORAGE_KEY = "wentian-xudashi-chart-record-id";
 const WENTIAN_HEPAN_MIN_AGE = 18;
 const WENTIAN_HEPAN_MAX_AGE_GAP = 15;
@@ -7350,18 +7350,6 @@ function hepanAgeGap(first, second) {
     text: older ? older+"比"+younger+"大"+amount : "两人同年同月同日出生"};
 }
 
-function hepanAgeLead(gap, ageInfos, ageSpecific) {
-  if (!gap?.large) return "";
-  const male = ageInfos.find(p=>p.gender==="male").age;
-  const female = ageInfos.find(p=>p.gender==="female").age;
-  if (ageSpecific) return `男方现在${male}岁，女方${female}岁。想想三年后，哪件事你愿意等，哪件事你希望现在就开始？`;
-  const young = Math.min(male,female);
-  // Ask about actual commitments, without assuming a job or family status.
-  if (young < 26) return "先聊聊未来两三年。谁还想多试几条路，谁有放不下的安排？";
-  if (young < 40) return "先对一下两人的时间表。同样说“以后再说”，一个人想的是明年，另一个人可能打算等三五年。";
-  return "先看看两人各自能支配的时间。未来几年，工作、休息和照顾家人的安排里，哪一件最难挪动？";
-}
-
 function hepanProfile(archive) {
   const display = getWentianArchiveDisplay(archive);
   const { age } = getWentianArchiveAgeInfo(archive);
@@ -7440,68 +7428,42 @@ function getWentianHepanProfile(type) {
 const HEPAN_DAILY_READINGS = {
   夫妻: {
     focus:"两个人对承诺的理解", meaning:"把说好的事放进日程，比反复确认心意更有用。",
-    scene:"比如约好每周见一次，如果临时加班，谁先说、哪天补上？把这两件事约好，承诺才有着落。",
-    question:"我们说好的事常因临时安排改变，怎样约定双方才都做得到？"
   },
   子女: {
     focus:"照顾对方的方式", meaning:"愿意替对方多想一步，也要给对方留出自己做主的空间。",
-    scene:"下次对方说累了，先问一句“你想让我听你说，还是一起想办法？”等对方回答，再决定要不要帮忙。",
-    question:"我想帮忙，又怕替对方做了决定，怎样问才合适？"
   },
   兄弟: {
     focus:"两个人能否平等商量", meaning:"像搭档一样互相帮忙，遇到分歧时也得让彼此把话说完。",
-    scene:"比如周末各有安排，先各说一件最想做的事，再一起选。留意是不是每次都由同一个人让步。",
-    question:"我们一有分歧就争谁有道理，怎么把话题拉回事情本身？"
   },
   交友: {
     focus:"陪伴和各自的朋友圈", meaning:"一起玩得来，也要看看单独相处时，彼此的需要能不能说出口。",
-    scene:"如果朋友临时约饭，先确认两人原来的安排。谁想改时间，谁就主动提一个双方都方便的新时间。",
-    question:"朋友的邀约和两个人的安排撞在一起，怎么商量更好？"
   },
   父母: {
     focus:"关心和替人做主的分寸", meaning:"出主意是一份好意，最后由谁做决定也要说清楚。",
-    scene:"比如家人对你们的安排有意见，两个人先单独商量好，再各自和家人沟通，别让另一方独自解释。",
-    question:"家人的意见和我们自己的打算不一致，先谈哪一步？"
   },
   命: {
     focus:"能否自在地表达自己", meaning:"容易被对方的个性吸引，也要看看意见不同时，双方能否保留自己的选择。",
-    scene:"下次想说“随便”的时候，试着说出自己更喜欢哪个选项。看看两个人能否带着不同意见一起做决定。",
-    question:"我们的习惯差得比较多，哪些事可以各自决定？"
   },
   财帛: {
     focus:"花钱时各自在意什么", meaning:"一个人看重方便，另一个人可能更看重预算。先说用途，再谈金额。",
-    scene:"一起出门前，先各说一项愿意多花钱的地方，再定总预算。这样更容易看见彼此看重什么。",
-    question:"我们花钱的习惯不同，怎么谈共同开销才不伤感情？"
   },
   官禄: {
     focus:"工作和相处时间怎么安排", meaning:"忙起来能不能提前说一声，往往比每天联系几次更值得留意。",
-    scene:"遇到忙季，可以提前留出一段不被工作打断的时间。如果要改约，主动告诉对方下次什么时候有空。",
-    question:"工作一忙就顾不上对方，怎么约定联系时间？"
   },
   田宅: {
     focus:"日常生活里谁在操心", meaning:"除了看谁动手，也要看谁一直在记着、提醒和收尾。",
-    scene:"挑一件经常一起做的事，比如准备一顿饭。一个人从买菜负责到下厨，另一个人负责收拾，下次再交换。",
-    question:"日常琐事总要一个人提醒，怎样分工更公平？"
   },
   福德: {
     focus:"两个人各自怎样放松", meaning:"一个人想聊聊，另一个人想安静一会儿，两种需要都值得说出来。",
-    scene:"忙完一天想先独处，可以直接说“我休息半小时，晚点来找你聊”。给对方一个明确的时间，比让对方猜更安心。",
-    question:"一个人想安静，一个人想聊聊，怎么安排才都舒服？"
   },
   迁移: {
     focus:"计划改变时怎样配合", meaning:"出门、异地或临时变动时，很容易看出两个人习惯怎样商量。",
-    scene:"下一次一起出行，一人定最想去的地方，一人留好备选。临时变动时，先问彼此最不想错过什么。",
-    question:"临时改变计划时，我们怎样商量才不容易起争执？"
   },
   疾厄: {
     focus:"有压力时需要怎样的陪伴", meaning:"疲惫时有人想倾诉，有人想先休息，可以直接问对方需要什么。",
-    scene:"如果对方今天很累，先问“我陪你坐一会儿，还是帮你把手上的事做完？”让对方选一种舒服的方式。",
-    question:"对方压力大又不想说话时，我怎么关心比较合适？"
   },
   未知: {
     focus:"两个人如何商量", meaning:"还有宫位资料待补全，暂时无法判断双方的落点。",
-    scene:"先核对两份档案的出生时间。日常可以从最近一次改约谈起，各说说当时最希望对方怎么做。",
-    question:"我们最近有一次没谈拢，应该从哪里说起？"
   },
 };
 
@@ -7967,17 +7929,6 @@ function getWentianHepanResult() {
   const growth = clampWentianScore(63 + element.score + Math.max(day.score, 0) * 0.35 - Math.min(year.score, 0) * 0.2);
   const total = clampWentianScore((attraction + communication + stability + growth) / 4);
   const ageGap = validation.ageGap;
-  const reading = getHepanReading(relationship, ageGap);
-  const ageLead = hepanAgeLead(ageGap, validation.ageInfos, reading.ageSpecific);
-  if (ageGap.large && !reading.ageSpecific) {
-    const youngerAge = Math.min(...validation.ageInfos.map(person=>person.age));
-    reading.advice = youngerAge < 26
-      ? "各自说一件想试的事和一件不想放弃的事。比如一方有外地机会，先谈能试多久、什么时候一起重新评估。"
-      : youngerAge < 40
-        ? "选一件你们都提过的计划，各自写下最早和最晚能接受的时间。先看时间能不能凑到一起，再谈谁来配合。"
-        : "把未来一周已经答应别人的事列出来，看看还能留给彼此多少时间，再约一件两个人都想做的事。";
-    reading.question = "我们相差这么多岁，各自最在意的安排可能有什么不同？怎么谈才不会总让一方迁就？";
-  }
   const level = total >= 86 ? "默契突出" : total >= 76 ? "相处较顺" : total >= 66 ? "尚需磨合" : "宜慢慢了解";
   return {
     ok: true,
@@ -8001,8 +7952,7 @@ function getWentianHepanResult() {
       [relationship.dimensions[2], stability, palace.label],
       [relationship.dimensions[3], growth, element.label],
     ],
-    reading, ageGap, ageLead,
-    advice: reading.advice,
+    ageGap,
   };
 }
 
@@ -8049,8 +7999,7 @@ function makeWentianHepanXuContext(result = getWentianHepanResult()) {
     title: "双人合盘",
     ageGap: result.ageGap,
     starEvidence: result.relationship.starEvidence,
-    readingSummary: [result.ageLead,result.reading.summary].filter(Boolean).join(""),
-    suggestedQuestion: result.reading.question,
+    suggestedQuestion: "结合两人的命宫和福德宫，我们的性格中哪一点最容易被对方误解？",
     question: `${result.leftDisplay.name} × ${result.rightDisplay.name}`,
     summaryLine: `${result.ageGap.text} · ${result.total}分 · ${result.relationDisplayTitle || result.relationTitle || result.relationLabel}`,
     relationLabel: result.relationLabel,
@@ -8080,7 +8029,6 @@ function makeWentianHepanXuContext(result = getWentianHepanResult()) {
     score: result.total,
     level: result.level,
     dimensions: result.dimensions,
-    advice: result.advice,
     createdAt: Date.now(),
   };
 }
@@ -8225,32 +8173,15 @@ function normalizeWentianHepanAiCard(data) {
 function makeWentianHepanAiPayload(result) {
   const fullContext = makeWentianHepanXuContext(result);
   if (!fullContext) return null;
-  // Keep the local example separate from the independent model reading.
-  const {readingSummary, suggestedQuestion, advice, ...context} = fullContext;
+  const {suggestedQuestion, ...context} = fullContext;
   const chartData = {
     chartRecordId: context.recordId,
     chatMode: "hepan",
     source: "合盘结果页",
     hepanContext: {
-      pageIntent: "解释这两张盘在相处中各自看重什么、哪里容易误会，给出能直接用的一句话。",
-      aiPageInstructions: [
-        "第一句按 ageGap.text 说清出生日期差。相差满十年先谈生活阶段。周岁用 age，不得拿虚岁或出生年份相减。夫妻宫主星为空数组表示无主星，辅星不能当主星。",
-        "先核对男方、女方夫妻宫各自所在的地支和对方同地支宫位，勿把对照方向当作主方向。",
-        "核对双方主星、辅星、四化和四柱。选有区分度的一两处解释，星曜不全就说明，不补造。",
-        "先用日常中文讲发现，再说哪一处盘面支持它。两人都要写到，别重复列年龄、分数和宫名。",
-        "例子只作假设，不臆测双方经历、意图或未来。不要把分数说成成功率。不要复述页面现有例子、文档或内部规则。",
-        `固定合名只允许使用：${WENTIAN_HEPAN_DOC_TERM_NAMES}。其他情况直接说明落宫。`,
-        "非夫妻格只讲相处、边界和互动，不推断婚恋结果。",
-      ],
+      pageIntent: "依双方的命宫、福德、迁移和夫妻宫写一份连续的双人性格对照报告。先讲出生日期差，再讲性格异同。不写话术和行动清单。",
       aiOutputContract: {
-        title: "16字内，用一句话写出这两个人最值得注意的差别",
-        profileBadge: "20字内，给出支持判断的盘面依据",
-        sections: [
-          { title: "关系定格", content: "说明两个方向的落宫有何异同，结合星曜讲清在相处中分别意味着什么。" },
-          { title: "相处重点", content: "举一件可能发生的小事，说清一方的好意为什么会被另一方误解，也点出双方能配合的地方。" },
-          { title: "下一步建议", content: "给一句可以直接说出口的话，以及如何从对方的回应判断下一步。" },
-        ],
-        risk: "用一句话提醒最容易误读的地方，不重复前文。",
+        sections: ["两个人的底色","做决定的方式","情绪与安全感","表达与误解","彼此的期待","互补与分歧"].map(title=>({title})),
       },
       ...context,
     },
@@ -8346,11 +8277,11 @@ function initWentianHepanAiJudgement(options = {}) {
 }
 
 function getHepanXuOpeningMessage(context) {
-  if (context?.ageGap?.large) return `${context.ageGap.text}。你们对未来几年的打算，有哪一件最难谈拢？`;
-  const main = context?.relationLandings?.find(row => row.type !== "other") || context?.relationLandings?.[0];
-  const topic = hepanDailyReading(main);
-  if (topic === HEPAN_DAILY_READINGS.未知) return "最近哪件事让你摸不准对方的想法？可以说说你们当时是怎么说的。";
-  return `${context?.ageGap?.text || "看过你们的合盘了"}。说到${topic.focus}，最近有没有哪件事让你觉得两个人想得不太一样？`;
+  const lead = context?.ageGap?.text;
+  const question = context?.ageGap?.large
+    ? "你想分清哪些差异来自人生阶段，哪些更像是两个人本来的性格？"
+    : "你想再看看彼此的性格，还是有一件具体的事想问？";
+  return lead ? lead+"。"+question : question;
 }
 
 function openWentianHepanXuChat() {
@@ -8361,7 +8292,10 @@ function openWentianHepanXuChat() {
     return;
   }
   const card = getWentianHepanAiViewState(result).card;
-  if (card) context.pageReading = card;
+  if (card) {
+    context.pageReading = card;
+    context.readingSummary = card.title || card.sections[0]?.title || "";
+  }
   setWentianXuChatContext(context);
   navigate("screen-4");
 }
@@ -15212,100 +15146,6 @@ function sourceHepanSelectScreen() {
   </div>`;
 }
 
-// Treat the two directions together. A scene is an example, not a claim
-// that something has already happened between the two people.
-const HEPAN_SHARED_SCENES = [
-  {
-    sides:["子女","兄弟"],
-    ageScene:(a,b)=>[
-      `${a}想多照应一点时，${b}可能更想一起拿主意。年龄差距大时，一句“我走过这条路”，有时听起来就像“你得听我的”。`,
-      "先问“你想听听我的经验，还是想让我陪你把几个选择过一遍？”看看对方说起哪个选择时最有自己的想法。",
-      "我们年龄相差比较大，怎样分享经验才不会让对方觉得我在替人做主？",
-    ],
-    summary:(a,b)=>`${a}可能习惯用照顾表达关心，${b}更在意一起商量。一方想着“我都替你安排好了”，另一方却可能在想“怎么没先问我？”`,
-    advice:"比如安排周末，先问“我找了两个地方，你想一起挑，还是这次我来定？”既表达了关心，也给对方留了选择。",
-    question:"我想多照顾对方，又怕对方觉得我在替人做主，怎么把握分寸？",
-  },
-  {
-    sides:["交友","田宅"],
-    ageScene:(a,b)=>[
-      `假如要换城市，${a}可以想想到了新地方有谁能互相照应，${b}可以算算住在哪里、安顿下来要多久。两件事都谈过，才知道难处在哪。`,
-      "各自说一句“如果要去，我最舍不得的是……”再问问对方，哪件事有了着落，就愿意先试一阵？",
-      "要是我们对换城市有分歧，怎么兼顾熟悉的人和安稳的生活？",
-    ],
-    summary:(a,b)=>`朋友临时约饭，${a}可能觉得多几个人更热闹，${b}却已经为原来的约定留好了时间。容易被忽略的是改约给对方添了多少麻烦。`,
-    advice:"答应邀约前，先问“你想一起去，还是照原计划？我可以另外约他们。”给对方留个真能选的余地。",
-    question:"朋友临时约我出门，怎样安排才能兼顾两个人的计划？",
-  },
-  {
-    sides:["财帛","命"],
-    ageScene:(a,b)=>[
-      `${a}想把钱花得稳妥，${b}也要能自己拿主意。多一点阅历，并不代表更懂对方现在最需要什么。`,
-      "遇到一笔共同开销，先各自说能承担多少，再各提一个不愿意省的地方。出钱多的一方也先听完。",
-      "我们在人生不同阶段，要一起花钱，怎么谈才公平？",
-    ],
-    summary:(a,b)=>`${a}可能先考虑钱花得值不值，${b}更在意自己的喜好有没有被尊重。一句“买这个太贵了”，有时会被听成“你喜欢的东西没价值”。`,
-    advice:"如果要一起添置东西，先商量愿意花多少，再各说一个最在意的条件。比如一人看耐用，一人看款式，可以在预算里一起挑。",
-    question:"我想谈预算，又不想让对方觉得我在否定这份喜好，怎么开口？",
-  },
-  {
-    sides:["疾厄","父母"],
-    ageScene:(a,b)=>[
-      `${a}忙累了，${b}可能想凭经验指条路。两个人遇到的环境不同，过去管用的办法，今天未必合适。`,
-      "先问“你现在最费力的是哪一步？”等对方说完，再问要不要一起想办法。",
-      "怎样判断对方现在需要经验、帮忙，还是只想有人听？",
-    ],
-    summary:(a,b)=>`${a}累的时候可能只想缓一缓，${b}却想赶紧帮忙解决问题。一个急着出主意，一个还没把话说完，好意就容易听成催促。`,
-    advice:"对方说“今天真累”时，可以先问“想让我听你说说，还是先歇一会儿？”等对方想聊了，再一起想办法。",
-    question:"对方一累就不想说话，我怎么关心才不会变成催促？",
-  },
-  {
-    sides:["迁移","福德"],
-    ageScene:(a,b)=>[
-      `${a}想换个环境，${b}也许只想安静休息。别凭年龄猜谁爱动、谁该迁就，先看看各自能空出多少时间。`,
-      "各自说说最想怎么过一个下午。可以一起走一段，之后各做一件自己喜欢的事。",
-      "我们能抽出的时间和休息习惯不同，怎样安排才都舒服？",
-    ],
-    summary:(a,b)=>`放假时，${a}可能想换个环境，${b}更想按自己的节奏休息。两人都盼着轻松一点，只是一个想多走走，一个想少安排。`,
-    advice:"计划一次短途出行时，各留一段时间。一段去最想去的地方，另一段不排行程，到时再看两个人的兴致。",
-    question:"一个想出门，一个想休息，周末怎样安排更合适？",
-  },
-];
-
-function getHepanReading(relationship, ageGap) {
-  const main = relationship.primaryLanding;
-  const other = relationship.landings.find(row => row.sourceGender !== main?.sourceGender);
-  const a = hepanDailyReading(main);
-  const b = hepanDailyReading(other);
-  const who = row => row.sourceGender === "male" ? "男方" : "女方";
-  if (!main || a === HEPAN_DAILY_READINGS.未知) {
-    return {summary:a.meaning, advice:a.scene, question:a.question};
-  }
-  if (!other || b === HEPAN_DAILY_READINGS.未知) {
-    return {summary:`从${who(main)}的夫妻宫看，可以留意${a.focus}。另一方的落点资料还不完整。`, advice:a.scene, question:a.question};
-  }
-  if (a === b) {
-    return {summary:`两边的夫妻宫都对应到对方的${main.targetPalace}。${a.meaning}`, advice:a.scene, question:a.question};
-  }
-  const match = HEPAN_SHARED_SCENES.find(({sides}) =>
-    sides.every(key => [a,b].includes(HEPAN_DAILY_READINGS[key])));
-  if (match) {
-    const first = HEPAN_DAILY_READINGS[match.sides[0]] === a;
-    const x = who(first ? main : other), y = who(first ? other : main);
-    if (ageGap?.large && match.ageScene) {
-      const [summary,advice,question] = match.ageScene(x,y);
-      return {summary,advice,question,ageSpecific:true};
-    }
-    const summary = match.summary(x,y);
-    return {summary, advice:match.advice, question:match.question};
-  }
-  return {
-    summary:`从${who(main)}的夫妻宫看，可以留意${a.focus}。换到${who(other)}这边，重点在${b.focus}。`,
-    advice:a.scene,
-    question:a.question,
-  };
-}
-
 function hepanScoreNote(dimensions) {
   const scores = dimensions.map(([,score])=>score);
   const high = Math.max(...scores), low = Math.min(...scores);
@@ -15374,22 +15214,25 @@ function renderWentianHepanDimensionRows(result) {
 function renderWentianHepanAiPanel(result) {
   const en = isWentianEnglishUi();
   const ai = getWentianHepanAiViewState(result);
-  const heading = en ? "Master Xu’s reading" : "许大师解读";
+  const heading = en ? "Personality comparison" : "性格对照";
   if (ai.card) {
     // The production prompt and older profiles use different headings. Keep the
     // actual sections in order, including custom ones, without replacing the text.
     const { title, profileBadge, sections, risk } = ai.card;
-    return `<section class="hp-ai is-ready">
-      <h2>${heading}</h2>
-      ${title && ![heading, result.relationDisplayTitle, "关系合盘"].includes(title) ? `<strong>${escapeHtml(title)}</strong>` : ""}
+    const longRead=sections.reduce((n,item)=>n+item.content.length,0)>1450;
+    return `<section class="hp-ai is-ready${longRead?" hp-long":""}">
+      <div class="hp-kicker">${en?"MASTER XU":"许大师解读"}</div>
+      <h2>${escapeHtml(title || heading)}</h2>
       ${profileBadge && ![title,result.relationDisplayTitle].includes(profileBadge) ? `<em>${escapeHtml(profileBadge)}</em>` : ""}
       <div class="hp-sections">
-        ${sections.map(item=>`<article>
-          ${item.title ? `<span>${escapeHtml(item.title)}</span>` : ""}
-          <p>${renderWentianSafeInlineMarkdown(item.content)}</p>
+        ${sections.map((item,i)=>`<article>
+          <h3><b aria-hidden="true">${String(i+1).padStart(2,"0")}</b>${escapeHtml(item.title || heading)}</h3>
+          ${item.content.split(/\n+/).filter(Boolean).map(line=>`<p>${renderWentianSafeInlineMarkdown(line)}</p>`).join("")}
         </article>`).join("")}
       </div>
       ${risk ? `<p class="hp-risk"><span>${en?"Watch for":"特别留意"}</span>${renderWentianSafeInlineMarkdown(risk)}</p>` : ""}
+      <div class="hp-colophon" aria-hidden="true">阅天</div>
+      <button type="button" class="hp-link hp-print" data-action="hepan-print">${en?"Print / Save PDF":"打印 / 存为 PDF"}</button>
     </section>`;
   }
   if (ai.error) {
@@ -15401,7 +15244,7 @@ function renderWentianHepanAiPanel(result) {
   }
   return `<section class="hp-ai is-loading">
     <h2>${heading}</h2>
-    <p>${en?"Reading both charts…":"正在比对双方的夫妻宫、星曜和四柱…"}</p>
+    <p>${en?"Reading both charts…":"正在核对双方命盘，撰写性格报告…"}</p>
   </section>`;
 }
 
@@ -15477,6 +15320,24 @@ function renderWentianHepanChartCompare(result) {
   </details>`;
 }
 
+function hepanComparisonTable(result,en) {
+  const people = [result.left,result.right];
+  const lines = [["命","性格","Character"],["福德","内心","Inner life"],["迁移","外在","Outlook"],["夫妻","期待","Expectations"]];
+  function cell(person,key) {
+    const palace = makeWentianPalaceSnapshot(findWentianArchivePalace(person,[key]));
+    if (!palace?.majorStars) return "—";
+    const names = palace.majorStars.map(star=>palace.mutagens.find(v=>v.startsWith(star+"化")) || star);
+    const label = names.length ? names.join("、") : (en ? "No main star" : "无主星");
+    return escapeHtml(label);
+  }
+  return `<table class="hp-duet" aria-label="${en?"Main stars by palace":"双方主星对照"}">
+    <thead><tr><th scope="col">${en?"Palace":"主星对照"}</th>
+      ${[result.leftDisplay,result.rightDisplay].map((d,i)=>`<th scope="col">${i?(en?"Her":"女方"):(en?"Him":"男方")}<small>${escapeHtml(d.ageText)}</small></th>`).join("")}
+    </tr></thead><tbody>
+    ${lines.map(([key,topic,english])=>`<tr><th scope="row">${en?english:key+"宫"}${en?"":`<small>${topic}</small>`}</th>${people.map(person=>`<td>${cell(person,key)}</td>`).join("")}</tr>`).join("")}
+    </tbody></table>`;
+}
+
 function sourceHepanResultScreen() {
   const result = getWentianHepanResult();
   const en = isWentianEnglishUi();
@@ -15487,18 +15348,27 @@ function sourceHepanResultScreen() {
     </section></div>`;
   return `<div class="hp-page hp-report">
     ${hepanHeader(true)}
-    <div class="hp-grid">
+    <div class="hp-paper">
+      <header class="hp-hero hp-cover">
+        <div class="hp-copy">
+          <span>${en?"YUETIAN  /  ZI WEI":"阅天 AI　／　紫微斗数"}</span>
+          <h2>${en?"Personality Report":"双人性格合盘"}</h2>
+          <p class="hp-names">${escapeHtml(result.leftDisplay.baseName)}　×　${escapeHtml(result.rightDisplay.baseName)}</p>
+        </div>
+      </header>
+      <div class="hp-reading">
+        <section class="hp-panel">
+          <h2 class="hp-age">${escapeHtml(result.ageGap.text)}</h2>
+          ${hepanComparisonTable(result,en)}
+          <div id="wentian-hepan-ai-panel" aria-live="polite">${renderWentianHepanAiPanel(result)}</div>
+        </section>
+      </div>
       <div class="hp-reference">
-        <div class="hp-overview">
-          <section class="hp-hero wentian-hepan-result-hero">
-            <div class="hp-copy">
-              <span>${en?"Chart comparison":"双盘对照"} · ${escapeHtml(result.level)}</span>
-              <h2>${escapeHtml(result.relationDisplayTitle || result.relationTitle)}</h2>
-              <p class="hp-names"><span>${escapeHtml(result.leftDisplay.baseName)}</span> × <span>${escapeHtml(result.rightDisplay.baseName)}</span></p>
-            </div>
-            <div class="hp-score"><b>${result.total}</b>${en?" pts":"分"}</div>
-          </section>
-          <section class="hp-panel hp-scores">
+        <div class="wentian-hepan-result-hero hp-outcome">
+          <strong>${escapeHtml(result.relationDisplayTitle || result.relationTitle)}</strong>
+          <span>${escapeHtml(result.level)}</span><b>${result.total}${en?" pts":"分"}</b>
+        </div>
+        <section class="hp-panel hp-scores">
             <div class="hp-heading">
               <h2>${en?"Breakdown":"四项评分"}</h2>
               <button class="hp-link wentian-hepan-a-detail" data-action="hepan-local-details" aria-expanded="false" aria-controls="hepan-local-details">${en?"Details":"详解"}</button>
@@ -15506,24 +15376,12 @@ function sourceHepanResultScreen() {
             ${renderWentianHepanDimensionRows(result)}
             ${renderHepanLocalDetails(result)}
           </section>
-        </div>
         ${renderWentianHepanChartCompare(result)}
       </div>
-      <div class="hp-reading">
-        <section class="hp-panel">
-          <h2 class="hp-age">${escapeHtml(result.ageGap.text)}</h2>
-          ${result.ageLead ? `<p class="hp-age-lead">${escapeHtml(result.ageLead)}</p>` : ""}
-          <p class="hp-summary">${escapeHtml(result.reading.summary)}</p>
-          <div class="hp-example"><strong>${en?"Try this":"试着这样做"}</strong>
-            <p>${escapeHtml(result.advice)}</p>
-          </div>
-          <div id="wentian-hepan-ai-panel" aria-live="polite">${renderWentianHepanAiPanel(result)}</div>
-        </section>
-        <div class="hp-cta">
+    </div>
+    <div class="hp-cta">
           <button class="hp-link" data-action="wentian-return-previous" data-fallback-route="screen-11">${en?"Reselect":"重新选择"}</button>
           <button class="hp-main" data-action="wentian-hepan-ask-xu">${en?"Ask Master Xu":"追问许大师"}</button>
-        </div>
-      </div>
     </div>
   </div>`;
 }
@@ -25181,6 +25039,10 @@ document.addEventListener("click", (event) => {
   }
   if (earlyAction === "wentian-open-articles") {
     window.location.href = isWentianEnglishUi() ? "../articles/en/" : "../articles/";
+    return;
+  }
+  if (earlyAction === "hepan-print") {
+    if (state.route === "screen-49" && document.querySelector(".hp-report .hp-ai.is-ready")) window.print();
     return;
   }
   if (earlyAction === "hepan-local-details") {

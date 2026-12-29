@@ -33,7 +33,7 @@ async function open(browser, zoom) {
     }
     if (file.endsWith('/api/ai/run') && req.method()==='POST' && p.mockReading) {
       p.reportRequest = req.postDataJSON();
-      const headings = zoom ? ['关系定格','相处重点','下一步建议'] : ['女方夫妻宫','男方夫妻宫','双盘合参解读'];
+      const headings = zoom ? ["两个人的底色","做决定的方式","情绪与安全感","表达与误解","彼此的期待","互补与分歧"] : ['女方夫妻宫','男方夫妻宫','双盘合参解读'];
       return route.fulfill({headers:{'access-control-allow-origin':host},json:{card:{
         title:'测试合参',sections:headings.map(title=>({title,content:'原文'+title+'。'+'长段落测试。'.repeat(34)+'末句保留。'})),
         risk:'测试提示'
@@ -184,8 +184,11 @@ async function pair(p) {
       document.querySelector('.hp-page').offsetWidth >= Math.min(innerWidth*.85,600)));
     assert.equal(await p.locator('.hp-metric').count(),4);
     assert.equal(await p.locator('.hp-age').innerText(),'女方比男方大2岁');
-    assert.match(await p.locator('.hp-summary').innerText(),/男方.*照顾.*女方.*商量/);
-    assert.match(await p.locator('.hp-example').innerText(),/周末/);
+    assert.doesNotMatch(await p.locator('.hp-report').innerText(),/试着这样做|我找了两个地方/);
+    const rows=await p.locator('.hp-duet tbody tr').allTextContents();
+    assert.equal(rows.length,4);
+    assert.match(rows[0],/紫微、破军.*武曲化禄、天相/);
+    assert.match(rows[3],/无主星.*贪狼化权/);
     if (order==='甲乙') {
       await p.locator('.hp-ai.is-error').waitFor();
       p.mockReading = true;
@@ -207,19 +210,17 @@ async function pair(p) {
           .map(b=>{const gap=hepanAgeGap(a,b);return [gap.text,gap.large]});
       }),[['男方比女方大12岁6个月18天',true],['女方比男方大11岁7个月20天',true],['两人同年同月同日出生',false],
         ['男方比女方大9岁11个月30天',false],['男方比女方大10岁',true]]);
-      const variants = await p.evaluate(()=>{
-        const landings=[{sourceGender:'male',targetPalace:'仆役宫'},{sourceGender:'female',targetPalace:'田宅宫'}];
-        const pair={primaryLanding:landings[0],landings};
-        const older=getHepanReading(pair,{large:true});
-        return [getHepanReading(pair,{large:false}).summary,older.summary,
-          getHepanReading({primaryLanding:landings[1],landings:[...landings].reverse()},{large:true}).summary];
-      });
-      assert.match(variants[0],/约饭/);
-      assert.match(variants[1],/换城市.*男方.*女方/);
-      assert.equal(variants[1],variants[2]);
-      const contract = hepanContext.aiOutputContract;
-      assert.deepEqual(contract.sections.map(s=>s.title),['关系定格','相处重点','下一步建议']);
-      assert.equal(await p.locator('.hp-sections article').count(),3);
+      const contract=hepanContext.aiOutputContract;
+      assert.deepEqual(contract.sections.map(s=>s.title),["两个人的底色","做决定的方式","情绪与安全感","表达与误解","彼此的期待","互补与分歧"]);
+      assert.equal(await p.locator('.hp-sections article').count(),p.viewportSize().width===390 ? 3 : 6);
+      assert.ok(await p.locator('.hp-reading').evaluate(n=>n.getBoundingClientRect().y < document.querySelector('.hp-reference').getBoundingClientRect().y));
+      await p.evaluate(()=>{ window.print=()=>{window.printCalled=true;} });
+      await action(p,'hepan-print');
+      assert.equal(await p.evaluate(()=>window.printCalled),true);
+      await p.emulateMedia({media:'print'});
+      assert.equal(await p.locator('.hp-print').isVisible(),false);
+      assert.equal(await p.locator('.hp-report .hp-cta').isVisible(),false);
+      await p.emulateMedia({media:'screen'});
       const texts = await p.locator('.hp-sections article p').allTextContents();
       assert.ok(texts.every(t=>t.startsWith('原文') && t.endsWith('末句保留。')));
       assert.equal(await p.locator('.hp-reading .hp-panel').evaluate(n=>n.scrollHeight<=n.clientHeight+1),true);
@@ -230,20 +231,6 @@ async function pair(p) {
         const custom = normalizeWentianHepanAiCard({card:{sections:[{title:'其他标题',content:'原文保留'}]}});
         return [card.sections[0].content,empty,custom.sections[0].content];
       }),['只有正文的报告',null,'原文保留']);
-      const readings = await p.evaluate(()=>{
-        const make = (male,female)=>{
-          const landings = [{targetPalace:male,sourceGender:'male'},{targetPalace:female,sourceGender:'female'}];
-          return getHepanReading({primaryLanding:landings[0],landings});
-        };
-        const examples = ['命','兄弟','夫妻','子女','财帛','疾厄','迁移','仆役','官禄','田宅','福德','父母']
-          .map(name=>make(name+'宫',name+'宫').advice);
-        return [new Set(examples).size,make('兄弟宫','子女宫').summary,make('仆役宫','田宅宫').advice,
-          hepanScoreNote([['A',70],['B',70],['C',70],['D',70]])];
-      });
-      assert.equal(readings[0],12);
-      assert.match(readings[1],/女方.*照顾.*男方.*商量/);
-      assert.match(readings[2],/邀约/);
-      assert.match(readings[3],/相同/);
       await inspectCharts(p);
       assert.deepEqual(await snapshot(),original);
     }
@@ -276,7 +263,7 @@ async function pair(p) {
       return [ctx.suggestedQuestion,ctx.left.datetime,ctx.right.datetime,buildWentianXuOutboundMessage('请举例',ctx),
         getWentianXuChatPayload().chartData.hepanContext.pageReading,ctx.ageGap.text];
     });
-    assert.match(continuation[0],/替人做主/);
+    assert.match(continuation[0],/命宫和福德宫/);
     assert.deepEqual(continuation.slice(1,3),['1992-01-01 09:00','1990-01-01 09:00']);
     assert.equal(continuation[3],'请举例');
     assert.equal(continuation[4].risk,'测试提示');
