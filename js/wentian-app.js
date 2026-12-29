@@ -2071,7 +2071,7 @@ const WENTIAN_ARCHIVE_TOMBSTONES_KEY = "wentian-app-archive-tombstones-v1";
 const WENTIAN_CHART_PERSON_CLAIMS_KEY = "wentian-app-chart-person-claims-v1";
 const WENTIAN_SELECTED_ARCHIVE_KEY = "wentian-app-selected-archive-id";
 const WENTIAN_HEPAN_SELECTION_KEY = "wentian-app-hepan-selected-ids";
-const WENTIAN_HEPAN_AI_CACHE_KEY = "wentian-app-hepan-ai-judge-v4";
+const WENTIAN_HEPAN_AI_CACHE_KEY = "wentian-app-hepan-ai-judge-v5";
 const WENTIAN_CHART_RECORD_STORAGE_KEY = "wentian-xudashi-chart-record-id";
 const WENTIAN_HEPAN_MIN_AGE = 18;
 const WENTIAN_HEPAN_MAX_AGE_GAP = 15;
@@ -7331,8 +7331,44 @@ function getWentianArchiveAgeInfo(archive, now = new Date()) {
   return { ok: true, code: "ok", birthDate, age };
 }
 
+// Compare civil birth dates, never the rounded ages displayed on the two cards.
+// Complete months use the last day when a month has no matching day.
+function hepanAgeGap(first, second) {
+  if (!first || !second) return null;
+  const [early,late] = first <= second ? [first,second] : [second,first];
+  const year = early.getFullYear(), month = early.getMonth(), day = early.getDate();
+  const dateAt = n => new Date(year, month+n,
+    Math.min(day, new Date(year, month+n+1, 0).getDate()),12);
+  let months = (late.getFullYear()-year)*12 + late.getMonth()-month;
+  if (dateAt(months) > late) months--;
+  const years = Math.floor(months / 12);
+  const days = Math.round((late-dateAt(months))/86400000);
+  const older = first < second ? "男方" : first > second ? "女方" : "";
+  const younger = older === "男方" ? "女方" : "男方";
+  const amount = [years && years+"岁", months%12 && months%12+"个月", days && days+"天"].filter(Boolean).join("");
+  return {older, years, months:months%12, days, large:years>=10,
+    text: older ? older+"比"+younger+"大"+amount : "两人同年同月同日出生"};
+}
+
+function hepanAgeLead(gap, ageInfos) {
+  if (!gap?.large) return "";
+  const [male,female] = ageInfos.map(person=>person.age);
+  const young = Math.min(male,female);
+  // Ask about actual commitments, without assuming a job or family status.
+  if (young < 26) return "先聊聊未来两三年。一个人也许还想多试几条路，另一个人可能已经有了固定安排。谁想试、谁想稳，得听两个人自己说。";
+  if (young < 40) return "先对一下两人的时间表。同样说“以后再说”，一个人想的是明年，另一个人可能打算等三五年。";
+  return "先看看两人各自能支配的时间。未来几年，工作、休息和照顾家人的安排里，哪一件最难挪动？";
+}
+
+function hepanProfile(archive) {
+  const display = getWentianArchiveDisplay(archive);
+  const { age } = getWentianArchiveAgeInfo(archive);
+  const ageText = Number.isFinite(age) ? age+"周岁" : "";
+  return {...display, name:display.baseName, ageText};
+}
+
 function getWentianHepanPersonLabel(archive) {
-  return getWentianArchiveDisplay(archive).name || "该档案";
+  return getWentianArchiveDisplay(archive).baseName || "该档案";
 }
 
 const WENTIAN_HEPAN_RELATION_PROFILES = {
@@ -7677,12 +7713,14 @@ function validateWentianHepanPair(left, right) {
   if (hasMinor) {
     return { ok: false, code: "minor", message: `未满${WENTIAN_HEPAN_MIN_AGE}岁，不能合盘` };
   }
-  const ageGap = Math.abs(Number(ageInfos[0]?.age) - Number(ageInfos[1]?.age));
-  if (Number.isFinite(ageGap) && ageGap > WENTIAN_HEPAN_MAX_AGE_GAP) {
-    return { ok: false, code: "age-gap", message: `双方年龄相差超过${WENTIAN_HEPAN_MAX_AGE_GAP}岁，不能合盘` };
+  const birth = gender => ageInfos.find(person=>person.gender===gender).birthDate;
+  const ageGap = hepanAgeGap(birth("male"),birth("female"));
+  // Eligibility still uses completed ages, as before. The reading uses birth dates.
+  if (Math.abs(ageInfos[0].age-ageInfos[1].age) > WENTIAN_HEPAN_MAX_AGE_GAP) {
+    return { ok:false, code:"age-gap", ageGap, message:`${ageGap.text}，周岁差超过${WENTIAN_HEPAN_MAX_AGE_GAP}岁，暂不支持合盘` };
   }
   const relationship = getWentianHepanRelationship(left, right, ageInfos);
-  return { ok: true, code: "ok", message: "可开始合盘", relationship, ageInfos };
+  return { ok: true, code: "ok", message: "可开始合盘", relationship, ageInfos, ageGap };
 }
 
 // The two spouse-palace landings are directional. The existing primary
@@ -7909,8 +7947,8 @@ function getWentianHepanResult() {
       rightDisplay: right ? getWentianArchiveDisplay(right) : null,
     };
   }
-  const leftDisplay = getWentianArchiveDisplay(left);
-  const rightDisplay = getWentianArchiveDisplay(right);
+  const leftDisplay = hepanProfile(left);
+  const rightDisplay = hepanProfile(right);
   const relationship = validation.relationship || getWentianHepanRelationship(left, right, validation.ageInfos);
   const leftSizhu = getWentianArchiveSizhu(left);
   const rightSizhu = getWentianArchiveSizhu(right);
@@ -7927,6 +7965,17 @@ function getWentianHepanResult() {
   const growth = clampWentianScore(63 + element.score + Math.max(day.score, 0) * 0.35 - Math.min(year.score, 0) * 0.2);
   const total = clampWentianScore((attraction + communication + stability + growth) / 4);
   const reading = getHepanReading(relationship);
+  const ageGap = validation.ageGap;
+  const ageLead = hepanAgeLead(ageGap, validation.ageInfos);
+  if (ageGap.large) {
+    const youngerAge = Math.min(...validation.ageInfos.map(person=>person.age));
+    reading.advice = youngerAge < 26
+      ? "各自说一件想试的事和一件不想放弃的事。比如一方有外地机会，先谈能试多久、什么时候一起重新评估。"
+      : youngerAge < 40
+        ? "选一件你们都提过的计划，各自写下最早和最晚能接受的时间。先看时间能不能凑到一起，再谈谁来配合。"
+        : "把未来一周已经答应别人的事列出来，看看还能留给彼此多少时间，再约一件两个人都想做的事。";
+    reading.question = "我们相差这么多岁，各自最在意的安排可能有什么不同？怎么谈才不会总让一方迁就？";
+  }
   const level = total >= 86 ? "默契突出" : total >= 76 ? "相处较顺" : total >= 66 ? "尚需磨合" : "宜慢慢了解";
   return {
     ok: true,
@@ -7950,7 +7999,7 @@ function getWentianHepanResult() {
       [relationship.dimensions[2], stability, palace.label],
       [relationship.dimensions[3], growth, element.label],
     ],
-    reading,
+    reading, ageGap, ageLead,
     advice: reading.advice,
   };
 }
@@ -7960,8 +8009,10 @@ function makeWentianPalaceSnapshot(palace) {
   return {
     name: getWentianPalaceName(palace),
     branch: getWentianPalaceBranch(palace),
-    majorStars: getWentianPalaceStars({ majorStars: palace.majorStars }),
+    majorStars: Array.isArray(palace.majorStars) ? getWentianPalaceStars({ majorStars: palace.majorStars }) : null,
     minorStars: getWentianPalaceStars({ minorStars: palace.minorStars }),
+    mutagens: [...(palace.majorStars || []), ...(palace.minorStars || [])]
+      .filter(star=>star?.name && star.mutagen).map(star=>star.name+"化"+star.mutagen),
   };
 }
 
@@ -7994,10 +8045,12 @@ function makeWentianHepanXuContext(result = getWentianHepanResult()) {
     type: "hepan",
     recordId: makeWentianUuid(),
     title: "双人合盘",
-    readingSummary: result.reading.summary,
+    ageGap: result.ageGap,
+    starEvidence: result.relationship.starEvidence,
+    readingSummary: [result.ageLead,result.reading.summary].filter(Boolean).join(""),
     suggestedQuestion: result.reading.question,
     question: `${result.leftDisplay.name} × ${result.rightDisplay.name}`,
-    summaryLine: `${result.level} · ${result.total}分 · ${result.relationDisplayTitle || result.relationTitle || result.relationLabel}`,
+    summaryLine: `${result.ageGap.text} · ${result.total}分 · ${result.relationDisplayTitle || result.relationTitle || result.relationLabel}`,
     relationLabel: result.relationLabel,
     relationDisplayTitle: result.relationDisplayTitle,
     relationNote: result.relationNote,
@@ -8168,8 +8221,10 @@ function normalizeWentianHepanAiCard(data) {
 }
 
 function makeWentianHepanAiPayload(result) {
-  const context = makeWentianHepanXuContext(result);
-  if (!context) return null;
+  const fullContext = makeWentianHepanXuContext(result);
+  if (!fullContext) return null;
+  // Keep the local example separate from the independent model reading.
+  const {readingSummary, suggestedQuestion, advice, ...context} = fullContext;
   const chartData = {
     chartRecordId: context.recordId,
     chatMode: "hepan",
@@ -8177,6 +8232,7 @@ function makeWentianHepanAiPayload(result) {
     hepanContext: {
       pageIntent: "解释这两张盘在相处中各自看重什么、哪里容易误会，给出能直接用的一句话。",
       aiPageInstructions: [
+        "第一句按 ageGap.text 说清出生日期差。相差满十年先谈生活阶段。周岁用 age，不得拿虚岁或出生年份相减。夫妻宫主星为空数组表示无主星，辅星不能当主星。",
         "先核对男方、女方夫妻宫各自所在的地支和对方同地支宫位，勿把对照方向当作主方向。",
         "核对双方主星、辅星、四化和四柱。选有区分度的一两处解释，星曜不全就说明，不补造。",
         "先用日常中文讲发现，再说哪一处盘面支持它。两人都要写到，别重复列年龄、分数和宫名。",
@@ -8212,7 +8268,6 @@ function makeWentianHepanAiPayload(result) {
     score: result.total,
     level: result.level,
     dimensions: result.dimensions,
-    advice: result.advice,
   };
   return { moduleKey: "hepan_overall", chartData, extraParams: { source: "wentian-screen-49" } };
 }
@@ -8289,10 +8344,11 @@ function initWentianHepanAiJudgement(options = {}) {
 }
 
 function getHepanXuOpeningMessage(context) {
+  if (context?.ageGap?.large) return `${context.ageGap.text}。你们对未来几年的打算，有哪一件最难谈拢？`;
   const main = context?.relationLandings?.find(row => row.type !== "other") || context?.relationLandings?.[0];
   const topic = hepanDailyReading(main);
   if (topic === HEPAN_DAILY_READINGS.未知) return "最近哪件事让你摸不准对方的想法？可以说说你们当时是怎么说的。";
-  return `这次合盘提到了${topic.focus}。最近有没有一件事，让你觉得两个人想得不太一样？`;
+  return `${context?.ageGap?.text || "看过你们的合盘了"}。说到${topic.focus}，最近有没有哪件事让你觉得两个人想得不太一样？`;
 }
 
 function openWentianHepanXuChat() {
@@ -11475,30 +11531,8 @@ function getWentianHistoryDisplayText(item) {
 }
 
 function buildWentianXuOutboundMessage(message, context) {
-  if (context?.type === "hepan") {
-    return [
-      "【关系合盘追问】",
-      `本次不是单人命盘读盘，请只围绕本次${context.relationDisplayTitle || context.relationLabel || "关系合盘"}回答。`,
-      "合盘前置规则：",
-      context.rules || WENTIAN_HEPAN_AI_RULES,
-      `固定合名范围：${WENTIAN_HEPAN_DOC_TERM_NAMES}。不在范围内的统一写“夫妻宫落X宫”，不要写命宫合、子女合、父母合。`,
-      `关系类型：${context.relationDisplayTitle || context.relationLabel || ""}，${context.relationScope || ""}`,
-      context.relationNote ? `关系备注：${context.relationNote}` : "",
-      `宫位落点：${(context.relationEvidence || []).join("；")}`,
-      `对象A：${context.left?.name || ""}，${context.left?.gender || ""}，${context.left?.datetime || ""}，${context.left?.age ?? ""}岁，四柱：${context.left?.pillars || ""}`,
-      `对象A命盘摘要：${JSON.stringify(context.left?.chart || {})}`,
-      `对象B：${context.right?.name || ""}，${context.right?.gender || ""}，${context.right?.datetime || ""}，${context.right?.age ?? ""}岁，四柱：${context.right?.pillars || ""}`,
-      `对象B命盘摘要：${JSON.stringify(context.right?.chart || {})}`,
-      `页面合盘：${context.score || ""}分，${context.level || ""}`,
-      `维度：${(context.dimensions || []).map(([label, score, note]) => `${label}${score}分：${note}`).join("；")}`,
-      context.readingSummary ? `页面概括：${context.readingSummary}` : "",
-      context.advice ? `页面示例（假设情景，并非双方已发生的事情）：${context.advice}` : "",
-      context.pageReading ? `已显示的解读（仅供对照）：${JSON.stringify(context.pageReading)}` : "",
-      "回答要求：先直接回答用户这次的问题，再用两张盘中相关的一处差异解释，给出一个具体做法或一句可以开口的话。不重复整份报告，不猜测真实经历。非夫妻格只讲相处与边界。",
-      "",
-      `我的追问：${message}`,
-    ].filter(Boolean).join("\n");
-  }
+  // Both charts and the report already travel with divinationContext.
+  if (context?.type === "hepan") return message;
   if (context?.type === "liuren") {
     return [
       "【六壬法追问】",
@@ -15141,7 +15175,7 @@ function sourceHepanSelectScreen() {
         <div class="wentian-hepan-list">
           ${visibleArchives.length>4 ? `<div class="pair-search"><input type="search" aria-label="搜索档案" placeholder="${en?"Name or birth year":"搜索姓名或出生年份"}"><span role="status" hidden>${en?"No matches":"未找到档案"}</span></div>` : ""}
           ${visibleArchives.map(archive=>{
-            const item = getWentianArchiveDisplay(archive);
+            const item = hepanProfile(archive);
             const selected = selectedIds.includes(archive.id);
             const confirming = wentianArchiveDeleteConfirmId === archive.id;
             const blocked = blockedHepanPartner(archives,selectedIds,archive.id);
@@ -15370,7 +15404,7 @@ function renderWentianHepanChartCard(archive, display, label, nodeId, side = "le
       <header>
         <div>
           <span>${escapeHtml(label)}</span>
-          <strong>${escapeHtml(item.name || "命主")}</strong>
+          <strong>${escapeHtml([item.name || "命主",item.ageText].filter(Boolean).join(" · "))}</strong>
         </div>
         <em>${escapeHtml(hepanBirthTime(item) || "命盘资料")}</em>
       </header>
@@ -15445,7 +15479,8 @@ function sourceHepanResultScreen() {
       </div>
       <div class="hp-reading">
         <section class="hp-panel">
-          <h2>${en?"How you relate":"你们的相处方式"}</h2>
+          <h2 class="hp-age">${escapeHtml(result.ageGap.text)}</h2>
+          ${result.ageLead ? `<p class="hp-age-lead">${escapeHtml(result.ageLead)}</p>` : ""}
           <p class="hp-summary">${escapeHtml(result.reading.summary)}</p>
           <div class="hp-example"><strong>${en?"Try this":"试着这样做"}</strong>
             <p>${escapeHtml(result.advice)}</p>

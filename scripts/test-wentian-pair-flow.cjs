@@ -183,6 +183,7 @@ async function pair(p) {
     assert.ok(await p.evaluate(()=>document.body.scrollWidth<=innerWidth &&
       document.querySelector('.hp-page').offsetWidth >= Math.min(innerWidth*.85,600)));
     assert.equal(await p.locator('.hp-metric').count(),4);
+    assert.equal(await p.locator('.hp-age').innerText(),'女方比男方大2岁');
     assert.match(await p.locator('.hp-summary').innerText(),/男方.*照顾.*女方.*商量/);
     assert.match(await p.locator('.hp-example').innerText(),/周末/);
     if (order==='甲乙') {
@@ -190,7 +191,23 @@ async function pair(p) {
       p.mockReading = true;
       await action(p,'wentian-hepan-ai-retry');
       await p.locator('.hp-ai.is-ready').waitFor();
-      const contract = p.reportRequest.chartData.hepanContext.aiOutputContract;
+      const {leftChart,rightChart,hepanContext} = p.reportRequest.chartData;
+      assert.deepEqual(leftChart.spousePalace.majorStars,[]);
+      assert.deepEqual(leftChart.spousePalace.minorStars,['文昌','天马']);
+      assert.deepEqual(leftChart.spousePalace.mutagens,['文昌化忌']);
+      assert.deepEqual(rightChart.spousePalace.majorStars,['贪狼']);
+      assert.deepEqual(rightChart.spousePalace.mutagens,['贪狼化权']);
+      assert.equal(leftChart.name,'测试甲');
+      assert.equal(hepanContext.ageGap.text,'女方比男方大2岁');
+      assert.doesNotMatch(JSON.stringify(p.reportRequest),/安排周末|我都替你安排好了/);
+      assert.deepEqual(await p.evaluate(()=>{
+        const d=(y,m,d)=>new Date(y,m-1,d,12);
+        const a=d(1992,1,1);
+        return [d(2004,7,19),d(1980,5,12),a,d(2001,12,31),d(2002,1,1)]
+          .map(b=>{const gap=hepanAgeGap(a,b);return [gap.text,gap.large]});
+      }),[['男方比女方大12岁6个月18天',true],['女方比男方大11岁7个月20天',true],['两人同年同月同日出生',false],
+        ['男方比女方大9岁11个月30天',false],['男方比女方大10岁',true]]);
+      const contract = hepanContext.aiOutputContract;
       assert.deepEqual(contract.sections.map(s=>s.title),['关系定格','相处重点','下一步建议']);
       assert.equal(await p.locator('.hp-sections article').count(),3);
       const texts = await p.locator('.hp-sections article p').allTextContents();
@@ -246,11 +263,15 @@ async function pair(p) {
     await checkChat(p);
     const continuation = await p.evaluate(()=>{
       const ctx = getWentianXuChatContext();
-      return [ctx.suggestedQuestion,ctx.left.datetime,ctx.right.datetime,buildWentianXuOutboundMessage('请举例',ctx)];
+      return [ctx.suggestedQuestion,ctx.left.datetime,ctx.right.datetime,buildWentianXuOutboundMessage('请举例',ctx),
+        getWentianXuChatPayload().chartData.hepanContext.pageReading,ctx.ageGap.text];
     });
     assert.match(continuation[0],/替人做主/);
     assert.deepEqual(continuation.slice(1,3),['1992-01-01 09:00','1990-01-01 09:00']);
-    assert.match(continuation[3],/末句保留。.*测试提示[\s\S]*我的追问：请举例$/);
+    assert.equal(continuation[3],'请举例');
+    assert.equal(continuation[4].risk,'测试提示');
+    assert.match(continuation[4].sections[2].content,/末句保留。$/);
+    assert.equal(continuation[5],'女方比男方大2岁');
     if (order==='甲乙' && await p.locator('.is-desktop-chat').count()) {
       await p.locator('.wentian-chat-context-card strong').click();
     } else if (order==='甲乙') {
