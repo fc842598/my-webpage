@@ -29,6 +29,8 @@
 
 写一张双向表：旧项目剩余事项、接任人、旧主管签收日；新岗位目标、资源到位日、新主管考核起点。两个主管若对同一周的工时有不同要求，先约共同确认的优先级。排盘按本命官禄与财帛、交友，再看大限和当期流年；现实上按文件先后核清责任。不要用“转组运好”替代移交签收。
 
+还要核旧项目的返工是否计入原团队、新团队的第一个月目标能否按实际到岗天数折算。把跨部门会议纪要发给两边负责人，注明谁在什么日期答复；若无人签收，就暂不把旧任务写成已移交。这样能把职责争议留在可核对的事实里。
+
 英文改写草稿：
 
 An employee moves to a new team in January, but the old project still needs two weeks of acceptance work. The new manager starts the performance review on January 1. In Zi Wei Dou Shu, the Career Palace can frame the job question, yet it cannot establish who owns either task. Write down the two timelines first.
@@ -73,6 +75,8 @@ Use a shared handoff table with both managers: remaining work, replacement owner
 ### 差异表只记录可复核字段
 
 建议逐格列地支、本命宫名、英文宫名、主星、四化及盘层；截图也保存软件版本。先比较本命，再叠大限与流年。星曜亮度或四化规则若仍不同，再核排盘设置和所用派别。读盘顺序是出生资料、固定地支、命宫及对宫、三方四正、时间层；翻译名称始终放在位置核实之后。
+
+例如英文界面写 Wealth Palace，中文界面写财帛宫，先核它们是否在同一地支格，再比较格内武曲或其他主星，而不是只凭两个词意思相近就认定一致。另一张盘把年度 Life Palace 叠在本命田宅宫上，中文页仍显示本命宫名；此时两边的标签属于不同盘层，应把“本命”和“年度”分成两列。若出生时刻在日期边界，还要先核时区和换日规则，免得把计算差异误当翻译差异。
 
 英文改写草稿：
 
@@ -119,6 +123,8 @@ Record the branch, Chinese label, English label, main stars, transformation sour
 
 列出原约定、新工作条件、每月见面日、交通费与不可改的照护责任。旧约定被外派打断时，应明说哪些仍有效；从异地相识开始时，则要先建立共同规则。排盘顺序为事件先后、本命夫妻与迁移、官禄与福德、当期大限流年；最后以双方可执行的安排核验，不拿宫位替任何一方承诺。
 
+还可比较两种具体安排：原本每周一起照顾孩子，外派后改为远程联系和固定返家日，需要一个临时照护人；异地相识的两人则可能先商定每月轮流探访，尚没有共同住处需要重排。若工作通知可撤回，先别用一时的出差替未来同城作永久承诺。安排改了就记下复盘日期，别让“以后再说”长期悬着。
+
 英文改写草稿：
 
 Two couples live 400 kilometers apart. One met while living in separate cities. The other lived together for three years before a work assignment created the distance. In Zi Wei Dou Shu, the Spouse Palace and Travel Palace can frame different questions, but the sequence of events matters first.
@@ -164,6 +170,10 @@ Keep the old agreement, new work conditions, visits, travel costs, and care duti
 
 记录每笔费用的付款人、归属项目、审批人、预计日期及到款日期。算本周可用现金时，把未到账项单列，不和余额相加；若公司需要继续采购，先谈预付款或公司账户支付。排盘先看本命财帛与官禄、四化去向，再看当期限年；最后用真实账目决定支付顺序。
 
+同一笔费用还可能有两种退回原因：票据抬头错误需要补开，或采购超出预算需要重新批准。前者是材料问题，后者是权限问题，不能一概记成“财运受阻”。若报销单被退回，保存退回理由和再次提交日；若已到账，再把应收栏结清。把账目状态逐日更新，比从宫位猜哪天到账更能避免重复垫付。
+
+月底对账时，再核个人卡账单与公司支付记录是否指向同一笔采购，避免报销重复或遗漏。
+
 英文改写草稿：
 
 A project manager buys equipment with a personal card and submits an expense claim. A second purchase arrives before the first claim is paid. Hua Lu in the Wealth Palace cannot turn a pending reimbursement into cash available today. Start with the account record.
@@ -208,6 +218,8 @@ Record payer, project, approver, expected date, and actual payment date for each
 ### 给共同采购设四个节点
 
 采购前写需求和预算，付款前记录批准人，收货时指定验收人，售后时留合同与账号。大额项目可要求两人书面确认，小额项目也要约单笔上限。排盘顺序为兄弟、交友、官禄与财帛及其组合，再看限年；决定下单前仍核实际规格、合同与资金。
+
+若介绍人同时是供应商的亲戚，更要把其推荐意见与正式比价分开；若付款人先垫了定金，账上要注明这是可报销垫款还是个人出资。熟人之间最容易省略这两句，后来却会影响退货、分账和设备归属。把设备登记在工作室名下，并约定谁保管采购凭证，比根据某颗星判断谁更可信更有用。
 
 英文改写草稿：
 
