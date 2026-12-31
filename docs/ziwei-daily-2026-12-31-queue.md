@@ -1,13 +1,13 @@
-# 2026-12-31 紫微文章待复核队列
+# 2026-12-31 紫微文章发布队列
 
-状态：待次日研究复核，未发布。以下五题为 2026-12-30 研究后准备的中英文草稿，不构成 2026-12-31 的研究交接，也不计入任何日期的发布额度。次日须先完成当日同行检索，再逐题查重、校订和决定是否发布。
+状态：2026-12-31 同行研究就绪，逐篇待发布。
 
 | 顺序 | 状态 | slug | 搜索问题 | 类别 |
 |---|---|---|---|---|
-| 01 | 待次日研究复核，未发布 | ziwei-jiaoyou-kehu-queren-neibu-jiequan | 客户已确认方案，同事离职后谁能接手源文件？ | 宫位组合 |
-| 02 | 待次日研究复核，未发布 | ziwei-qianyi-changzhu-duanchai-fuqi-shijian | 固定驻外与频繁短差，迁移宫和夫妻宫怎样分开看？ | 宫位组合 |
-| 03 | 待次日研究复核，未发布 | ziwei-guanlu-caibo-jiangjin-xinji-fuyi | 奖金已经到账，固定底薪还要复议，官禄与财帛怎么核？ | 财运事业 |
-| 04 | 待次日研究复核，未发布 | ziwei-fumu-caibo-chuangye-jiekuan-qianzi | 父母愿借创业款却要共同签字，父母宫与财帛宫看什么？ | 宫位组合 |
-| 05 | 待次日研究复核，未发布 | ziwei-tianzhai-caibo-fanxin-yusuan-yubei | 旧屋翻新发现电线老化，田宅宫与财帛宫怎样留预备金？ | 宫位组合 |
+| 01 | 已发布 2026-12-31 09:05 https://yuetianai.com/articles/ziwei-jiaoyou-kehu-queren-neibu-jiequan.html / https://yuetianai.com/articles/en/ziwei-jiaoyou-kehu-queren-neibu-jiequan.html | ziwei-jiaoyou-kehu-queren-neibu-jiequan | 客户已确认方案，同事离职后谁能接手源文件？ | 宫位组合 |
+| 02 | 待发布 | ziwei-qianyi-changzhu-duanchai-fuqi-shijian | 固定驻外与频繁短差，迁移宫和夫妻宫怎样分开看？ | 宫位组合 |
+| 03 | 待发布 | ziwei-wuqu-caibo-jiedan-gongshi-jingshouru | 下班接单按件收费，武曲在财帛宫怎样核工时与净收入？ | 财运事业 |
+| 04 | 待发布 | ziwei-fumu-caibo-chuangye-jiekuan-qianzi | 父母愿借创业款却要共同签字，父母宫与财帛宫看什么？ | 宫位组合 |
+| 05 | 待发布 | ziwei-tianzhai-caibo-fanxin-yusuan-yubei | 旧屋翻新发现电线老化，田宅宫与财帛宫怎样留预备金？ | 宫位组合 |
 
-草稿及研究对照见 `docs/ziwei-daily-2026-12-31-source.md`。不得改队列状态或生成公开页来代替次日研究与审核。
+正式稿见 `docs/ziwei-daily-2026-12-31-release-source.md`；逐题研究对照见同日发布工作说明。

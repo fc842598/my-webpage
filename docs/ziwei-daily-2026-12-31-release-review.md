@@ -1,0 +1,11 @@
+# 2026-12-31 逐题发布复核
+
+今日研究任务 20 的 `check` 于写稿前通过：13 卡、13 个独立域名、shortfall 7，Google 内置浏览器打开结果及原文的证据见桌面当日报告；可见标题序号不是精确自然排名。13 个来源服务五个不同问题。昨晚第 03 题与 12-30 已发底薪文重复，已换题。所有文章均为独立案例，不照抄同行句子或结构。站内检索覆盖 articles 正文及索引、Feed、sitemap；发现相似主题后限定下述差异。
+
+- `ziwei-jiaoyou-kehu-queren-neibu-jiequan`：关键词 `紫微斗數 2027 丁未 太陰化祿 巨門化忌 流年 溝通 口舌`、`紫微斗數 流年 文昌化忌 合約 交接 文件 案例`。Google 当次可见标题第 6、第 4，精确自然排名未知。原文 https://starziwei.com/article/2027-jumen-huaji-guide/ 把客户需求变更和口头承诺分开，缺内部源文件交付步骤；https://www.6da.net/blog/3714 将文书取得和认可分开，未说明接手权限。本稿只处理客户认可预览后，内部能否取得可编辑文件及授权。旧文已有客户交稿、临时权限和报价边界，不重讲付款。笔记：仆役宫 1、8–10；兄弟宫 4–5；官禄宫 2、5、8；天相星 1、3、6。
+- `ziwei-qianyi-changzhu-duanchai-fuqi-shijian`：关键词 `紫微斗數 遷移宮 夫妻宮 遠距離 分隔兩地 聚少離多`。Google 可见标题第 6，精确自然排名未知。https://lucidchateau.blogspot.com/2017/08/blog-post_16.html 强在分清既有关系后外出与异地结识，缺固定驻点和临时短差的时间比较。本稿比较同样每月八晚外宿的可预期性，与站内异地通话、驻外租房分开。笔记：迁移宫 1–4、7–11；夫妻宫 1、5、9；福德宫 1–3；官禄宫 2、5。
+- `ziwei-wuqu-caibo-jiedan-gongshi-jingshouru`：关键词 `紫微斗數 年終獎金 正財 偏財 業績 分紅 薪水 武曲`。Google 可见标题第 3，精确自然排名未知。https://andylifemap.com/wu-qu-star-analysis/ 区分劳动收入与偶然得利，未核按件项目的总工时、成本和回款。本稿问下班接单按件收费的真实时薪与净额，区别于站内泛谈副业、底薪和佣金。旧第 03 题奖金转底薪与 https://yuetianai.com/articles/ziwei-tiaoxin-zhengju-shangbao-dixin.html 同义，已弃用。笔记：武曲星 1–2；财帛宫 3、7、10；官禄宫 2、5、8；福德宫 1–3；四化权 1、3、7。按件金额与成本仅为新设现实例子，不作为星曜必然结果。
+- `ziwei-fumu-caibo-chuangye-jiekuan-qianzi`：关键词 `紫微斗數 父母宮 借貸 擔保 合夥 兄弟宮 金錢往來`。Google 可见标题第 4、第 6，精确自然排名未知。https://fortunecloud.co/learn/siblings-palace 分合伙熟悉度与外圈人脉，缺介绍人与审批人的分界；https://starkami.com/articles/liuqin-guide 分家庭供给与互动，缺借款及采购权限。本稿限定共同签字门槛、到账和还款，与站内家人给钱又干预的泛论分开。笔记：父母宫 6–8、10；财帛宫 1–4、10、16；官禄宫 2、5、8；化权 1、3、7。
+- `ziwei-tianzhai-caibo-fanxin-yusuan-yubei`：关键词 `紫微斗數 田宅宮 裝潢 修繕 火星 地劫 實例`、`紫微斗數 財帛宮 化祿 化忌 應收帳款 現金流 案例`。Google 可见标题第 7、第 1、第 5，精确自然排名未知。https://doushuxuantan.com/%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E5%91%BD%E4%BE%8B%E5%8D%81%E7%94%B0%E5%AE%85%E5%AE%AE/ 强在区分阶段，缺现实房况核验；https://cnews.com.tw/%E5%91%BD%E7%90%86%E6%BC%AB%E8%AB%87%E3%80%80%E5%BE%9E%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E4%BE%86%E7%9C%8B%E3%80%8C%E7%94%B0%E5%AE%85%E5%AE%AE%E3%80%8D/ 将居住、装修、产权并列，缺专业检查及预算重排；https://www.chinazwds.com/Home/ArticleDetails/15a45c7436a949d7 比较资金去向，缺可用现金分栏。本稿限于电路检查后必要修复、可延期美化与现金预备金，不重讲漏水返工。笔记：田宅宫 1、5、6、8–10；财帛宫 3、7、10；四化禄 1–3、忌 1–3。房屋风险以专业检查为准，不用笔记的事故断言。
+
+各篇先核本命宫位及主星强弱，再对照辅煞、四化与当期层；现实合同、文件、排班、账目和现场检查分别为验证依据。资料中绝对性断语均未用于真人预测。
