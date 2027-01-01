@@ -1,15 +1,13 @@
-# 2027-01-01 紫微文章候选队列
+# 2027-01-01 紫微文章发布队列
 
-状态：待次日研究复核，未发布。仅有草稿，不生成公开页面、不计入 2027-01-01 配额。
+状态：2027-01-01 同行研究就绪，逐篇待发布。
 
-前置研究：2026-12-31 同行交接已通过，13 卡、13 独立域名。2027-01-01 写稿、生成或发布前须重新运行当日研究 `check`，逐题重新核对原文、站内重复及今日真实配额。今日所记可见标题次序并非精确自然排名。
-
-| 顺序 | slug | 搜索问题 | 今日研究卡 | 状态 |
+| 顺序 | 状态 | slug | 搜索问题 | 类别 |
 |---|---|---|---|---|
-| 01 | ziwei-neibu-zhuanzu-shuangxiang-jiaojie-kaohe | 内部转组时，旧项目移交和新岗位考核重叠怎么办？ | 12 | 待次日研究复核，未发布 |
-| 02 | ziwei-zhongying-paipan-gongming-dizhi-duizhao | 中英文紫微排盘的宫名不同，怎样确认是同一格？ | 10 | 待次日研究复核，未发布 |
-| 03 | ziwei-yidi-xiangshi-hou-waipai-fuqi-qianyi | 异地相识和交往后外派，夫妻宫与迁移宫怎样分开看？ | 3 | 待次日研究复核，未发布 |
-| 04 | ziwei-xiangmu-daodian-baoxiao-daizhang-xianjin | 项目费用先垫后报，财帛宫怎样区分应收与现金？ | 8 | 待次日研究复核，未发布 |
-| 05 | ziwei-shuxi-hehuo-gongtong-caigou-shenpi | 熟人合伙共同采购，兄弟宫与交友宫怎样核审批？ | 4、5 | 待次日研究复核，未发布 |
+| 01 | 已发布 2027-01-01 09:00 https://yuetianai.com/articles/ziwei-neibu-zhuanzu-shuangxiang-jiaojie-kaohe.html / https://yuetianai.com/articles/en/ziwei-neibu-zhuanzu-shuangxiang-jiaojie-kaohe.html | ziwei-neibu-zhuanzu-shuangxiang-jiaojie-kaohe | 内部转组时，旧项目移交和新岗位考核重叠怎么办？ | 财运事业 |
+| 02 | 待发布 | ziwei-zhongying-paipan-gongming-dizhi-duizhao | 中英文紫微排盘的宫名不同，怎样确认是同一格？ | 看盘方法 |
+| 03 | 待发布 | ziwei-bendi-renshi-waidiren-hunhou-qianju | 在本地认识外地伴侣，婚后搬去对方城市，先看哪几个宫？ | 宫位组合 |
+| 04 | 待发布 | ziwei-xiangmu-daodian-baoxiao-daizhang-xianjin | 项目费用先垫后报，财帛宫怎样区分应收与现金？ | 财运事业 |
+| 05 | 待发布 | ziwei-changqi-zuyong-bangongshi-tianzhai-zichan | 长期租用办公室，田宅宫会把它算成个人资产吗？ | 宫位组合 |
 
-中英文草稿及逐题证据见 `docs/ziwei-daily-2027-01-01-source.md`。01 与旧换岗文区分在旧项目移交与新考核同时起算；02 与地支基础文区分在双语界面核对；03 与今日驻外短差文区分在关系形成的先后；04 与旧逾期报销文区分在应收、审批、可用现金三栏；05 与今日长辈创业借款文区分在同辈共同采购权限。上述差异仍须在次日重新人工判定。
+正式稿见 `docs/ziwei-daily-2027-01-01-release-source.md`；逐题研究对照见同日发布工作说明。
