@@ -3552,7 +3552,6 @@ function editWentianArchive(id) {
   wentianArchiveDeleteConfirmId = "";
   setWentianArchiveEditId(archive.id);
   setWentianArchiveEditReturnRoute(state.route);
-  applyWentianArchiveToCurrent(archive);
   navigate("screen-26");
 }
 
@@ -3705,7 +3704,7 @@ function startWentianArchiveCreate(returnRoute = "", gender = "") {
   setWentianArchiveEditId("");
   setWentianArchiveEditReturnRoute(returnRoute);
   // A new person must not inherit the currently selected person's identity.
-  saveWentianChartFormDraft(returnRoute === "screen-11" ? {gender, pairCreate:true} : gender ? {gender} : {});
+  saveWentianChartFormDraft(gender ? {gender} : {});
   navigate("screen-26");
 }
 
@@ -4380,7 +4379,10 @@ function updateWentianChartPreview() {
     if (hiddenDate) hiddenDate.value = `${dateStr}T${timeStr}`;
     const leapText = parts.leapMonthRule?.applied ? ` · ${parts.leapMonthRule.actualLabel}按${parts.leapMonthRule.effectiveLabel}排盘` : "";
     if (preview) {
-      preview.textContent = "";
+      const example = hiddenDate && hiddenDate.dataset.example === hiddenDate.value;
+      preview.textContent = example
+        ? (isEn ? "Example only. Check the birth date and time." : "示例生辰，请按实际日期和时间修改")
+        : "";
       preview.dataset.tone = "";
     }
     const city = wentianChartCity;
@@ -4426,14 +4428,8 @@ function updateWentianChartPreview() {
     const hasStartedTime = ["wentian-chart-hour", "wentian-chart-minute"]
       .some((id) => String(document.getElementById(id)?.value || "").trim());
     if (preview) {
-      const year = document.getElementById(dateFieldIds[0]);
-      if (year?.hasAttribute("data-pair-defaults") && !year.value) {
-        preview.textContent = isEn ? "Enter the year and check the preset date and time." : "请填出生年份，核对预填的月日和时间";
-        preview.dataset.tone = "";
-      } else {
-        preview.textContent = hasStartedDate || hasStartedTime ? error.message || "" : "";
-        preview.dataset.tone = hasStartedDate || hasStartedTime ? "error" : "";
-      }
+      preview.textContent = hasStartedDate || hasStartedTime ? error.message || "" : "";
+      preview.dataset.tone = hasStartedDate || hasStartedTime ? "error" : "";
     }
     if (tst) {
       const useTrueSolar = !!document.getElementById("wentian-chart-true-solar")?.checked;
@@ -10639,6 +10635,11 @@ function navigateWentianClickRoute(route) {
   if (route !== "screen-17") setLiuyaoCasterModalOpen(false);
   if (liuyaoTossAnimation?.active && route !== "screen-17") clearLiuyaoTossAnimation();
   if (route === "screen-4") clearWentianXuChatContext();
+  // Explicit new-chart buttons must not reuse the previously selected person.
+  if (route === "screen-26" && state.route !== "screen-27") {
+    startWentianArchiveCreate();
+    return;
+  }
   if (route === "screen-26") {
     wentianArchiveDeleteConfirmId = "";
     clearWentianArchiveEditContext();
@@ -13956,11 +13957,18 @@ async function submitWentianChartForm() {
 }
 
 function initWentianChartForm() {
-  const saved = getWentianSavedChart();
-  const form = (getWentianArchiveEditId() ? null : readWentianChartFormDraft()) || saved?.form || {};
-  const defaultDate = new Date(form.datetime || "2026-05-12T15:21");
-  const date = Number.isNaN(defaultDate.getTime()) ? new Date("2026-05-12T15:21") : defaultDate;
-  const hasBirthDate = !!form.datetime && !Number.isNaN(new Date(form.datetime).getTime());
+  // Reading a different person's form must not switch the currently selected chart.
+  const editId = getWentianArchiveEditId();
+  const form = editId
+    ? findWentianArchiveById(editId)?.form || {}
+    : readWentianChartFormDraft() || getWentianSavedChart()?.form || {};
+  // Shared by the home, archive, direct and both compatibility entry points.
+  // A sample is display-only until the user submits a new chart.
+  const example = "1990-05-12T15:21";
+  const useExample = !form.datetime && !editId;
+  const supplied = form.datetime ? new Date(form.datetime) : null;
+  const hasBirthDate = supplied && Number.isFinite(supplied.getTime());
+  const date = hasBirthDate ? supplied : new Date(example);
   const name = document.getElementById("wentian-chart-name");
   if (name) name.value = form.name || "";
   populateWentianChartSelects();
@@ -13994,13 +14002,13 @@ function initWentianChartForm() {
   if (lunarMonth) lunarMonth.value = String(lunarSourceMonth + (lunarSourceIsLeap ? 100 : 0));
   updateWentianChartDayOptions(lunarDay, 0, 0, getWentianLunarMonthMax(lunarSourceYear, lunarSourceMonth, lunarSourceIsLeap));
   if (lunarDay) lunarDay.value = String(Math.min(lunarSourceDay, Math.max(1, Number(lunarDay.options.length) - 1)));
-  if (!hasBirthDate) {
-    // Keep the original month, day and clock for new pair entries, never the sample birth year.
-    const pairCreate = form.pairCreate && !getWentianArchiveEditId() && getWentianArchiveEditReturnRoute() === "screen-11";
-    if (year) year.toggleAttribute("data-pair-defaults",!!pairCreate);
-    const fields = pairCreate ? [hiddenDate, year, lunarYear, lunarMonth, lunarDay]
-      : [hiddenDate, year, month, day, hour, minute, lunarYear, lunarMonth, lunarDay];
-    for (const field of fields) {
+  if (useExample) {
+    if (hiddenDate) hiddenDate.dataset.example = example;
+    // On mobile the year is the only free-text date field. Replace the preset in one tap.
+    year?.addEventListener("focus", () => year.select(), { once:true });
+  } else if (!hasBirthDate) {
+    // Do not substitute an example when editing an incomplete or invalid record.
+    for (const field of [hiddenDate, year, month, day, hour, minute, lunarYear, lunarMonth, lunarDay]) {
       if (field) field.value = "";
     }
   }
@@ -25972,6 +25980,10 @@ document.addEventListener("click", (event) => {
   if (action === "wentian-chart-gender") {
     const value = event.target.closest("[data-wentian-chart-gender]")?.dataset.wentianChartGender || "male";
     setWentianChartButtonValue("gender", value);
+    // Remember the chosen side on refresh, without saving sample data as a birth record.
+    if (document.getElementById("wentian-chart-date")?.dataset.example) {
+      saveWentianChartFormDraft({gender:value});
+    }
     updateWentianChartPreview();
     return;
   }

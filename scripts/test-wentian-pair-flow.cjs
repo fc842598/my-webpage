@@ -56,6 +56,40 @@ async function open(browser, zoom) {
 }
 const go = (p,url)=>p.goto(url,{waitUntil:'domcontentloaded',timeout:30000});
 const action = (p,name)=>p.locator('[data-action="'+name+'"]:visible').first().click();
+async function expectBirthPreset(p, gender) {
+  await p.locator('#wentian-chart-minute option[value="21"]').waitFor({state:'attached'});
+  const values=await p.evaluate(()=>['gender','year','month','day','hour','minute','name','city']
+    .map(k=>document.getElementById('wentian-chart-'+k).value));
+  assert.deepEqual(values,[gender,'1990','5','12','15','21','','']);
+  assert.match(await p.locator('#wentian-chart-preview').innerText(),/示例生辰/);
+}
+
+async function birthPresets(p) {
+  await go(p,app+26);
+  await expectBirthPreset(p,'male');
+  await p.locator('[data-wentian-chart-gender=female]').click();
+  await expectBirthPreset(p,'female');
+  await p.reload({waitUntil:'domcontentloaded'});
+  await expectBirthPreset(p,'female');
+  for (const [route,button] of [[25,'.first-chart'],[1,'[data-node-id=source-1-hero-primary-hit]']]) {
+    await go(p,app+route);
+    await p.locator(button).first().click();
+    await expectBirthPreset(p,'male');
+    await p.locator('[data-wentian-chart-gender=female]').click();
+    await expectBirthPreset(p,'female');
+    await p.locator('[data-wentian-chart-cal=lunar]').click();
+    await p.locator('[data-wentian-chart-cal=solar]').click();
+    await expectBirthPreset(p,'female');
+    await p.fill('#wentian-chart-year','1993');
+    await p.locator('[data-wentian-chart-gender=male]').click();
+    assert.equal(await p.inputValue('#wentian-chart-year'),'1993');
+    assert.equal(await p.locator('#wentian-chart-preview').innerText(),'');
+    await action(p,'back');
+    await p.waitForURL(app+route);
+    assert.equal(await p.evaluate(()=>getWentianArchiveList().length),0);
+  }
+}
+
 async function birth(p, appForm, female, fromPair=false) {
   const id = name => appForm?'#wentian-chart-'+name.toLowerCase():'#mbp'+name;
   if (appForm) {
@@ -64,10 +98,7 @@ async function birth(p, appForm, female, fromPair=false) {
       await p.locator('.hp-slot[data-gender='+gender+']').click();
       await p.waitForURL(app+26);
       await p.locator('[data-wentian-chart-gender='+gender+'].active').waitFor();
-      assert.equal(await p.inputValue(id('Name')),'');
-      const fields = ['Year','Month','Day','Hour','Minute'];
-      assert.deepEqual(await Promise.all(fields.map(k=>p.inputValue(id(k)))),['','5','12','15','21']);
-      assert.equal(await p.locator('#wentian-chart-preview').getAttribute('data-tone'),'');
+      await expectBirthPreset(p,gender);
     } else {
       await go(p,app+26);
       await p.locator('[data-wentian-chart-gender='+gender+']').click();
@@ -92,9 +123,23 @@ async function profile(p) {
   const row = who=>p.locator('.wentian-profile-card').filter({hasText:'测试'+who});
   const label = p.locator('.wentian-profile-confirm-name:visible').last();
   await row('甲').waitFor();
-  const snapshot = ()=>p.evaluate(()=>getWentianArchiveList().map(a=>[a.id,a.form.datetime,a.form.gender,a.isDefault]));
+  const snapshot = ()=>p.evaluate(()=>getWentianArchiveList().map(a=>[a.id,a.form.datetime,a.form.gender,a.form.isDefault]));
   const before = await snapshot();
   assert.equal(before.length,2);
+  if (p.viewportSize().width===390 || p.viewportSize().width===1024) {
+    await p.locator('.wentian-profile-new-button:visible').first().click();
+    await expectBirthPreset(p,'male');
+    await action(p,'back');
+    await p.waitForURL(app+25);
+    await row('甲').locator('[data-action=wentian-archive-edit]').click();
+    await p.locator('#wentian-chart-minute option[value="21"]').waitFor({state:'attached'});
+    assert.equal(await p.inputValue('#wentian-chart-date'),'1992-01-01T09:00');
+    assert.equal(await p.inputValue('#wentian-chart-name'),'测试甲');
+    assert.equal(await p.locator('#wentian-chart-preview').innerText(),'');
+    await action(p,'back');
+    await p.waitForURL(app+25);
+    assert.deepEqual(await snapshot(),before,'editing and cancelling must leave the default profile untouched');
+  }
   for (const [person,selector] of [['甲','.wentian-profile-pick'],['乙','.wentian-archive-check'],['甲','.wentian-archive-main'],['乙','.wentian-profile-pick']]) {
     await row(person).locator(selector).click();
     await label.filter({hasText:'测试'+person}).waitFor();
@@ -365,7 +410,7 @@ async function routeRetry(p) {
   const browser = await chromium.launch({channel:process.env.TEST_CHANNEL || undefined,args:['--no-proxy-server']});
   try {
     const empty = await open(browser,0);
-    try { await newPair(empty); } finally { await empty.context().close(); }
+    try { await birthPresets(empty); await newPair(empty); } finally { await empty.context().close(); }
     for (const zoom of [1,.75,1.5,0]) {
       const p = await open(browser,zoom);
       try {
