@@ -5,7 +5,7 @@
 | 顺序 | 状态 | slug | 搜索问题 | 类别 |
 |---|---|---|---|---|
 | 01 | 已发布 2027-01-01 09:00 https://yuetianai.com/articles/ziwei-neibu-zhuanzu-shuangxiang-jiaojie-kaohe.html / https://yuetianai.com/articles/en/ziwei-neibu-zhuanzu-shuangxiang-jiaojie-kaohe.html | ziwei-neibu-zhuanzu-shuangxiang-jiaojie-kaohe | 内部转组时，旧项目移交和新岗位考核重叠怎么办？ | 财运事业 |
-| 02 | 待发布 | ziwei-zhongying-paipan-gongming-dizhi-duizhao | 中英文紫微排盘的宫名不同，怎样确认是同一格？ | 看盘方法 |
+| 02 | 已发布 2027-01-01 09:03 https://yuetianai.com/articles/ziwei-zhongying-paipan-gongming-dizhi-duizhao.html / https://yuetianai.com/articles/en/ziwei-zhongying-paipan-gongming-dizhi-duizhao.html | ziwei-zhongying-paipan-gongming-dizhi-duizhao | 中英文紫微排盘的宫名不同，怎样确认是同一格？ | 看盘方法 |
 | 03 | 待发布 | ziwei-bendi-renshi-waidiren-hunhou-qianju | 在本地认识外地伴侣，婚后搬去对方城市，先看哪几个宫？ | 宫位组合 |
 | 04 | 待发布 | ziwei-xiangmu-daodian-baoxiao-daizhang-xianjin | 项目费用先垫后报，财帛宫怎样区分应收与现金？ | 财运事业 |
 | 05 | 待发布 | ziwei-changqi-zuyong-bangongshi-tianzhai-zichan | 长期租用办公室，田宅宫会把它算成个人资产吗？ | 宫位组合 |
