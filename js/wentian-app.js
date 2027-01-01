@@ -3705,7 +3705,7 @@ function startWentianArchiveCreate(returnRoute = "", gender = "") {
   setWentianArchiveEditId("");
   setWentianArchiveEditReturnRoute(returnRoute);
   // A new person must not inherit the currently selected person's identity.
-  saveWentianChartFormDraft(gender ? {gender} : {});
+  saveWentianChartFormDraft(returnRoute === "screen-11" ? {gender, pairCreate:true} : gender ? {gender} : {});
   navigate("screen-26");
 }
 
@@ -4426,8 +4426,14 @@ function updateWentianChartPreview() {
     const hasStartedTime = ["wentian-chart-hour", "wentian-chart-minute"]
       .some((id) => String(document.getElementById(id)?.value || "").trim());
     if (preview) {
-      preview.textContent = hasStartedDate || hasStartedTime ? error.message || "" : "";
-      preview.dataset.tone = hasStartedDate || hasStartedTime ? "error" : "";
+      const year = document.getElementById(dateFieldIds[0]);
+      if (year?.hasAttribute("data-pair-defaults") && !year.value) {
+        preview.textContent = isEn ? "Enter the year and check the preset date and time." : "请填出生年份，核对预填的月日和时间";
+        preview.dataset.tone = "";
+      } else {
+        preview.textContent = hasStartedDate || hasStartedTime ? error.message || "" : "";
+        preview.dataset.tone = hasStartedDate || hasStartedTime ? "error" : "";
+      }
     }
     if (tst) {
       const useTrueSolar = !!document.getElementById("wentian-chart-true-solar")?.checked;
@@ -13989,7 +13995,12 @@ function initWentianChartForm() {
   updateWentianChartDayOptions(lunarDay, 0, 0, getWentianLunarMonthMax(lunarSourceYear, lunarSourceMonth, lunarSourceIsLeap));
   if (lunarDay) lunarDay.value = String(Math.min(lunarSourceDay, Math.max(1, Number(lunarDay.options.length) - 1)));
   if (!hasBirthDate) {
-    for (const field of [hiddenDate, year, month, day, hour, minute, lunarYear, lunarMonth, lunarDay]) {
+    // Keep the original month, day and clock for new pair entries, never the sample birth year.
+    const pairCreate = form.pairCreate && !getWentianArchiveEditId() && getWentianArchiveEditReturnRoute() === "screen-11";
+    if (year) year.toggleAttribute("data-pair-defaults",!!pairCreate);
+    const fields = pairCreate ? [hiddenDate, year, lunarYear, lunarMonth, lunarDay]
+      : [hiddenDate, year, month, day, hour, minute, lunarYear, lunarMonth, lunarDay];
+    for (const field of fields) {
       if (field) field.value = "";
     }
   }

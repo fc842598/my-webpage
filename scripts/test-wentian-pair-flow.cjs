@@ -65,6 +65,9 @@ async function birth(p, appForm, female, fromPair=false) {
       await p.waitForURL(app+26);
       await p.locator('[data-wentian-chart-gender='+gender+'].active').waitFor();
       assert.equal(await p.inputValue(id('Name')),'');
+      const fields = ['Year','Month','Day','Hour','Minute'];
+      assert.deepEqual(await Promise.all(fields.map(k=>p.inputValue(id(k)))),['','5','12','15','21']);
+      assert.equal(await p.locator('#wentian-chart-preview').getAttribute('data-tone'),'');
     } else {
       await go(p,app+26);
       await p.locator('[data-wentian-chart-gender='+gender+']').click();
