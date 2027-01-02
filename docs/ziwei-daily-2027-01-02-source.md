@@ -1,26 +1,26 @@
 # 2027-01-02 紫微文章中英文待复核草稿
 
-状态：待次日研究复核，未发布。以下只依据 2027-01-01 已交接的内置浏览器研究、站内库存与用户同步笔记备稿。2027-01-02 须重新跑研究检查，逐题复核当天原文和站内重复风险，再决定正式发布。现实例子为原创情境，星曜不是现实合同、账单或关系的证明。未生成公开页、索引、Feed 或 sitemap。
+状态：2027-01-02 当天研究交接已通过（11 卡、11 域），以下按当天原文分析和站内库存复核。现实例子为原创情境，星曜不是现实合同、账单或关系的证明。04、05 因前稿证据及重复风险更换。
 
-## 01. 旅行时认识的人，回城后继续联系，迁移宫和夫妻宫先看什么？
+## 01. 旅行认识的人回城后首次单独见面，迁移宫与夫妻宫怎样分？
 
 - slug：`ziwei-lvxing-renshi-huicheng-hou-lianxi`
-- 关键词：紫微斗数 旅行认识对象 回城后交往 迁移宫 夫妻宫
-- 研究：2027-01-01 第 2 卡，Google 内置浏览器当次可见标题第 2 条，精确自然位次未知。https://www.pressplay.cc/project/2667A183130728C4AE30928EF3CFF4DD/articles/3AE1A44289A9F60D7765FF2EB78CDABA?srsltid=AY6E963ZtRNaeK7ruLrxgu4Kp7hD0E5FbDiJXSeCKa8BQaSGKj-0jOz- 。原文把认识渠道、偏好和行动分层，例子涉及旅行和新环境；长处是区分“认识”和“交往”，遗漏是返程后谁主动联系、是否有稳定见面安排。辅以第 1 卡的时间顺序，但不沿用其远距情节。本稿只问旅途初识后的关系推进，不预测相识地点或最终结局。
+- 关键词：紫微斗数 旅行相识 回城后首次单独见面 迁移宫 夫妻宫
+- 研究：2027-01-02 第 4 卡，Google 内置浏览器当次可见标题第 6 条，精确自然位次未知。https://starkami.com/articles/love-marriage-ziwei 。原文将旅途聊天热度和日常冲突表现区分，长处是多宫定位，遗漏返城后一次实际约见的追踪；第 6 卡 https://wiki.tianjiyao.com/ziwei/travel-palace-analysis.html 区分外部接触与后续落地。本站只问首次独立约见的明确行动，不讨论婚后迁居或稳定排班。
 - 笔记：迁移宫第 4、5、7 条（116–119 行）；夫妻宫第 1、3、5 条（199–203 行）；仆役宫第 1、8 条（283–290 行）。原文中的绝对断语不进入正文。
-- 站内查重：已查 `articles/`、中文索引、双语 Feed 和 sitemap。`ziwei-bendi-renshi-waidiren-hunhou-qianju`问婚后迁居，`ziwei-2027-fuqi-danshen-jieshaoren-bianjie`问介绍人越界；本稿限定旅途相识到返程后是否继续联系，次日再查。
+- 站内查重：已查 `articles/`、中文索引、双语 Feed 和 sitemap。`ziwei-bendi-renshi-waidiren-hunhou-qianju`问婚后迁居，`ziwei-2027-fuqi-danshen-jieshaoren-bianjie`问介绍人越界；本稿限定返城后第一次不依赖活动组织者的单独约见，例子不使用两地车程或排班。
 - 英文标题：Zi Wei Dou Shu: Met While Traveling, Then Kept in Touch
 - 英文描述：Separate a travel encounter from the work of building a relationship after returning home.
 
 正文草稿：
 
-## 旅行时认识的人，回城后继续联系，迁移宫和夫妻宫先看什么？
+## 旅行认识的人回城后首次单独见面，迁移宫与夫妻宫怎样分？
 
-周末去外地参加活动时认识一个人，聊得投机，回城后仍每天发消息。有人看见迁移宫被引动，就说“缘分在外地”，又把持续聊天说成夫妻宫已经落实。这两步都太快。一次相遇、回程后的联系和双方明确交往，是三个需要分别记录的事件。
+周末去外地参加活动时认识一个人，聊得投机。回城后两人说好单独见面，却还没有确定日期。有人看见迁移宫被引动，就说“缘分在外地”，又把聊天说成夫妻宫已经落实。这两步都太快。活动中的相遇、返城后的主动联系、首次单独约见是三个需要分别记录的事件。
 
 ### 先分开相识和确定关系
 
-迁移宫适合问人在外地或新环境里怎样行动，夫妻宫则帮助讨论本人对亲密关系的期待与相处。例一，甲在外地展会和乙交换联系方式，回城后只讨论行业消息；这是认识渠道，不能写成恋爱开始。例二，两人返程后每周视频，明确约定下月见面并商量排假；这时才有持续互动可核。把相识日、第一次主动联系日、双方确认关系日分别列出，盘上的时间层才有可对应的现实问题。
+迁移宫适合问人在外地或新环境里怎样行动，夫妻宫则帮助讨论本人对亲密关系的期待与相处。例一，甲在旅行团和乙交换联系方式，回城后只在群里回应照片；这是认识渠道，还不是两人的约见。例二，乙私下提出周六去看展，甲确认时间和地点，两人按约碰面；这是独立于原活动的新行动，但仍不能写成已经交往。把相识日、第一次私下邀请和实际见面日分开记录，盘上的时间层才有可核对的现实问题。
 
 ### 星曜组合要落到行为上
 
@@ -28,15 +28,15 @@
 
 ### 用返程后的安排检验判断
 
-例三，两地只隔一小时车程，但一方总说忙，三次约见都未确认日期；距离近也不能代替行动。另一个组合是两地较远，却能每月提前订票并商量节假日，这至少说明现实安排可执行。读盘时先看本命夫妻与迁移及三方四正，再看相识和返程所在的大限、流年；现实上核双方意愿、联系记录和实际见面。若没有确定关系，正文结论就停在“仍在了解”，不要把一次出行写成必然姻缘。
+例三，甲提出具体时间，乙说那天不方便并给出另一日期；这是可继续验证的约见。另一种情况是双方只说“有空见”，连续两周没有安排，就只能记为仍在联系。读盘时先看本命夫妻与迁移及三方四正，再看相识和返程所在的大限、流年；现实上核双方意愿、邀请记录与是否真正见面。若没有确定关系，结论就停在“仍在了解”，不要把一次出行写成必然姻缘。
 
 英文改写草稿：
 
-Meeting someone on a trip and continuing to text after coming home are different events. A Zi Wei Dou Shu chart can help frame questions about movement and relationships, but it cannot confirm that the other person wants a partnership. Record when you met, who restarted contact after the trip, and when both people explicitly agreed to date.
+Meeting someone on a trip and arranging a first meeting after returning are different events. A Zi Wei Dou Shu chart can frame questions about movement and relationships, but it cannot confirm mutual interest. Record when you met, who suggested meeting privately, and whether that meeting happened.
 
 ### Separate the encounter from the relationship
 
-The Travel Palace concerns activity outside your usual setting. The Spouse Palace concerns relationship expectations. Exchanging numbers at a conference is an encounter. Scheduling regular calls and a return visit is a further step. A friendly conversation alone is not a commitment.
+The Travel Palace concerns activity outside your usual setting. The Spouse Palace concerns relationship expectations. Exchanging numbers in a tour group is an encounter. A private invitation with an agreed time and place is a further step. Even that first meeting is not a commitment.
 
 ### Read the combination carefully
 
@@ -44,7 +44,7 @@ Tian Ji or Tian Ma in the Travel Palace may prompt a question about changing pla
 
 ### Check what happened after returning
 
-One pair lives an hour apart but never confirms a meeting. Another lives farther apart and books visits in advance. Distance by itself explains neither pattern. Read the natal chart first, then the major and annual periods around the meeting; verify the relationship with mutual choices and actual plans.
+One person declines Saturday but proposes Sunday; another only says “sometime” and never sets a date. Record those different actions without predicting an outcome. Read the natal chart first, then the major and annual periods around the encounter; verify what happened through mutual choices and the actual meeting.
 
 ---
 
@@ -52,7 +52,7 @@ One pair lives an hour apart but never confirms a meeting. Another lives farther
 
 - slug：`ziwei-hehuo-shebei-daohuo-fanxiu-yanshou`
 - 关键词：紫微斗数 合伙 设备采购 到货验收 返修 财帛宫 交友宫
-- 研究：2027-01-01 第 4 卡，Google 内置浏览器当次可见标题第 5 条，精确自然位次未知。https://www.vips.com.tw/DocLook?DocID=1549 。原文区分资金、技术和人脉投入，价值在于先辨每个人提供什么，遗漏是采购后验收、返修和付款责任。本稿从到货后发现规格不合入手，不重写是否能合伙或采购金额审批。
+- 研究：2027-01-02 第 7 卡 https://services.shen88.cn/ziweidoushu/pc-130916.html 、第 8 卡 https://www.mingliway.com/blog/ziwei-xiongdi-palace-siblings-partners 和第 11 卡 https://wuxingren.app/knowledge/2027-ziwei-annual-reading/ ，均由 Google 内置浏览器核正文，精确自然位次未知。原文分别讨论合作资金方向、近身搭档身份、年与月的条件变化；遗漏实物验收和尾款授权。本稿限定到货后返修，不重复购买前审批。
 - 笔记：仆役宫第 1、3、8、10 条（283–293 行）；兄弟宫第 4、5 条（173–174 行）；财帛宫第 4、10、13 条（129–138 行）；官禄宫第 2、8 条（151–157 行）。只取宫位与组合的提问方式，不沿用合伙必成败的绝对结论。
 - 站内查重：`ziwei-hehuo-caigou-shenpi-ed`问购买前金额上限，`ziwei-hehuo-duiwai-qianyue-quanxian`问签约权限；本稿问交付后故障、验收及尾款，次日再查。
 - 英文标题：Zi Wei Dou Shu: Who Handles a Faulty Purchase in a Partnership?
@@ -98,7 +98,7 @@ Set one contact person for the seller and one written acceptance standard. Do no
 
 - slug：`ziwei-daiguan-kehu-yufukuan-bushi-shouru`
 - 关键词：紫微斗数 财帛宫 经手客户预付款 项目资金 个人收入
-- 研究：2027-01-01 第 10 卡，Google 内置浏览器当次可见标题第 5 条，精确自然位次未知。https://zhiming.io/fanti/help/ziwei-wealth-palace 。原文区分资源掌控、压力和收入来源，遗漏了代管客户预付款的归属与退款准备。本稿限定已入账但附用途的客户资金，不写薪酬提高或项目垫付报销；第 9 卡 https://taiyi.me/llsz/zw/palaces/wealth-palace 辅助区分长期收入结构与当月现金。
+- 研究：2027-01-02 第 9 卡 https://www.house123.com.tw/wealth-palace-finance-040 和第 10 卡 https://test.tw/money/ ，均由 Google 内置浏览器核正文，精确自然位次未知。原文分别讨论进账渠道和钱的留存，却没有确认款项归属；本站限定客户款尚未结算、可能退回、服务费另算，不写公司预算或员工报销。
 - 笔记：财帛宫第 4、10、13、16 条（129–142 行）；官禄宫第 2、8 条（151–157 行）；田宅宫第 1 条（298–299 行）。笔记中的职位、财富必然判断不进入正文。
 - 站内查重：`ziwei-shengzhi-yusuan-quan-da-shouru-meigen-shang`问升职预算权与薪酬，`ziwei-xiangmu-daodian-baoxiao-daizhang-xianjin`问个人垫款回收；本稿问客户已付资金的归属、用途与潜在退款。
 - 英文标题：Zi Wei Dou Shu: Is a Client Advance Your Personal Income?
@@ -140,92 +140,92 @@ List each payment, its purpose, committed costs, refund conditions, and the actu
 
 ---
 
-## 04. 中英文流年盘的年份标签不同，怎样核对是不是同一层？
+## 04. 命主、身主和命宫主星不同，能算命宫有三颗主星吗？
 
-- slug：`ziwei-zhongying-liunian-niandu-biaoqian-hexin`
-- 关键词：Zi Wei Dou Shu annual chart Chinese English year label same layer compare
-- 研究：2027-01-01 第 12 卡，Google 内置浏览器当次可见标题第 4 条，精确自然位次未知。https://wxhc.me/topics/liunian 。原文用不同观察日期解释换年边界，长处是固定出生资料只改观察日；局限是不能证明本站与其换年规则相同。第 5 卡 https://www.ai-tianji.com/en/ziwei/read-chart 解释地支格与年龄标记，但只展示一种界面。本稿只提供核对步骤，不声称本站确有标签错误。次日发布前必须实测本站中英文同一盘层。
-- 笔记：紫薇斗数总论第 1、5 条（53–60 行）；大运流年批断第 3、5、7、11 条（608–619 行）。节令和软件切换规则须以实际软件说明及测试为准。
-- 站内查重：`ziwei-zhongying-paipan-gongming-dizhi-duizhao`问宫名与固定地支的同格核对；`ziwei-2027-huannian-koujing-biaozhu`问换年口径。本稿限定中英文截图的年度层标签、观察日期和本命层混读，不重新解释换年算法。次日浏览器实测失败则暂停本篇。
-- 英文标题：Zi Wei Dou Shu: Why Do Two Annual Chart Labels Look Different?
-- 英文描述：Check observation date, annual layer, branch and birth settings before comparing bilingual charts.
+- slug：`ziwei-mingzhu-shenzhu-bushi-minggong-sanxing`
+- 关键词：紫微斗数 命主 身主 命宫主星 三个名称 区别
+- 研究：2027-01-02 第 2 卡 https://www.fortuneteller.today/en/blog/ziwei-chart-practical-guide ，Google 内置浏览器当次可见标题第 3 条；第 3 卡 https://www.kaucim.ai/en/articles/how-to-read-zi-wei-dou-shu-chart ，当次可见标题第 5 条；精确自然位次均未知。前者在同一教学盘列命主文曲、身主天梁和命宫天相，便于逐栏核对，后者展示身宫与夫妻宫同格；遗漏的是初学者把三种标签写成同宫三颗主星的误读。本站不重复“命主身主是什么”的总论，只解决截图抄录时的字段归属。
+- 笔记：`天纪资料库_索引.md` 命宫第 1、2、5、8 条（77–84 行），总论第 10 条（63 行），迁移宫第 7 条（120 行），夫妻宫第 5 条（204 行）。已核对 `天纪听课笔记_jeff整理.txt` 对应原文；绝对断语不进入正文。
+- 站内查重：`ziwei-mingzhu-shenzhu-shipan-yinyi-zenme-yong` 是概念总论，`ziwei-riyue-bingming-buzhimingzhu` 辨特定格局与命主；本篇只教读者抄同一张盘时把命主、身主、命宫坐星写入三个不同字段，不据标签增加宫内星曜。
+- 英文标题：Zi Wei Dou Shu: Do Life Ruler, Body Ruler, and Life Palace Mean Three Stars?
+- 英文描述：Keep chart labels separate from the stars actually placed in the Life Palace.
 
-正文草稿：
+正文：
 
-## 中英文流年盘的年份标签不同，怎样核对是不是同一层？
+## 命主、身主和命宫主星不同，能算命宫有三颗主星吗？
 
-两张截图都写着同一个出生时间，一张中文界面顶部显示年份，另一张英文界面却像是另一年。急着比较星曜，可能把本命格、十年大限和年度流年混在一起。先别凭一个年份数字判断谁排错；要核两张图的出生设置、观察日期、所选盘层和每格地支。
+英文排盘写着 Life Ruler 文曲、Body Ruler 天梁，而十二宫格的命宫写天相。初学者把三个名称都抄进命宫，便以为自己“命宫有三颗主星”。这会改变整张盘的起点。先看标签位于盘外说明栏，还是确实落在命宫格内；名称相邻，不代表位置相同。
 
-### 先固定输入条件
+### 先把三个字段分栏
 
-同一人、同一出生时刻和时区、同一历法设置，才能比较两张盘。例一，中文页选择一月二日，英文页保留去年十二月三十一日，顶部年度不同可能只是观察日期未同步。例二，两页显示同一天，但一页开启本命、一页开启流年；宫名和四化来源也会不同。把两张截图的出生设置、观察日和模式一起保存，不要只截中间十二格。跨年附近还须核工具采用的换年规则，不能把别家软件的规则直接搬过来。
+命宫是十二宫之一，用来观察本人的基本行为方式，要看实际坐守的星曜及三方四正。命主、身主通常是排盘结果中的另两个标记，不能只因带“主”字就当成命宫的坐星。例一，说明栏列命主文曲，命宫格只列天相，记录表就写“命主：文曲；命宫坐星：天相”，不把文曲填进命宫。例二，身主天梁出现在摘要栏，身宫却标在夫妻宫格；应另记身宫位置，不能说天梁因此同时坐进夫妻宫与命宫。不同工具的标签位置可能不同，先认字段，再谈含义。
 
-### 用固定地支和盘层对照
+### 同格标记也要辨层次
 
-地支是格子的定位点，年度宫名是叠在本命格上的时间层。先找同一地支，再看它在两图里分别显示本命还是年度宫名。例三，一图把年度 Life Palace 叠在本命田宅格，另一图只显示中文本命田宅宫；两者不能直接按名称配对。还要核星曜、四化所属层和年龄标记，十年年龄段也不是当年的地支编号。若同一输入、同一观察日和同一模式仍显示不同，记录软件版本与设置，暂不解释星曜差异。
+身宫若与某一宫同格，表示两种标记落在同一位置，不会把这格原有的宫名或星曜替换掉。例三，身宫叠夫妻宫，读者仍须记录夫妻宫的坐星、对宫和会照；不能把身宫称为第十三个宫，也不能凭叠宫断婚期。遇到空宫时更要谨慎，命宫没有十四主星与命主栏有一颗星可以同时成立。借对宫是补充观察，不能把借来的星改写成“原本坐命”。
 
-### 再读实际问题
+### 排盘时怎样核实
 
-年度盘是问某年主题的工具，不应脱离本命和大限独立下结论。先看本命命宫及三方四正，再看大限背景，最后核流年本宫与对宫；现实问题仍要问具体发生日期。中英文翻译只负责显示，不能替代盘层检验。发布前应在本站实际排同一组测试资料；若界面根本不会产生这种差异，就把本篇保留为排盘核对说明，避免写成本站故障案例。
+用同一份出生资料保存整张盘截图，分别圈出摘要栏、命宫格和身宫标记。先抄命宫地支与实际坐星，再记命主、身主及身宫所在宫，随后核命宫与财帛、官禄、迁移的三方四正，最后才看大限、流年。若两套软件输出不同，先核时间、出生地、换日和排盘设置；不要用哪一句性格描述更像自己来决定哪张盘对。
 
-英文改写草稿：
+英文改写：
 
-Two screenshots show the same birth details, but the annual year labels look different. Before interpreting the stars, check whether both screens use the same observation date and the same chart layer. A natal chart, a ten year period, and an annual overlay can place different labels on the same branch cell.
+An English Zi Wei Dou Shu chart lists Wen Qu as the Life Ruler and Tian Liang as the Body Ruler, while Tian Xiang appears inside the Life Palace. Those are three different fields. They do not mean three main stars occupy the Life Palace. Check where each label appears before interpreting the chart.
 
-### Lock the inputs
+### Record separate fields
 
-Save the birth time, time zone, calendar setting, observation date, and selected mode with each screenshot. A Chinese screen set to January 2 and an English screen still set to December 31 are not a controlled comparison. Around a year boundary, read the tool's own transition rule rather than importing another site's convention.
+Write down the stars actually shown in the Life Palace cell. Then record the Life Ruler and Body Ruler from their own labels. A ruler named in a summary does not move into the palace cell. If the Body Palace marker appears in the Spouse Palace, record that position separately too.
 
-### Match branch and layer
+### Do not turn a marker into another star
 
-Find the same earthly branch in both displays. Then record whether the palace name belongs to the natal or annual layer. An annual Life Palace can overlay a natal Home Palace without changing the fixed branch. Compare stars and transformation sources only after the layers match.
+A Body Palace marker can share a cell with an existing palace name. It does not replace that name or add a thirteenth palace. An empty Life Palace can still coexist with a named Life Ruler. Check the opposite and supporting palaces without relabeling borrowed stars as residents of the Life Palace.
 
-### Interpret last
+### Verify before reading
 
-Read the natal chart, then the major period, then the annual question. If identical settings still produce different labels, record the software version and investigate before interpreting the difference. The draft must be checked against the site's actual bilingual interface before publication.
+Save a full chart screenshot with the birth settings. Mark the Life Palace branch and resident stars, then the two ruler labels and Body Palace position. Read the Life Palace with Wealth, Career, and Travel before major and annual periods. If two tools disagree, compare their input and calculation settings first.
 
 ---
 
-## 05. 两地距离不远却总见不到，夫妻宫和迁移宫怎样分工？
+## 05. 外地展会加了很多联系人，回城后没订单，迁移宫算有收获吗？
 
-- slug：`ziwei-juli-jin-dan-gongshi-cuo-kai-fuqi-qianyi`
-- 关键词：紫微斗数 两地不远 工时错开 见面困难 夫妻宫 迁移宫
-- 研究：2027-01-01 第 1 卡，Google 内置浏览器当次可见标题第 4 条，精确自然位次未知。https://jasonlee0404.pixnet.net/blog/posts/17339978195 。原文以台北台中情侣说明路程不远也可能因工时见面少，强在把时间条件写进远距定义，遗漏可执行的班次表与相处约定。第 6 卡 https://www.fortuneteller.today/en/blog/ziwei-12-palaces 提醒对宫关系不等于实际冲突。本稿限定距离近、工时错开，不写外派后搬家或婚后迁居。
-- 笔记：夫妻宫第 1、3、5 条（199–203 行）；迁移宫第 4、5 条（116–117 行）；官禄宫第 2、8 条（151–157 行）；福德宫第 1 条（227–228 行）。不采用夫妻或迁移组合的绝对吉凶断语。
-- 站内查重：`ziwei-qianyi-changzhu-duanchai-fuqi-shijian`问固定驻点和短期差旅，`ziwei-fuqi-qiangxing-paiban-xiangchu`问夜班挤压家庭时间；本稿比较近距离双城、不同班次与实际见面机会，次日复核是否仍有独立意图。
-- 英文标题：Zi Wei Dou Shu: Living Nearby but Rarely Meeting
-- 英文描述：Compare schedules and travel time before treating a nearby relationship as easy to maintain.
+- slug：`ziwei-zhanhui-renmai-huicheng-wudingdan`
+- 关键词：紫微斗数 迁移宫 外地展会 联系人 没有订单 官禄宫 财帛宫
+- 研究：2027-01-02 第 6 卡 https://wiki.tianjiyao.com/ziwei/travel-palace-analysis.html ，Google 内置浏览器当次可见标题第 2 条，精确自然位次未知。原文把迁移宫的外部平台曝光和官禄、财帛的实际工作与收入分层，长处是提出跨宫核对，遗漏外出活动结束后联络转化的具体台账；第 9 卡 https://www.house123.com.tw/wealth-palace-finance-040 另把进账渠道与留存区别。本站只问展会名片如何转成可报价、可执行的订单，不把外部热闹写成个人收益。
+- 笔记：`天纪资料库_索引.md` 迁移宫第 2、4、5 条（115–118 行），官禄宫第 2、3、8 条（152–158 行），财帛宫第 4、10、13 条（130–139 行），已核对 `天纪听课笔记_jeff整理.txt` 对应原文；不采用“外地必有财”的绝对判断。
+- 站内查重：`ziwei-neitui-waibu-yaoyue-qianyi-jihui` 比较岗位邀请，`ziwei-guanlu-huake-qianyi-huaji-waibu-jihui` 问专业认可为何无法落地；本篇以展会后潜在客户的询价、报价、定金三个节点核订单，区别于求职和泛论曝光，也不与 01 的旅途私下约见混用例子。
+- 英文标题：Zi Wei Dou Shu: Many Trade Show Contacts, but No Orders Yet
+- 英文描述：Separate travel exposure, follow-up work, and actual revenue after an event.
 
-正文草稿：
+正文：
 
-## 两地距离不远却总见不到，夫妻宫和迁移宫怎样分工？
+## 外地展会加了很多联系人，回城后没订单，迁移宫算有收获吗？
 
-两个人住在相邻城市，高铁只需四十分钟，却连续一个月没见面。一方周末值班，另一方周一到周五晚间做项目。亲友说“这么近，坐车过去就行”，实际可用时间却总错开。紫微斗数讨论这类关系，不能只看地图距离，也不能凭夫妻宫的星曜断定感情变淡；先把双方工时、交通和相处承诺摆出来。
+一位设计师去外地展会，三天交换了四十张名片，回城后一个月却没有订单。有人看迁移宫活跃，便说“外出已经带财”；也有人觉得没成交就全白跑。两种说法都把不同阶段压成一个结果。外部接触、后续工作和实际收款，要分开记录。
 
-### 距离与可用时间是两张表
+### 迁移宫先看接触机会
 
-迁移宫可问出行和跨环境安排，官禄宫问工作责任，夫妻宫问双方怎样协商关系。例一，周六有班的人周日才休息，另一方周日要陪家人；车票再便宜也没有共同空档。例二，两人分住两城，但每周三可以同步早下班，四周里已有三次稳定见面；这个现实结构比“远不远”更有信息。先核车程、门到门耗时、值班变动通知提前量，再谈旅行频率。
+迁移宫可整理外地活动、换平台和接触新人的情境，官禄宫再看本人能否把机会变成工作，财帛宫则要问收入渠道与到账。例一，展会现场有十人扫码，但九人只领资料、无人说明项目；这是曝光，不是十个客户。例二，一位采购者给出产品规格和交期，设计师回城后发出方案；这已经进入业务跟进，却还不是收入。把“交换信息”“提出需求”“收到报价”分别记数，别把名片数量直接放进财帛宫。
 
-### 对宫提醒核对，不替人制造冲突
+### 星曜组合不能代替订单
 
-夫妻宫与官禄宫相对，可以提醒读者核工作如何占用关系时间，不代表事业与感情必有一方受损。夫妻宫若见化权，可问谁安排见面及双方能否共同调整；迁移宫若见天马，可问出行是否频繁、成本由谁承担。星曜仍需看强弱、同宫组合与四化来源，不能从一个组合推断哪一方不愿意来。例三，一方连续两周取消见面但主动提出替代日期，与只回复“以后再说”是不同的行为，需要照事实记录。
+若迁移宫有天马，可追问外出频率与成本；若官禄宫见化科，可问作品是否获得专业认可；财帛宫见化禄，也要核实际进账来自哪里。每一项仍需看星曜强弱、同宫组合与四化所属盘层，不能据此推定客户会签约。例三，客户口头说“回去商量”，没有规格、预算或联系人，结论只能停在意向；另一人签了报价单并付定金，才有可核的订单。项目是否盈利还要扣除展位、交通、制作和售后成本。
 
-### 约定可执行的见面规则
+### 用一张跟进表检验收获
 
-把未来六周排班放在一起，预留可见面的日子，约好临时加班怎样补约、路费与休息如何分担。若每次都靠一人请假，就要重新协商，而不是让“你迁移宫好”成为单方奔波的理由。排盘先看本命夫妻、官禄和迁移及三方四正，再看当期大限和流年；现实上按排班、交通和双方意愿检验。关系能否维持仍由两个人持续决定。
+按联系人记录首次接触日、明确需求、下一步负责人、报价日、确认日、到账日与活动成本。每周复盘未回复、推迟和已签三类，不把跟进失败归咎于某一颗星。排盘先看本命迁移、官禄、财帛及三方四正，再看展会所在大限和流年；现实上按台账确认从接触到成交的每一步。一次展会可以有学习和人脉收获，但商业收入只按实际合同与到账认定。
 
-英文改写草稿：
+英文改写：
 
-Two people live in neighboring cities, only forty minutes apart by train, yet they have not met for a month. One works weekends; the other works late on weekdays. In Zi Wei Dou Shu, the Travel Palace can frame the movement question, the Career Palace the work schedule, and the Spouse Palace the relationship agreement. The map alone does not show shared free time.
+A designer returns from a trade show with forty new contacts but no orders. In Zi Wei Dou Shu, the Travel Palace can frame exposure outside the usual setting. The Career Palace concerns the work needed to follow up, and the Wealth Palace concerns money that actually comes in. These are separate stages.
 
-### Compare calendars before distance
+### Count contacts and qualified inquiries separately
 
-Write down door to door travel time, shift dates, notice for schedule changes, and overlapping free hours. One couple has no common day despite the short trip. Another lives farther apart but reserves a reliable weekday evening. These are different practical situations.
+Ten people scanning a code may only want a brochure. A buyer who provides specifications and a deadline is a more concrete lead. A proposal sent after the event is work in progress, not a sale. Record contact, request, quote, and confirmation as different steps.
 
-### Use the palace axis as a prompt
+### Check evidence before calling it revenue
 
-The Spouse and Career Palaces face each other, but that position does not prove a conflict. Hua Quan in a relationship context may invite a question about who sets plans. Tian Ma in a travel context may invite one about the cost of repeated trips. Check the stars' condition, companions, and transformation source instead of assigning blame.
+Tian Ma in a travel context may prompt a question about trips and their cost. Hua Ke in a work context may prompt one about professional recognition. Hua Lu in a money context does not prove a contract has been signed. An informal promise differs from an accepted quote and a paid deposit. Include booth, travel, production, and support costs before judging profit.
 
-### Make a workable agreement
+### Review the actual follow-up
 
-Compare six weeks of schedules, reserve meeting dates, and agree how a cancelled visit will be replaced. Read the natal relationship, work, and travel palaces before the major and annual periods. Judge the arrangement by both people's actual choices, not by distance or a single star.
+Keep a list of the first contact, clear need, owner of the next step, quote date, acceptance, payment, and event costs. Read the natal Travel, Career, and Wealth Palaces before major and annual periods. Use the records to judge whether exposure became work and whether work became income.
