@@ -5,7 +5,7 @@
 | 顺序 | 状态 | slug | 搜索问题 | 类别 |
 |---|---|---|---|---|
 | 01 | 已发布 2027-01-02 09:10 https://yuetianai.com/articles/ziwei-lvxing-renshi-huicheng-hou-lianxi.html / https://yuetianai.com/articles/en/ziwei-lvxing-renshi-huicheng-hou-lianxi.html | ziwei-lvxing-renshi-huicheng-hou-lianxi | 旅行认识的人回城后首次单独见面，迁移宫与夫妻宫怎样分？ | 宫位组合 |
-| 02 | 待发布 | ziwei-hehuo-shebei-daohuo-fanxiu-yanshou | 合伙采购设备到货后要返修，谁验收、谁付款？ | 财运事业 |
+| 02 | 已发布 2027-01-02 09:12 https://yuetianai.com/articles/ziwei-hehuo-shebei-daohuo-fanxiu-yanshou.html / https://yuetianai.com/articles/en/ziwei-hehuo-shebei-daohuo-fanxiu-yanshou.html | ziwei-hehuo-shebei-daohuo-fanxiu-yanshou | 合伙采购设备到货后要返修，谁验收、谁付款？ | 财运事业 |
 | 03 | 待发布 | ziwei-daiguan-kehu-yufukuan-bushi-shouru | 代管客户预付款，财帛宫能把它算成个人收入吗？ | 财运事业 |
 | 04 | 待发布 | ziwei-mingzhu-shenzhu-bushi-minggong-sanxing | 命主、身主和命宫主星不同，能算命宫有三颗主星吗？ | 看盘方法 |
 | 05 | 待发布 | ziwei-zhanhui-renmai-huicheng-wudingdan | 外地展会加了很多联系人，回城后没订单，迁移宫算有收获吗？ | 财运事业 |
